@@ -1,5 +1,7 @@
 # Controlled experiments
 
+For the three-collaborator RTL/PPA study, see the [repository setup and dataset plan](arch_subagent/README.md) and [illustrated 3–6 week workflow](arch_subagent/STUDY_WORKFLOW.md).
+
 This directory will contain matched experiments for:
 
 1. one-shot RTL generation,
