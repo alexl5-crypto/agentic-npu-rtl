@@ -2,6 +2,8 @@
 
 Start with the [all-design scorecard](reports/archive-20261207/README.md), the [numerical attempt table](reports/archive-20261207/attempts.csv), or the [guided/control comparison table](reports/archive-20261207/pairs.csv). The [cohort](cohorts/archive-20261207.json) indexes the prompt text hashes, run IDs and pair IDs. Everything in the release is historical development data. Hold-outs and collaborator assignments are open for the new study.
 
+The [failure analysis of all 30 original trajectories](reports/archive-20261207/failure-analysis.md) traces each baseline and available round-one result to its reported bottleneck. It includes a [searchable table of the 380 sampled setup paths](reports/archive-20261207/setup-paths.csv).
+
 | Population | What was imported |
 |---|---|
 | Original discovery | 20 GEMM campaign trajectories across two related batches and 10 toy trajectories. Nine GEMM and five toy records have all four source-bound data points. The remaining attempts and stops are included. |
