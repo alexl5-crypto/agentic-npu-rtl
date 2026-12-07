@@ -1,0 +1,15 @@
+{
+  "control_attempt": "synthesis/av2-r0-p0-v0-attempt7",
+  "control_run_id": "b0001-05-tracking",
+  "guided_first_attempt": "synthesis/av2-r1-p0-v0-attempt5",
+  "guided_run_id": "inspector-b0001-05-tracking",
+  "kind": "archived_inspector_replay",
+  "limitations": "Same archived starting RTL. Added readout latency allowed. No functional simulation. Recovery and manual reviews differ from a prospective budget-matched trial.",
+  "pair_id": "inspector-b0001-05-tracking",
+  "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+  "shared_start_rtl": {
+    "rtl/b0001_05_tracking_top.sv": "509715d8a3510067d2aff8bc556e20ccdf48e789825fe3a914342095b877f4b1",
+    "rtl/gemm_engine.sv": "47c4c2e416c7b24619c20908a77b0d692fbe21c63e6108a228a5f8161f70fddb",
+    "rtl/systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2"
+  }
+}

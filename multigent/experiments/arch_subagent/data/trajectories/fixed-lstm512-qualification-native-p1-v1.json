@@ -1,0 +1,97 @@
+{
+  "accounting": null,
+  "archive_key": "ppa-guidance-study-20261201/lstm512-qualification/native-p1-v1",
+  "attempts": [
+    {
+      "active_seconds": 5571.642,
+      "attempt": "synthesis",
+      "attempt_number": 0,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.6363636363636362
+      },
+      "config_sha256": "4edf89997b1c05c65ad9f7a44d7d678f414d5a68f622ec6f47d6e75ea0c87d8c",
+      "constraint_sha256": "44b95a7ab79388a9a5e0b66b6802f94988ad3585d8f784d048665d44418ec915",
+      "diagnostics": [],
+      "iteration": null,
+      "manifest_sha256": "57f04782c8f41a188f4135de681a04da5fdf03b60426f5be5b2bbaefc03119b2",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 16.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 5.617,
+        "dsp": 4096.0,
+        "estimated_power_w": 14.874,
+        "ff": 23928.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 165568.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 275.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.016,
+        "wns_ns": -2.13
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 36497.78184504318,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 356479,
+        "implicitly_routed_ports": 357,
+        "internally_routed_nets": 2743759,
+        "logical_nets": 3631315,
+        "nets_not_needing_routing": 3274836,
+        "nets_with_no_loads": 530720,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 356479
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/b0001_07_lstm_top.sv": "e9e89f92e84cb40dfa94f612a91f554741c9aa704b8b350f59c041671b87dcc7",
+        "rtl/dot16_reduce_tree.sv": "5e6627200bef5d24e21ca432d50d3d3e6a0d45d9da325bb0920413e702f25792",
+        "rtl/gemv_engine64x16.sv": "445511bfa510409bd02f5d091608908700c49b9f1bdb61378a65fbb6d3b4a911"
+      },
+      "top_module": "b0001_07_lstm_top",
+      "verification": {
+        "status": "PASS"
+      }
+    }
+  ],
+  "category": "supplemental_measurement",
+  "complete_native_tuple": false,
+  "design_id": "b0001-07-lstm",
+  "evidence": {
+    "bytes": 851512,
+    "members": 22,
+    "path": "data/evidence/fixed-lstm512-qualification-native-p1-v1.zip",
+    "sha256": "e5c0b0ba30c13036ee30f31a08c7070154cdb883c67660eeb48807e430bcd3e8"
+  },
+  "functional_verification": "INDEPENDENT_FIXED_BENCHMARK_PASS",
+  "model": null,
+  "parent_run_id": null,
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "fixed-lstm512-qualification-native-p1-v1",
+  "workflow_status": "TIMING_FAILED"
+}

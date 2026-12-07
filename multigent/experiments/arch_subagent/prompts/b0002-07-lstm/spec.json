@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "batch": 2,
+    "blocks": [
+      {
+        "engines": 4,
+        "k": 1024,
+        "kind": "GEMV",
+        "lanes": 16,
+        "rows": 64
+      }
+    ],
+    "clock_mhz": 275,
+    "dataflow": "nearest-neighbor systolic forwarding",
+    "design_id": "b0002-07-lstm",
+    "family": "lstm",
+    "model": {
+      "bram36_main_operands": 1024,
+      "bram_percent_main_operands": 50.79365079365079,
+      "compute_cycles_sizing_estimate": 76,
+      "details": [
+        {
+          "bram36_main_operands": 1024,
+          "derivation": "4*64*16 DSP; 4*64*ceil(256/72)*ceil(64/512) BRAM36eq",
+          "dsp": 4096
+        }
+      ],
+      "dsp": 4096,
+      "dsp_percent": 45.39007092198582,
+      "logical_pipeline_bits_upper_estimate": 458752,
+      "macs_per_job": 262144,
+      "scope": "Analytical sizing, not measured PPA; auxiliary control/vector storage is additional"
+    },
+    "motivation": "Four distinct recurrent weight matrices project a shared hidden-state vector into input, forget, output and candidate panels. Input contributions, bias, nonlinearities and cell-state updates are external.",
+    "name": "Four LSTM recurrent gate projections",
+    "operand_buffers": 1,
+    "part": "xcu280-fsvh2892-2L-e",
+    "request_sha256": "b571196f7d07eac8b72f495560aca15b2419788ba96129b4266a7a61412249e6"
+  },
+  "design_id": "b0002-07-lstm",
+  "family": "lstm",
+  "request_sha256": "b571196f7d07eac8b72f495560aca15b2419788ba96129b4266a7a61412249e6",
+  "source": "gemm",
+  "split": "archive_development"
+}

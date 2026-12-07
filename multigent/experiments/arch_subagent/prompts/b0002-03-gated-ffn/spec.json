@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "batch": 2,
+    "blocks": [
+      {
+        "columns": 64,
+        "engines": 2,
+        "k": 96,
+        "kind": "GEMM",
+        "rows": 32
+      }
+    ],
+    "clock_mhz": 275,
+    "dataflow": "nearest-neighbor systolic forwarding",
+    "design_id": "b0002-03-gated-ffn",
+    "family": "gated-ffn",
+    "model": {
+      "bram36_main_operands": 96.0,
+      "bram_percent_main_operands": 4.761904761904762,
+      "compute_cycles_sizing_estimate": 200,
+      "details": [
+        {
+          "bram36_main_operands": 96.0,
+          "derivation": "2*32*64 DSP; 2*(32+64)*1*ceil(96/1024)/2 BRAM36eq",
+          "dsp": 4096
+        }
+      ],
+      "dsp": 4096,
+      "dsp_percent": 45.39007092198582,
+      "logical_pipeline_bits_upper_estimate": 458752,
+      "macs_per_job": 393216,
+      "scope": "Analytical sizing, not measured PPA; auxiliary control/vector storage is additional"
+    },
+    "motivation": "The two linear branches of a gated feed-forward layer share an activation tile and use distinct weights. The nonlinear gate, elementwise product and down projection are external.",
+    "name": "Dual gated-feed-forward input projections",
+    "operand_buffers": 1,
+    "part": "xcu280-fsvh2892-2L-e",
+    "request_sha256": "c2b6f2d2136f32d2b93f3292ccb009971d820e27dcefce27f90173ea36d89af8"
+  },
+  "design_id": "b0002-03-gated-ffn",
+  "family": "gated-ffn",
+  "request_sha256": "c2b6f2d2136f32d2b93f3292ccb009971d820e27dcefce27f90173ea36d89af8",
+  "source": "gemm",
+  "split": "archive_development"
+}

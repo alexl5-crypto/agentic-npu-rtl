@@ -1,0 +1,136 @@
+{
+  "accounting": null,
+  "archive_key": "ppa-guidance-study-20261201/relaunches/c04-c05-h06-20261202-r1/c04/control/candidate",
+  "attempts": [
+    {
+      "active_seconds": 405.146,
+      "attempt": "synthesis",
+      "attempt_number": 0,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 2.0,
+        "ppa_requirements": {
+          "bram_tiles": {
+            "max": 16
+          },
+          "dsp": {
+            "max": 320
+          },
+          "ff": {
+            "max": 60000
+          },
+          "lut": {
+            "max": 30000
+          },
+          "uram": {
+            "max": 0
+          }
+        }
+      },
+      "config_sha256": "1280ef21d31d04c2eba9ac70e1bcfaa3c314ad027598541a56a82fddf02501a8",
+      "constraint_sha256": "cc9e66ea18d4589135ff3d79c9f9accc957c6900723fec8128b2f5d157bb9980",
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "3862068fea366ea0f7e25b26c76ced9ed914bf80536fa8a86d3e00a167ede2bb",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 0.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 56.478,
+        "dsp": 160.0,
+        "estimated_power_w": 3.393,
+        "ff": 147.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 2.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 500.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.024,
+        "wns_ns": -54.615
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 32040.452935622,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 7718,
+        "implicitly_routed_ports": 3972,
+        "internally_routed_nets": 101600,
+        "logical_nets": 131530,
+        "nets_not_needing_routing": 123812,
+        "nets_with_no_loads": 18240,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 7718
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/compute_top.sv": "d0848c82d301b6f2fb44217d881a785b5dec01ae62030f985329b0dc55bc578b",
+        "rtl/dot2_math_core.sv": "492ac75afc202952a0a3adbfd3b10ec7001c0fcc55e25ef27c30b025a8eb8ff8",
+        "rtl/latency_pipe.sv": "635a254b8365d2bf7e18807ed2f9a5deb64c94402e96c65b13cd2d319309fadf"
+      },
+      "top_module": "compute_top",
+      "verification": {
+        "status": "PASS",
+        "verification_mode": "INDEPENDENT_FIXED_BENCHMARK"
+      }
+    }
+  ],
+  "category": "historical_guidance_arm",
+  "complete_native_tuple": false,
+  "design_id": "c04-upfront-pipeline",
+  "evidence": {
+    "bytes": 971750,
+    "members": 22,
+    "path": "data/evidence/c04-control.zip",
+    "sha256": "19c13c071e34c046565e0eade964ad86710672949995ba6af3bcb1b422d9b600"
+  },
+  "functional_verification": "INDEPENDENT_FIXED_BENCHMARK_PASS",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 0.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 56.478,
+        "dsp": 160.0,
+        "estimated_power_w": 3.393,
+        "ff": 147.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 2.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 500.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.024,
+        "wns_ns": -54.615
+      },
+      "rtl_available": true
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "c04-control",
+  "workflow_status": "TIMING_FAILED"
+}

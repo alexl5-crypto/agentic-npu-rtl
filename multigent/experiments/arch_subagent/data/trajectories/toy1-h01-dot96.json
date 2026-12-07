@@ -1,0 +1,147 @@
+{
+  "accounting": {
+    "cached_tokens": 0,
+    "estimated_cost_nanodollars": 408135000,
+    "input_tokens": 60900,
+    "ledger_calls": 6,
+    "output_tokens": 21540,
+    "reserved_calls": 0
+  },
+  "archive_key": "ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96",
+  "attempts": [
+    {
+      "active_seconds": 291.494,
+      "attempt": "synthesis/av2-r0-p0-v0-attempt7",
+      "attempt_number": 7,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.3333333333333335,
+        "ppa_requirements": {
+          "bram_tiles": {
+            "max": 16
+          },
+          "dsp": {
+            "max": 192
+          },
+          "ff": {
+            "max": 40000
+          },
+          "lut": {
+            "max": 20000
+          }
+        }
+      },
+      "config_sha256": "a09a82df168f27475a0cf039ea890124fc8985301f68289e6ed223f9205b6a45",
+      "constraint_sha256": "72389731d5d964c5b788c6fcbc5caf58cbc13f61e58b136c545bef1538412b01",
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "60899d788a8b306804fb9a5b111e380e1776231d45981877ced4777a32f0fa3f",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 0.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 2.44,
+        "dsp": 142.0,
+        "estimated_power_w": 3.335,
+        "ff": 186.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 68.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 300.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.014,
+        "wns_ns": 0.333
+      },
+      "native_status": "PASS",
+      "queue_seconds": 36472.30652101801,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 6965,
+        "implicitly_routed_ports": 3156,
+        "internally_routed_nets": 90283,
+        "logical_nets": 116592,
+        "nets_not_needing_routing": 109627,
+        "nets_with_no_loads": 16188,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 6965
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/compute_top.sv": "ff9d9e159884022dd7c18393bfbc79892af9167acf0ce6844ec9fb3eb5cff232",
+        "rtl/dot96_pipeline_core.sv": "f651c5b3a10fff357078ea7fe1379f22f222b0ef0068b73fcf7273305101243c"
+      },
+      "top_module": "compute_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "toy_original",
+  "complete_native_tuple": false,
+  "design_id": "toy1-h01-dot96",
+  "draft_rtl_files": [
+    "rtl/compute_top.sv",
+    "rtl/dot96_pipeline_core.sv"
+  ],
+  "evidence": {
+    "bytes": 40153,
+    "members": 22,
+    "path": "data/evidence/toy1-h01-dot96.zip",
+    "sha256": "ccd301510bdd27f2c28107c4599fc8cbf9a74ae31b88a3728c81b0589bb0822c"
+  },
+  "first_submitted_attempt": "synthesis/av2-r0-p0-v0-attempt7",
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "proposal": {},
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis/av2-r0-p0-v0-attempt7",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 0.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 2.44,
+        "dsp": 142.0,
+        "estimated_power_w": 3.335,
+        "ff": 186.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 68.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 300.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.014,
+        "wns_ns": 0.333
+      },
+      "rtl_available": true
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "toy1-h01-dot96",
+  "status_detail": "budget_stop",
+  "workflow_status": "FAILED"
+}

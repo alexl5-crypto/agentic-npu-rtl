@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trajectory",
+  "type": "object",
+  "required": [
+    "release",
+    "run_id",
+    "design_id",
+    "category",
+    "archive_key",
+    "evidence",
+    "attempts",
+    "rounds",
+    "complete_native_tuple",
+    "functional_verification",
+    "workflow_status"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "design_id": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "members"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "members": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "attempt",
+          "rtl_available",
+          "ppa"
+        ],
+        "properties": {
+          "attempt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rtl_available": {
+            "type": "boolean"
+          },
+          "ppa": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "attempt",
+          "iteration",
+          "native_status",
+          "rtl",
+          "metrics"
+        ]
+      }
+    },
+    "complete_native_tuple": {
+      "type": "boolean"
+    }
+  }
+}

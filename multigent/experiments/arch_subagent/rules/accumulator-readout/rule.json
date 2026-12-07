@@ -1,0 +1,14 @@
+{
+  "id": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+  "version": "frozen-seven-replay-runtime",
+  "detector_sha256": "3bb3c804f8d5af5bf04092fa4718579b33c20e3a28df3f3ff99173b255dae515",
+  "entry_point": "inspector.inspect_rtl",
+  "hint": "A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and document any added response cycles (explicitly allowed in this routing-only experiment), while preserving ordering, data/valid alignment and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+  "minimum_words": 65,
+  "limitations": "Source heuristic with register cuts; no-trigger/partition detection is not approval. Codex must independently inspect RTL, latency and locality before implementation.",
+  "fixtures": {
+    "match": "TRIGGERED",
+    "nonmatch": "NO_TRIGGER"
+  },
+  "graph_integration": "pending"
+}

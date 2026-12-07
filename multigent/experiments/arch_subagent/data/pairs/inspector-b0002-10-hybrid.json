@@ -1,0 +1,17 @@
+{
+  "control_attempt": "synthesis/av2-r0-p0-v0-attempt7",
+  "control_run_id": "b0002-10-hybrid",
+  "guided_first_attempt": null,
+  "guided_run_id": "inspector-b0002-10-hybrid",
+  "kind": "archived_inspector_replay",
+  "limitations": "Same archived starting RTL. Added readout latency allowed. No functional simulation. Recovery and manual reviews differ from a prospective budget-matched trial.",
+  "pair_id": "inspector-b0002-10-hybrid",
+  "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+  "shared_start_rtl": {
+    "rtl/b0002_10_hybrid_top.sv": "cd7a1c20cf5881317f1f26e7caa66ed5701f4cc86e78c29c63eefcca5eac6675",
+    "rtl/gemm_engine.sv": "09f0b34314e29ff4c62581d144b2e9283df37a65e99b0b77c630ec82c2f2d61a",
+    "rtl/gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+    "rtl/gemv_engine.sv": "1c8c8de21ad59d45cddc7f8bf6d62d5f3a24b3bfd8ad93b79bd8ff1f5d2c91d7",
+    "rtl/gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+  }
+}

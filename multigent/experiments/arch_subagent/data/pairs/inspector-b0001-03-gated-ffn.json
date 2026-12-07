@@ -1,0 +1,16 @@
+{
+  "control_attempt": "synthesis/av2-r0-p0-v0-attempt6",
+  "control_run_id": "b0001-03-gated-ffn",
+  "guided_first_attempt": "synthesis/av2-r1-p0-v0-attempt5",
+  "guided_run_id": "inspector-b0001-03-gated-ffn",
+  "kind": "archived_inspector_replay",
+  "limitations": "Same archived starting RTL. Added readout latency allowed. No functional simulation. Recovery and manual reviews differ from a prospective budget-matched trial.",
+  "pair_id": "inspector-b0001-03-gated-ffn",
+  "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+  "shared_start_rtl": {
+    "rtl/b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+    "rtl/gemm_engine.sv": "8c41c1e70b38069dd145c3211fce5d5d03298c476fc4bb804cbfc036a0e256c5",
+    "rtl/gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+    "rtl/result_selector.sv": "3a233cdddea7f59f58def19d44940b8dde3aad76b7a3bf405bd65aee632f28f7"
+  }
+}

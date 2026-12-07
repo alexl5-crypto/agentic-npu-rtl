@@ -1,0 +1,15 @@
+{
+  "control_attempt": "synthesis/av2-r3-p0-v0-attempt21",
+  "control_run_id": "b0001-04-stereo",
+  "guided_first_attempt": "synthesis/av2-r1-p0-v0-attempt5",
+  "guided_run_id": "inspector-b0001-04-stereo",
+  "kind": "archived_inspector_replay",
+  "limitations": "Same archived starting RTL. Added readout latency allowed. No functional simulation. Recovery and manual reviews differ from a prospective budget-matched trial.",
+  "pair_id": "inspector-b0001-04-stereo",
+  "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+  "shared_start_rtl": {
+    "rtl/b0001_04_stereo_top.sv": "070e35f2a866b82ea02c6c48c0bb8decec84bef0f461ef0253f3dd1bc1a434d1",
+    "rtl/stereo_gemm_engine.sv": "76b2e5eaa62f5eb415fb56c273e1fef6b6b8ede6f7ef0ebfcf43867910f26915",
+    "rtl/stereo_gemm_pe.sv": "78f72cd467fa9fe303c9888ff0ad9bbf442022fcf82c9ed0d728b324ee14b6dc"
+  }
+}

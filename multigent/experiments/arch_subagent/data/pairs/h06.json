@@ -1,0 +1,18 @@
+{
+  "budget": {
+    "max_functional_repairs_per_proposal": 5,
+    "max_ppa_proposals": 3,
+    "max_synthesis_repairs_per_proposal": 3
+  },
+  "control_run_id": "h06-control",
+  "guidance_path": "rules/historical-guidance/h06.md",
+  "guidance_sha256": "e633bd49839dc6071b87ef47815ca9da3b547f0894148299630f0ef37456bc9b",
+  "guided_run_id": "h06-guided",
+  "kind": "shared_baseline_guidance",
+  "limitations": "Historical arm outputs are separate measurements; these are not baseline-to-round-one tuples.",
+  "model": "gpt-5.3-codex",
+  "pair_id": "h06",
+  "shared_baseline_manifest_sha256": "8447be6a651a277d103940361fe6051b3df21642c4fea7b171c6fb32b7e6257b",
+  "shared_prompt_sha256": "8bf5c5dba1430664b3b215dca693b236a6ba290a1c560047038fdc2d32c75b5d",
+  "wns_delta_ns": -0.147
+}

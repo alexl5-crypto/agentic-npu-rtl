@@ -1,0 +1,15 @@
+{
+  "control_run_id": "temporary-b0002-04-stereo-control",
+  "functional_verification": "NOT_RUN",
+  "guided_run_id": "temporary-b0002-04-stereo-temporary-agent",
+  "kind": "temporary_selector_workflow",
+  "limitations": "Earlier temporary-agent workflow. The archived pair review did not establish identical source evidence. Separate from the seven inspector replays.",
+  "pair_id": "temporary-b0002-04-stereo",
+  "shared_identical_source_evidence": false,
+  "shared_start_rtl": {
+    "b0002_04_stereo_top.sv": "c3c75f3e34b5c9eb804ed12739c53ac13ac5c50b89ebd200055db581912f1063",
+    "gemm_pe_mac.sv": "f7e187bab13431195f50b3b3cb270efe880956ae692b65e926526802a5d44d4a",
+    "stereo_gemm_engine.sv": "8c94a21312ebaf35de92a0e7dd506fac184a7ab05b594fedf02faefb60155597"
+  },
+  "wns_delta_ns": 0.5999999999999999
+}

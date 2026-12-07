@@ -1,0 +1,17 @@
+{
+  "control_attempt": "synthesis/av3-r1-p0-v0-attempt13",
+  "control_run_id": "b0001-06-gru",
+  "guided_first_attempt": "synthesis/av3-r1-p0-v0-attempt5",
+  "guided_run_id": "inspector-b0001-06-gru",
+  "kind": "archived_inspector_replay",
+  "limitations": "Same archived starting RTL. Added readout latency allowed. No functional simulation. Recovery and manual reviews differ from a prospective budget-matched trial.",
+  "pair_id": "inspector-b0001-06-gru",
+  "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+  "shared_start_rtl": {
+    "rtl/b0001_06_gru_top.sv": "e206aba4b2a5a9cd8ad88075e67a62e723b44d487ae51aa860559e5e8927a802",
+    "rtl/dot16_reduce48.sv": "a4f28a98424e318b8c383eca3a6b85aad767fcbefa8059798eb47d2987a5df8e",
+    "rtl/gru_gemv_engine.sv": "bcafd880184c13072da541a644818a356d2243b8663a16d55e15044f2741f3a7",
+    "rtl/result_read_mux.sv": "b8f835df7a54c165d1eaf3c19eb9dc9b5d1e2e6258c1656b76fb03e1e6d7cb83",
+    "rtl/sync_word_bank.sv": "7c3cc9b92857e2d16263ffb7f883fe1fba3e8b33bd682bb75232d370afd75f38"
+  }
+}

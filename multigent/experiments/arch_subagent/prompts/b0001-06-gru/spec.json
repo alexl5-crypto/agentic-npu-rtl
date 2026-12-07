@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "batch": 1,
+    "blocks": [
+      {
+        "engines": 3,
+        "k": 512,
+        "kind": "GEMV",
+        "lanes": 16,
+        "rows": 96
+      }
+    ],
+    "clock_mhz": 250,
+    "dataflow": "nearest-neighbor systolic forwarding",
+    "design_id": "b0001-06-gru",
+    "family": "gru",
+    "model": {
+      "bram36_main_operands": 1152,
+      "bram_percent_main_operands": 57.142857142857146,
+      "compute_cycles_sizing_estimate": 44,
+      "details": [
+        {
+          "bram36_main_operands": 1152,
+          "derivation": "3*96*16 DSP; 3*96*ceil(256/72)*ceil(32/512) BRAM36eq",
+          "dsp": 4608
+        }
+      ],
+      "dsp": 4608,
+      "dsp_percent": 51.06382978723404,
+      "logical_pipeline_bits_upper_estimate": 516096,
+      "macs_per_job": 147456,
+      "scope": "Analytical sizing, not measured PPA; auxiliary control/vector storage is additional"
+    },
+    "motivation": "Three recurrent weight matrices project the same prior-hidden-state vector into update, reset and candidate panels. This is the reset-after variant: input projections, nonlinear gates and application of reset to the candidate recurrent contribution are external.",
+    "name": "Reset-after GRU recurrent projections",
+    "operand_buffers": 1,
+    "part": "xcu280-fsvh2892-2L-e",
+    "request_sha256": "737a2f15058e89f127b50780cb43ca4410080313565061acf95c52bbaead883b"
+  },
+  "design_id": "b0001-06-gru",
+  "family": "gru",
+  "request_sha256": "737a2f15058e89f127b50780cb43ca4410080313565061acf95c52bbaead883b",
+  "source": "gemm",
+  "split": "archive_development"
+}

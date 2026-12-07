@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "batch": 1,
+    "blocks": [
+      {
+        "columns": 32,
+        "engines": 4,
+        "k": 64,
+        "kind": "GEMM",
+        "rows": 32
+      }
+    ],
+    "clock_mhz": 300,
+    "dataflow": "nearest-neighbor systolic forwarding",
+    "design_id": "b0001-02-attention",
+    "family": "attention",
+    "model": {
+      "bram36_main_operands": 128.0,
+      "bram_percent_main_operands": 6.349206349206349,
+      "compute_cycles_sizing_estimate": 136,
+      "details": [
+        {
+          "bram36_main_operands": 128.0,
+          "derivation": "4*32*32 DSP; 4*(32+32)*1*ceil(64/1024)/2 BRAM36eq",
+          "dsp": 4096
+        }
+      ],
+      "dsp": 4096,
+      "dsp_percent": 45.39007092198582,
+      "logical_pipeline_bits_upper_estimate": 458752,
+      "macs_per_job": 262144,
+      "scope": "Analytical sizing, not measured PPA; auxiliary control/vector storage is additional"
+    },
+    "motivation": "Four independent heads form Q times transposed K score tiles concurrently. Scaling, masking and softmax are external to these dense linear engines.",
+    "name": "Four attention-head score engines",
+    "operand_buffers": 1,
+    "part": "xcu280-fsvh2892-2L-e",
+    "request_sha256": "26b37589936fdef5f472235e6b2835cb4f31262b83f603df83b5215ebc04f2e5"
+  },
+  "design_id": "b0001-02-attention",
+  "family": "attention",
+  "request_sha256": "26b37589936fdef5f472235e6b2835cb4f31262b83f603df83b5215ebc04f2e5",
+  "source": "gemm",
+  "split": "archive_development"
+}

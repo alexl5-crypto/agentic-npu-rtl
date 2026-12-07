@@ -1,0 +1,22 @@
+{
+  "budget": {
+    "functional_repairs": 0,
+    "max_architecture_revisions": 4,
+    "max_contract_review_revisions": 3,
+    "physical_seconds": 10800,
+    "ppa_proposals": 0,
+    "rtl_compile_repairs": 0,
+    "threads": 8
+  },
+  "control_run_id": "c03-control",
+  "guidance_path": "rules/historical-guidance/c03.md",
+  "guidance_sha256": "3c9b4ed99a37a292622b4c5bc9230c31211bd3a3432b6f4ea9b23d3b2f619460",
+  "guided_run_id": "c03-guided",
+  "kind": "upfront_generation_guidance",
+  "limitations": "Historical arm outputs are separate measurements; these are not baseline-to-round-one tuples.",
+  "model": "gpt-5.3-codex",
+  "pair_id": "c03",
+  "shared_baseline_manifest_sha256": null,
+  "shared_prompt_sha256": "57d6c46726b6c9283ac50d96e5f29d1951284ad4bb5ba4e4f4d0c32d68da0adf",
+  "wns_delta_ns": null
+}

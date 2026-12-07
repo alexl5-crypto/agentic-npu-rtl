@@ -1,0 +1,69 @@
+{
+  "accounting": null,
+  "archive_key": "u55c-tracking-slr-hbm-20261204",
+  "attempts": [
+    {
+      "active_seconds": 24697.331,
+      "attempt": "build/hw-native-01",
+      "attempt_number": 1,
+      "config": {
+        "part": "xcu55c",
+        "target_mhz": 225
+      },
+      "iteration": 0,
+      "metrics": null,
+      "native_status": "ROUTING_FAILED",
+      "queue_seconds": 0.005964883981505409,
+      "route_counts": {
+        "fully_routed_nets": 217431,
+        "implicitly_routed_ports": 20,
+        "internally_routed_nets": 3151342,
+        "logical_nets": 4284676,
+        "nets_not_needing_routing": 3598285,
+        "nets_with_fixed_routing": 217457,
+        "nets_with_no_loads": 446923,
+        "nets_with_routing_errors": 44,
+        "nets_with_some_unrouted_pins": 44,
+        "routable_nets": 686391,
+        "unrouted_nets": 468916
+      },
+      "route_flags": {},
+      "rtl": {
+        "src/gemm_engine.sv": "47c4c2e416c7b24619c20908a77b0d692fbe21c63e6108a228a5f8161f70fddb",
+        "src/systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2",
+        "src/tracking_gemm.v": "e7f3129865c1bc7476ab05e5a0b45df03b4037133753164ecd7ef1d2a434c8f9",
+        "src/tracking_io.cpp": "93eac43e2e5033b9a3fd23402b876a03c83bd4d034be517c73dfb4cec25ecb9d",
+        "src/tracking_relay.v": "b4ae12d738c881c34f6578c50c40ddf3a133303d77693bade21d9a58b564d414"
+      }
+    }
+  ],
+  "category": "native_shell",
+  "complete_native_tuple": false,
+  "design_id": "b0001-05-tracking",
+  "evidence": {
+    "bytes": 389566,
+    "members": 32,
+    "path": "data/evidence/u55c-native-tracking.zip",
+    "sha256": "660b7c423dabd4bcbc666dd2f467b28b2364222e3f7517609fdea08d56c98767"
+  },
+  "functional_verification": "FAR_WRAPPER_AND_RELAY_SIM_PASS",
+  "model": null,
+  "parent_run_id": "b0001-05-tracking",
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "build/hw-native-01",
+      "ppa": null,
+      "rtl_available": true
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "u55c-native-tracking",
+  "status_detail": "Global congestion level 7; Test0 and Test1 inherited this one implementation.",
+  "verification_evidence": "build/sim/run.log",
+  "workflow_status": "ROUTING_FAILED"
+}

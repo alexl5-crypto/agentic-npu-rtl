@@ -1,0 +1,8 @@
+{
+  "control_run_id": "fixed-lstm512-qualification-native-p0-v1",
+  "guided_run_id": "fixed-lstm512-qualification-native-p1-v1",
+  "kind": "native_source_remeasured",
+  "limitations": "Separately measured edits; LSTM comparisons share the same parent.",
+  "pair_id": "fixed-lstm512-command",
+  "wns_delta_ns": 0.498
+}

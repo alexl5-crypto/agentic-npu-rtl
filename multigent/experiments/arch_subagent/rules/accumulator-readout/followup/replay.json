@@ -1,0 +1,235 @@
+{
+  "scope": "source-tree detector follow-up; frozen campaign runtime unchanged",
+  "runs": [
+    {
+      "case": "b0001-03-gated-ffn",
+      "original": {
+        "status": "TRIGGERED",
+        "issues": [
+          {
+            "module": "result_selector",
+            "destination": "data1",
+            "sources": [
+              {
+                "module": "gemm_engine",
+                "signal": "acc_flat",
+                "words": 2048
+              },
+              {
+                "module": "gemm_engine",
+                "signal": "pe_sum",
+                "words": 2048
+              },
+              {
+                "module": "result_selector",
+                "signal": "acc_matrix_flat",
+                "words": 2048
+              }
+            ]
+          }
+        ],
+        "milliseconds": 12.71
+      },
+      "candidate": {
+        "status": "NO_TRIGGER",
+        "issues": [],
+        "milliseconds": 9.99
+      }
+    },
+    {
+      "case": "b0001-04-stereo",
+      "original": {
+        "status": "TRIGGERED",
+        "issues": [
+          {
+            "module": "stereo_gemm_engine",
+            "destination": "rsp_pipe_data[0]",
+            "sources": [
+              {
+                "module": "stereo_gemm_engine",
+                "signal": "acc_mat",
+                "words": 2240
+              }
+            ]
+          }
+        ],
+        "milliseconds": 8.33
+      },
+      "candidate": {
+        "status": "NO_TRIGGER",
+        "issues": [],
+        "milliseconds": 8.48
+      }
+    },
+    {
+      "case": "b0001-05-tracking",
+      "original": {
+        "status": "TRIGGERED",
+        "issues": [
+          {
+            "module": "gemm_engine",
+            "destination": "rsp_pipe_data[0]",
+            "sources": [
+              {
+                "module": "gemm_engine",
+                "signal": "c_accum",
+                "words": 2304
+              }
+            ]
+          }
+        ],
+        "milliseconds": 8.03
+      },
+      "candidate": {
+        "status": "NO_TRIGGER",
+        "issues": [],
+        "milliseconds": 8.42
+      }
+    },
+    {
+      "case": "b0001-06-gru",
+      "original": {
+        "status": "TRIGGERED",
+        "issues": [
+          {
+            "module": "result_read_mux",
+            "destination": "data0",
+            "sources": [
+              {
+                "module": "gru_gemv_engine",
+                "signal": "row_accum",
+                "words": 96
+              }
+            ]
+          }
+        ],
+        "milliseconds": 10.24
+      },
+      "candidate": {
+        "status": "NO_TRIGGER",
+        "issues": [],
+        "milliseconds": 7.97
+      }
+    },
+    {
+      "case": "b0002-04-stereo",
+      "original": {
+        "status": "TRIGGERED",
+        "issues": [
+          {
+            "module": "gemm_engine",
+            "destination": "rd_rsp_data",
+            "sources": [
+              {
+                "module": "gemm_engine",
+                "signal": "acc_mat",
+                "words": 2240
+              }
+            ]
+          }
+        ],
+        "milliseconds": 7.7
+      },
+      "candidate": {
+        "status": "NO_TRIGGER",
+        "issues": [],
+        "milliseconds": 8.16
+      }
+    },
+    {
+      "case": "b0002-05-tracking",
+      "original": {
+        "status": "TRIGGERED",
+        "issues": [
+          {
+            "module": "gemm_engine",
+            "destination": "rd1_data",
+            "sources": [
+              {
+                "module": "gemm_engine",
+                "signal": "acc_mat",
+                "words": 2304
+              }
+            ]
+          }
+        ],
+        "milliseconds": 11.96
+      },
+      "candidate": {
+        "status": "NO_TRIGGER",
+        "issues": [],
+        "milliseconds": 11.32
+      }
+    },
+    {
+      "case": "b0002-10-hybrid",
+      "original": {
+        "status": "TRIGGERED",
+        "issues": [
+          {
+            "module": "b0002_10_hybrid_top",
+            "destination": "read_first_val",
+            "sources": [
+              {
+                "module": "gemm_engine",
+                "signal": "pe_accum",
+                "words": 1536
+              }
+            ]
+          },
+          {
+            "module": "b0002_10_hybrid_top",
+            "destination": "read_first_val",
+            "sources": [
+              {
+                "module": "gemv_engine",
+                "signal": "accum",
+                "words": 128
+              }
+            ]
+          },
+          {
+            "module": "b0002_10_hybrid_top",
+            "destination": "read_rsp_payload_r",
+            "sources": [
+              {
+                "module": "gemv_engine",
+                "signal": "accum",
+                "words": 128
+              }
+            ]
+          }
+        ],
+        "milliseconds": 14.71
+      },
+      "candidate": {
+        "status": "TRIGGERED",
+        "issues": [
+          {
+            "module": "b0002_10_hybrid_top",
+            "destination": "read_first_val",
+            "sources": [
+              {
+                "module": "gemv_engine",
+                "signal": "accum",
+                "words": 128
+              }
+            ]
+          },
+          {
+            "module": "b0002_10_hybrid_top",
+            "destination": "read_rsp_payload_r",
+            "sources": [
+              {
+                "module": "gemv_engine",
+                "signal": "accum",
+                "words": 128
+              }
+            ]
+          }
+        ],
+        "milliseconds": 12.76
+      }
+    }
+  ]
+}

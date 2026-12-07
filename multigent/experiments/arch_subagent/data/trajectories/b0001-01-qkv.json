@@ -1,0 +1,300 @@
+{
+  "accounting": {
+    "cached_tokens": 0,
+    "estimated_cost_nanodollars": 1112823250,
+    "input_tokens": 227211,
+    "ledger_calls": 9,
+    "output_tokens": 51086,
+    "reserved_calls": 0
+  },
+  "archive_key": "gemm-trajectories-20261201/runs/b0001-01-qkv",
+  "attempts": [
+    {
+      "active_seconds": 82.512,
+      "attempt": "synthesis/av2-r0-p0-v0-attempt6",
+      "attempt_number": 6,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "a3783541c3cfb38253142b2cea73028705dc58d876f92cf52f6ce410029c6ae3",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "9735d5f0d6cf3b09410ac3be6f6f9f84f5357d1feba9f5a9e7ac5e70f50d714c",
+      "metrics": null,
+      "native_status": "IMPLEMENTATION_FAILED",
+      "queue_seconds": 156.12154600117356,
+      "queue_status": "FAILED",
+      "route_counts": {},
+      "route_flags": {},
+      "rtl": {
+        "rtl/b0001_01_qkv_top.sv": "30c9de3bd0572d3e0149eecf55a2e9d01d4d567e0ff1fd2b36ed710a754335d4",
+        "rtl/qkv_gemm_engine.sv": "5474edc2db86adb63a7f25e828330b7710a3e67d785bcdbff4dc3b8b6bdf5779",
+        "rtl/readout_arbiter.sv": "740044de5c06584c0478d90167ab8fc0573325a5d652ea1637261e2adc834f48",
+        "rtl/systolic_int16_pe.sv": "0e04713c4079105d8efeecec7005fc20dede2be30f582b04492bc4f025c4420e"
+      },
+      "top_module": "b0001_01_qkv_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 7784.84,
+      "attempt": "synthesis/av2-r1-p0-v0-attempt10",
+      "attempt_number": 10,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "a3783541c3cfb38253142b2cea73028705dc58d876f92cf52f6ce410029c6ae3",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "dff1201fd037eb9ba5aee4d63c1dbe3d664a587e6667684ee9febed429a40260",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 120.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 4.47,
+        "dsp": 4608.0,
+        "estimated_power_w": 16.13,
+        "ff": 75877.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 69708.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 250.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.028,
+        "wns_ns": -0.523
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 36309.1244130421,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 424964,
+        "implicitly_routed_ports": 604,
+        "internally_routed_nets": 2989247,
+        "logical_nets": 3856499,
+        "nets_not_needing_routing": 3431535,
+        "nets_with_no_loads": 441684,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 424964
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/b0001_01_qkv_top.sv": "432d50187474d7f10962e73c2f75f704a4dc353cfa5a7c27a300f36f0e45088b",
+        "rtl/qkv_gemm_engine.sv": "68347cf4eba95dada94b448e3c4a1258d9d9f7e0f132fd6bb9f6c805d0af9da5",
+        "rtl/readout_arbiter.sv": "f65ec1bb089862970c0072b98e77dea004e69885bd7a31a045eedd84e2863169",
+        "rtl/systolic_int16_pe.sv": "0e04713c4079105d8efeecec7005fc20dede2be30f582b04492bc4f025c4420e"
+      },
+      "top_module": "b0001_01_qkv_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": null,
+      "attempt": "synthesis/av2-r1-p1-v0-attempt14",
+      "attempt_number": 14,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "a3783541c3cfb38253142b2cea73028705dc58d876f92cf52f6ce410029c6ae3",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 1,
+      "manifest_sha256": "6e022f5aefa9213d6aae8344cfe2474237438a19a0a2c00430e50a44c1886ed7",
+      "metrics": null,
+      "native_status": "NO_RESULT",
+      "queue_seconds": 25070.354569337796,
+      "queue_status": "CANCELLED",
+      "route_counts": {},
+      "route_flags": {},
+      "rtl": {
+        "rtl/b0001_01_qkv_top.sv": "432d50187474d7f10962e73c2f75f704a4dc353cfa5a7c27a300f36f0e45088b",
+        "rtl/qkv_gemm_engine.sv": "45e51bf2c550292ed466fe99196f1dedd2b52cf57c99025b3406e6500e7f3e14",
+        "rtl/readout_arbiter.sv": "f65ec1bb089862970c0072b98e77dea004e69885bd7a31a045eedd84e2863169",
+        "rtl/systolic_int16_pe.sv": "0e04713c4079105d8efeecec7005fc20dede2be30f582b04492bc4f025c4420e"
+      },
+      "top_module": "b0001_01_qkv_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 6682.35,
+      "attempt": "synthesis/av2-r1-p1-v0-attempt15",
+      "attempt_number": 15,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "a3783541c3cfb38253142b2cea73028705dc58d876f92cf52f6ce410029c6ae3",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 1,
+      "manifest_sha256": "f2e478452add5fe20b26be1f6b15229601ab15317116bee25a3d083212e8243d",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 120.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 4.441,
+        "dsp": 4608.0,
+        "estimated_power_w": 24.943,
+        "ff": 78917.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 101185.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 250.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.028,
+        "wns_ns": -0.49
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 0.007709541998337954,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 494110,
+        "implicitly_routed_ports": 601,
+        "internally_routed_nets": 2943662,
+        "logical_nets": 3870211,
+        "nets_not_needing_routing": 3376101,
+        "nets_with_no_loads": 431838,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 494110
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/b0001_01_qkv_top.sv": "432d50187474d7f10962e73c2f75f704a4dc353cfa5a7c27a300f36f0e45088b",
+        "rtl/qkv_gemm_engine.sv": "45e51bf2c550292ed466fe99196f1dedd2b52cf57c99025b3406e6500e7f3e14",
+        "rtl/readout_arbiter.sv": "f65ec1bb089862970c0072b98e77dea004e69885bd7a31a045eedd84e2863169",
+        "rtl/systolic_int16_pe.sv": "0e04713c4079105d8efeecec7005fc20dede2be30f582b04492bc4f025c4420e"
+      },
+      "top_module": "b0001_01_qkv_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "gemm_original",
+  "complete_native_tuple": true,
+  "design_id": "b0001-01-qkv",
+  "draft_rtl_files": [
+    "rtl/b0001_01_qkv_top.sv",
+    "rtl/qkv_gemm_engine.sv",
+    "rtl/readout_arbiter.sv",
+    "rtl/systolic_int16_pe.sv"
+  ],
+  "evidence": {
+    "bytes": 282016,
+    "members": 65,
+    "path": "data/evidence/b0001-01-qkv.zip",
+    "sha256": "16e6aa842d605b78efa8f3854791b5072d42cf401c3b93ad1916c6080b6bdf6e"
+  },
+  "first_submitted_attempt": "synthesis/av2-r0-p0-v0-attempt6",
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "proposal": {
+    "action": "OPTIMIZE",
+    "affected_modules": [
+      "qkv_gemm_engine"
+    ],
+    "evidence_manifest_sha256": "dff1201fd037eb9ba5aee4d63c1dbe3d664a587e6667684ee9febed429a40260",
+    "summary": "Routed timing is limited by qkv_gemm_engine readback selection: DSP acc_out to read_data_reg crosses SLRs through a wide LUT6/MUXF7/MUXF8 mux chain (WNS -0.523 ns, ~85% route delay)."
+  },
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis/av2-r1-p0-v0-attempt10",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 120.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 4.47,
+        "dsp": 4608.0,
+        "estimated_power_w": 16.13,
+        "ff": 75877.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 69708.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 250.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.028,
+        "wns_ns": -0.523
+      },
+      "rtl_available": true
+    },
+    {
+      "attempt": "synthesis/av2-r1-p1-v0-attempt15",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 120.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 4.441,
+        "dsp": 4608.0,
+        "estimated_power_w": 24.943,
+        "ff": 78917.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 101185.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 250.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.028,
+        "wns_ns": -0.49
+      },
+      "rtl_available": true
+    }
+  ],
+  "run_id": "b0001-01-qkv",
+  "status_detail": "PPA_TARGET_UNMET_UNVERIFIED",
+  "workflow_status": "PPA_TARGET_UNMET_UNVERIFIED"
+}

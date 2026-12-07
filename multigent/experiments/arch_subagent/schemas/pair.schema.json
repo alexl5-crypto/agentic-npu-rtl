@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pair",
+  "type": "object",
+  "required": [
+    "pair_id",
+    "kind",
+    "control_run_id",
+    "guided_run_id",
+    "limitations"
+  ],
+  "properties": {
+    "pair_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "control_run_id": {
+      "type": "string"
+    },
+    "guided_run_id": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string"
+    }
+  }
+}

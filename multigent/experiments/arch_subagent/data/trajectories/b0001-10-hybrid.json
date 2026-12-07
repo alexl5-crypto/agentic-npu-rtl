@@ -1,0 +1,43 @@
+{
+  "accounting": {
+    "cached_tokens": 1280,
+    "estimated_cost_nanodollars": 1218763000,
+    "input_tokens": 300580,
+    "ledger_calls": 15,
+    "output_tokens": 49626,
+    "reserved_calls": 0
+  },
+  "archive_key": "gemm-trajectories-20261201/runs/b0001-10-hybrid",
+  "attempts": [],
+  "category": "gemm_original",
+  "complete_native_tuple": false,
+  "design_id": "b0001-10-hybrid",
+  "draft_rtl_files": [],
+  "evidence": {
+    "bytes": 13417,
+    "members": 4,
+    "path": "data/evidence/b0001-10-hybrid.zip",
+    "sha256": "840c1cb8404b17080225e7f9b07765bab37300db42a024efd24d4519f028abe6"
+  },
+  "first_submitted_attempt": null,
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "proposal": {},
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "b0001-10-hybrid",
+  "status_detail": "CONTRACT_REVIEW_BUDGET_EXHAUSTED",
+  "workflow_status": "CONTRACT_REVIEW_BUDGET_EXHAUSTED"
+}

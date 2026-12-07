@@ -1,0 +1,51 @@
+[
+  {
+    "case": "b0001-03-gated-ffn",
+    "status": "TRIGGERED",
+    "issues": 1,
+    "milliseconds": 15.15,
+    "model_calls": 0
+  },
+  {
+    "case": "b0001-04-stereo",
+    "status": "TRIGGERED",
+    "issues": 1,
+    "milliseconds": 9.36,
+    "model_calls": 0
+  },
+  {
+    "case": "b0001-05-tracking",
+    "status": "TRIGGERED",
+    "issues": 1,
+    "milliseconds": 9.67,
+    "model_calls": 0
+  },
+  {
+    "case": "b0001-06-gru",
+    "status": "TRIGGERED",
+    "issues": 1,
+    "milliseconds": 10.97,
+    "model_calls": 0
+  },
+  {
+    "case": "b0002-04-stereo",
+    "status": "TRIGGERED",
+    "issues": 1,
+    "milliseconds": 9.16,
+    "model_calls": 0
+  },
+  {
+    "case": "b0002-05-tracking",
+    "status": "TRIGGERED",
+    "issues": 1,
+    "milliseconds": 13.0,
+    "model_calls": 0
+  },
+  {
+    "case": "b0002-10-hybrid",
+    "status": "TRIGGERED",
+    "issues": 1,
+    "milliseconds": 15.07,
+    "model_calls": 0
+  }
+]

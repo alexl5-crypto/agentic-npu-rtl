@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "batch": 2,
+    "blocks": [
+      {
+        "engines": 2,
+        "k": 1024,
+        "kind": "GEMV",
+        "lanes": 16,
+        "rows": 128
+      }
+    ],
+    "clock_mhz": 225,
+    "dataflow": "nearest-neighbor systolic forwarding",
+    "design_id": "b0002-09-two-tower",
+    "family": "two-tower",
+    "model": {
+      "bram36_main_operands": 1024,
+      "bram_percent_main_operands": 50.79365079365079,
+      "compute_cycles_sizing_estimate": 76,
+      "details": [
+        {
+          "bram36_main_operands": 1024,
+          "derivation": "2*128*16 DSP; 2*128*ceil(256/72)*ceil(64/512) BRAM36eq",
+          "dsp": 4096
+        }
+      ],
+      "dsp": 4096,
+      "dsp_percent": 45.39007092198582,
+      "logical_pipeline_bits_upper_estimate": 458752,
+      "macs_per_job": 262144,
+      "scope": "Analytical sizing, not measured PPA; auxiliary control/vector storage is additional"
+    },
+    "motivation": "User and item feature vectors use separate final linear projection matrices. Resident weights are reused across requests; embedding lookup, earlier tower layers and similarity scoring are external.",
+    "name": "Independent user/item embedding projections",
+    "operand_buffers": 1,
+    "part": "xcu280-fsvh2892-2L-e",
+    "request_sha256": "34392abfe5e75340e2829abdac001492681149f0ddcf71f0a76920be97c50436"
+  },
+  "design_id": "b0002-09-two-tower",
+  "family": "two-tower",
+  "request_sha256": "34392abfe5e75340e2829abdac001492681149f0ddcf71f0a76920be97c50436",
+  "source": "gemm",
+  "split": "archive_development"
+}

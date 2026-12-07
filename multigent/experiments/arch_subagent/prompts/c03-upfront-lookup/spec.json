@@ -1,0 +1,17 @@
+{
+  "contract": {
+    "banks": 64,
+    "depth": 256,
+    "kind": "lookup",
+    "latency_bound": 8,
+    "latency_min_edges": 1,
+    "outstanding_bound": 16,
+    "tag_bits": 16,
+    "word_bits": 128
+  },
+  "design_id": "c03-upfront-lookup",
+  "family": "c03-upfront-lookup",
+  "request_sha256": "57d6c46726b6c9283ac50d96e5f29d1951284ad4bb5ba4e4f4d0c32d68da0adf",
+  "source": "guidance_study",
+  "split": "archive_development"
+}

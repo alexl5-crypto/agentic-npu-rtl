@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "batch": 1,
+    "blocks": [
+      {
+        "columns": 48,
+        "engines": 2,
+        "k": 64,
+        "kind": "GEMM",
+        "rows": 48
+      }
+    ],
+    "clock_mhz": 225,
+    "dataflow": "nearest-neighbor systolic forwarding",
+    "design_id": "b0001-05-tracking",
+    "family": "tracking",
+    "model": {
+      "bram36_main_operands": 96.0,
+      "bram_percent_main_operands": 4.761904761904762,
+      "compute_cycles_sizing_estimate": 168,
+      "details": [
+        {
+          "bram36_main_operands": 96.0,
+          "derivation": "2*48*48 DSP; 2*(48+48)*1*ceil(64/1024)/2 BRAM36eq",
+          "dsp": 4608
+        }
+      ],
+      "dsp": 4608,
+      "dsp_percent": 51.06382978723404,
+      "logical_pipeline_bits_upper_estimate": 516096,
+      "macs_per_job": 294912,
+      "scope": "Analytical sizing, not measured PPA; auxiliary control/vector storage is additional"
+    },
+    "motivation": "Two tracking hypotheses compute independent dense matrix-product panels. A covariance/Gram product can be formed by supplying paired feature tiles; complete filtering, inversion and outer-loop accumulation are external.",
+    "name": "Parallel tracking covariance products",
+    "operand_buffers": 1,
+    "part": "xcu280-fsvh2892-2L-e",
+    "request_sha256": "78998d882fe935adc5954f8ba9c3b083e5b18673dd462736a4c2187f6b18ba13"
+  },
+  "design_id": "b0001-05-tracking",
+  "family": "tracking",
+  "request_sha256": "78998d882fe935adc5954f8ba9c3b083e5b18673dd462736a4c2187f6b18ba13",
+  "source": "gemm",
+  "split": "archive_development"
+}

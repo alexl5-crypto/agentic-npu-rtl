@@ -1,0 +1,36 @@
+{
+  "accounting": null,
+  "archive_key": "ppa-guidance-study-20261201/temporary-selector-agent-test-20261203/cases/b0001-05-tracking/generation",
+  "attempts": [],
+  "category": "temporary_generation",
+  "complete_native_tuple": false,
+  "design_id": "b0001-05-tracking",
+  "draft_rtl_files": [],
+  "evidence": {
+    "bytes": 10954,
+    "members": 4,
+    "path": "data/evidence/temporary-b0001-05-tracking-generation.zip",
+    "sha256": "053a20b6226a0af350db8fe92d224af2792cdf4afb837e36a7b31add7a0d49b1"
+  },
+  "first_submitted_attempt": null,
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": "b0001-05-tracking",
+  "proposal": {},
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "temporary-b0001-05-tracking-generation",
+  "status_detail": "rtl_generator: AgentRuntimeError: Module tracking_covariance_top ports differ from frozen contract: missing=['load_bank_sel', 'start_bank_sel_packed'], extra=['OPERAND_BANK_COUNT']",
+  "workflow_status": "GENERATION_FAILED"
+}

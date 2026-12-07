@@ -1,0 +1,101 @@
+{
+  "accounting": {
+    "cached_tokens": 0,
+    "estimated_cost_nanodollars": 229495000,
+    "input_tokens": 27156,
+    "ledger_calls": 1,
+    "output_tokens": 12998,
+    "reserved_calls": 0
+  },
+  "archive_key": "ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-10-hybrid",
+  "attempts": [],
+  "category": "inspector_replay",
+  "complete_native_tuple": false,
+  "design_id": "b0002-10-hybrid",
+  "draft_rtl_files": [
+    "rtl/b0002_10_hybrid_top.sv",
+    "rtl/gemm_engine.sv",
+    "rtl/gemm_pe.sv",
+    "rtl/gemv_engine.sv",
+    "rtl/gemv_reduce8.sv"
+  ],
+  "evidence": {
+    "bytes": 37222,
+    "members": 22,
+    "path": "data/evidence/inspector-b0002-10-hybrid.zip",
+    "sha256": "defe3ff28d868aaab9873c9d175e34d6705c9ba5d49a043bff452bed4f642b6e"
+  },
+  "first_submitted_attempt": null,
+  "functional_verification": "NOT_RUN",
+  "inspections": [
+    {
+      "issues": [
+        {
+          "accumulator_sources": [
+            {
+              "module": "gemm_engine",
+              "signal": "pe_accum",
+              "words": 1536
+            }
+          ],
+          "assignment": "read_first_val <= sel_gemm_data;",
+          "destination": "read_first_val",
+          "file": "b0002_10_hybrid_top.sv",
+          "line": 218,
+          "module": "b0002_10_hybrid_top"
+        }
+      ],
+      "ppa_iteration": 0,
+      "rtl_sha256": {
+        "b0002_10_hybrid_top.sv": "cd7a1c20cf5881317f1f26e7caa66ed5701f4cc86e78c29c63eefcca5eac6675",
+        "gemm_engine.sv": "09f0b34314e29ff4c62581d144b2e9283df37a65e99b0b77c630ec82c2f2d61a",
+        "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+        "gemv_engine.sv": "1c8c8de21ad59d45cddc7f8bf6d62d5f3a24b3bfd8ad93b79bd8ff1f5d2c91d7",
+        "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+      },
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "TRIGGERED"
+    },
+    {
+      "issues": [],
+      "ppa_iteration": 0,
+      "rtl_sha256": {
+        "b0002_10_hybrid_top.sv": "e9a3818282e86adc8f42047ab8a0f2ad25d208b567a1e4fbf600337b00ba6de0",
+        "gemm_engine.sv": "c1233ffba9f5028917bffbfd0d0de1e4057e58b996162de3720b5aa2bea0d79c",
+        "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+        "gemv_engine.sv": "1c8c8de21ad59d45cddc7f8bf6d62d5f3a24b3bfd8ad93b79bd8ff1f5d2c91d7",
+        "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+      },
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "NO_TRIGGER"
+    }
+  ],
+  "model": "gpt-5.3-codex",
+  "parent_run_id": "b0002-10-hybrid",
+  "proposal": {},
+  "release": "archive-20261207",
+  "reviews": [
+    {
+      "decision": "REJECT",
+      "notes": "Independent Codex source review, baseline p0 repair r1. REJECT and halt before synthesis because the repair covers only one of two accumulator-readout paths. gemm_engine.sv now genuinely partitions the 32x48 grid into four groups of eight rows: each local selector covers 384 PE values, read_group_sel_reg registers four local results, and the later selector chooses four registered groups. Top waits for gemm_read_data_valid, with extra latency explicitly allowed. However gemv_engine.sv remains byte-unchanged: accum[r] is a parallel 128-row accumulator bank updated from sum_out[r], and line 148 still assigns read_data_s48 = accum[read_row_idx] directly. Both read_first_val and the second-row add/subtract response paths can therefore consume a full unregistered 128-word accumulator selector. The detector reported NO_TRIGGER after the GEMM repair but missed the sibling GEMV branch; this is a detector false negative and an incomplete repair, not a latency rejection. Following user instruction, HALT this flow and preserve its sources rather than letting GPT-5.3 approve its own fix. No synthesis of this rejected candidate; no extra model rewrite requested.\n",
+      "readout_fixed": false,
+      "signature": "02bbd15ce73c1517929267fdbff633d0d1d71dc326b9d822e2e621a80f6aba74",
+      "time": "2026-12-04T01:45:41.107230+00:00"
+    }
+  ],
+  "rounds": [
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "inspector-b0002-10-hybrid",
+  "status_detail": "Independent Codex source review, baseline p0 repair r1. REJECT and halt before synthesis because the repair covers only one of two accumulator-readout paths. gemm_engine.sv now genuinely partitions the 32x48 grid into four groups of eight rows: each local selector covers 384 PE values, read_group_sel_reg registers four local results, and the later selector chooses four registered groups. Top waits for gemm_read_data_valid, with extra latency explicitly allowed. However gemv_engine.sv remains byt",
+  "workflow_status": "HALTED_BY_CODEX_REVIEW"
+}

@@ -1,0 +1,43 @@
+{
+  "accounting": {
+    "cached_tokens": 0,
+    "estimated_cost_nanodollars": 348171250,
+    "input_tokens": 61091,
+    "ledger_calls": 5,
+    "output_tokens": 17233,
+    "reserved_calls": 0
+  },
+  "archive_key": "ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h02-groups6x24",
+  "attempts": [],
+  "category": "toy_original",
+  "complete_native_tuple": false,
+  "design_id": "toy1-h02-groups6x24",
+  "draft_rtl_files": [],
+  "evidence": {
+    "bytes": 7550,
+    "members": 4,
+    "path": "data/evidence/toy1-h02-groups6x24.zip",
+    "sha256": "2c03b12e3916ccd29d4776be627ebe5efacef11e0afb13f7359a086a57094cab"
+  },
+  "first_submitted_attempt": null,
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "proposal": {},
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "toy1-h02-groups6x24",
+  "status_detail": "architect: SPEC_CONFLICT",
+  "workflow_status": "FAILED"
+}

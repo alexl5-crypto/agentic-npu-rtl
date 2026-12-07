@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "prompt",
+  "type": "object",
+  "required": [
+    "design_id",
+    "family",
+    "split",
+    "source",
+    "request_sha256",
+    "contract"
+  ],
+  "properties": {
+    "design_id": {
+      "type": "string"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "contract": {
+      "type": "object"
+    }
+  }
+}

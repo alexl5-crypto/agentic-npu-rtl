@@ -1,0 +1,14 @@
+{
+  "contract": {
+    "groups": 1,
+    "kind": "dot",
+    "lanes": 128,
+    "latency_bound": 16,
+    "tag_bits": 16
+  },
+  "design_id": "h06-dot128-500mhz",
+  "family": "h06-dot128-500mhz",
+  "request_sha256": "8bf5c5dba1430664b3b215dca693b236a6ba290a1c560047038fdc2d32c75b5d",
+  "source": "guidance_study",
+  "split": "archive_development"
+}

@@ -1,0 +1,8 @@
+{
+  "control_run_id": "fixed-fixed-bench-d05-dot64-500mhz-replay-first",
+  "guided_run_id": "fixed-fixed-bench-d05-retimed-reduction",
+  "kind": "investigator",
+  "limitations": "Separately measured edits; LSTM comparisons share the same parent.",
+  "pair_id": "fixed-d05-retiming",
+  "wns_delta_ns": 4.024
+}

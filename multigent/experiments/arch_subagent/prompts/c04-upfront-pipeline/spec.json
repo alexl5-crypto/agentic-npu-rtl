@@ -1,0 +1,17 @@
+{
+  "contract": {
+    "backpressure": false,
+    "heads": 2,
+    "kind": "bundle_dot",
+    "lanes": 80,
+    "max_latency": 16,
+    "operand_bits": 16,
+    "sum_bits": 48,
+    "tag_bits": 16
+  },
+  "design_id": "c04-upfront-pipeline",
+  "family": "c04-upfront-pipeline",
+  "request_sha256": "573a3a5a10deee86117252e704f0f924870fd1c9e207fe862af924e5c9e692dc",
+  "source": "guidance_study",
+  "split": "archive_development"
+}

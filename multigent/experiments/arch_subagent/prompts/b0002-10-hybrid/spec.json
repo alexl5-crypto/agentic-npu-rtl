@@ -1,0 +1,57 @@
+{
+  "contract": {
+    "batch": 2,
+    "blocks": [
+      {
+        "columns": 48,
+        "engines": 2,
+        "k": 96,
+        "kind": "GEMM",
+        "rows": 32
+      },
+      {
+        "engines": 1,
+        "k": 1024,
+        "kind": "GEMV",
+        "lanes": 8,
+        "rows": 128
+      }
+    ],
+    "clock_mhz": 250,
+    "dataflow": "nearest-neighbor systolic forwarding",
+    "design_id": "b0002-10-hybrid",
+    "family": "hybrid",
+    "model": {
+      "bram36_main_operands": 336.0,
+      "bram_percent_main_operands": 16.666666666666668,
+      "compute_cycles_sizing_estimate": 184,
+      "details": [
+        {
+          "bram36_main_operands": 80.0,
+          "derivation": "2*32*48 DSP; 2*(32+48)*1*ceil(96/1024)/2 BRAM36eq",
+          "dsp": 3072
+        },
+        {
+          "bram36_main_operands": 256,
+          "derivation": "1*128*8 DSP; 1*128*ceil(128/72)*ceil(128/512) BRAM36eq",
+          "dsp": 1024
+        }
+      ],
+      "dsp": 4096,
+      "dsp_percent": 45.39007092198582,
+      "logical_pipeline_bits_upper_estimate": 458752,
+      "macs_per_job": 425984,
+      "scope": "Analytical sizing, not measured PPA; auxiliary control/vector storage is additional"
+    },
+    "motivation": "Two GEMM tile engines serve batched requests while one independent GEMV engine serves a latency-sensitive vector request. These are independent workloads with private arithmetic state and a common lightweight loader/readout.",
+    "name": "Concurrent batch and single-token projection service",
+    "operand_buffers": 1,
+    "part": "xcu280-fsvh2892-2L-e",
+    "request_sha256": "301bb867d81481062d12a4bdeb6694f3e80c776755030413d662634bd8dce459"
+  },
+  "design_id": "b0002-10-hybrid",
+  "family": "hybrid",
+  "request_sha256": "301bb867d81481062d12a4bdeb6694f3e80c776755030413d662634bd8dce459",
+  "source": "gemm",
+  "split": "archive_development"
+}

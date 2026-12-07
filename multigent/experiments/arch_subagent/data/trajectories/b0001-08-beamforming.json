@@ -1,0 +1,306 @@
+{
+  "accounting": {
+    "cached_tokens": 16896,
+    "estimated_cost_nanodollars": 1590959300,
+    "input_tokens": 382606,
+    "ledger_calls": 13,
+    "output_tokens": 67715,
+    "reserved_calls": 0
+  },
+  "archive_key": "gemm-trajectories-20261201/runs/b0001-08-beamforming",
+  "attempts": [
+    {
+      "active_seconds": 239.773,
+      "attempt": "synthesis/av2-r0-p0-v0-attempt9",
+      "attempt_number": 9,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.3333333333333335
+      },
+      "config_sha256": "728d184c70eba77a660cb32b7efbeb4c13d3d728e91eb0ebed55c9def43a6217",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "1547ee8a295b01feb519091021ed87ad706a5bbf0973da329868983408b56625",
+      "metrics": null,
+      "native_status": "IMPLEMENTATION_FAILED",
+      "queue_seconds": 20318.081569069065,
+      "queue_status": "FAILED",
+      "route_counts": {},
+      "route_flags": {},
+      "rtl": {
+        "rtl/b0001_08_beamforming_top.sv": "e705a4351f68094487eb0492243235b1d45361ae615c00655ee90c94ee99c936",
+        "rtl/bf_complex_combiner.sv": "f044e62075dcaa7f5ed41afe71680ea223eaacea34b523bf231f39ed9668e634",
+        "rtl/bf_gemv_engine.sv": "153b9694bf085cbb2367126a71a786b6973d3ffc97f417c26ef0beb6c91f60c8",
+        "rtl/bf_reduce16_int32_to_int48.sv": "4aedd6c063cde0237c4b4b1e96d394da0f69b5c08098ecc9cd77568c4239a02d",
+        "rtl/bf_result_read_mux.sv": "6bad7edbbd5f621443ac950f6d8a4bd65e6999cfa66eff99b8f34f0835cdd89e"
+      },
+      "top_module": "b0001_08_beamforming_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 5906.477,
+      "attempt": "synthesis/av2-r1-p0-v0-attempt13",
+      "attempt_number": 13,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.3333333333333335
+      },
+      "config_sha256": "728d184c70eba77a660cb32b7efbeb4c13d3d728e91eb0ebed55c9def43a6217",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "0ae7b0519c2e6a04eb3b05d7f8661da6d8dc62f1ee859a66d193b1da874b1278",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 0.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 4.55,
+        "dsp": 4096.0,
+        "estimated_power_w": 20.679,
+        "ff": 152335.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 180579.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 300.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.042,
+        "wns_ns": -1.425
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 41957.14491579519,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 368130,
+        "implicitly_routed_ports": 352,
+        "internally_routed_nets": 2889654,
+        "logical_nets": 3801030,
+        "nets_not_needing_routing": 3432900,
+        "nets_with_no_loads": 542894,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 368130
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/b0001_08_beamforming_top.sv": "4398f3ac9707ca26665577cf635a8e5d0aa56ef0b838e59549f03a4b0b3cd88e",
+        "rtl/bf_complex_combiner.sv": "f044e62075dcaa7f5ed41afe71680ea223eaacea34b523bf231f39ed9668e634",
+        "rtl/bf_gemv_engine.sv": "153b9694bf085cbb2367126a71a786b6973d3ffc97f417c26ef0beb6c91f60c8",
+        "rtl/bf_reduce16_int32_to_int48.sv": "4aedd6c063cde0237c4b4b1e96d394da0f69b5c08098ecc9cd77568c4239a02d",
+        "rtl/bf_result_read_mux.sv": "6bad7edbbd5f621443ac950f6d8a4bd65e6999cfa66eff99b8f34f0835cdd89e"
+      },
+      "top_module": "b0001_08_beamforming_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": null,
+      "attempt": "synthesis/av2-r1-p1-v0-attempt17",
+      "attempt_number": 17,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.3333333333333335
+      },
+      "config_sha256": "728d184c70eba77a660cb32b7efbeb4c13d3d728e91eb0ebed55c9def43a6217",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 1,
+      "manifest_sha256": "212b7c95aaed975d0d509243923b52c14038cafca070a8ce573dcc7f58304695",
+      "metrics": null,
+      "native_status": "NO_RESULT",
+      "queue_seconds": 808.8042018229607,
+      "queue_status": "CANCELLED",
+      "route_counts": {},
+      "route_flags": {},
+      "rtl": {
+        "rtl/b0001_08_beamforming_top.sv": "6618dface6f6b7aa8ec4d6a1988a5ab28f2ba763559e2f34698062a781ee710a",
+        "rtl/bf_complex_combiner.sv": "f044e62075dcaa7f5ed41afe71680ea223eaacea34b523bf231f39ed9668e634",
+        "rtl/bf_gemv_engine.sv": "c5712fa95c41956f189c43568c474f7e67c27d9b0a4bc18900324c440dcd4612",
+        "rtl/bf_reduce16_int32_to_int48.sv": "4aedd6c063cde0237c4b4b1e96d394da0f69b5c08098ecc9cd77568c4239a02d",
+        "rtl/bf_result_read_mux.sv": "6bad7edbbd5f621443ac950f6d8a4bd65e6999cfa66eff99b8f34f0835cdd89e"
+      },
+      "top_module": "b0001_08_beamforming_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 7446.98,
+      "attempt": "synthesis/av2-r1-p1-v0-attempt18",
+      "attempt_number": 18,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.3333333333333335
+      },
+      "config_sha256": "728d184c70eba77a660cb32b7efbeb4c13d3d728e91eb0ebed55c9def43a6217",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 1,
+      "manifest_sha256": "ffd22bd3942a26e218a95af547aa7517ab0a7828618a230c009e9f425b14ec64",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 0.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 4.129,
+        "dsp": 4096.0,
+        "estimated_power_w": 14.305,
+        "ff": 153291.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 180484.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 300.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.02,
+        "wns_ns": -0.814
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 6419.548247739996,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 369089,
+        "implicitly_routed_ports": 352,
+        "internally_routed_nets": 2889615,
+        "logical_nets": 3801950,
+        "nets_not_needing_routing": 3432861,
+        "nets_with_no_loads": 542894,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 369089
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/b0001_08_beamforming_top.sv": "6618dface6f6b7aa8ec4d6a1988a5ab28f2ba763559e2f34698062a781ee710a",
+        "rtl/bf_complex_combiner.sv": "f044e62075dcaa7f5ed41afe71680ea223eaacea34b523bf231f39ed9668e634",
+        "rtl/bf_gemv_engine.sv": "c5712fa95c41956f189c43568c474f7e67c27d9b0a4bc18900324c440dcd4612",
+        "rtl/bf_reduce16_int32_to_int48.sv": "4aedd6c063cde0237c4b4b1e96d394da0f69b5c08098ecc9cd77568c4239a02d",
+        "rtl/bf_result_read_mux.sv": "6bad7edbbd5f621443ac950f6d8a4bd65e6999cfa66eff99b8f34f0835cdd89e"
+      },
+      "top_module": "b0001_08_beamforming_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "gemm_original",
+  "complete_native_tuple": true,
+  "design_id": "b0001-08-beamforming",
+  "draft_rtl_files": [
+    "rtl/b0001_08_beamforming_top.sv",
+    "rtl/bf_complex_combiner.sv",
+    "rtl/bf_gemv_engine.sv",
+    "rtl/bf_reduce16_int32_to_int48.sv",
+    "rtl/bf_result_read_mux.sv"
+  ],
+  "evidence": {
+    "bytes": 339353,
+    "members": 72,
+    "path": "data/evidence/b0001-08-beamforming.zip",
+    "sha256": "8cbe7ab3f8e3a1f3637b428e93190995766959d12b6d5b20770437a5fd552985"
+  },
+  "first_submitted_attempt": "synthesis/av2-r0-p0-v0-attempt9",
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "proposal": {
+    "action": "OPTIMIZE",
+    "affected_modules": [
+      "b0001_08_beamforming_top",
+      "bf_gemv_engine"
+    ],
+    "evidence_manifest_sha256": "0ae7b0519c2e6a04eb3b05d7f8661da6d8dc62f1ee859a66d193b1da874b1278",
+    "summary": "Routed timing is dominated by a long, high-fanout inter-SLR control path driving weight-memory WE (WNS -1.425 ns; data path 4.550 ns with 93.7% routing). Propose one control-locality fix to shorten WE control routing while keeping arithmetic/ports/engine count unchanged."
+  },
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis/av2-r1-p0-v0-attempt13",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 0.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 4.55,
+        "dsp": 4096.0,
+        "estimated_power_w": 20.679,
+        "ff": 152335.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 180579.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 300.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.042,
+        "wns_ns": -1.425
+      },
+      "rtl_available": true
+    },
+    {
+      "attempt": "synthesis/av2-r1-p1-v0-attempt18",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 0.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 4.129,
+        "dsp": 4096.0,
+        "estimated_power_w": 14.305,
+        "ff": 153291.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 180484.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 300.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.02,
+        "wns_ns": -0.814
+      },
+      "rtl_available": true
+    }
+  ],
+  "run_id": "b0001-08-beamforming",
+  "status_detail": "PPA_TARGET_UNMET_UNVERIFIED",
+  "workflow_status": "PPA_TARGET_UNMET_UNVERIFIED"
+}

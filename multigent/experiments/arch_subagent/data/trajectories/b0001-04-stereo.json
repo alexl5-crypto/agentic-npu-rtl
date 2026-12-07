@@ -1,0 +1,238 @@
+{
+  "accounting": {
+    "cached_tokens": 0,
+    "estimated_cost_nanodollars": 1504524000,
+    "input_tokens": 260120,
+    "ledger_calls": 13,
+    "output_tokens": 74951,
+    "reserved_calls": 0
+  },
+  "archive_key": "gemm-trajectories-20261201/runs/b0001-04-stereo",
+  "attempts": [
+    {
+      "active_seconds": 211.032,
+      "attempt": "synthesis/av2-r0-p0-v0-attempt8",
+      "attempt_number": 8,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "5bd73748aba709c2b05d0b4d84f196d025db22186513b312431733df6680068a",
+      "constraint_sha256": null,
+      "diagnostics": [
+        "CRITICAL WARNING: [Synth 8-6858] multi-driven net Q is connected to at least one constant driver which has been preserved, other driver is ignored [/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-04-stereo/synthesis/av2-r0-p0-v0-attempt8/rtl/stereo_gemm_engine.sv:141]",
+        "CRITICAL WARNING: [Synth 8-6858] multi-driven net Q is connected to at least one constant driver which has been preserved, other driver is ignored [/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-04-stereo/synthesis/av2-r0-p0-v0-attempt8/rtl/stereo_gemm_engine.sv:141]",
+        "CRITICAL WARNING: [Synth 8-6858] multi-driven net Q is connected to at least one constant driver which has been preserved, other driver is ignored [/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-04-stereo/synthesis/av2-r0-p0-v0-attempt8/rtl/stereo_gemm_engine.sv:141]",
+        "CRITICAL WARNING: [Synth 8-6858] multi-driven net Q is connected to at least one constant driver which has been preserved, other driver is ignored [/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-04-stereo/synthesis/av2-r0-p0-v0-attempt8/rtl/stereo_gemm_engine.sv:141]",
+        "CRITICAL WARNING: [Synth 8-6858] multi-driven net Q is connected to at least one constant driver which has been preserved, other driver is ignored [/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-04-stereo/synthesis/av2-r0-p0-v0-attempt8/rtl/stereo_gemm_engine.sv:141]",
+        "CRITICAL WARNING: [Synth 8-6858] multi-driven net Q is connected to at least one constant driver which has been preserved, other driver is ignored [/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-04-stereo/synthesis/av2-r0-p0-v0-attempt8/rtl/stereo_gemm_engine.sv:141]",
+        "CRITICAL WARNING: [Synth 8-6858] multi-driven net Q is connected to at least one constant driver which has been preserved, other driver is ignored [/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-04-stereo/synthesis/av2-r0-p0-v0-attempt8/rtl/stereo_gemm_engine.sv:141]",
+        "CRITICAL WARNING: [Synth 8-6858] multi-driven net Q is connected to at least one constant driver which has been preserved, other driver is ignored [/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-04-stereo/synthesis/av2-r0-p0-v0-attempt8/rtl/stereo_gemm_engine.sv:141]"
+      ],
+      "iteration": 0,
+      "manifest_sha256": "7d35eb637260d556e9a7627d2e47067996e85962b1efc02080493d2c5a866f9f",
+      "metrics": null,
+      "native_status": "IMPLEMENTATION_FAILED",
+      "queue_seconds": 10436.96324308496,
+      "queue_status": "FAILED",
+      "route_counts": {},
+      "route_flags": {},
+      "rtl": {
+        "rtl/b0001_04_stereo_top.sv": "c6a5bb97a5a7e7044aae358216b26136a627d6812184c1fa58f857b282caee21",
+        "rtl/stereo_gemm_engine.sv": "fe46fafb24b6afbd43a68e7c68ae4c092986fde196ec01c4f1c06d9c210cffbb",
+        "rtl/stereo_gemm_pe.sv": "2889a610a38c306c7c545fa82f4cbbd9a8d8a158a464dbdc306812ae3e00da42"
+      },
+      "top_module": "b0001_04_stereo_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 170.516,
+      "attempt": "synthesis/av2-r1-p0-v0-attempt12",
+      "attempt_number": 12,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "5bd73748aba709c2b05d0b4d84f196d025db22186513b312431733df6680068a",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "89180d1b9589213a083b6f1f63217e154c779ea1969977fa3134395cc6d275d7",
+      "metrics": null,
+      "native_status": "IMPLEMENTATION_FAILED",
+      "queue_seconds": 40073.96324360999,
+      "queue_status": "FAILED",
+      "route_counts": {},
+      "route_flags": {},
+      "rtl": {
+        "rtl/b0001_04_stereo_top.sv": "c6a5bb97a5a7e7044aae358216b26136a627d6812184c1fa58f857b282caee21",
+        "rtl/stereo_gemm_engine.sv": "577cefcb9647a0a75b7f95a3626f10f507b81450ccfade3387a7cb622d6e554c",
+        "rtl/stereo_gemm_pe.sv": "2889a610a38c306c7c545fa82f4cbbd9a8d8a158a464dbdc306812ae3e00da42"
+      },
+      "top_module": "b0001_04_stereo_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": null,
+      "attempt": "synthesis/av2-r2-p0-v0-attempt16",
+      "attempt_number": 16,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "5bd73748aba709c2b05d0b4d84f196d025db22186513b312431733df6680068a",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "fb9b866de98327f1ac41d809a6e79d95194b42036404e69fd35c9fd84a07b3a3",
+      "metrics": null,
+      "native_status": "NO_RESULT",
+      "queue_seconds": 18286.869728829945,
+      "queue_status": "CANCELLED",
+      "route_counts": {},
+      "route_flags": {},
+      "rtl": {
+        "rtl/b0001_04_stereo_top.sv": "c6a5bb97a5a7e7044aae358216b26136a627d6812184c1fa58f857b282caee21",
+        "rtl/stereo_gemm_engine.sv": "962151a72732350d7bf1812faa080c726470bd4d763cf6f293cbf6ac1e1b9d1b",
+        "rtl/stereo_gemm_pe.sv": "78f72cd467fa9fe303c9888ff0ad9bbf442022fcf82c9ed0d728b324ee14b6dc"
+      },
+      "top_module": "b0001_04_stereo_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 170.666,
+      "attempt": "synthesis/av2-r2-p0-v0-attempt17",
+      "attempt_number": 17,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "5bd73748aba709c2b05d0b4d84f196d025db22186513b312431733df6680068a",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "d05a9a9df10146407a159f762f935b5d3a85833f3c6bb3a3c0becc70f82e97fd",
+      "metrics": null,
+      "native_status": "IMPLEMENTATION_FAILED",
+      "queue_seconds": 6670.473840617,
+      "queue_status": "FAILED",
+      "route_counts": {},
+      "route_flags": {},
+      "rtl": {
+        "rtl/b0001_04_stereo_top.sv": "c6a5bb97a5a7e7044aae358216b26136a627d6812184c1fa58f857b282caee21",
+        "rtl/stereo_gemm_engine.sv": "962151a72732350d7bf1812faa080c726470bd4d763cf6f293cbf6ac1e1b9d1b",
+        "rtl/stereo_gemm_pe.sv": "78f72cd467fa9fe303c9888ff0ad9bbf442022fcf82c9ed0d728b324ee14b6dc"
+      },
+      "top_module": "b0001_04_stereo_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 13452.181,
+      "attempt": "synthesis/av2-r3-p0-v0-attempt21",
+      "attempt_number": 21,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "5bd73748aba709c2b05d0b4d84f196d025db22186513b312431733df6680068a",
+      "constraint_sha256": null,
+      "diagnostics": [
+        "CRITICAL WARNING: [Route 35-162] 21466 signals failed to route due to routing congestion. Please run report_route_status to get a full summary of the design's routing.",
+        "CRITICAL WARNING: [Route 35-2] Design is not legally routed. There are 14033 node overlaps."
+      ],
+      "iteration": 0,
+      "manifest_sha256": "4f02f480403e23dc88665f3ae0da8b2b045165ccd2faba97f7b170d3ef415b64",
+      "metrics": null,
+      "native_status": "REPORT_INCOMPLETE",
+      "queue_seconds": 36001.260917523,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 407078,
+        "implicitly_routed_ports": 598,
+        "internally_routed_nets": 2932384,
+        "logical_nets": 3770006,
+        "nets_not_needing_routing": 3341462,
+        "nets_with_no_loads": 408480,
+        "nets_with_resource_conflicts": 21470,
+        "nets_with_routing_errors": 21470,
+        "routable_nets": 428544
+      },
+      "route_flags": {
+        "routed_fully": "0",
+        "routing_errors": "1"
+      },
+      "rtl": {
+        "rtl/b0001_04_stereo_top.sv": "070e35f2a866b82ea02c6c48c0bb8decec84bef0f461ef0253f3dd1bc1a434d1",
+        "rtl/stereo_gemm_engine.sv": "76b2e5eaa62f5eb415fb56c273e1fef6b6b8ede6f7ef0ebfcf43867910f26915",
+        "rtl/stereo_gemm_pe.sv": "78f72cd467fa9fe303c9888ff0ad9bbf442022fcf82c9ed0d728b324ee14b6dc"
+      },
+      "top_module": "b0001_04_stereo_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "gemm_original",
+  "complete_native_tuple": false,
+  "design_id": "b0001-04-stereo",
+  "draft_rtl_files": [
+    "rtl/b0001_04_stereo_top.sv",
+    "rtl/stereo_gemm_engine.sv",
+    "rtl/stereo_gemm_pe.sv"
+  ],
+  "evidence": {
+    "bytes": 185561,
+    "members": 58,
+    "path": "data/evidence/b0001-04-stereo.zip",
+    "sha256": "a9743db33ad106a8395aa863c79c31393d4618c28143e14674baf24fb611389c"
+  },
+  "first_submitted_attempt": "synthesis/av2-r0-p0-v0-attempt8",
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "proposal": {},
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis/av2-r3-p0-v0-attempt21",
+      "ppa": null,
+      "rtl_available": true
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "b0001-04-stereo",
+  "status_detail": "VIVADO_REPORT_INCOMPLETE",
+  "workflow_status": "VIVADO_REPORT_INCOMPLETE"
+}

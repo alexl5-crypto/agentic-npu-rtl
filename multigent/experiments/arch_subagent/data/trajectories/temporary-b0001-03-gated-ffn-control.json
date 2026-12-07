@@ -1,0 +1,128 @@
+{
+  "accounting": null,
+  "archive_key": "ppa-guidance-study-20261201/temporary-selector-agent-test-20261203/cases/b0001-03-gated-ffn/control",
+  "attempts": [
+    {
+      "active_seconds": 5383.604,
+      "attempt": "synthesis/av3-r0-p0-v0-attempt10",
+      "attempt_number": 10,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.6363636363636362
+      },
+      "config_sha256": "011b0f4b5a969552a14f65fdcbd65c5fbc07d64f35278ff99d37c6a95df0b9a6",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "6edd7510a02ae41bfc12c3a6672f013e7f10be2a78c8134ec211037a110734d5",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 96.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 4.44,
+        "dsp": 4096.0,
+        "estimated_power_w": 12.384,
+        "ff": 122261.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 59457.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 275.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.028,
+        "wns_ns": -0.853
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 6297.356575768004,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 354272,
+        "implicitly_routed_ports": 607,
+        "internally_routed_nets": 2656118,
+        "logical_nets": 3477941,
+        "nets_not_needing_routing": 3123669,
+        "nets_with_no_loads": 466944,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 354272
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/b0001_03_gated_ffn_dual_proj_top.sv": "47a2181571795403c8350d9b714a36b5971cd38cdf7df1ba6eecbba874aa6fac",
+        "rtl/gemm_engine_core.sv": "acacce795be026b1f1ef7576c158d29bec2c08431c128acb0de5a7b8c5870f5c",
+        "rtl/gemm_pe.sv": "30c3aecebefe56096ec659a6d6c08127baf5f1e52e24eb7c6345237442a95970"
+      },
+      "top_module": "b0001_03_gated_ffn_dual_proj_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "temporary_selector_arm",
+  "complete_native_tuple": false,
+  "design_id": "b0001-03-gated-ffn",
+  "draft_rtl_files": [
+    "rtl/b0001_03_gated_ffn_dual_proj_top.sv",
+    "rtl/gemm_engine_core.sv",
+    "rtl/gemm_pe.sv"
+  ],
+  "evidence": {
+    "bytes": 121538,
+    "members": 23,
+    "path": "data/evidence/temporary-b0001-03-gated-ffn-control.zip",
+    "sha256": "dcdc74a3c512015d768e9e9036eb9740977816cde75988c55e5e2f2b1c408a0e"
+  },
+  "first_submitted_attempt": "synthesis/av3-r0-p0-v0-attempt10",
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": "b0001-03-gated-ffn",
+  "proposal": {},
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis/av3-r0-p0-v0-attempt10",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 96.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 4.44,
+        "dsp": 4096.0,
+        "estimated_power_w": 12.384,
+        "ff": 122261.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 59457.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 275.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.028,
+        "wns_ns": -0.853
+      },
+      "rtl_available": true
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "temporary-b0001-03-gated-ffn-control",
+  "status_detail": "PPA_TARGET_UNMET_UNVERIFIED",
+  "workflow_status": "PPA_TARGET_UNMET_UNVERIFIED"
+}

@@ -2,13 +2,17 @@
 
 Three collaborators will start with a shared pool of design prompts, run each through one round of physical optimization, then replay selected failures with a targeted rule enabled or disabled. At the first milestone, a collaborator on a second machine should be able to check out this branch, resolve an archived trajectory, and reconstruct its four slots without calling a model or running Vivado. The pilot then tests the same path on fresh designs. [Study workflow, diagrams and scoring tiers](STUDY_WORKFLOW.md)
 
+## Seed release
+
+The [dataset and extraction guide](DATASET.md) and [scorecard](reports/archive-20261207/README.md) are available in this checkout. The release includes the stored four-tuples, partial trajectories, official Vivado reports, compact source bundles and archived rule fixtures.
+
 ## What is already here
 
 The shared branch is [arch_subagent_experiments on the experiment fork](https://github.com/alexl5-crypto/agentic-npu-rtl/tree/arch_subagent_experiments). Its starting commit, `e49fb37`, contains the routing-recovery fix submitted to Manvi’s upstream. Vivado can classify an explicitly illegal route, save diagnostics against the implemented RTL, and send the case to the debugger. The ordinary PPA optimizer accepts legally routed results; routing repair has a separate counter. The default graph also requires a fresh full functional regression before Vivado. A one-round study profile with a short functional check and the accumulator inspector still needs integration on this branch. [Recovery design](../../docs/routing_failure_recovery.md) · [Vivado and optimization gates](../../orchestration/ppa_node.py) · [Recovery tests](../../tests/test_routing_repair.py)
 
-## Proposed directory layout
+## Directory layout
 
-The two Markdown documents in this directory are the starting point. Add the other paths in the milestones below, with their first real record or implementation. Paths under `multigent/experiments/arch_subagent/` are relative to this directory.
+The December 7 release populates the study data paths below. The production graph changes and fresh prompt cohorts are later milestones. Paths under `multigent/experiments/arch_subagent/` are relative to this directory.
 
 ```text
 multigent/experiments/arch_subagent/

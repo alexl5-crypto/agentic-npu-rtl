@@ -1,0 +1,32 @@
+{
+  "contract": {
+    "clock_uncertainty_ns": 0.1,
+    "frozen_at": "2026-12-02T02:47:54.660522+00:00",
+    "functional_verification": "NOT_RUN",
+    "input_delay_ns": 0.25,
+    "output_delay_ns": 0.25,
+    "part": "xcu280-fsvh2892-2L-e",
+    "period_ns": 2.0,
+    "ppa_requirements": {
+      "bram_tiles": {
+        "max": 16
+      },
+      "dsp": {
+        "max": 128
+      },
+      "ff": {
+        "max": 40000
+      },
+      "lut": {
+        "max": 20000
+      }
+    },
+    "prompt_sha256": "8389285c7a669e964e40e09a0c92b69de138d45bc2ef509d9626bc983d489b1f",
+    "verification_mode": "STATIC_ONLY"
+  },
+  "design_id": "toy1-d05-dot64-500mhz",
+  "family": "dot",
+  "request_sha256": "99451106b76dcd0234c70521d20ed3ce538e2d0e1fcd942ada06ec8abfe047e4",
+  "source": "toy",
+  "split": "archive_development"
+}

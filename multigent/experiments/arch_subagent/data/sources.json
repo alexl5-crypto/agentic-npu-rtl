@@ -1,0 +1,28 @@
+{
+  "collections": {
+    "catalogue": "ppa-guidance-study-20261201/catalogue/release-0000",
+    "debug": "ppa-guidance-study-20261201/debugging-runs",
+    "gemm": "gemm-trajectories-20261201",
+    "guidance_study": "ppa-guidance-study-20261201",
+    "inspector": "ppa-guidance-study-20261201/accum-readout-patchup-20261203",
+    "shell": "u55c-tracking-slr-hbm-20261204",
+    "temporary": "ppa-guidance-study-20261201/temporary-selector-agent-test-20261203",
+    "toy": "ppa-guidance-study-20261201/tuple-campaign-20261202"
+  },
+  "excluded_bulk": [
+    "Vivado checkpoints",
+    "simulator build directories",
+    "controller logs",
+    "API request and response payloads"
+  ],
+  "original_runtime_receipts": {
+    "gemm-trajectories-20261201/runtime-sha256.json": "322a035813836003e2e81262982d957fc60614807cc7ed777f2e5c0fdc156c1e",
+    "ppa-guidance-study-20261201/accum-readout-patchup-20261203/runtime-sha256.json": "ebae198726216a2ffce5b7a05ea1fcdd6d09544e947da24f0bb98d1daea54912",
+    "ppa-guidance-study-20261201/runtime-sha256.json": "a28a08d9e79dcd534964870cdd92851123138ecd167f1395f0ffb06b6aa18062",
+    "ppa-guidance-study-20261201/temporary-selector-agent-test-20261203/runtime-sha256.json": "a4d3ea6e3d86c11be2e021f382dec34e2ba2aeb86dfe48d0e0fb89d968bdde88",
+    "ppa-guidance-study-20261201/tuple-campaign-20261202/runtime-sha256.json": "cd20f57c9468b817f36d64deae4bf6b0954fee491c2bdd4715dc2ec41d74f243"
+  },
+  "portable_evidence": "data/evidence/<run-id>.zip",
+  "release": "archive-20261207",
+  "source_keys_relative_to": "--archive-root"
+}

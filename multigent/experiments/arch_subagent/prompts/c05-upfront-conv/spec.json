@@ -1,0 +1,17 @@
+{
+  "contract": {
+    "backpressure": false,
+    "heads": 4,
+    "kind": "bundle_dot",
+    "lanes": 112,
+    "max_latency": 16,
+    "operand_bits": 16,
+    "sum_bits": 48,
+    "tag_bits": 16
+  },
+  "design_id": "c05-upfront-conv",
+  "family": "c05-upfront-conv",
+  "request_sha256": "1ff97f774cf73edb94f88c88cb3c248effb1d5a6408d76bdedec90ac28049708",
+  "source": "guidance_study",
+  "split": "archive_development"
+}

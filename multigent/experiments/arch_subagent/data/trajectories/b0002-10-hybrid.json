@@ -1,0 +1,101 @@
+{
+  "accounting": {
+    "cached_tokens": 0,
+    "estimated_cost_nanodollars": 808535000,
+    "input_tokens": 95788,
+    "ledger_calls": 6,
+    "output_tokens": 45779,
+    "reserved_calls": 0
+  },
+  "archive_key": "gemm-trajectories-20261201/runs/b0002-10-hybrid",
+  "attempts": [
+    {
+      "active_seconds": 15536.326,
+      "attempt": "synthesis/av2-r0-p0-v0-attempt7",
+      "attempt_number": 7,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "9d25976923e50d31acfce5274be57e679144d16cf24be53b42ae719efc2f313b",
+      "constraint_sha256": null,
+      "diagnostics": [
+        "CRITICAL WARNING: [Route 35-162] 74896 signals failed to route due to routing congestion. Please run report_route_status to get a full summary of the design's routing.",
+        "CRITICAL WARNING: [Route 35-2] Design is not legally routed. There are 79274 node overlaps."
+      ],
+      "iteration": 0,
+      "manifest_sha256": "e135fc19306ce7511672f0ce8aeb76c003ee875fbd0ac336562dfa7198ada841",
+      "metrics": null,
+      "native_status": "REPORT_INCOMPLETE",
+      "queue_seconds": 24489.87627566,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 345994,
+        "implicitly_routed_ports": 623,
+        "internally_routed_nets": 2718832,
+        "logical_nets": 3571041,
+        "nets_not_needing_routing": 3150151,
+        "nets_with_no_loads": 430696,
+        "nets_with_resource_conflicts": 75030,
+        "nets_with_routing_errors": 75030,
+        "routable_nets": 420890
+      },
+      "route_flags": {
+        "routed_fully": "0",
+        "routing_errors": "1"
+      },
+      "rtl": {
+        "rtl/b0002_10_hybrid_top.sv": "cd7a1c20cf5881317f1f26e7caa66ed5701f4cc86e78c29c63eefcca5eac6675",
+        "rtl/gemm_engine.sv": "09f0b34314e29ff4c62581d144b2e9283df37a65e99b0b77c630ec82c2f2d61a",
+        "rtl/gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+        "rtl/gemv_engine.sv": "1c8c8de21ad59d45cddc7f8bf6d62d5f3a24b3bfd8ad93b79bd8ff1f5d2c91d7",
+        "rtl/gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+      },
+      "top_module": "b0002_10_hybrid_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "gemm_original",
+  "complete_native_tuple": false,
+  "design_id": "b0002-10-hybrid",
+  "draft_rtl_files": [
+    "rtl/b0002_10_hybrid_top.sv",
+    "rtl/gemm_engine.sv",
+    "rtl/gemm_pe.sv",
+    "rtl/gemv_engine.sv",
+    "rtl/gemv_reduce8.sv"
+  ],
+  "evidence": {
+    "bytes": 142938,
+    "members": 27,
+    "path": "data/evidence/b0002-10-hybrid.zip",
+    "sha256": "b6c232cd5de7ea09d8f2aedf8c4e8d26f3b3c3384a8130ac2e573fb4ebc92c22"
+  },
+  "first_submitted_attempt": "synthesis/av2-r0-p0-v0-attempt7",
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "proposal": {},
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis/av2-r0-p0-v0-attempt7",
+      "ppa": null,
+      "rtl_available": true
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "b0002-10-hybrid",
+  "status_detail": "VIVADO_REPORT_INCOMPLETE",
+  "workflow_status": "VIVADO_REPORT_INCOMPLETE"
+}

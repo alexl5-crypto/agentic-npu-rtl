@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "batch": 1,
+    "blocks": [
+      {
+        "columns": 56,
+        "engines": 2,
+        "k": 64,
+        "kind": "GEMM",
+        "rows": 40
+      }
+    ],
+    "clock_mhz": 250,
+    "dataflow": "nearest-neighbor systolic forwarding",
+    "design_id": "b0001-04-stereo",
+    "family": "stereo",
+    "model": {
+      "bram36_main_operands": 96.0,
+      "bram_percent_main_operands": 4.761904761904762,
+      "compute_cycles_sizing_estimate": 168,
+      "details": [
+        {
+          "bram36_main_operands": 96.0,
+          "derivation": "2*40*56 DSP; 2*(40+56)*1*ceil(64/1024)/2 BRAM36eq",
+          "dsp": 4480
+        }
+      ],
+      "dsp": 4480,
+      "dsp_percent": 49.645390070921984,
+      "logical_pipeline_bits_upper_estimate": 501760,
+      "macs_per_job": 286720,
+      "scope": "Analytical sizing, not measured PPA; auxiliary control/vector storage is additional"
+    },
+    "motivation": "Independent left/right image-feature tiles undergo 1x1 channel mixing. The two camera paths need concurrent compute with separate activation/weight state; other convolution and image processing are external.",
+    "name": "Stereo-camera pointwise-convolution tiles",
+    "operand_buffers": 1,
+    "part": "xcu280-fsvh2892-2L-e",
+    "request_sha256": "0c34eb3b3699921fe906159f65e7581664666ef765f1bb44443edd086355a86c"
+  },
+  "design_id": "b0001-04-stereo",
+  "family": "stereo",
+  "request_sha256": "0c34eb3b3699921fe906159f65e7581664666ef765f1bb44443edd086355a86c",
+  "source": "gemm",
+  "split": "archive_development"
+}

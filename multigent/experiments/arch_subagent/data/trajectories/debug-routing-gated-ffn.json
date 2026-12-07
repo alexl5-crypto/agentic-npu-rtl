@@ -1,0 +1,199 @@
+{
+  "accounting": {
+    "cached_tokens": 34688,
+    "estimated_cost_nanodollars": 996120650,
+    "input_tokens": 243239,
+    "ledger_calls": 7,
+    "output_tokens": 44649,
+    "reserved_calls": 0
+  },
+  "archive_key": "ppa-guidance-study-20261201/debugging-runs/b0001-03-gated-ffn-routing-recovery-20261203-r1",
+  "attempts": [
+    {
+      "active_seconds": 13523.893,
+      "attempt": "synthesis/av2-r1-p0-v0-attempt11",
+      "attempt_number": 11,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.6363636363636362
+      },
+      "config_sha256": "0af1545a9876870f36dea369b124f43030da2a5950b58d1d3e47f1e274452fd9",
+      "constraint_sha256": null,
+      "diagnostics": [
+        "CRITICAL WARNING: [Route 35-162] 45072 signals failed to route due to routing congestion. Please run report_route_status to get a full summary of the design's routing.",
+        "CRITICAL WARNING: [Route 35-2] Design is not legally routed. There are 35656 node overlaps."
+      ],
+      "iteration": 0,
+      "manifest_sha256": "f5a55cc0d7d473b407b6a52a945aa183f4dc5e611caef7a75182572231796f6e",
+      "metrics": null,
+      "native_status": "ROUTING_FAILED",
+      "queue_seconds": 9713.161003160989,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 336586,
+        "implicitly_routed_ports": 597,
+        "internally_routed_nets": 2679392,
+        "logical_nets": 3433719,
+        "nets_not_needing_routing": 3052061,
+        "nets_with_no_loads": 372072,
+        "nets_with_resource_conflicts": 45074,
+        "nets_with_routing_errors": 45074,
+        "routable_nets": 381658
+      },
+      "route_flags": {
+        "routed_fully": "0",
+        "routing_errors": "1"
+      },
+      "rtl": {
+        "rtl/b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+        "rtl/gemm_engine.sv": "48b0f808af5a15ddd99236ff010f72222ecb815d5c2018e5ae709ce2049d2585",
+        "rtl/gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+        "rtl/result_selector.sv": "d28a378774ba432045bd55996705126d13ea52b032daf8b4cd2c743935e5c719"
+      },
+      "top_module": "b0001_03_gated_ffn_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 13369.766,
+      "attempt": "synthesis/av2-r2-p0-v0-attempt15",
+      "attempt_number": 15,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.6363636363636362
+      },
+      "config_sha256": "0af1545a9876870f36dea369b124f43030da2a5950b58d1d3e47f1e274452fd9",
+      "constraint_sha256": null,
+      "diagnostics": [
+        "CRITICAL WARNING: [Route 35-162] 26030 signals failed to route due to routing congestion. Please run report_route_status to get a full summary of the design's routing.",
+        "CRITICAL WARNING: [Route 35-2] Design is not legally routed. There are 18298 node overlaps."
+      ],
+      "iteration": 0,
+      "manifest_sha256": "c3aaffc0cc634b09cf6dfa2cbbe201df6e9de0ce539f0c4be2f79d6185866240",
+      "metrics": null,
+      "native_status": "ROUTING_FAILED",
+      "queue_seconds": 43355.74738273001,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 371080,
+        "implicitly_routed_ports": 598,
+        "internally_routed_nets": 2659103,
+        "logical_nets": 3431763,
+        "nets_not_needing_routing": 3034653,
+        "nets_with_no_loads": 374952,
+        "nets_with_resource_conflicts": 26031,
+        "nets_with_routing_errors": 26031,
+        "routable_nets": 397110
+      },
+      "route_flags": {
+        "routed_fully": "0",
+        "routing_errors": "1"
+      },
+      "rtl": {
+        "rtl/b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+        "rtl/gemm_engine.sv": "abc52b9a31fd53e4832f8340467790dfdd49bdd76649cdabdda152ed10722379",
+        "rtl/gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+        "rtl/result_selector.sv": "ce25857b68133b5788681e00b06f2397b3330abdaaee0270c1a2e51d3e232aac"
+      },
+      "top_module": "b0001_03_gated_ffn_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 24245.298,
+      "attempt": "synthesis/av2-r3-p0-v0-attempt19",
+      "attempt_number": 19,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.6363636363636362
+      },
+      "config_sha256": "0af1545a9876870f36dea369b124f43030da2a5950b58d1d3e47f1e274452fd9",
+      "constraint_sha256": null,
+      "diagnostics": [
+        "CRITICAL WARNING: [Route 35-162] 185720 signals failed to route due to routing congestion. Please run report_route_status to get a full summary of the design's routing.",
+        "CRITICAL WARNING: [Route 35-2] Design is not legally routed. There are 397049 node overlaps."
+      ],
+      "iteration": 0,
+      "manifest_sha256": "c74359abb6b73e3655cd8cc84d4d7b980eac082a0493e5e25679df919beb02d3",
+      "metrics": null,
+      "native_status": "ROUTING_FAILED",
+      "queue_seconds": 13138.359311131993,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 198135,
+        "implicitly_routed_ports": 596,
+        "internally_routed_nets": 2680019,
+        "logical_nets": 3435486,
+        "nets_not_needing_routing": 3051631,
+        "nets_with_no_loads": 371016,
+        "nets_with_resource_conflicts": 185728,
+        "nets_with_routing_errors": 185728,
+        "routable_nets": 383855
+      },
+      "route_flags": {
+        "routed_fully": "0",
+        "routing_errors": "1"
+      },
+      "rtl": {
+        "rtl/b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+        "rtl/gemm_engine.sv": "004bd7d405e39540aa9b44445037c14431f95f141c0a3eb4d1bb6f82a6e1f923",
+        "rtl/gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+        "rtl/result_selector.sv": "fb79350de87916ac7611c0091ad27aeab5a043454fbf0f04000bf15c1acb7109"
+      },
+      "top_module": "b0001_03_gated_ffn_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "routing_recovery_debug",
+  "complete_native_tuple": false,
+  "design_id": "b0001-03-gated-ffn",
+  "draft_rtl_files": [
+    "rtl/b0001_03_gated_ffn_top.sv",
+    "rtl/gemm_engine.sv",
+    "rtl/gemm_pe.sv",
+    "rtl/result_selector.sv"
+  ],
+  "evidence": {
+    "bytes": 360971,
+    "members": 74,
+    "path": "data/evidence/debug-routing-gated-ffn.zip",
+    "sha256": "81e26e21725cf181117b6323115cb17ee15ecdfffc66ca56db9d8f0ccaa1f1a9"
+  },
+  "first_submitted_attempt": "synthesis/av2-r1-p0-v0-attempt11",
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": "b0001-03-gated-ffn",
+  "proposal": {},
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis/av2-r3-p0-v0-attempt19",
+      "ppa": null,
+      "rtl_available": true
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "debug-routing-gated-ffn",
+  "status_detail": "SYNTHESIS_REPAIR_BUDGET_EXHAUSTED",
+  "workflow_status": "SYNTHESIS_REPAIR_BUDGET_EXHAUSTED"
+}

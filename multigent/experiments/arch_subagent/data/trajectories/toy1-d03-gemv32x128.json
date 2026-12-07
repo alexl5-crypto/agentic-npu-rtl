@@ -1,0 +1,160 @@
+{
+  "accounting": {
+    "cached_tokens": 1280,
+    "estimated_cost_nanodollars": 543334750,
+    "input_tokens": 124789,
+    "ledger_calls": 5,
+    "output_tokens": 23355,
+    "reserved_calls": 0
+  },
+  "archive_key": "ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d03-gemv32x128",
+  "attempts": [
+    {
+      "active_seconds": 1514.368,
+      "attempt": "synthesis/av1-r0-p0-v0-attempt4",
+      "attempt_number": 4,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.3333333333333335,
+        "ppa_requirements": {
+          "bram_tiles": {
+            "max": 256
+          },
+          "dsp": {
+            "max": 512
+          },
+          "ff": {
+            "max": 80000
+          },
+          "lut": {
+            "max": 50000
+          }
+        }
+      },
+      "config_sha256": "7e8384fd043561710d38eba47eea3387b97a439094372ab2bb51f46ad22a8c79",
+      "constraint_sha256": "72389731d5d964c5b788c6fcbc5caf58cbc13f61e58b136c545bef1538412b01",
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "4fbccd1a644b8504aec5b77167f883b0a893c3f66ca79704c97a9f343bf32189",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 0.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 8.298,
+        "dsp": 256.0,
+        "estimated_power_w": 5.609,
+        "ff": 65937.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 18635.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 300.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.002,
+        "wns_ns": -5.073
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 35014.639584555,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 84098,
+        "implicitly_routed_ports": 169,
+        "internally_routed_nets": 188267,
+        "logical_nets": 301738,
+        "nets_not_needing_routing": 217640,
+        "nets_with_no_loads": 29204,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 84098
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/compute_top.sv": "9b3f5f62c638609cc81bed0b9996c7cd4885aa155c0df899e266ba7ed3428dbe",
+        "rtl/control_fsm.sv": "ca67eec05de1a0ad84a43414028a451176ef83a512f492e4c294e7c9f321f085",
+        "rtl/gemv_engine.sv": "3e1366630327063d537c9cb53dd96ae10c2d576401faaaba4ac0379cf150e2b2",
+        "rtl/result_streamer.sv": "a2819bedf14d5c139749a9e05fe08866db89d4f115d0815df0b4b409395c6528",
+        "rtl/state_loader.sv": "2cc846d22f18c5c45eb820ed3a2571f36163c12a97bef2f7f9ff7cd861375517"
+      },
+      "top_module": "compute_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "toy_original",
+  "complete_native_tuple": false,
+  "design_id": "toy1-d03-gemv32x128",
+  "draft_rtl_files": [
+    "rtl/compute_top.sv",
+    "rtl/control_fsm.sv",
+    "rtl/gemv_engine.sv",
+    "rtl/result_streamer.sv",
+    "rtl/state_loader.sv"
+  ],
+  "evidence": {
+    "bytes": 57834,
+    "members": 34,
+    "path": "data/evidence/toy1-d03-gemv32x128.zip",
+    "sha256": "a84f0e464f06a9a76edf17c75714ed35cb6c898a46503846471538dcd2fafa98"
+  },
+  "first_submitted_attempt": "synthesis/av1-r0-p0-v0-attempt4",
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "proposal": {
+    "action": "OPTIMIZE",
+    "affected_modules": [
+      "gemv_engine"
+    ],
+    "evidence_manifest_sha256": "4fbccd1a644b8504aec5b77167f883b0a893c3f66ca79704c97a9f343bf32189",
+    "summary": "Routed timing fails at 3.333ns (WNS -5.073ns). Critical path shows a deep per-row MAC reduction chain (20 logic levels, including 8 sequential DSP_ALU stages) inside gemv reduction datapath, so the main bottleneck is arithmetic depth in one cycle."
+  },
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis/av1-r0-p0-v0-attempt4",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 0.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 8.298,
+        "dsp": 256.0,
+        "estimated_power_w": 5.609,
+        "ff": 65937.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 18635.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 300.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.002,
+        "wns_ns": -5.073
+      },
+      "rtl_available": true
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "toy1-d03-gemv32x128",
+  "status_detail": "budget_stop",
+  "workflow_status": "FAILED"
+}

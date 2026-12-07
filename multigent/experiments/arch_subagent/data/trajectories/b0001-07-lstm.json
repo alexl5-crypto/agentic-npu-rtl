@@ -1,0 +1,229 @@
+{
+  "accounting": {
+    "cached_tokens": 0,
+    "estimated_cost_nanodollars": 1150506000,
+    "input_tokens": 286416,
+    "ledger_calls": 10,
+    "output_tokens": 46377,
+    "reserved_calls": 0
+  },
+  "archive_key": "gemm-trajectories-20261201/runs/b0001-07-lstm",
+  "attempts": [
+    {
+      "active_seconds": 5563.06,
+      "attempt": "synthesis/av3-r0-p0-v0-attempt9",
+      "attempt_number": 9,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.6363636363636362
+      },
+      "config_sha256": "0af1545a9876870f36dea369b124f43030da2a5950b58d1d3e47f1e274452fd9",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "da3db74afc9099756fb87b5632b07aade777f5f551780ae62a3fb088f67d6f97",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 16.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 5.801,
+        "dsp": 4096.0,
+        "estimated_power_w": 15.576,
+        "ff": 22675.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 169082.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 275.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.05,
+        "wns_ns": -2.374
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 10645.282318765996,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 354136,
+        "implicitly_routed_ports": 355,
+        "internally_routed_nets": 2750029,
+        "logical_nets": 3638440,
+        "nets_not_needing_routing": 3284304,
+        "nets_with_no_loads": 533920,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 354136
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/b0001_07_lstm_top.sv": "e9e89f92e84cb40dfa94f612a91f554741c9aa704b8b350f59c041671b87dcc7",
+        "rtl/dot16_reduce_tree.sv": "5e6627200bef5d24e21ca432d50d3d3e6a0d45d9da325bb0920413e702f25792",
+        "rtl/gemv_engine64x16.sv": "4845e3ebe80fb941fe217211064f01aed37bbb3426259890036c52d46fdf3b57"
+      },
+      "top_module": "b0001_07_lstm_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 4963.72,
+      "attempt": "synthesis/av3-r0-p1-v0-attempt13",
+      "attempt_number": 13,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 3.6363636363636362
+      },
+      "config_sha256": "0af1545a9876870f36dea369b124f43030da2a5950b58d1d3e47f1e274452fd9",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 1,
+      "manifest_sha256": "6652208d683fd33a951b008b6469d93855ebfdec8dd527c3253c109226f3d7bf",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 16.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 5.224,
+        "dsp": 4096.0,
+        "estimated_power_w": 13.601,
+        "ff": 23555.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 162806.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 275.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.039,
+        "wns_ns": -1.638
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 35250.55147403292,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 351002,
+        "implicitly_routed_ports": 355,
+        "internally_routed_nets": 2743747,
+        "logical_nets": 3625824,
+        "nets_not_needing_routing": 3274822,
+        "nets_with_no_loads": 530720,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 351002
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/b0001_07_lstm_top.sv": "e9e89f92e84cb40dfa94f612a91f554741c9aa704b8b350f59c041671b87dcc7",
+        "rtl/dot16_reduce_tree.sv": "5e6627200bef5d24e21ca432d50d3d3e6a0d45d9da325bb0920413e702f25792",
+        "rtl/gemv_engine64x16.sv": "445511bfa510409bd02f5d091608908700c49b9f1bdb61378a65fbb6d3b4a911"
+      },
+      "top_module": "b0001_07_lstm_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "gemm_original",
+  "complete_native_tuple": true,
+  "design_id": "b0001-07-lstm",
+  "draft_rtl_files": [
+    "rtl/b0001_07_lstm_top.sv",
+    "rtl/dot16_reduce_tree.sv",
+    "rtl/gemv_engine64x16.sv"
+  ],
+  "evidence": {
+    "bytes": 277785,
+    "members": 43,
+    "path": "data/evidence/b0001-07-lstm.zip",
+    "sha256": "43b02166df3adbb41bd5181cf70d9273aa93cca16318d8c246ef062420332349"
+  },
+  "first_submitted_attempt": "synthesis/av3-r0-p0-v0-attempt9",
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "proposal": {
+    "action": "OPTIMIZE",
+    "affected_modules": [
+      "gemv_engine64x16"
+    ],
+    "evidence_manifest_sha256": "da3db74afc9099756fb87b5632b07aade777f5f551780ae62a3fb088f67d6f97",
+    "summary": "Routed timing fails at 275 MHz (WNS -2.374 ns) on a route-dominated control path from engine FSM state to distributed-RAM WE, including inter-SLR hops and high-fanout write-enable control."
+  },
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis/av3-r0-p0-v0-attempt9",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 16.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 5.801,
+        "dsp": 4096.0,
+        "estimated_power_w": 15.576,
+        "ff": 22675.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 169082.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 275.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.05,
+        "wns_ns": -2.374
+      },
+      "rtl_available": true
+    },
+    {
+      "attempt": "synthesis/av3-r0-p1-v0-attempt13",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 16.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 5.224,
+        "dsp": 4096.0,
+        "estimated_power_w": 13.601,
+        "ff": 23555.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 162806.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 275.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.039,
+        "wns_ns": -1.638
+      },
+      "rtl_available": true
+    }
+  ],
+  "run_id": "b0001-07-lstm",
+  "status_detail": "PPA_TARGET_UNMET_UNVERIFIED",
+  "workflow_status": "PPA_TARGET_UNMET_UNVERIFIED"
+}

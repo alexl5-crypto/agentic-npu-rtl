@@ -1,0 +1,8 @@
+{
+  "control_run_id": "fixed-lstm512-qualification-native-p0-v1",
+  "guided_run_id": "fixed-lstm512-qualification-cofactor-v1",
+  "kind": "investigator",
+  "limitations": "Separately measured edits; LSTM comparisons share the same parent.",
+  "pair_id": "fixed-lstm512-cofactor",
+  "wns_delta_ns": 0.609
+}

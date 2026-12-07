@@ -1,0 +1,7 @@
+# Accumulator result selection
+
+**Status.** Archived development family, available for a collaborator to claim. The deterministic inspector flags a large set of accumulator words feeding a result register through an unregistered selector. Reproduce the source match and the registered nonmatch with the [frozen rule and fixtures](../rules/accumulator-readout/). The branch’s production graph has a separate integration milestone.
+
+**What happened on tracking.** Both runs started from the same 48×48 engine. Its original standalone U280 route ended with four nets in conflict. The guided rewrite selected a 48-bit result in each of 36 tiles and still collected all 36 candidates at one final selector. The first guided route ended with 98,656 nets in conflict. The source change satisfied the narrow trigger but regressed physically. The [pair record](../data/pairs/inspector-b0001-05-tracking.json) identifies the exact control and guided attempts. Independent reviewers subsequently rejected a change to compute startup. The [U55C shell run](../data/trajectories/u55c-native-tracking.json) used the original readout and is a separate physical experiment.
+
+The historical guided arms allowed extra response latency and used static checks. Keep function, routing, timing and model efficiency as separate outcomes. Record a new rule version and use held-out designs for future tests of a bounded, pipelined return path.

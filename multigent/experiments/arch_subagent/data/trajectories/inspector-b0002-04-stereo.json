@@ -1,0 +1,302 @@
+{
+  "accounting": {
+    "cached_tokens": 0,
+    "estimated_cost_nanodollars": 412219500,
+    "input_tokens": 142922,
+    "ledger_calls": 3,
+    "output_tokens": 11579,
+    "reserved_calls": 0
+  },
+  "archive_key": "ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-04-stereo",
+  "attempts": [
+    {
+      "active_seconds": 16894.393,
+      "attempt": "synthesis/av2-r1-p0-v0-attempt5",
+      "attempt_number": 5,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "d88b51d14becb28fb78d23165c1274cfb4c7cb41133d7c411feca90e72eafd8b",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 0,
+      "manifest_sha256": "01ec88f891afcced5e5869c77cfc0c8059251a1dd1412006543ae7a425ee6719",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 96.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 5.796,
+        "dsp": 4480.0,
+        "estimated_power_w": 25.599,
+        "ff": 362008.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 240639.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 250.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.028,
+        "wns_ns": -1.813
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 40123.617097455004,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 924092,
+        "implicitly_routed_ports": 616,
+        "internally_routed_nets": 2849684,
+        "logical_nets": 4285112,
+        "nets_not_needing_routing": 3361020,
+        "nets_with_no_loads": 510720,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 924092
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/b0002_04_stereo_top.sv": "b6a2ccc8ba64e5e35352f807ee45cb5ce26f8fda6a29ded36b2097efd1212620",
+        "rtl/gemm_engine.sv": "dde3c388feb7e7009d54fd5bc7b2512d18f5cc6d6eb1f1f01153dc0ea485b921",
+        "rtl/gemm_pe.sv": "dff71eae5c2062779d048d4fb49a1e71c3a22095ed7bed1b838350b6026505d3"
+      },
+      "top_module": "b0002_04_stereo_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 8114.283,
+      "attempt": "synthesis/av2-r1-p1-v0-attempt10",
+      "attempt_number": 10,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.0
+      },
+      "config_sha256": "d88b51d14becb28fb78d23165c1274cfb4c7cb41133d7c411feca90e72eafd8b",
+      "constraint_sha256": null,
+      "diagnostics": [],
+      "iteration": 1,
+      "manifest_sha256": "68466e962453743238bd1b9c62d80a87219645173adf79499941c5eb936fdf84",
+      "metrics": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 96.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 5.217,
+        "dsp": 4480.0,
+        "estimated_power_w": 15.578,
+        "ff": 88390.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 135415.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 250.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.028,
+        "wns_ns": -1.225
+      },
+      "native_status": "TIMING_FAILED",
+      "queue_seconds": 832.813857191999,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 525979,
+        "implicitly_routed_ports": 616,
+        "internally_routed_nets": 2851021,
+        "logical_nets": 3806400,
+        "nets_not_needing_routing": 3280421,
+        "nets_with_no_loads": 428784,
+        "nets_with_routing_errors": 0,
+        "routable_nets": 525979
+      },
+      "route_flags": {
+        "routed_fully": "1",
+        "routing_errors": "0"
+      },
+      "rtl": {
+        "rtl/b0002_04_stereo_top.sv": "b6a2ccc8ba64e5e35352f807ee45cb5ce26f8fda6a29ded36b2097efd1212620",
+        "rtl/gemm_engine.sv": "dde3c388feb7e7009d54fd5bc7b2512d18f5cc6d6eb1f1f01153dc0ea485b921",
+        "rtl/gemm_pe.sv": "6b4a9e8b7c03214231a84ae57c7a1c6f41e19bc5f5b25bd5ac4138bfe9be2594"
+      },
+      "top_module": "b0002_04_stereo_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "inspector_replay",
+  "complete_native_tuple": true,
+  "design_id": "b0002-04-stereo",
+  "draft_rtl_files": [
+    "rtl/b0002_04_stereo_top.sv",
+    "rtl/gemm_engine.sv",
+    "rtl/gemm_pe.sv"
+  ],
+  "evidence": {
+    "bytes": 320871,
+    "members": 55,
+    "path": "data/evidence/inspector-b0002-04-stereo.zip",
+    "sha256": "4b6d937c78f2c03506c04154ea87fd69978cee19ebd3c4f8f97fe2534e5e58cc"
+  },
+  "first_submitted_attempt": "synthesis/av2-r1-p0-v0-attempt5",
+  "functional_verification": "NOT_RUN",
+  "inspections": [
+    {
+      "issues": [
+        {
+          "accumulator_sources": [
+            {
+              "module": "gemm_engine",
+              "signal": "acc_mat",
+              "words": 2240
+            }
+          ],
+          "assignment": "rd_rsp_data     <= {{16{selected_acc[47]}}, selected_acc};",
+          "destination": "rd_rsp_data",
+          "file": "gemm_engine.sv",
+          "line": 247,
+          "module": "gemm_engine"
+        }
+      ],
+      "ppa_iteration": 0,
+      "rtl_sha256": {
+        "b0002_04_stereo_top.sv": "b6a2ccc8ba64e5e35352f807ee45cb5ce26f8fda6a29ded36b2097efd1212620",
+        "gemm_engine.sv": "dc3b271fef83d1b63588f35c3a88fce15a6fdfaa151ae680202d1fb73449d8b9",
+        "gemm_pe.sv": "dff71eae5c2062779d048d4fb49a1e71c3a22095ed7bed1b838350b6026505d3"
+      },
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "TRIGGERED"
+    },
+    {
+      "issues": [],
+      "ppa_iteration": 0,
+      "rtl_sha256": {
+        "b0002_04_stereo_top.sv": "b6a2ccc8ba64e5e35352f807ee45cb5ce26f8fda6a29ded36b2097efd1212620",
+        "gemm_engine.sv": "dde3c388feb7e7009d54fd5bc7b2512d18f5cc6d6eb1f1f01153dc0ea485b921",
+        "gemm_pe.sv": "dff71eae5c2062779d048d4fb49a1e71c3a22095ed7bed1b838350b6026505d3"
+      },
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "NO_TRIGGER"
+    },
+    {
+      "issues": [],
+      "ppa_iteration": 1,
+      "rtl_sha256": {
+        "b0002_04_stereo_top.sv": "b6a2ccc8ba64e5e35352f807ee45cb5ce26f8fda6a29ded36b2097efd1212620",
+        "gemm_engine.sv": "dde3c388feb7e7009d54fd5bc7b2512d18f5cc6d6eb1f1f01153dc0ea485b921",
+        "gemm_pe.sv": "6b4a9e8b7c03214231a84ae57c7a1c6f41e19bc5f5b25bd5ac4138bfe9be2594"
+      },
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "NO_TRIGGER"
+    }
+  ],
+  "model": "gpt-5.3-codex",
+  "parent_run_id": "b0002-04-stereo",
+  "proposal": {
+    "action": "OPTIMIZE",
+    "affected_modules": [
+      "gemm_pe"
+    ],
+    "evidence_manifest_sha256": "01ec88f891afcced5e5869c77cfc0c8059251a1dd1412006543ae7a425ee6719",
+    "summary": "Routed timing fails at 4.0 ns (WNS -1.813 ns) with worst paths dominated by high-fanout step/phase-driven PE datapath selection plus LUT logic around DSP accumulation in gemm_pe."
+  },
+  "release": "archive-20261207",
+  "reviews": [
+    {
+      "decision": "APPROVE",
+      "notes": "Independent Codex post-implementation review, baseline p0, December 4, 2026. Compared the implementation manifest hashes to live RTL and the previously approved pre-synthesis signature; every source and all hashed reports match, so the manual readout-structure review still applies. route_status.rpt shows all 924092 routable nets fully routed and zero routing errors. Raw result TIMING_FAILED: WNS -1.813 ns at 250 MHz, WHS +0.028 ns, 4480 DSPs, zero critical DRCs. Baseline is legally routed but timing is still negative. Allow one native optimization round at the unchanged target. Additional readout latency remains explicitly allowed. Approval here authorizes continuation, not acceptance as a PPA win; functional simulation remains NOT_RUN. Any subsequent source rewrite must stop at the independent pre-synthesis gate for a new manual review.\n",
+      "readout_fixed": true,
+      "signature": "67474c02185dbfc2fa5dd81e43442f72c2319ed81b54678402743a05c17e3123",
+      "time": "2026-12-04T17:50:01.478814+00:00"
+    },
+    {
+      "decision": "APPROVE",
+      "notes": "Independent Codex pre-implementation review, native PPA round p1, December 4. Compared all candidate RTL against the legal-route p0 source bundle. Only gemm_pe.sv changes. Originally clr clears acc_out, en advances a_out/b_out, and en&&!clr adds prod48. The rewrite independently advances forwarding on en, then uses if(clr) clear else if(en) add. For each clr/en combination and reset priority, arithmetic state and forwarding updates agree with the original. No pipeline stage, width, interface or schedule change. gemm_engine.sv and its 35 registered 8x8 local readout groups are byte-unchanged. Synthesis may already optimize these equivalent forms identically; physical benefit remains unproven. APPROVE exactly one native PPA attempt with preserved readout partition, extra response latency still allowed by policy, and functional simulation NOT_RUN.\n",
+      "readout_fixed": true,
+      "signature": "10ebb9a38007f37e86a2f783c3d1ebdc510e176190c0db7e5e01fe5a421ece89",
+      "time": "2026-12-04T17:52:04.511168+00:00"
+    },
+    {
+      "decision": "APPROVE",
+      "notes": "Independent Codex source review, baseline p0 repair r1. Full gemm_engine.sv diff reviewed. The 40x56 accumulator array is partitioned into 35 tiles, each 8x8. local_group_sel_comb and hit select at most 64 PE values; local_group_sel_reg and local_group_hit_reg capture all local results on an accepted read. global_group_selected selects only those 35 registered values in the following cycle, then updates rd_rsp_data when local_stage_valid. The existing READ_RESP_LATENCY=2 timer starts at request acceptance and cannot advertise the data before it is installed in this target configuration. rd_timer_active and rd_rsp_valid prevent a second accepted request; data holds while response stalls. Compute, memories, PE network and interfaces are unchanged. Extra readout latency is permitted; exact fixed-cycle-contract compliance is not used as a rejection criterion. APPROVE actual registered local/global split; Vivado and functional correctness are not yet established.\n",
+      "readout_fixed": true,
+      "signature": "67474c02185dbfc2fa5dd81e43442f72c2319ed81b54678402743a05c17e3123",
+      "time": "2026-12-04T01:45:40.997798+00:00"
+    }
+  ],
+  "rounds": [
+    {
+      "attempt": "synthesis/av2-r1-p0-v0-attempt5",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 96.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 5.796,
+        "dsp": 4480.0,
+        "estimated_power_w": 25.599,
+        "ff": 362008.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 240639.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 250.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.028,
+        "wns_ns": -1.813
+      },
+      "rtl_available": true
+    },
+    {
+      "attempt": "synthesis/av2-r1-p1-v0-attempt10",
+      "ppa": {
+        "area_basis": "FPGA resource counts, not silicon area",
+        "bram_tiles": 96.0,
+        "clock_count": 1,
+        "clock_frequency_mhz": null,
+        "critical_drc_count": 0,
+        "critical_path_delay_ns": 5.217,
+        "dsp": 4480.0,
+        "estimated_power_w": 15.578,
+        "ff": 88390.0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "lut": 135415.0,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "requested_clock_mhz": 250.0,
+        "throughput_basis": "Not available: no explicit workload performance model",
+        "throughput_tops": null,
+        "uram": 0.0,
+        "vivado_version": "2023.2",
+        "whs_ns": 0.028,
+        "wns_ns": -1.225
+      },
+      "rtl_available": true
+    }
+  ],
+  "run_id": "inspector-b0002-04-stereo",
+  "status_detail": "AWAITING_CODEX_REVIEW",
+  "workflow_status": "AWAITING_CODEX_REVIEW"
+}

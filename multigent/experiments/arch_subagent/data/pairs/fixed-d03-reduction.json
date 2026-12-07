@@ -1,0 +1,8 @@
+{
+  "control_run_id": "fixed-fixed-bench-d03-gemv32x128-fixed-adapter-first",
+  "guided_run_id": "fixed-fixed-bench-d03-balanced-reduction",
+  "kind": "investigator",
+  "limitations": "Separately measured edits; LSTM comparisons share the same parent.",
+  "pair_id": "fixed-d03-reduction",
+  "wns_delta_ns": 4.97
+}

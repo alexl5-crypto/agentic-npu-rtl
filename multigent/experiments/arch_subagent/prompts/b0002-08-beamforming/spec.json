@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "batch": 2,
+    "blocks": [
+      {
+        "engines": 4,
+        "k": 1024,
+        "kind": "GEMV",
+        "lanes": 16,
+        "rows": 64
+      }
+    ],
+    "clock_mhz": 300,
+    "dataflow": "nearest-neighbor systolic forwarding",
+    "design_id": "b0002-08-beamforming",
+    "family": "beamforming",
+    "model": {
+      "bram36_main_operands": 1024,
+      "bram_percent_main_operands": 50.79365079365079,
+      "compute_cycles_sizing_estimate": 76,
+      "details": [
+        {
+          "bram36_main_operands": 1024,
+          "derivation": "4*64*16 DSP; 4*64*ceil(256/72)*ceil(64/512) BRAM36eq",
+          "dsp": 4096
+        }
+      ],
+      "dsp": 4096,
+      "dsp_percent": 45.39007092198582,
+      "logical_pipeline_bits_upper_estimate": 458752,
+      "macs_per_job": 262144,
+      "scope": "Analytical sizing, not measured PPA; auxiliary control/vector storage is additional"
+    },
+    "motivation": "Four real matrix-vector products compute Wr*xr, Wi*xi, Wr*xi and Wi*xr. Registered 49-bit combinations form real=Wr*xr-Wi*xi and imag=Wr*xi+Wi*xr. Coefficients and vectors are runtime-loaded; host duplicates matching weights where needed.",
+    "name": "Complex beamforming with four real projections",
+    "operand_buffers": 1,
+    "part": "xcu280-fsvh2892-2L-e",
+    "request_sha256": "65ed98587f8170da126d40b89cb1227fff3bd48b12bd7043ad18593353711500"
+  },
+  "design_id": "b0002-08-beamforming",
+  "family": "beamforming",
+  "request_sha256": "65ed98587f8170da126d40b89cb1227fff3bd48b12bd7043ad18593353711500",
+  "source": "gemm",
+  "split": "archive_development"
+}

@@ -1,0 +1,88 @@
+{
+  "accounting": null,
+  "archive_key": "ppa-guidance-study-20261201/cohorts/c03-upfront-lookup/arms/guided/candidate",
+  "attempts": [
+    {
+      "active_seconds": 28.222,
+      "attempt": "synthesis",
+      "attempt_number": 0,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 2.0,
+        "ppa_requirements": {
+          "bram_tiles": {
+            "max": 160
+          },
+          "dsp": {
+            "max": 0
+          },
+          "ff": {
+            "max": 40000
+          },
+          "lut": {
+            "max": 30000
+          },
+          "uram": {
+            "max": 0
+          }
+        }
+      },
+      "config_sha256": "3a025d08af21dba7e338724f8cf989614616cc9a8889b22e586cea872b655585",
+      "constraint_sha256": "cc9e66ea18d4589135ff3d79c9f9accc957c6900723fec8128b2f5d157bb9980",
+      "diagnostics": [
+        "ERROR: [Synth 8-4556] size of variable 'table_mem' is too large to handle; the size of the variable is 2097152, the limit is 1000000 [/mnt/storage/alex/ppa-guidance-study-20261201/cohorts/c03-upfront-lookup/arms/guided/candidate/synthesis/rtl/feature_table_mem.sv:17]",
+        "ERROR: [Synth 8-6156] failed synthesizing module 'feature_table_mem' [/mnt/storage/alex/ppa-guidance-study-20261201/cohorts/c03-upfront-lookup/arms/guided/candidate/synthesis/rtl/feature_table_mem.sv:1]",
+        "ERROR: [Synth 8-6156] failed synthesizing module 'compute_top' [/mnt/storage/alex/ppa-guidance-study-20261201/cohorts/c03-upfront-lookup/arms/guided/candidate/synthesis/rtl/compute_top.sv:1]",
+        "ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details"
+      ],
+      "iteration": 0,
+      "manifest_sha256": "97ec539706b2232225d3070fc16cf593a9c62e9c412702bc0f689d49a6ad2014",
+      "metrics": null,
+      "native_status": "IMPLEMENTATION_FAILED",
+      "queue_seconds": 40493.40361286397,
+      "queue_status": "FAILED",
+      "route_counts": {},
+      "route_flags": {},
+      "rtl": {
+        "rtl/compute_top.sv": "012f58f1076a1421e20852281316d7617e225d4652648805722a92b14c3b4885",
+        "rtl/feature_table_mem.sv": "63d29051307e073f6dddca7b14e30d5f7fb5fca4f986b090b41a0f85a0539d13",
+        "rtl/load_query_arbiter.sv": "8bbc52206b80c8b8ad2e4609a9596296531644ad4b6db4811ed12c6ffefdef6f",
+        "rtl/response_fifo.sv": "3e01557d185aea78151f8f47feb346e2b6d628b8102d95793aa5e3bcd62f4b32"
+      },
+      "top_module": "compute_top",
+      "verification": {
+        "status": "PASS",
+        "verification_mode": "INDEPENDENT_FIXED_BENCHMARK"
+      }
+    }
+  ],
+  "category": "historical_guidance_arm",
+  "complete_native_tuple": false,
+  "design_id": "c03-upfront-lookup",
+  "evidence": {
+    "bytes": 13272,
+    "members": 13,
+    "path": "data/evidence/c03-guided.zip",
+    "sha256": "0c1ade96568b94aae4cdb74b5c8704412470be94259e7248772d23d4974ef05f"
+  },
+  "functional_verification": "INDEPENDENT_FIXED_BENCHMARK_PASS",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis",
+      "ppa": null,
+      "rtl_available": true
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "c03-guided",
+  "workflow_status": "IMPLEMENTATION_FAILED"
+}

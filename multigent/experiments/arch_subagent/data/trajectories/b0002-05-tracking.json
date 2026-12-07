@@ -1,0 +1,136 @@
+{
+  "accounting": {
+    "cached_tokens": 1280,
+    "estimated_cost_nanodollars": 1146493250,
+    "input_tokens": 200219,
+    "ledger_calls": 11,
+    "output_tokens": 57009,
+    "reserved_calls": 0
+  },
+  "archive_key": "gemm-trajectories-20261201/runs/b0002-05-tracking",
+  "attempts": [
+    {
+      "active_seconds": 2205.157,
+      "attempt": "synthesis/av2-r0-p0-v0-attempt10",
+      "attempt_number": 10,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.444444444444445
+      },
+      "config_sha256": "f7115ec8e573823ee67f07cf27672dfa38d80cecfcb4c92fe06f07c70c66b46d",
+      "constraint_sha256": null,
+      "diagnostics": [
+        "ERROR: [Place 30-99] Placer failed with error: 'SLL cut violation detected SLR [0] <-> SLR [1] : Num Crossing Nets : 44590, Num Available SLLs 23040",
+        "ERROR: [Common 17-69] Command failed: Placer could not place all instances"
+      ],
+      "iteration": 0,
+      "manifest_sha256": "625b1eacc5134a300c2de40f9dfd1155efcc83eb3429ff93b2fe17e25fcfdd48",
+      "metrics": null,
+      "native_status": "IMPLEMENTATION_FAILED",
+      "queue_seconds": 13786.625882151999,
+      "queue_status": "FAILED",
+      "route_counts": {},
+      "route_flags": {},
+      "rtl": {
+        "rtl/gemm_engine.sv": "36c9cfcc6d2f26beee2b5775f1d853977ea458a7a3a2ca50065bb6768c5c1960",
+        "rtl/gemm_pe.sv": "a2e285218aa7bb277e8cf0cd39b8d503629fa9c299378e26c107e438e03cff11",
+        "rtl/result_read_mux.sv": "1ccba99896089a8e7eae73c1181702bd2ef119d4382e3e89a6baacb7b39595fd",
+        "rtl/tracking_covariance_top.sv": "8e90c53b8c18e482e570f2bc0a5d06204c90f127df1d05fb3112f823759d0058"
+      },
+      "top_module": "tracking_covariance_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    },
+    {
+      "active_seconds": 13595.079,
+      "attempt": "synthesis/av2-r1-p0-v0-attempt14",
+      "attempt_number": 14,
+      "config": {
+        "clock_port": "clk",
+        "max_threads": 8,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period_ns": 4.444444444444445
+      },
+      "config_sha256": "f7115ec8e573823ee67f07cf27672dfa38d80cecfcb4c92fe06f07c70c66b46d",
+      "constraint_sha256": null,
+      "diagnostics": [
+        "CRITICAL WARNING: [Route 35-162] 19865 signals failed to route due to routing congestion. Please run report_route_status to get a full summary of the design's routing.",
+        "CRITICAL WARNING: [Route 35-2] Design is not legally routed. There are 16165 node overlaps."
+      ],
+      "iteration": 0,
+      "manifest_sha256": "7c8b143ab45431962e670c06112b16ea5a6f52f4ba0afa9d6047f7c89fa65348",
+      "metrics": null,
+      "native_status": "REPORT_INCOMPLETE",
+      "queue_seconds": 39359.097363748,
+      "queue_status": "FINISHED",
+      "route_counts": {
+        "fully_routed_nets": 485871,
+        "implicitly_routed_ports": 607,
+        "internally_routed_nets": 2936135,
+        "logical_nets": 3852290,
+        "nets_not_needing_routing": 3346554,
+        "nets_with_no_loads": 409812,
+        "nets_with_resource_conflicts": 19865,
+        "nets_with_routing_errors": 19865,
+        "routable_nets": 505736
+      },
+      "route_flags": {
+        "routed_fully": "0",
+        "routing_errors": "1"
+      },
+      "rtl": {
+        "rtl/gemm_engine.sv": "aa9485878f4b1ba51c23ca889c17b927229f432038e6094d3b08aaf56962b3da",
+        "rtl/gemm_pe.sv": "a2e285218aa7bb277e8cf0cd39b8d503629fa9c299378e26c107e438e03cff11",
+        "rtl/result_read_mux.sv": "1ccba99896089a8e7eae73c1181702bd2ef119d4382e3e89a6baacb7b39595fd",
+        "rtl/tracking_covariance_top.sv": "1684b9d722228f91d3fbfb570fe2b6d45f31a84a3fb4bd1f0b4a6577a9716137"
+      },
+      "top_module": "tracking_covariance_top",
+      "verification": {
+        "functional_verification": "NOT_RUN",
+        "status": "STATIC_CHECKS_PASS",
+        "verification_mode": "STATIC_ONLY"
+      }
+    }
+  ],
+  "category": "gemm_original",
+  "complete_native_tuple": false,
+  "design_id": "b0002-05-tracking",
+  "draft_rtl_files": [
+    "rtl/gemm_engine.sv",
+    "rtl/gemm_pe.sv",
+    "rtl/result_read_mux.sv",
+    "rtl/tracking_covariance_top.sv"
+  ],
+  "evidence": {
+    "bytes": 154827,
+    "members": 37,
+    "path": "data/evidence/b0002-05-tracking.zip",
+    "sha256": "0c743358956fdac8a960d835da2d0fd2655644fa4666d0449877bd5a2c23300d"
+  },
+  "first_submitted_attempt": "synthesis/av2-r0-p0-v0-attempt10",
+  "functional_verification": "NOT_RUN",
+  "model": "gpt-5.3-codex",
+  "parent_run_id": null,
+  "proposal": {},
+  "release": "archive-20261207",
+  "rounds": [
+    {
+      "attempt": "synthesis/av2-r1-p0-v0-attempt14",
+      "ppa": null,
+      "rtl_available": true
+    },
+    {
+      "attempt": null,
+      "ppa": null,
+      "rtl_available": false
+    }
+  ],
+  "run_id": "b0002-05-tracking",
+  "status_detail": "VIVADO_REPORT_INCOMPLETE",
+  "workflow_status": "VIVADO_REPORT_INCOMPLETE"
+}

@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "batch": 1,
+    "blocks": [
+      {
+        "columns": 48,
+        "engines": 3,
+        "k": 64,
+        "kind": "GEMM",
+        "rows": 32
+      }
+    ],
+    "clock_mhz": 250,
+    "dataflow": "nearest-neighbor systolic forwarding",
+    "design_id": "b0001-01-qkv",
+    "family": "qkv",
+    "model": {
+      "bram36_main_operands": 120.0,
+      "bram_percent_main_operands": 5.9523809523809526,
+      "compute_cycles_sizing_estimate": 152,
+      "details": [
+        {
+          "bram36_main_operands": 120.0,
+          "derivation": "3*32*48 DSP; 3*(32+48)*1*ceil(64/1024)/2 BRAM36eq",
+          "dsp": 4608
+        }
+      ],
+      "dsp": 4608,
+      "dsp_percent": 51.06382978723404,
+      "logical_pipeline_bits_upper_estimate": 516096,
+      "macs_per_job": 294912,
+      "scope": "Analytical sizing, not measured PPA; auxiliary control/vector storage is additional"
+    },
+    "motivation": "Three independent linear projections of one activation tile feed query, key and value paths. Share activation loading/broadcast while retaining distinct weights and outputs.",
+    "name": "Transformer Q/K/V projections",
+    "operand_buffers": 1,
+    "part": "xcu280-fsvh2892-2L-e",
+    "request_sha256": "c7e96edd5e1c474337cb307fa20e853181733826f073b844a21249830a2216d4"
+  },
+  "design_id": "b0001-01-qkv",
+  "family": "qkv",
+  "request_sha256": "c7e96edd5e1c474337cb307fa20e853181733826f073b844a21249830a2216d4",
+  "source": "gemm",
+  "split": "archive_development"
+}

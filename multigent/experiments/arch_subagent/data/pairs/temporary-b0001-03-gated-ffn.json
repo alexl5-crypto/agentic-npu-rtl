@@ -1,0 +1,15 @@
+{
+  "control_run_id": "temporary-b0001-03-gated-ffn-control",
+  "functional_verification": "NOT_RUN",
+  "guided_run_id": "temporary-b0001-03-gated-ffn-temporary-agent",
+  "kind": "temporary_selector_workflow",
+  "limitations": "Earlier temporary-agent workflow. The archived pair review did not establish identical source evidence. Separate from the seven inspector replays.",
+  "pair_id": "temporary-b0001-03-gated-ffn",
+  "shared_identical_source_evidence": false,
+  "shared_start_rtl": {
+    "b0001_03_gated_ffn_dual_proj_top.sv": "47a2181571795403c8350d9b714a36b5971cd38cdf7df1ba6eecbba874aa6fac",
+    "gemm_engine_core.sv": "acacce795be026b1f1ef7576c158d29bec2c08431c128acb0de5a7b8c5870f5c",
+    "gemm_pe.sv": "30c3aecebefe56096ec659a6d6c08127baf5f1e52e24eb7c6345237442a95970"
+  },
+  "wns_delta_ns": null
+}

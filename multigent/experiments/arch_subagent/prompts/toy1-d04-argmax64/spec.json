@@ -1,0 +1,41 @@
+{
+  "contract": {
+    "clock_uncertainty_ns": 0.1,
+    "frozen_at": "2026-12-02T02:32:00.407330+00:00",
+    "functional_verification": "NOT_RUN",
+    "input_delay_ns": 0.25,
+    "must_pass": [
+      "functional",
+      "throughput",
+      "latency",
+      "setup",
+      "hold",
+      "routing",
+      "drc"
+    ],
+    "output_delay_ns": 0.25,
+    "part": "xcu280-fsvh2892-2L-e",
+    "period_ns": 3.3333333333333335,
+    "ppa_requirements": {
+      "bram_tiles": {
+        "max": 16
+      },
+      "dsp": {
+        "max": 0
+      },
+      "ff": {
+        "max": 40000
+      },
+      "lut": {
+        "max": 20000
+      }
+    },
+    "prompt_sha256": "1c1a3eed55d5d5f46c7978bc8117beb49071414935cffb87dc679624b30a9d84",
+    "verification_mode": "STATIC_ONLY"
+  },
+  "design_id": "toy1-d04-argmax64",
+  "family": "argmax",
+  "request_sha256": "e0ce9a6f39a297b4d71968abbdf9e920de8a9784cad85a62581ed8ef29ec3dba",
+  "source": "toy",
+  "split": "archive_development"
+}
