@@ -1,0 +1,998 @@
+{
+  "upstream_remote": "https://github.com/Severus-Matthew/agentic-npu-rtl",
+  "upstream_branch": "blackhole",
+  "upstream_commit": "7334646c4542a9e1f27aace72d31377f36282ee4",
+  "checked_date": "2026-12-07",
+  "method": "Fetched upstream and inspected retry and exit branches. Read archived prompts, contracts, model call receipts, revision patches and reviewer findings. No new generation or physical implementation.",
+  "upstream_files": {
+    "agents/source_checks.py": {
+      "sha256": "fdcdedc69c31d43244da58ae52abb7927e00fc431edb5b44eb779ab9d1766f05",
+      "same_as_experiment_branch": true
+    },
+    "agents/rtl_generator.py": {
+      "sha256": "118669b88419adad889776eff733a0cdcb4085fa3dd0656f57c6c8b931db4fb6",
+      "same_as_experiment_branch": false
+    },
+    "agents/architect.py": {
+      "sha256": "6cd01175d3bb813b973bb7abcfdc4f745faed019e3f4374715dcbb7a3d81d2e4",
+      "same_as_experiment_branch": true
+    },
+    "orchestration/architect_node.py": {
+      "sha256": "ea63a7856cfdc85313e6c7d9a5b4b3a42a302ff187658353c76b8dd14805d94e",
+      "same_as_experiment_branch": true
+    },
+    "orchestration/architect_revision_patch.py": {
+      "sha256": "3dd137756467e9e543c1862c745310b024d33d81fb77e2d0c3e46a056e079a83",
+      "same_as_experiment_branch": true
+    },
+    "orchestration/routes.py": {
+      "sha256": "f807ba3ba09d384a5fc700883bfc890ca7a8fc5dc837b6f0730f451ec98bdac1",
+      "same_as_experiment_branch": false
+    },
+    "orchestration/contract_review_node.py": {
+      "sha256": "abeb2a57a4cc22fdf4ee363374faea0bdd6f3d72e8c92008d94ba7cba1308acb",
+      "same_as_experiment_branch": true
+    },
+    "orchestration/graph.py": {
+      "sha256": "2ed14f6c9e96e3f6df1c9311dc0401561eae946666ed4846a04296e622a71309",
+      "same_as_experiment_branch": false
+    },
+    "orchestration/artifacts.py": {
+      "sha256": "544e3a4fb1e7ec506ff727abc19484ff023f5ab55b8f59e48f2ecda55e66f5a3",
+      "same_as_experiment_branch": true
+    },
+    "orchestration/parallel_generation.py": {
+      "sha256": "297a890c0fa1be40288ed59fac76ce9f8260e26f0ad989cf0c1d3217d1162760",
+      "same_as_experiment_branch": true
+    }
+  },
+  "runs": {
+    "b0002-01-qkv": {
+      "archive_key": "gemm-trajectories-20261201/runs/b0002-01-qkv",
+      "prompt_sha256": "ae436242574c501e4dc5c25fda7b54c681458e605ff1b0041ebdecbe928bd609",
+      "rtl_calls": [
+        {
+          "member": "logs/agent_traces/rtl-generator-b0002-01-qkv-rtl-av3-r0-p0-semantic0.json",
+          "sha256": "f4dd991f7354557b0b8867d31f0c2234444f08e42473bde027b426f23beba162",
+          "status": "COMPLETED",
+          "transport_attempts": 1,
+          "model_returned": "gpt-5.3-codex"
+        },
+        {
+          "member": "logs/agent_traces/rtl-generator-b0002-01-qkv-rtl-av3-r0-p0-semantic1.json",
+          "sha256": "7ef11a89accefc7463a4187fa0a84153d595d9e640556bfec2427065979e56b6",
+          "status": "COMPLETED",
+          "transport_attempts": 1,
+          "model_returned": "gpt-5.3-codex"
+        }
+      ],
+      "architecture_patches": [
+        {
+          "member": "architecture/revision_patch-b0002-01-qkv-arch-v2-r1.json",
+          "sha256": "c00d08f033f422e861abe0bafa2884238bd784c9b4cd3d3bfdecd7fb4c4673ec",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/interface_contract/channels/name=load_cmd/framing"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/channels/name=load_cmd/ordering"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/control/error_behavior"
+            },
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=activation_bank_array/ports/name=load_lane_data/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=qkv_gemm_engine/ports/name=load_b_lane_data/semantics"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0002-01-qkv-arch-v3-r2.json",
+          "sha256": "e50b44a665c7dc04dfc6bae8e77bd92a9357b9295927d76e1d846f81d835bfe9",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/interface_contract/channels/name=load_cmd/ordering"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/control/state_progression"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/control/error_behavior"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/storage/name=activation_a_banks/port_requirements"
+            }
+          ]
+        }
+      ],
+      "contract_reviews": [
+        {
+          "member": "contract_reviews/review-0001.json",
+          "sha256": "9cc62ff73eeba590f2f0b34504d9ccc51a80df4dab6934c793a51c0fff38e83f",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "Normal load payload lane packing is not normatively defined at bit level. The contract does not explicitly map payload bits to row/column lane index, so two implementations could legally decode the same 512-bit word differently and produce different Q/K/V outputs.",
+            "Activation-load legality for engine_id is unspecified (must be 0 vs ignored). This leaves the accepted legal command space ambiguous for normal operation."
+          ]
+        },
+        {
+          "member": "contract_reviews/review-0003.json",
+          "sha256": "4a45acac2ced84dd8f6af0b566176904dbab326f3b5a7a972ea4a5d09a266f37",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "Activation A is shared by all three engines, but legality is only constrained as operand_sel=0 with engine_id==0. The contract does not explicitly forbid accepting an activation load while engine0 is idle but engine1/2 are busy. Two compliant implementations could differ (allow vs reject), and allowing writes during another engine\u2019s compute can violate the stated no load/compute overlap assumption for shared activation banks."
+          ]
+        },
+        {
+          "member": "contract_reviews/review-0005.json",
+          "sha256": "f94c70c28df0c574ad4858c0d42a182c08ec93dd40017aebe30544d3a1041246",
+          "status": "APPROVED",
+          "findings": []
+        }
+      ],
+      "first_source_rejection": "Module activation_bank_array ports differ from frozen contract: missing=['load_k_idx', 'read_k_idx'], extra=['K_DEPTH']",
+      "second_request_sha256": "d82e240389c776b3311b42ac128bb6692a83b7376d993c33ee1fa593ad784d68"
+    },
+    "b0002-02-attention": {
+      "archive_key": "gemm-trajectories-20261201/runs/b0002-02-attention",
+      "prompt_sha256": "4d26ce5fe001d4a0c18627b4d4e167e12c2dc5bc04ba6cc18d0fa229b6a6bfb0",
+      "rtl_calls": [
+        {
+          "member": "logs/agent_traces/rtl-generator-b0002-02-attention-rtl-av2-r0-p0-semantic0.json",
+          "sha256": "aafd034e7a4e9efe9a51d77b9cfd01d5d0e79ce8190b7e9195d3e25156548117",
+          "status": "COMPLETED",
+          "transport_attempts": 1,
+          "model_returned": "gpt-5.3-codex"
+        },
+        {
+          "member": "logs/agent_traces/rtl-generator-b0002-02-attention-rtl-av2-r0-p0-semantic1.json",
+          "sha256": "398863b2c09c2b05c1358e1a09292713c0d25ec96159dbeabbe7fc885e0b9870",
+          "status": "COMPLETED",
+          "transport_attempts": 1,
+          "model_returned": "gpt-5.3-codex"
+        }
+      ],
+      "architecture_patches": [
+        {
+          "member": "architecture/revision_patch-b0002-02-attention-arch-v1-r1.json",
+          "sha256": "0737c65b9be85ff69bc33d555e2f9364f3fe177ba2b4d267a7cb4958911e9cb3",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/interface_contract/channels/name=load_cmd/data_objects"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=start_selected_engines/outputs"
+            },
+            {
+              "op": "remove",
+              "path": "/architecture_contract/data_objects/name=engine_busy_flags"
+            },
+            {
+              "op": "remove",
+              "path": "/architecture_contract/data_objects/name=engine_done_flags"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0002-02-attention-arch-v1-r2.json",
+          "sha256": "cbb1e180e99b7ad29304d425db15023550c8bc484c399309170b88da1b34ba1f",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/interface_contract/channels/name=load_cmd/data_objects"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/channels/name=load_cmd/metadata"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/channels/name=result_rsp/data_objects"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=engine_busy/channel"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=engine_done/channel"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0002-02-attention-arch-v2-r3.json",
+          "sha256": "f5d694c5f3b43dda540462718f4a9bb4db75f21dfc5ea9a6de782d4b46ddda8c",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "add",
+              "path": "/architecture_contract/data_types/-"
+            },
+            {
+              "op": "add",
+              "path": "/architecture_contract/data_types/-"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=start_mask/data_type"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=start_bank_sel_a/data_type"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=start_bank_sel_b/data_type"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=start_sum_clear/data_type"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=engine_busy_flags/data_type"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=engine_done_flags/data_type"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=load_operand_word/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=start_selected_engines/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=load_group_idx/semantic"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=start_cmd_payload/width"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=start_cmd_payload/semantic"
+            },
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=b0002_02_attention_top/ports/name=start_cmd_payload/width"
+            },
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=b0002_02_attention_top/ports/name=start_cmd_payload/semantics"
+            }
+          ]
+        }
+      ],
+      "contract_reviews": [
+        {
+          "member": "contract_reviews/review-0003.json",
+          "sha256": "fdc4554a060fca1bc48651e08c53d7b53e5c340e3d9ec621cd1a3383fcbe550a",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "GEMM load mapping is internally inconsistent/ambiguous: load semantics describe up to 32 INT16 lanes per beat at one k, but operand storage is scalar per [row|column][k] and group_idx is defined as a single row/column index. The contract does not define a unique lane->bank/row/column write rule for normal legal loads.",
+            "Two-bank mode is not correctly specified per engine. Current start command carries a single bank select for A and B shared across all started engines, but requirement says if two operand buffers exist, selected bank must be explicit per engine.",
+            "Control/status widths conflict across artifacts (e.g., data_objects use uint64/uint2 while interface uses NUM_ENGINES-wide vectors and 1-bit sum_clear). This permits divergent top-level interface interpretations."
+          ]
+        },
+        {
+          "member": "contract_reviews/review-0005.json",
+          "sha256": "bd61fbf2785a7b377a52b37d05f803c68b7761b743af757de4db48b96591e8ca",
+          "status": "APPROVED",
+          "findings": []
+        }
+      ],
+      "first_source_rejection": "Module b0002_02_attention_top ports differ from frozen contract: missing=['load_addr', 'load_bank_sel', 'load_engine_id', 'result_req_payload', 'start_cmd_payload'], extra=['K_DEPTH', 'NUM_ENGINES', 'OPERAND_BANKS']",
+      "second_request_sha256": "5acfe7f0c00bcf0c58403cdf76fdeecec44d634f546e2991481a7571ab145083"
+    },
+    "toy1-h02-groups6x24": {
+      "archive_key": "ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h02-groups6x24",
+      "prompt_sha256": "9945c643ea849b9cc75fef9dea3fd374d6c472efaadb167f2f7678dd6911a48f",
+      "rtl_calls": [],
+      "architecture_patches": [
+        {
+          "member": "architecture/revision_patch-toy1-h02-groups6x24-arch-v1-r1.json",
+          "sha256": "519d2edbe3117ff3a06be2fe2e3e6a2f05add5307858da5fe2bec06fbe1e6383",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=compute_top/ports"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-toy1-h02-groups6x24-arch-v2-r2.json",
+          "sha256": "3aa4df054f0e0d5209520a9054c3a5df87a6016fab3b63111a06dd63a22f3581",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=in_valid_b"
+            },
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=in_ready_b"
+            },
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=in_valid_tag"
+            },
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=in_ready_tag"
+            },
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=out_valid_tag"
+            },
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=out_ready_tag"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=in_valid_b"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=in_ready_b"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=in_valid_tag"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=in_ready_tag"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=out_valid_tag"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=out_ready_tag"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-toy1-h02-groups6x24-arch-v2-r3.json",
+          "sha256": "bf4b39bb6495b63d3ebf878981dbd5676c1f306605043a811a3da86d274f1a2f",
+          "status": "SPEC_CONFLICT",
+          "issue": "Latest feedback requires deleting existing named interface signal objects (in_valid_b, in_ready_b, in_valid_tag, in_ready_tag, out_valid_tag, out_ready_tag). In this local-repair mode, named-object structural deletion in /interface_contract/signals is rejected (as already evidenced by the prior patch failure), and no leaf-field-only edit can make those extra top-level ports disappear. A non-local structural contract revision is required to resolve this.",
+          "edits": []
+        }
+      ],
+      "contract_reviews": [
+        {
+          "member": "contract_reviews/review-0002.json",
+          "sha256": "34bd601d71894e6224267692f88ab806f571182284e8d5a21be17fbdcb4caeaf",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "User request fixes compute_top ports to a single input handshake pair (in_valid/in_ready) and a single output handshake pair (out_valid/out_ready) across operands/tags. The contract adds separate alias handshake ports, which changes the observable top-level interface and allows ambiguous mismatched handshakes between A/B/tag or sum/tag channels."
+          ]
+        }
+      ]
+    },
+    "toy1-h03-groups4x48": {
+      "archive_key": "ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h03-groups4x48",
+      "prompt_sha256": "c3ee0f9a84e2a9bce8913662fbdcebb376bc8bdc6ed39b41d230a8d0c772e0e9",
+      "rtl_calls": [],
+      "architecture_patches": [
+        {
+          "member": "architecture/revision_patch-toy1-h03-groups4x48-arch-v1-r1.json",
+          "sha256": "bb95c03311a99012e56ceaae9303881025a168adb743841dd55c39dd2094317b",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=compute_top/ports"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-toy1-h03-groups4x48-arch-v2-r2.json",
+          "sha256": "d65d6b2e98f188b85bb08cfd6ff688109502a8ce94a225cde7b650f02f7d4be8",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=in_valid_b"
+            },
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=in_ready_b"
+            },
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=in_valid_t"
+            },
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=in_ready_t"
+            },
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=out_valid_t"
+            },
+            {
+              "op": "remove",
+              "path": "/interface_contract/signals/name=out_ready_t"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=in_valid_b"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=in_ready_b"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=in_valid_t"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=in_ready_t"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=out_valid_t"
+            },
+            {
+              "op": "remove",
+              "path": "/module_manifest/modules/name=compute_top/ports/name=out_ready_t"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-toy1-h03-groups4x48-arch-v2-r3.json",
+          "sha256": "505d08cb17562e56fd5452028c2e0633a588b85458e0bd83251fa423a1199517",
+          "status": "SPEC_CONFLICT",
+          "issue": "Latest reviewer-required fix needs deleting six existing named interface signals (/interface_contract/signals name=in_valid_b,in_ready_b,in_valid_t,in_ready_t,out_valid_t,out_ready_t). Current local-repair rules for this revision reject removing whole items from named collections, and no leaf-field edit can make these top-level ports disappear. I can repair compute_top ports via full port-list replacement, but the interface mismatch remains unresolved unless named signal removal is explicitly permitted for this draft revision.",
+          "edits": []
+        }
+      ],
+      "contract_reviews": [
+        {
+          "member": "contract_reviews/review-0002.json",
+          "sha256": "ad1bcd4e043df4b17786a0d51a4097b4fb9e1f35a917bfdd242b033844e3fe42",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "User request specifies compute_top ports exactly as: clk, rst, in_valid[3:0], in_ready[3:0], a_flat[3071:0], b_flat[3071:0], in_tags[47:0], out_valid[3:0], out_ready[3:0], out_sums[191:0], out_tags[47:0]. The contract introduces six additional top-level alias ports. Because in_valid_b/in_valid_t are separate inputs, two compliant implementations could diverge when these differ from in_valid, and the interface no longer matches the required external port set."
+          ]
+        }
+      ]
+    },
+    "b0002-03-gated-ffn": {
+      "archive_key": "gemm-trajectories-20261201/runs/b0002-03-gated-ffn",
+      "prompt_sha256": "c2b6f2d2136f32d2b93f3292ccb009971d820e27dcefce27f90173ea36d89af8",
+      "rtl_calls": [],
+      "architecture_patches": [
+        {
+          "member": "architecture/revision_patch-b0002-03-gated-ffn-arch-v1-r1.json",
+          "sha256": "c8365fe12bdfe0299e4e907d881b896aad962674ecd14dd29498fa4fec6751ad",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/architecture_contract/dimensions/name=engine/maximum"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/dimensions/name=row/maximum"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/dimensions/name=col/maximum"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/dimensions/name=k/maximum"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0002-03-gated-ffn-arch-v2-r2.json",
+          "sha256": "f7942080158aca92bd46b73ffea3885e88511364d396bbd1ec71a76157a4dee7",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=load_operands/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/channels/name=load_cmd_ch/framing"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/storage/name=a_row_banks/port_requirements"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/control/state_progression"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=done/semantic"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/dimensions/name=engine/maximum"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/dimensions/name=row/maximum"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/dimensions/name=col/maximum"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/dimensions/name=k/maximum"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0002-03-gated-ffn-arch-v2-r3.json",
+          "sha256": "9b747aeb46141ad95a7f3c4eaeebaa7127974079bc8539c2d768b2d9678a0371",
+          "status": "CONTRACT_CONFIRMED",
+          "issue": "No amendment required: latest candidate already resolves all cited findings. (1) Load mapping and A_shared engine_id rule are explicit at /architecture_contract/operations/name=load_operands/semantics and /interface_contract/channels/name=load_cmd_ch/framing. (2) Shared-A write legality vs compute-read conflict is resolved at /architecture_contract/storage/name=a_row_banks/port_requirements (A writes only when both engines idle). (3) done semantics are unambiguous sticky-level at /architecture_contract/control/state_progression and /interface_contract/signals/name=done/semantic. (4) Dimension inclusive maxima are consistent with defaults at /architecture_contract/dimensions/name=engine/maximum=1, /name=row/maximum=31, /name=col/maximum=63, /name=k/maximum=95.",
+          "edits": []
+        },
+        {
+          "member": "architecture/revision_patch-b0002-03-gated-ffn-arch-v2-r4.json",
+          "sha256": "bf57dc25fcdae7e7dd356f036a74b4293e2bc4c4f65ec3b221762a13bd0186f4",
+          "status": "CONTRACT_CONFIRMED",
+          "issue": "No amendment required. The current candidate already resolves the cited issues with unique executable behavior at: /architecture_contract/operations/name=load_operands/semantics and /interface_contract/channels/name=load_cmd_ch/framing (explicit group/lane mapping and A_shared engine_id rule), /architecture_contract/storage/name=a_row_banks/port_requirements (A_shared writes only when both engines idle), /architecture_contract/control/state_progression and /interface_contract/signals/name=done/semantic (done is unambiguous sticky level), and /architecture_contract/dimensions/name=engine|row|col|k/maximum = 1|31|63|95 (inclusive bounds consistent with defaults).",
+          "edits": []
+        },
+        {
+          "member": "architecture/revision_patch-b0002-03-gated-ffn-arch-v2-r5.json",
+          "sha256": "fc1a1ec3327e5bd8848e63be56e9885defc959c98a08cb8d69e74928b7a5a761",
+          "status": "CONTRACT_CONFIRMED",
+          "issue": "No amendment required: current candidate already resolves the cited issues with unique executable behavior at /architecture_contract/dimensions/name=engine|row|col|k/maximum = 1|31|63|95 (inclusive bounds consistent with ENGINE_COUNT=2, ROWS=32, COLS=64, K_DEPTH=96), /architecture_contract/operations/name=load_operands/semantics and /interface_contract/channels/name=load_cmd_ch/framing (explicit group_index/lane mapping and A_shared engine_id rule), /architecture_contract/storage/name=a_row_banks/port_requirements (A_shared writes only when both engines idle), and /architecture_contract/control/state_progression plus /interface_contract/signals/name=done/semantic (done is unambiguous sticky level).",
+          "edits": []
+        },
+        {
+          "member": "architecture/revision_patch-b0002-03-gated-ffn-arch-v2-r6.json",
+          "sha256": "b4ad6916cc408ea25f6394f1675b94a6580724a65500a2ea8faec763c40296ad",
+          "status": "CONTRACT_CONFIRMED",
+          "issue": "No contract amendment required. The current candidate already provides a unique, executable definition at the cited paths: /architecture_contract/dimensions/name=engine/maximum=1, /architecture_contract/dimensions/name=row/maximum=31, /architecture_contract/dimensions/name=col/maximum=63, /architecture_contract/dimensions/name=k/maximum=95; explicit loader mapping and A_shared engine_id rule in /architecture_contract/operations/name=load_operands/semantics and /interface_contract/channels/name=load_cmd_ch/framing; A-write legality in /architecture_contract/storage/name=a_row_banks/port_requirements; and unambiguous sticky done behavior in /architecture_contract/control/state_progression plus /interface_contract/signals/name=done/semantic.",
+          "edits": []
+        },
+        {
+          "member": "architecture/revision_patch-b0002-03-gated-ffn-arch-v2-r7.json",
+          "sha256": "85c9efae8720132419e3b834b03117fa8c248ee6561906b1f9625ea0e8f38457",
+          "status": "CONTRACT_CONFIRMED",
+          "issue": "No amendment required: current candidate already resolves all cited findings with unique executable semantics at /architecture_contract/dimensions/name=engine/maximum=1, /architecture_contract/dimensions/name=row/maximum=31, /architecture_contract/dimensions/name=col/maximum=63, /architecture_contract/dimensions/name=k/maximum=95; loader mapping and A_shared engine_id rule at /architecture_contract/operations/name=load_operands/semantics and /interface_contract/channels/name=load_cmd_ch/framing; A-write legality at /architecture_contract/storage/name=a_row_banks/port_requirements; and sticky done behavior at /architecture_contract/control/state_progression plus /interface_contract/signals/name=done/semantic.",
+          "edits": []
+        },
+        {
+          "member": "architecture/revision_patch-b0002-03-gated-ffn-arch-v2-r8.json",
+          "sha256": "c45b23c6be97e94499f9a47dc01f8fe592ade8860d808f9af5c843250aff2d07",
+          "status": "CONTRACT_CONFIRMED",
+          "issue": "No amendment required. Current candidate already has unique executable semantics for all cited items: dimension maxima at /architecture_contract/dimensions/name=engine/maximum=1, /architecture_contract/dimensions/name=row/maximum=31, /architecture_contract/dimensions/name=col/maximum=63, /architecture_contract/dimensions/name=k/maximum=95; loader mapping and A_shared engine_id rule at /architecture_contract/operations/name=load_operands/semantics and /interface_contract/channels/name=load_cmd_ch/framing; A write legality at /architecture_contract/storage/name=a_row_banks/port_requirements; sticky done behavior at /architecture_contract/control/state_progression and /interface_contract/signals/name=done/semantic.",
+          "edits": []
+        },
+        {
+          "member": "architecture/revision_patch-b0002-03-gated-ffn-arch-v2-r9.json",
+          "sha256": "cfdbc66bb939890faf3bc10feba4db8efbd5176556d5a574bffd4384683d8341",
+          "status": "CONTRACT_CONFIRMED",
+          "issue": "No local amendment required: the current candidate already resolves the cited items with unique executable semantics at /architecture_contract/dimensions/name=engine/maximum=1, /architecture_contract/dimensions/name=row/maximum=31, /architecture_contract/dimensions/name=col/maximum=63, /architecture_contract/dimensions/name=k/maximum=95; loader mapping and A_shared engine_id behavior at /architecture_contract/operations/name=load_operands/semantics and /interface_contract/channels/name=load_cmd_ch/framing; A write legality at /architecture_contract/storage/name=a_row_banks/port_requirements; and sticky done behavior at /architecture_contract/control/state_progression plus /interface_contract/signals/name=done/semantic.",
+          "edits": []
+        },
+        {
+          "member": "architecture/revision_patch-b0002-03-gated-ffn-arch-v2-r10.json",
+          "sha256": "0fcbc2944fcd41dd31d8c56afcdb3e51dfa53369b6232b4acef5bcbd4c974e12",
+          "status": "CONTRACT_CONFIRMED",
+          "issue": "No amendment required: the current candidate already provides unique executable semantics for all cited findings at /architecture_contract/dimensions/name=engine/maximum=1, /architecture_contract/dimensions/name=row/maximum=31, /architecture_contract/dimensions/name=col/maximum=63, /architecture_contract/dimensions/name=k/maximum=95; /architecture_contract/operations/name=load_operands/semantics and /interface_contract/channels/name=load_cmd_ch/framing (explicit group_index/lane mapping and A_shared engine_id rule); /architecture_contract/storage/name=a_row_banks/port_requirements (A writes only when both engines idle); and /architecture_contract/control/state_progression plus /interface_contract/signals/name=done/semantic (sticky done definition).",
+          "edits": []
+        }
+      ],
+      "contract_reviews": [
+        {
+          "member": "contract_reviews/review-0002.json",
+          "sha256": "51176a755b7198d5d3e23ec4f644949a7005300a1af1e8e75ec329c059b5b3b3",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "Normal load addressing is not fully executable: `group_index` to physical row/column mapping is not explicitly defined, and `engine_id` meaning for `operand_kind=A_shared` is ambiguous (ignored vs required value vs selecting a duplicate store). Different compliant implementations could write different banks for the same legal command.",
+            "A memory-port conflict exists unless clarified: A is shared and compute reads A every cycle, but load legality is phrased as 'targeted engine idle'. That can permit A writes while the other engine is running, contradicting the stated no-simultaneous load/write with compute/read behavior.",
+            "`done` behavior is ambiguous/contradictory ('level/pulse indicator' vs 'pulses once then sticky level'). This is externally observable and affects host control/read sequencing.",
+            "Dimension bounds conflict with their own legal ranges (e.g., row semantic says 0..ROWS-1 default 0..31, but `maximum` is 32; similarly col=64, k=96, engine=2)."
+          ]
+        }
+      ]
+    },
+    "b0001-10-hybrid": {
+      "archive_key": "gemm-trajectories-20261201/runs/b0001-10-hybrid",
+      "prompt_sha256": "e18e5989e15e0dcf053aaf4c21c89f9257ac1842a9afb39818df6439ba31399e",
+      "rtl_calls": [],
+      "architecture_patches": [
+        {
+          "member": "architecture/revision_patch-b0001-10-hybrid-arch-v1-r1.json",
+          "sha256": "1468d5a09bd157aad42265523ec2a1e209fb96660433e350a7e96dd7798f76c4",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "add",
+              "path": "/architecture_contract/operations/name=start_selected_engines/inputs/-"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=start_selected_engines/outputs"
+            },
+            {
+              "op": "add",
+              "path": "/architecture_contract/operations/name=gemm0_compute/inputs/-"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=gemm0_compute/outputs"
+            },
+            {
+              "op": "add",
+              "path": "/architecture_contract/operations/name=gemm1_compute/inputs/-"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=gemm1_compute/outputs"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=gemv_compute/outputs"
+            },
+            {
+              "op": "add",
+              "path": "/architecture_contract/operations/name=result_readout/inputs/-"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=result_readout/outputs"
+            },
+            {
+              "op": "remove",
+              "path": "/architecture_contract/data_objects/name=result_valid"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=engine_done_state/consumers"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=engine_done_state/external"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=engine_error_state/consumers"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=engine_error_state/external"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0001-10-hybrid-arch-v1-r2.json",
+          "sha256": "32e30377812b70b74f75489d04ab31ac2986bcc66137de1a37ead328505613d9",
+          "status": "PATCH_READY",
+          "issue": "Apply leaf-level reference and externality fixes only; no named object removals.",
+          "edits": [
+            {
+              "op": "add",
+              "path": "/architecture_contract/operations/name=start_selected_engines/inputs/-"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=start_selected_engines/outputs"
+            },
+            {
+              "op": "add",
+              "path": "/architecture_contract/operations/name=gemm0_compute/inputs/-"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=gemm0_compute/outputs"
+            },
+            {
+              "op": "add",
+              "path": "/architecture_contract/operations/name=gemm1_compute/inputs/-"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=gemm1_compute/outputs"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=gemv_compute/outputs"
+            },
+            {
+              "op": "add",
+              "path": "/architecture_contract/operations/name=result_readout/inputs/-"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=result_readout/outputs"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=result_valid/consumers"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=result_valid/external"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=engine_done_state/consumers"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=engine_done_state/external"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=engine_error_state/consumers"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=engine_error_state/external"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0001-10-hybrid-arch-v2-r3.json",
+          "sha256": "a523c5087dc713a79d88d22dd08fcc9700114863d41cd2762110be7f37eae877",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=load_operands/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=load_ctrl_payload/semantic"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=result_readout/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=cmd_payload/semantic"
+            },
+            {
+              "op": "add",
+              "path": "/module_manifest/modules/name=gemv_engine/ports/-"
+            },
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=gemv_engine/ports/name=read_index_i/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=result_read_mux/ports/name=gemv_pair_sum_i/semantics"
+            },
+            {
+              "op": "remove",
+              "path": "/architecture_contract/operations/name=result_readout/outputs/1"
+            },
+            {
+              "op": "remove",
+              "path": "/architecture_contract/data_objects/name=result_valid"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0001-10-hybrid-arch-v2-r4.json",
+          "sha256": "5007b32ddaf049e96896fec73b12c7d4849a55ed7ec0ac65faba69608cc103c8",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=load_operands/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=load_ctrl_payload/semantic"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=result_readout/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=cmd_payload/semantic"
+            },
+            {
+              "op": "add",
+              "path": "/module_manifest/modules/name=gemv_engine/ports/-"
+            },
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=gemv_engine/ports/name=read_index_i/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=result_read_mux/ports/name=gemv_pair_sum_i/semantics"
+            },
+            {
+              "op": "add",
+              "path": "/architecture_contract/data_types/-"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/data_objects/name=result_valid/data_type"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0001-10-hybrid-arch-v3-r5.json",
+          "sha256": "47041464a8e94d0d2a0da2d0a9a18374a0916b5c14459a691fb19bc8e5ce5881",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/architecture_contract/architectural_invariants/1"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=gemv_compute/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=gemv_engine/responsibility"
+            },
+            {
+              "op": "replace",
+              "path": "/module_manifest/modules/name=gemv_reduction8/responsibility"
+            },
+            {
+              "op": "add",
+              "path": "/acceptance_criteria/rtl/-"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0001-10-hybrid-arch-v4-r6.json",
+          "sha256": "df1d1781e9e30a4166b475b8a1535d54181349ad5b925bd463507888c50baede",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/interface_contract/signals/name=load_ctrl_payload/semantic"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=load_operands/semantics"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0001-10-hybrid-arch-v5-r7.json",
+          "sha256": "68777811b36b9c6b903d73857e2163da0067f98e26482b597c8440559dc3c8e6",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/architecture_contract/control/error_behavior"
+            },
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=result_readout/semantics"
+            },
+            {
+              "op": "replace",
+              "path": "/interface_contract/channels/name=rsp_out/framing"
+            }
+          ]
+        },
+        {
+          "member": "architecture/revision_patch-b0001-10-hybrid-arch-v6-r8.json",
+          "sha256": "3ee667503719fc858f519b4a10ca2bf04e18c6012f0cc017cf0b7b7cece388b4",
+          "status": "PATCH_READY",
+          "issue": "",
+          "edits": [
+            {
+              "op": "replace",
+              "path": "/architecture_contract/operations/name=load_operands/semantics"
+            }
+          ]
+        }
+      ],
+      "contract_reviews": [
+        {
+          "member": "contract_reviews/review-0003.json",
+          "sha256": "7fe86f678a297020cbd8c35259810c4e7e3ed4211ebc87f87095b61f941d9781",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "Complex GEMV readout requires two row sums (even/odd pair), but gemv_engine exposes only one read_data_o port while result_read_mux requires both gemv_sum_i and gemv_pair_sum_i. This is an internal interface contradiction and blocks deterministic implementation.",
+            "GEMM normal load addressing is not fully executable: group_index + lane index + valid_lanes_minus1 mapping to absolute A-row/B-column indices is not explicitly defined. Different compliant implementations could write different rows/columns for the same legal descriptor.",
+            "Complex read mode encoding is under-specified for legal operation: mode values 2/3 are named but not normatively tied to '+' vs '-' operation, and index interpretation for GEMV row pairing is not explicitly defined (pair index vs base-even row index).",
+            "result_valid is defined as status_bits3 (3 bits) in architecture data objects, but external response valid is a 1-bit rsp_valid. This width/meaning mismatch can cause inconsistent implementation of readout validity."
+          ]
+        },
+        {
+          "member": "contract_reviews/review-0006.json",
+          "sha256": "05078b964df433a00fbe0b8bf951ce2a982041457ac9a26651280c0a7a70552c",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "The user request requires one INT16 product per physical lane to target one DSP48E2, while keeping GEMV reduction/tree and row-sum adders in LUT/carry (USE_DSP=no). Current contract explicitly enforces DSP mapping for GEMM MAC lanes, but for GEMV it only constrains reduction/adders and leaves GEMV multipliers resource mapping unspecified."
+          ]
+        },
+        {
+          "member": "contract_reviews/review-0008.json",
+          "sha256": "a68c89dfe921c8c76a89c7da920812ecf32e868cfb27ab2fbf102177cbff3148",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "`load_ctrl_payload[9:8]` is labeled `engine_id`, but no required value-to-engine mapping is specified for operand writes. Since GEMM opcodes (8'h10/8'h11) do not encode engine instance, two compliant implementations could route the same legal load command to different GEMM engines and produce different observable results."
+          ]
+        },
+        {
+          "member": "contract_reviews/review-0010.json",
+          "sha256": "08b3e798ad433cf05eba5a394050051f360060584b27d4ac52ae86f0031b5c3c",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "`error_behavior` says `read-before-done ... ignores offending command`, but `result_readout` and `rsp_out` require one response per accepted read command. This permits two incompatible implementations (accept-and-drop vs accept-and-respond)."
+          ]
+        },
+        {
+          "member": "contract_reviews/review-0012.json",
+          "sha256": "c5fa269139e9e451ccaf4d3591defa5593df1a6e4891911357eb6fdcbfa90ce1",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "The text says each accepted descriptor+data pair \"commits exactly one write,\" but GEMM_A/GEMM_B semantics in the same section define per-lane updates for i<=valid_lanes_minus1 (up to 32 element writes in one beat). These two statements conflict and can lead to different legal implementations."
+          ]
+        },
+        {
+          "member": "contract_reviews/review-0014.json",
+          "sha256": "df509b129a652161aa0a179a02d7b040e042aa6df75fed1d9d8c7be54ea17f9b",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            "GEMM DSP usage is not explicit enough to enforce the user requirement that each GEMM PE use a fused single-DSP INT16xINT16+INT48 MAC (DSP P-feedback) and not consume an additional DSP for a separate add stage."
+          ]
+        }
+      ]
+    }
+  }
+}
