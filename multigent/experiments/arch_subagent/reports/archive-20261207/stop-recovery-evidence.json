@@ -1,0 +1,1240 @@
+{
+  "cohort": "Original December 7 release trajectories with no legally routed baseline",
+  "prefix_for_native_paths": "archive_key in data/trajectories/<id>.json",
+  "code_probed": "cdad219908e69ca03a79bb34a242faafad01fdc9",
+  "method": "Read-only capture_failure(result) followed by route_after_synthesis with the saved repair counter. No agent or Vivado invocation. For interim failures only the failure classifier and status dispatch are evaluated.",
+  "current_port_checker_example": {
+    "sv": "module x #(parameter N=8)(input logic [((N<=1)?1:$clog2(N))-1:0] idx, output logic ack); endmodule",
+    "expected": [
+      "ack",
+      "idx"
+    ],
+    "observed": [
+      "N",
+      "ack"
+    ]
+  },
+  "runs": {
+    "b0001-03-gated-ffn": {
+      "original_terminal_status": "VIVADO_REPORT_INCOMPLETE",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 0,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 1,
+      "architecture_revision_limit": 10,
+      "review_counter": 0,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "310b37bc71e7580c25d4c6c9b2a876e1509c2a0e8434773d1bf45cd6f3b2e432",
+        "completion.json": "f1a97ad5f98b542cfc120dd806b2a2028cdc715fe2f9a3e0119335048d572f2f"
+      },
+      "rejected_architecture": [],
+      "physical_decisions": [
+        {
+          "attempt": "synthesis/av2-r0-p0-v0-attempt6",
+          "historical_status": "REPORT_INCOMPLETE",
+          "original_error": "Cannot establish complete error-free routing",
+          "current_classifier": "IMPLEMENTATION_ROUTING_FAILURE",
+          "current_dispatch": "debugger",
+          "conflicting_nets": 134054,
+          "route_flags": {
+            "routed_fully": "0",
+            "routing_errors": "1"
+          },
+          "router_log_member": "synthesis/av2-r0-p0-v0-attempt6/vivado.log",
+          "router_log_sha256": "350f0882a6708d4279f681b355a5500877daa9d08639170960c92aeaa53b61b8",
+          "ranked_overlap_nodes": [
+            {
+              "rank": 1,
+              "line": 31376,
+              "tile": "INT_X78Y437",
+              "node": "INT_NODE_IMUX_50_INT_OUT0",
+              "nets": [
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[13].GEN_PE_COL[62].u_pe/acc_q_reg/P[42]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[13].GEN_PE_COL[60].u_pe/acc_q_reg/P[12]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[13].GEN_PE_COL[51].u_pe/acc_q_reg/P[42]"
+              ]
+            },
+            {
+              "rank": 2,
+              "line": 31390,
+              "tile": "INT_X47Y361",
+              "node": "EE12_BEG1",
+              "nets": [
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[29].GEN_PE_COL[30].u_pe/acc_q_reg/P[17]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[26].GEN_PE_COL[54].u_pe/acc_q_reg/P[17]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[30].GEN_PE_COL[47].u_pe/acc_q_reg/P[7]"
+              ]
+            },
+            {
+              "rank": 3,
+              "line": 31397,
+              "tile": "INT_X43Y375",
+              "node": "EE12_BEG5",
+              "nets": [
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[29].GEN_PE_COL[30].u_pe/acc_q_reg/P[38]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[31].GEN_PE_COL[48].u_pe/acc_q_reg/P[18]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[26].GEN_PE_COL[62].u_pe/acc_q_reg/P[31]"
+              ]
+            },
+            {
+              "rank": 4,
+              "line": 31404,
+              "tile": "INT_X38Y356",
+              "node": "EE12_BEG5",
+              "nets": [
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[31].GEN_PE_COL[38].u_pe/acc_q_reg/P[22]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[22].GEN_PE_COL[22].u_pe/acc_q_reg/P[5]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[29].u_pe/acc_q_reg/P[5]"
+              ]
+            },
+            {
+              "rank": 5,
+              "line": 31411,
+              "tile": "INT_X49Y399",
+              "node": "SS12_BEG5",
+              "nets": [
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[29].GEN_PE_COL[30].u_pe/acc_q_reg/P[4]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[24].GEN_PE_COL[26].u_pe/acc_q_reg/P[41]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[30].GEN_PE_COL[60].u_pe/acc_q_reg/P[6]"
+              ]
+            },
+            {
+              "rank": 6,
+              "line": 31418,
+              "tile": "INT_X55Y393",
+              "node": "SS12_BEG0",
+              "nets": [
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[30].GEN_PE_COL[30].u_pe/acc_q_reg/P[35]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[30].GEN_PE_COL[30].u_pe/acc_q_reg/P[33]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[31].GEN_PE_COL[26].u_pe/acc_q_reg/P[25]"
+              ]
+            },
+            {
+              "rank": 7,
+              "line": 31425,
+              "tile": "INT_X39Y362",
+              "node": "EE4_E_BEG5",
+              "nets": [
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[0].u_pe/RSTP",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[30].GEN_PE_COL[35].u_pe/acc_q_reg/P[30]",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[30].GEN_PE_COL[35].u_pe/acc_q_reg/P[22]"
+              ]
+            },
+            {
+              "rank": 8,
+              "line": 31432,
+              "tile": "INT_X92Y438",
+              "node": "WW1_W_BEG1",
+              "nets": [
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[6].GEN_PE_COL[63].u_pe/acc_q_reg/P[25]",
+                "GEN_ENG[1].u_engine/u_result_selector/idx0_reg_n_0_[2]_repN_43",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[6].GEN_PE_COL[50].u_pe/acc_q_reg/P[25]"
+              ]
+            },
+            {
+              "rank": 9,
+              "line": 31439,
+              "tile": "INT_X82Y429",
+              "node": "INT_NODE_IMUX_35_INT_OUT1",
+              "nets": [
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[63].u_pe/acc_q_reg/P[35]",
+                "GEN_ENG[1].u_engine/u_result_selector/idx0_reg_n_0_[3]_repN_21",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[54].u_pe/acc_q_reg/P[35]"
+              ]
+            },
+            {
+              "rank": 10,
+              "line": 31453,
+              "tile": "INT_X46Y376",
+              "node": "INT_NODE_IMUX_4_INT_OUT1",
+              "nets": [
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[31].GEN_PE_COL[30].u_pe/acc_q_reg/P[1]",
+                "GEN_ENG[1].u_engine/u_result_selector/idx0_reg_n_0_[2]_repN_4",
+                "GEN_ENG[1].u_engine/GEN_PE_ROW[31].GEN_PE_COL[21].u_pe/acc_q_reg/P[1]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "b0001-04-stereo": {
+      "original_terminal_status": "VIVADO_REPORT_INCOMPLETE",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 3,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 3,
+      "architecture_revision_limit": 10,
+      "review_counter": 0,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "a6dccc4572fa3ab0ae46d492d1d5042e183fc3ef27a6d4d521a4e04f067e8117",
+        "completion.json": "f1a97ad5f98b542cfc120dd806b2a2028cdc715fe2f9a3e0119335048d572f2f"
+      },
+      "rejected_architecture": [
+        {
+          "member": "architecture/rejected_contract_v1_r0.json",
+          "sha256": "e833791be05a9116e0784cb4595ffd3bcb0daeec9c3076656cb8fc51867d1407",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter NUM_ENGINES default 2 lies outside [0, 1]; dimension row bound parameter GEMM_ROWS default 40 lies outside [0, 39]; dimension col bound parameter GEMM_COLS default 56 lies outside [0, 55]; dimension k bound parameter GEMM_K default 64 lies outside [0, 63]; dimension lane32 bound parameter LOAD_LANES default 32 lies outside [0, 31]"
+        },
+        {
+          "member": "architecture/rejected_contract_v1_r1.json",
+          "sha256": "a1e3c2a35500dc7f1cb6249b476bff8a1ed54cfb45696131167f1ccf40658404",
+          "issue": "Architect local patch rejected: Invalid value_json at '/architecture_contract/dimensions/name=engine/semantic'"
+        }
+      ],
+      "physical_decisions": [
+        {
+          "attempt": "synthesis/av2-r0-p0-v0-attempt8",
+          "historical_status": "IMPLEMENTATION_FAILED",
+          "original_error": "NPU_DATAPATH_INTEGRITY: synthesized DSP count 0 below required minimum 3584; repair real datapath observability/control",
+          "current_classifier": null,
+          "current_dispatch": "final_report"
+        },
+        {
+          "attempt": "synthesis/av2-r1-p0-v0-attempt12",
+          "historical_status": "IMPLEMENTATION_FAILED",
+          "original_error": "NPU_DATAPATH_INTEGRITY: synthesized DSP count 0 below required minimum 3584; repair real datapath observability/control",
+          "current_classifier": null,
+          "current_dispatch": "final_report"
+        },
+        {
+          "attempt": "synthesis/av2-r2-p0-v0-attempt17",
+          "historical_status": "IMPLEMENTATION_FAILED",
+          "original_error": "NPU_DATAPATH_INTEGRITY: synthesized DSP count 0 below required minimum 3584; repair real datapath observability/control",
+          "current_classifier": null,
+          "current_dispatch": "final_report"
+        },
+        {
+          "attempt": "synthesis/av2-r3-p0-v0-attempt21",
+          "historical_status": "REPORT_INCOMPLETE",
+          "original_error": "Cannot establish complete error-free routing",
+          "current_classifier": "IMPLEMENTATION_ROUTING_FAILURE",
+          "current_dispatch": "synthesis_repair_exhausted",
+          "conflicting_nets": 21470,
+          "route_flags": {
+            "routed_fully": "0",
+            "routing_errors": "1"
+          },
+          "router_log_member": "synthesis/av2-r3-p0-v0-attempt21/vivado.log",
+          "router_log_sha256": "de77b082242de4a93bd5f80ac6669c683a41a6f7d039b26d48d331e18aeb9bc2",
+          "ranked_overlap_nodes": [
+            {
+              "rank": 1,
+              "line": 35213,
+              "tile": "INT_X95Y379",
+              "node": "BOUNCE_W_15_FT0",
+              "nets": [
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[46].u_pe/acc_reg_reg/P[39]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[44].u_pe/acc_reg_reg/P[39]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[53].u_pe/acc_reg_reg/P[44]"
+              ]
+            },
+            {
+              "rank": 2,
+              "line": 35227,
+              "tile": "INT_X75Y398",
+              "node": "SS12_BEG7",
+              "nets": [
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[54].u_pe/acc_reg_reg/P[21]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[53].u_pe/acc_reg_reg/P[31]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[53].u_pe/acc_reg_reg/P[21]"
+              ]
+            },
+            {
+              "rank": 3,
+              "line": 35234,
+              "tile": "INT_X74Y380",
+              "node": "WW2_E_BEG2",
+              "nets": [
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[53].u_pe/acc_reg_reg/P[3]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[40].u_pe/acc_reg_reg/P[7]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[44].u_pe/acc_reg_reg/P[2]"
+              ]
+            },
+            {
+              "rank": 4,
+              "line": 35241,
+              "tile": "INT_X96Y378",
+              "node": "WW4_E_BEG3",
+              "nets": [
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[43].u_pe/acc_reg_reg/P[27]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[7].GEN_PE_COL[1].u_pe/b_out_reg[15]_0[3]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[43].u_pe/acc_reg_reg/P[17]"
+              ]
+            },
+            {
+              "rank": 5,
+              "line": 35248,
+              "tile": "INT_X68Y396",
+              "node": "SS4_E_BEG0",
+              "nets": [
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[54].u_pe/acc_reg_reg/P[41]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[55].u_pe/acc_reg_reg/P[25]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[12].GEN_PE_COL[53].u_pe/acc_reg_reg/P[13]"
+              ]
+            },
+            {
+              "rank": 6,
+              "line": 35255,
+              "tile": "INT_X30Y406",
+              "node": "EE4_E_BEG7",
+              "nets": [
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[29].GEN_PE_COL[49].u_pe/acc_reg_reg/P[5]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[39].GEN_PE_COL[9].u_pe/acc_reg_reg/P[11]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[34].GEN_PE_COL[19].u_pe/in_resreq_index[3]_35"
+              ]
+            },
+            {
+              "rank": 7,
+              "line": 35262,
+              "tile": "INT_X74Y353",
+              "node": "WW1_W_BEG0",
+              "nets": [
+                "GEN_ENGINE[1].u_engine/a_skew_reg[15][15]_325[4]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[5].GEN_PE_COL[27].u_pe/in_resreq_index[7]_2",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[12].GEN_PE_COL[3].u_pe/in_resreq_index[3]_13"
+              ]
+            },
+            {
+              "rank": 8,
+              "line": 35269,
+              "tile": "INT_X31Y407",
+              "node": "EE2_W_BEG3",
+              "nets": [
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[39].GEN_PE_COL[17].u_pe/acc_reg_reg/P[45]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[39].GEN_PE_COL[18].u_pe/acc_reg_reg/P[10]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[39].GEN_PE_COL[18].u_pe/acc_reg_reg/P[23]"
+              ]
+            },
+            {
+              "rank": 9,
+              "line": 35276,
+              "tile": "INT_X72Y394",
+              "node": "INT_NODE_SDQ_41_INT_OUT0",
+              "nets": [
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[3].u_pe/acc_reg_reg/P[17]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[55].u_pe/acc_reg_reg/P[15]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[27].GEN_PE_COL[1].u_pe/acc_reg_reg/P[31]"
+              ]
+            },
+            {
+              "rank": 10,
+              "line": 35283,
+              "tile": "INT_X75Y377",
+              "node": "INT_NODE_SDQ_50_INT_OUT0",
+              "nets": [
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[53].u_pe/acc_reg_reg/P[12]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[13].GEN_PE_COL[53].u_pe/acc_reg_reg/P[45]",
+                "GEN_ENGINE[1].u_engine/GEN_PE_ROW[13].GEN_PE_COL[53].u_pe/acc_reg_reg/P[12]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "b0001-05-tracking": {
+      "original_terminal_status": "VIVADO_REPORT_INCOMPLETE",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 0,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 1,
+      "architecture_revision_limit": 10,
+      "review_counter": 0,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "18d7c2acd623277c230d3305d5ea2fd03090e570554a0d89210d7f7b7cef4f0a",
+        "completion.json": "f1a97ad5f98b542cfc120dd806b2a2028cdc715fe2f9a3e0119335048d572f2f"
+      },
+      "rejected_architecture": [],
+      "physical_decisions": [
+        {
+          "attempt": "synthesis/av2-r0-p0-v0-attempt7",
+          "historical_status": "REPORT_INCOMPLETE",
+          "original_error": "Cannot establish complete error-free routing",
+          "current_classifier": "IMPLEMENTATION_ROUTING_FAILURE",
+          "current_dispatch": "debugger",
+          "conflicting_nets": 4,
+          "route_flags": {
+            "routed_fully": "0",
+            "routing_errors": "1"
+          },
+          "router_log_member": "synthesis/av2-r0-p0-v0-attempt7/vivado.log",
+          "router_log_sha256": "f0143fd870567e613063504b842e5963334cc2214c090eddf6d7bcc90f4aac6b",
+          "ranked_overlap_nodes": [
+            {
+              "rank": 1,
+              "line": 35503,
+              "tile": "INT_X31Y343",
+              "node": "SS1_W_BEG3",
+              "nets": [
+                "G_ENG[0].u_engine/G_PE_R[4].G_PE_C[8].u_pe/a_out_reg[15]_0[1]",
+                "G_ENG[0].u_engine/G_PE_R[2].G_PE_C[16].u_pe/acc_reg_reg/P[7]"
+              ]
+            },
+            {
+              "rank": 2,
+              "line": 35509,
+              "tile": "INT_X32Y334",
+              "node": "SS1_W_BEG5",
+              "nets": [
+                "G_ENG[0].u_engine/G_PE_R[8].G_PE_C[14].u_pe/acc_reg_reg/P[42]",
+                "G_ENG[0].u_engine/G_PE_R[6].G_PE_C[12].u_pe/acc_reg_reg/P[30]"
+              ]
+            },
+            {
+              "rank": 3,
+              "line": 35515,
+              "tile": "INT_X31Y342",
+              "node": "INT_NODE_SDQ_63_INT_OUT1",
+              "nets": [
+                "G_ENG[0].u_engine/G_PE_R[4].G_PE_C[8].u_pe/a_out_reg[15]_0[1]",
+                "G_ENG[0].u_engine/G_PE_R[2].G_PE_C[16].u_pe/acc_reg_reg/P[7]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "b0001-06-gru": {
+      "original_terminal_status": "VIVADO_REPORT_INCOMPLETE",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 1,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 3,
+      "architecture_revision_limit": 10,
+      "review_counter": 0,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "8040e92c32c4221ef4ba5f41cfb3fae7122452aa42df4f8da2801dd341b149f1",
+        "completion.json": "f1a97ad5f98b542cfc120dd806b2a2028cdc715fe2f9a3e0119335048d572f2f"
+      },
+      "rejected_architecture": [
+        {
+          "member": "architecture/rejected_contract_v1_r0.json",
+          "sha256": "ecce1c7e9601d4cba79c449640deae5861c17f15c0afd10abd9231bc6c6a5542",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: module sync_word_bank references unknown parameter WIDTH; module sync_word_bank references unknown parameter DEPTH; module sync_word_bank references unknown parameter ADDR_W; module sync_word_bank references unknown parameter RAM_STYLE"
+        }
+      ],
+      "physical_decisions": [
+        {
+          "attempt": "synthesis/av3-r0-p0-v0-attempt9",
+          "historical_status": "IMPLEMENTATION_FAILED",
+          "original_error": "ERROR: [Synth 8-281] expression must be of a packed type [/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-06-gru/synthesis/av3-r0-p0-v0-attempt9/rtl/sync_word_bank.sv:16]",
+          "current_classifier": null,
+          "current_dispatch": "final_report"
+        },
+        {
+          "attempt": "synthesis/av3-r1-p0-v0-attempt13",
+          "historical_status": "REPORT_INCOMPLETE",
+          "original_error": "Cannot establish complete error-free routing",
+          "current_classifier": "IMPLEMENTATION_ROUTING_FAILURE",
+          "current_dispatch": "debugger",
+          "conflicting_nets": 26096,
+          "route_flags": {
+            "routed_fully": "0",
+            "routing_errors": "1"
+          },
+          "router_log_member": "synthesis/av3-r1-p0-v0-attempt13/vivado.log",
+          "router_log_sha256": "1024fb56ab1ee4240137d2a11906217a91574a4d7f6b2610118f1f4d7ec19385",
+          "ranked_overlap_nodes": [
+            {
+              "rank": 1,
+              "line": 11426,
+              "tile": "INT_X86Y656",
+              "node": "SS12_BEG7",
+              "nets": [
+                "g_engine[1].u_engine/g_row[9].u_dot/p0_reg[7]/P[16]",
+                "g_engine[1].u_engine/g_row[18].u_dot/p0_reg[3]/P[8]",
+                "g_engine[1].u_engine/g_row[18].u_dot/p0_reg[3]/P[7]"
+              ]
+            },
+            {
+              "rank": 2,
+              "line": 11433,
+              "tile": "INT_X71Y630",
+              "node": "SS12_BEG7",
+              "nets": [
+                "g_engine[1].u_engine/g_row[88].u_dot/p0_reg[5]/P[5]",
+                "g_engine[1].u_engine/g_row[36].u_dot/s1_reg[6]_541[23]",
+                "g_engine[1].u_engine/g_row[36].u_dot/s1_reg[6]_541[20]"
+              ]
+            },
+            {
+              "rank": 3,
+              "line": 11440,
+              "tile": "INT_X37Y549",
+              "node": "SS12_BEG7",
+              "nets": [
+                "g_engine[1].u_engine/g_row[17].u_dot/p0_reg[11]/P[20]",
+                "g_engine[1].u_engine/g_row[17].u_dot/p0_reg[11]/P[12]",
+                "g_engine[1].u_engine/g_row[17].u_dot/p0_reg[11]/P[3]"
+              ]
+            },
+            {
+              "rank": 4,
+              "line": 11447,
+              "tile": "INT_X70Y627",
+              "node": "SS12_BEG1",
+              "nets": [
+                "g_engine[1].u_engine/g_row[91].u_dot/p0_reg[5]/P[25]",
+                "g_engine[1].u_engine/g_row[91].u_dot/p0_reg[5]/P[1]",
+                "g_engine[2].u_engine/g_row[12].u_dot/p0_reg[15]/P[1]"
+              ]
+            },
+            {
+              "rank": 5,
+              "line": 11454,
+              "tile": "INT_X45Y618",
+              "node": "SS12_BEG0",
+              "nets": [
+                "g_engine[1].u_engine/g_row[72].u_dot/p0_reg[7]/P[1]",
+                "g_engine[2].u_engine/g_row[14].u_dot/p0_reg[12]/P[3]",
+                "g_engine[2].u_engine/g_row[14].u_dot/p0_reg[12]/P[0]"
+              ]
+            },
+            {
+              "rank": 6,
+              "line": 11461,
+              "tile": "INT_X29Y648",
+              "node": "SS12_BEG6",
+              "nets": [
+                "g_engine[1].u_engine/g_row[46].u_dot/p0_reg[12]/P[15]",
+                "g_engine[1].u_engine/g_row[46].u_dot/p0_reg[12]/P[1]",
+                "g_engine[2].u_engine/g_row[10].u_dot/p0_reg[11]/P[7]"
+              ]
+            },
+            {
+              "rank": 7,
+              "line": 11468,
+              "tile": "INT_X70Y646",
+              "node": "SS4_E_BEG4",
+              "nets": [
+                "g_engine[1].u_engine/g_row[91].u_dot/p0_reg[10]/P[19]",
+                "g_engine[1].u_engine/g_row[91].u_dot/p0_reg[10]/P[12]",
+                "g_engine[1].u_engine/g_row[62].u_dot/p0_reg[12]/P[10]"
+              ]
+            },
+            {
+              "rank": 8,
+              "line": 11475,
+              "tile": "INT_X45Y638",
+              "node": "SS2_W_BEG3",
+              "nets": [
+                "g_engine[1].u_engine/g_row[75].u_dot/p0_reg[6]/P[26]",
+                "g_engine[1].u_engine/g_row[83].u_dot/p0_reg[8]/P[7]",
+                "g_engine[1].u_engine/g_row[83].u_dot/p0_reg[8]/P[0]"
+              ]
+            },
+            {
+              "rank": 9,
+              "line": 11482,
+              "tile": "INT_X41Y619",
+              "node": "SS1_W_BEG6",
+              "nets": [
+                "g_engine[1].u_engine/g_row[95].u_dot/p0_reg[7]/P[5]",
+                "g_engine[1].u_engine/g_row[95].u_dot/p0_reg[7]/P[0]",
+                "g_engine[1].u_engine/g_row[95].u_dot/s1_reg[3]_1432[13]"
+              ]
+            },
+            {
+              "rank": 10,
+              "line": 11489,
+              "tile": "INT_X70Y646",
+              "node": "INT_NODE_SDQ_19_INT_OUT1",
+              "nets": [
+                "g_engine[1].u_engine/g_row[91].u_dot/p0_reg[10]/P[19]",
+                "g_engine[1].u_engine/g_row[91].u_dot/p0_reg[10]/P[12]",
+                "g_engine[1].u_engine/g_row[62].u_dot/p0_reg[12]/P[10]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "b0001-10-hybrid": {
+      "original_terminal_status": "CONTRACT_REVIEW_BUDGET_EXHAUSTED",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 0,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 8,
+      "architecture_revision_limit": 10,
+      "review_counter": 6,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "07d2a7bec9717591641fa4aaa54f8285ad7653af7eec32312dd23a5a53ccd4c2",
+        "completion.json": "2313df6d835faf212e666974a7ddccea7ed34e069d560a7d9461d3eef0d6eafc"
+      },
+      "rejected_architecture": [
+        {
+          "member": "architecture/rejected_contract_v1_r0.json",
+          "sha256": "3dcfba145203686b3578a5be25038080e60854477cec595645afd5c77517acea",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: data object engine_error_state names consumer start_selected_engines, but operation start_selected_engines does not list engine_error_state as an input; data object engine_error_state names consumer result_readout, but operation result_readout does not list engine_error_state as an input; data object engine_bank_select names consumer gemm0_compute, but operation gemm0_compute does not list engine_bank_select as an input; data object engine_bank_select names consumer gemm1_compute, but operation gemm1_compute does not list engine_bank_select as an input; operation start_selected_engines lists engine_error_state as output, but data object engine_error_state names producer load_operands; operation gemm0_compute lists engine_done_state as output, but data object engine_done_state names producer start_selected_engines; operation gemm1_compute lists engine_done_state as output, but data object engine_done_state names producer start_selected_engines; operation gemv_compute lists engine_done_state as output, but data object engine_done_state names producer start_selected_engines; operation result_readout lists engine_error_state as output, but data object engine_error_state names producer load_operands; external data object result_valid is not carried by any interface channel; external data object engine_done_state is not carried by any interface channel; external data object engine_error_state is not carried by any interface channel"
+        },
+        {
+          "member": "architecture/rejected_contract_v1_r1.json",
+          "sha256": "c826d0d3daf5cb5b2c2c766ebf4b86e880ec532c52530d9e7b140a29a818cd0b",
+          "issue": "Architect local patch rejected: A local revision cannot remove a whole item in the named collection 'data_objects' (only leaf fields inside an existing named item may be added/replaced). Adding, removing, or wholesale-replacing a module, operation, channel, signal, data type, or parameter object is a structural change for a frozen contract. Draft repairs may append missing named declarations, but cannot replace existing ones."
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r3.json",
+          "sha256": "4ee50cda6ef251868a8b2cdf7d4af37808a299b8daeea677fbad799de6e4fc70",
+          "issue": "Architect local patch rejected: List removal would shift unrelated frozen entries"
+        }
+      ],
+      "last_review": {
+        "member": "contract_reviews/review-0014.json",
+        "sha256": "df509b129a652161aa0a179a02d7b040e042aa6df75fed1d9d8c7be54ea17f9b",
+        "findings": [
+          "GEMM DSP usage is not explicit enough to enforce the user requirement that each GEMM PE use a fused single-DSP INT16xINT16+INT48 MAC (DSP P-feedback) and not consume an additional DSP for a separate add stage."
+        ]
+      }
+    },
+    "b0002-01-qkv": {
+      "original_terminal_status": "FAILED",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 0,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 2,
+      "architecture_revision_limit": 10,
+      "review_counter": 0,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "5c61806c9ca3b25f7b87558ab2fb24ce58105bc391b1c9c303043718a78baa9e",
+        "completion.json": "922362d47d6a10f727d5ad9061d14139d1a8fd6563a6c5308364420ef2d958cb"
+      },
+      "rejected_architecture": []
+    },
+    "b0002-02-attention": {
+      "original_terminal_status": "FAILED",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 0,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 3,
+      "architecture_revision_limit": 10,
+      "review_counter": 0,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "4e079265b36d2cbdf4164b63f2426e131b484e2d0d69a11382a3134f0053e4ed",
+        "completion.json": "888ee4f62de60b093c395c65f33b2ff58ffecdf65c62240169682e692f12e440"
+      },
+      "rejected_architecture": [
+        {
+          "member": "architecture/rejected_contract_v1_r0.json",
+          "sha256": "a6babb3ee30a5bdf81ad2ae13511d707537f3a51301fd9df29841b8247a857ac",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: external data object load_engine_id is not carried by any interface channel; external data object load_operand_sel is not carried by any interface channel; external data object load_bank_sel is not carried by any interface channel; external data object load_group_idx is not carried by any interface channel; external data object load_addr is not carried by any interface channel; external data object engine_busy_flags is not carried by any interface channel; external data object engine_done_flags is not carried by any interface channel"
+        },
+        {
+          "member": "architecture/rejected_contract_v1_r1.json",
+          "sha256": "1d73e6fd3e9eacefe483d10d71c47e37f3758d30043e9689193e630775667ec4",
+          "issue": "Architect local patch rejected: A local revision cannot remove a whole item in the named collection 'data_objects' (only leaf fields inside an existing named item may be added/replaced). Adding, removing, or wholesale-replacing a module, operation, channel, signal, data type, or parameter object is a structural change for a frozen contract. Draft repairs may append missing named declarations, but cannot replace existing ones."
+        }
+      ]
+    },
+    "b0002-03-gated-ffn": {
+      "original_terminal_status": "FAILED",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 0,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 10,
+      "architecture_revision_limit": 10,
+      "review_counter": 1,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "536ff0efb6a0d55c9a5bbc841c591ce7c3da5d7ba1edb05b6542c81070428a5c",
+        "completion.json": "4f8b594cdfb1f47cec5455112ec605f4b394efa59ad62c3a963f2847738feb36"
+      },
+      "rejected_architecture": [
+        {
+          "member": "architecture/rejected_contract_v1_r0.json",
+          "sha256": "91c3158f7d12ad395d13c1cb49e16d7eff431e5a338a3b92584fb060730b4801",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter ENGINE_COUNT default 2 lies outside [0, 1]; dimension row bound parameter ROWS default 32 lies outside [0, 31]; dimension col bound parameter COLS default 64 lies outside [0, 63]; dimension k bound parameter K_DEPTH default 96 lies outside [0, 95]"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r2.json",
+          "sha256": "1bc83f2eedbd58bada8307af24b302b20347a5e11292d9f26d48291d2c776db5",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter ENGINE_COUNT default 2 lies outside [0, 1]; dimension row bound parameter ROWS default 32 lies outside [0, 31]; dimension col bound parameter COLS default 64 lies outside [0, 63]; dimension k bound parameter K_DEPTH default 96 lies outside [0, 95]"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r3.json",
+          "sha256": "7119949bfe3871dc31208b00ce82d03adec7966da4548c4e02a6c7ae383eeba7",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter ENGINE_COUNT default 2 lies outside [0, 1]; dimension row bound parameter ROWS default 32 lies outside [0, 31]; dimension col bound parameter COLS default 64 lies outside [0, 63]; dimension k bound parameter K_DEPTH default 96 lies outside [0, 95]"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r4.json",
+          "sha256": "df231728bbde0c29c78964c1f824e673356dd6d5e03e288f73825bcec36726f5",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter ENGINE_COUNT default 2 lies outside [0, 1]; dimension row bound parameter ROWS default 32 lies outside [0, 31]; dimension col bound parameter COLS default 64 lies outside [0, 63]; dimension k bound parameter K_DEPTH default 96 lies outside [0, 95]"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r5.json",
+          "sha256": "141752be239b66a9a00941346633caee375ac0df668e0fd430d5e1b7aa0528ca",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter ENGINE_COUNT default 2 lies outside [0, 1]; dimension row bound parameter ROWS default 32 lies outside [0, 31]; dimension col bound parameter COLS default 64 lies outside [0, 63]; dimension k bound parameter K_DEPTH default 96 lies outside [0, 95]"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r6.json",
+          "sha256": "1f9deddc85600ae70d44b9ca0df2a58b8fc7fbb04d416cc699123cb4b46fe8b3",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter ENGINE_COUNT default 2 lies outside [0, 1]; dimension row bound parameter ROWS default 32 lies outside [0, 31]; dimension col bound parameter COLS default 64 lies outside [0, 63]; dimension k bound parameter K_DEPTH default 96 lies outside [0, 95]"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r7.json",
+          "sha256": "0df888bdf89cdb0d23f6544eaf9d1c19720f557ba699547e6c84c6a25e5e6511",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter ENGINE_COUNT default 2 lies outside [0, 1]; dimension row bound parameter ROWS default 32 lies outside [0, 31]; dimension col bound parameter COLS default 64 lies outside [0, 63]; dimension k bound parameter K_DEPTH default 96 lies outside [0, 95]"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r8.json",
+          "sha256": "14ba9fcf7b7169151ed17cd80006b2955c265ea85df7fa05921a679ec95ef97a",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter ENGINE_COUNT default 2 lies outside [0, 1]; dimension row bound parameter ROWS default 32 lies outside [0, 31]; dimension col bound parameter COLS default 64 lies outside [0, 63]; dimension k bound parameter K_DEPTH default 96 lies outside [0, 95]"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r9.json",
+          "sha256": "c616bb5e5f683bf61a4042f671f54ddf480cad762d14a1d42302b0801b3126cc",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter ENGINE_COUNT default 2 lies outside [0, 1]; dimension row bound parameter ROWS default 32 lies outside [0, 31]; dimension col bound parameter COLS default 64 lies outside [0, 63]; dimension k bound parameter K_DEPTH default 96 lies outside [0, 95]"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r10.json",
+          "sha256": "757ca7f48764d8208519d4445973d809c5cec0dea7c830363f77c327f20a3b05",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter ENGINE_COUNT default 2 lies outside [0, 1]; dimension row bound parameter ROWS default 32 lies outside [0, 31]; dimension col bound parameter COLS default 64 lies outside [0, 63]; dimension k bound parameter K_DEPTH default 96 lies outside [0, 95]"
+        }
+      ],
+      "revision_decisions": {
+        "revision_patch-b0002-03-gated-ffn-arch-v1-r1.json": "PATCH_READY",
+        "revision_patch-b0002-03-gated-ffn-arch-v2-r10.json": "CONTRACT_CONFIRMED",
+        "revision_patch-b0002-03-gated-ffn-arch-v2-r2.json": "PATCH_READY",
+        "revision_patch-b0002-03-gated-ffn-arch-v2-r3.json": "CONTRACT_CONFIRMED",
+        "revision_patch-b0002-03-gated-ffn-arch-v2-r4.json": "CONTRACT_CONFIRMED",
+        "revision_patch-b0002-03-gated-ffn-arch-v2-r5.json": "CONTRACT_CONFIRMED",
+        "revision_patch-b0002-03-gated-ffn-arch-v2-r6.json": "CONTRACT_CONFIRMED",
+        "revision_patch-b0002-03-gated-ffn-arch-v2-r7.json": "CONTRACT_CONFIRMED",
+        "revision_patch-b0002-03-gated-ffn-arch-v2-r8.json": "CONTRACT_CONFIRMED",
+        "revision_patch-b0002-03-gated-ffn-arch-v2-r9.json": "CONTRACT_CONFIRMED"
+      },
+      "last_review": {
+        "member": "contract_reviews/review-0002.json",
+        "sha256": "51176a755b7198d5d3e23ec4f644949a7005300a1af1e8e75ec329c059b5b3b3",
+        "findings": [
+          "Normal load addressing is not fully executable: `group_index` to physical row/column mapping is not explicitly defined, and `engine_id` meaning for `operand_kind=A_shared` is ambiguous (ignored vs required value vs selecting a duplicate store). Different compliant implementations could write different banks for the same legal command.",
+          "A memory-port conflict exists unless clarified: A is shared and compute reads A every cycle, but load legality is phrased as 'targeted engine idle'. That can permit A writes while the other engine is running, contradicting the stated no-simultaneous load/write with compute/read behavior.",
+          "`done` behavior is ambiguous/contradictory ('level/pulse indicator' vs 'pulses once then sticky level'). This is externally observable and affects host control/read sequencing.",
+          "Dimension bounds conflict with their own legal ranges (e.g., row semantic says 0..ROWS-1 default 0..31, but `maximum` is 32; similarly col=64, k=96, engine=2)."
+        ]
+      }
+    },
+    "b0002-04-stereo": {
+      "original_terminal_status": "VIVADO_REPORT_INCOMPLETE",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 0,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 1,
+      "architecture_revision_limit": 10,
+      "review_counter": 0,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "362bddbeb8a01ea6c190e48fb19bf8b4a5961b059084368cf9b6abea77914b6d",
+        "completion.json": "f1a97ad5f98b542cfc120dd806b2a2028cdc715fe2f9a3e0119335048d572f2f"
+      },
+      "rejected_architecture": [],
+      "physical_decisions": [
+        {
+          "attempt": "synthesis/av2-r0-p0-v0-attempt6",
+          "historical_status": "REPORT_INCOMPLETE",
+          "original_error": "Cannot establish complete error-free routing",
+          "current_classifier": "IMPLEMENTATION_ROUTING_FAILURE",
+          "current_dispatch": "debugger",
+          "conflicting_nets": 298117,
+          "route_flags": {
+            "routed_fully": "0",
+            "routing_errors": "1"
+          },
+          "router_log_member": "synthesis/av2-r0-p0-v0-attempt6/vivado.log",
+          "router_log_sha256": "51c4ca71051af01c6ede59b35de81b2af7f2a40062070be58b8fc9ad3b59cff5",
+          "ranked_overlap_nodes": [
+            {
+              "rank": 1,
+              "line": 29150,
+              "tile": "INT_X71Y634",
+              "node": "BYPASS_E12",
+              "nets": [
+                "g_eng[0].u_engine/busy_reg_0_repN_108",
+                "g_eng[0].u_engine/g_pe_r[20].g_pe_c[27].u_pe/step_ctr_reg[2]_rep__0",
+                "g_eng[0].u_engine/g_pe_r[37].g_pe_c[43].u_pe/acc_out0/P[38]"
+              ]
+            },
+            {
+              "rank": 2,
+              "line": 29172,
+              "tile": "INT_X102Y566",
+              "node": "BYPASS_E12",
+              "nets": [
+                "g_eng[0].u_engine/g_pe_r[30].g_pe_c[17].u_pe/step_ctr_reg[2]_rep__0",
+                "g_eng[0].u_engine/g_pe_r[30].g_pe_c[21].u_pe/acc_out_reg[47]_0[47]",
+                "g_eng[0].u_engine/g_pe_r[30].g_pe_c[21].u_pe/acc_out_reg[47]_0[46]"
+              ]
+            },
+            {
+              "rank": 3,
+              "line": 29196,
+              "tile": "INT_X89Y683",
+              "node": "BYPASS_W1",
+              "nets": [
+                "g_eng[0].u_engine/g_pe_r[36].g_pe_c[15].u_pe/Q[11]",
+                "g_eng[0].u_engine/g_pe_r[36].g_pe_c[18].u_pe/acc_out0/P[24]",
+                "g_eng[0].u_engine/g_pe_r[36].g_pe_c[20].u_pe/acc_out0/P[25]"
+              ]
+            },
+            {
+              "rank": 4,
+              "line": 29210,
+              "tile": "INT_X68Y452",
+              "node": "SS1_W_BEG1",
+              "nets": [
+                "g_eng[0].u_engine/g_pe_r[38].g_pe_c[9].u_pe/step_ctr_reg[2]_rep__0",
+                "g_eng[0].u_engine/g_pe_r[6].g_pe_c[18].u_pe/p_1_in[21]",
+                "g_eng[0].u_engine/g_pe_r[8].g_pe_c[27].u_pe/p_1851_in[9]"
+              ]
+            },
+            {
+              "rank": 5,
+              "line": 29217,
+              "tile": "INT_X71Y627",
+              "node": "INT_INT_SDQ_4_INT_OUT0",
+              "nets": [
+                "g_eng[0].u_engine/g_pe_r[38].g_pe_c[24].u_pe/acc_out_reg[47]_0[38]",
+                "g_eng[0].u_engine/g_pe_r[38].g_pe_c[25].u_pe/p_1_in[38]",
+                "g_eng[0].u_engine/g_pe_r[38].g_pe_c[25].u_pe/p_0_in"
+              ]
+            },
+            {
+              "rank": 6,
+              "line": 29224,
+              "tile": "INT_X49Y464",
+              "node": "WW2_W_BEG5",
+              "nets": [
+                "g_eng[0].u_engine/g_pe_r[9].g_pe_c[28].u_pe/step_ctr_reg[2]_rep__0",
+                "g_eng[0].u_engine/g_pe_r[11].g_pe_c[8].u_pe/Q[3]",
+                "g_eng[0].u_engine/g_pe_r[13].g_pe_c[20].u_pe/p_1_in[29]"
+              ]
+            },
+            {
+              "rank": 7,
+              "line": 29231,
+              "tile": "INT_X71Y634",
+              "node": "INT_NODE_IMUX_14_INT_OUT1",
+              "nets": [
+                "g_eng[0].u_engine/busy_reg_0_repN_108",
+                "g_eng[0].u_engine/g_pe_r[20].g_pe_c[27].u_pe/step_ctr_reg[2]_rep__0",
+                "g_eng[0].u_engine/g_pe_r[37].g_pe_c[43].u_pe/acc_out0/P[38]"
+              ]
+            },
+            {
+              "rank": 8,
+              "line": 29247,
+              "tile": "INT_X76Y657",
+              "node": "INT_NODE_IMUX_12_INT_OUT1",
+              "nets": [
+                "g_eng[0].u_engine/busy_reg_0_repN_86",
+                "g_eng[0].u_engine/g_pe_r[38].g_pe_c[8].u_pe/Q[2]",
+                "g_eng[0].u_engine/g_pe_r[38].g_pe_c[12].u_pe/acc_out0/P[20]"
+              ]
+            },
+            {
+              "rank": 9,
+              "line": 29262,
+              "tile": "INT_X83Y676",
+              "node": "INODE_W_9_FT1",
+              "nets": [
+                "g_eng[0].u_engine/g_pe_r[37].g_pe_c[24].u_pe/step_ctr_reg[2]_rep__0",
+                "g_eng[0].u_engine/g_pe_r[37].g_pe_c[19].u_pe/p_1_in[17]",
+                "g_eng[0].u_engine/g_pe_r[37].g_pe_c[12].u_pe/Q[7]"
+              ]
+            },
+            {
+              "rank": 10,
+              "line": 29279,
+              "tile": "INT_X77Y639",
+              "node": "INT_NODE_SDQ_5_INT_OUT0",
+              "nets": [
+                "g_eng[0].u_engine/g_pe_r[38].g_pe_c[12].u_pe/p_156_in[3]",
+                "g_eng[0].u_engine/g_pe_r[37].g_pe_c[39].u_pe/acc_out0/P[33]",
+                "g_eng[0].u_engine/g_pe_r[37].g_pe_c[38].u_pe/p_1_in[24]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "b0002-05-tracking": {
+      "original_terminal_status": "VIVADO_REPORT_INCOMPLETE",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 1,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 5,
+      "architecture_revision_limit": 10,
+      "review_counter": 0,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "1e17b7a7502ff24e17b4e7201bbf60ddbaae4285a8ca64bd72e714460069fccc",
+        "completion.json": "f1a97ad5f98b542cfc120dd806b2a2028cdc715fe2f9a3e0119335048d572f2f"
+      },
+      "rejected_architecture": [
+        {
+          "member": "architecture/rejected_contract_v1_r0.json",
+          "sha256": "7502477bab620ee6e690ff585b9d1d2e1d302cf01d98736d7cef752ba90ca8c1",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension engine bound parameter NUM_ENGINES default 2 lies outside [0, 1]; dimension row bound parameter PE_ROWS default 48 lies outside [0, 47]; dimension col bound parameter PE_COLS default 48 lies outside [0, 47]; dimension k_index bound parameter PE_K default 96 lies outside [0, 95]; operation start_selected_engines lists engine_done_flags as output, but data object engine_done_flags names producer compute_fixed_panel_products"
+        },
+        {
+          "member": "architecture/rejected_contract_v1_r1.json",
+          "sha256": "c6906a9f11ed09e0873a4f65dcc72ae8d268a1014979b95297cb11d31f8e66e0",
+          "issue": "Architect local patch rejected: Invalid value_json at '/architecture_contract/dimensions/name=engine/semantic'"
+        },
+        {
+          "member": "architecture/rejected_contract_v1_r2.json",
+          "sha256": "3ebfb5b3d7947044a4a31b68dcef8515659344e8429ed2a74ef7056e66cf7248",
+          "issue": "Architect local patch rejected: List removal would shift unrelated frozen entries"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r4.json",
+          "sha256": "df53569ed95f4b6548aeb0f196444149bfd64c7d7dd5948887b8d53a7182d7b6",
+          "issue": "Architect local patch produced schema-invalid contract (no edits applied): /architecture_contract/dimensions/4/maximum: 0 is less than the minimum of 1"
+        }
+      ],
+      "physical_decisions": [
+        {
+          "attempt": "synthesis/av2-r0-p0-v0-attempt10",
+          "historical_status": "IMPLEMENTATION_FAILED",
+          "original_error": "ERROR: [Place 30-99] Placer failed with error: 'SLL cut violation detected SLR [0] <-> SLR [1] : Num Crossing Nets : 44590, Num Available SLLs 23040",
+          "current_classifier": null,
+          "current_dispatch": "final_report"
+        },
+        {
+          "attempt": "synthesis/av2-r1-p0-v0-attempt14",
+          "historical_status": "REPORT_INCOMPLETE",
+          "original_error": "Cannot establish complete error-free routing",
+          "current_classifier": "IMPLEMENTATION_ROUTING_FAILURE",
+          "current_dispatch": "debugger",
+          "conflicting_nets": 19865,
+          "route_flags": {
+            "routed_fully": "0",
+            "routing_errors": "1"
+          },
+          "router_log_member": "synthesis/av2-r1-p0-v0-attempt14/vivado.log",
+          "router_log_sha256": "e547ab6d9ad3facaa2910af90f5a0b40711370348a3013334eee8dc06cae4b49",
+          "ranked_overlap_nodes": [
+            {
+              "rank": 1,
+              "line": 34986,
+              "tile": "INT_X110Y217",
+              "node": "WW12_BEG4",
+              "nets": [
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[38].G_COL[41].u_pe/acc_r_reg/P[18]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[40].G_COL[18].u_pe/acc_r_reg/P[30]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[27].G_COL[18].u_pe/acc_r_reg/P[41]"
+              ]
+            },
+            {
+              "rank": 2,
+              "line": 34993,
+              "tile": "INT_X106Y279",
+              "node": "WW12_BEG1",
+              "nets": [
+                "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[22].G_COL[16].u_pe/acc_r_reg/P[44]",
+                "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[32].G_COL[4].u_pe/acc_r_reg/P[1]",
+                "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[22].G_COL[13].u_pe/acc_r_reg/P[27]"
+              ]
+            },
+            {
+              "rank": 3,
+              "line": 35000,
+              "tile": "INT_X119Y187",
+              "node": "WW12_BEG3",
+              "nets": [
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[36].G_COL[45].u_pe/acc_r_reg/P[19]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[36].G_COL[16].u_pe/acc_r_reg/P[2]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[26].G_COL[40].u_pe/acc_r_reg/P[20]"
+              ]
+            },
+            {
+              "rank": 4,
+              "line": 35007,
+              "tile": "INT_X105Y164",
+              "node": "WW4_E_BEG2",
+              "nets": [
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[36].G_COL[43].u_pe/rd0_col_reg[1]_35",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[38].G_COL[15].u_pe/rd0_col_reg[2]_23",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[41].G_COL[43].u_pe/acc_r_reg/P[36]"
+              ]
+            },
+            {
+              "rank": 5,
+              "line": 35014,
+              "tile": "INT_X112Y190",
+              "node": "WW4_E_BEG1",
+              "nets": [
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[36].G_COL[47].u_pe/acc_r_reg/P[24]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[27].G_COL[9].u_pe/acc_r_reg/P[40]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[26].G_COL[37].u_pe/acc_r_reg/P[9]"
+              ]
+            },
+            {
+              "rank": 6,
+              "line": 35021,
+              "tile": "INT_X113Y184",
+              "node": "WW4_E_BEG1",
+              "nets": [
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[36].G_COL[38].u_pe/acc_r_reg/P[35]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[47].G_COL[41].u_pe/acc_r_reg/P[40]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[41].G_COL[10].u_pe/acc_r_reg/P[1]"
+              ]
+            },
+            {
+              "rank": 7,
+              "line": 35028,
+              "tile": "INT_X103Y127",
+              "node": "INT_INT_SDQ_75_INT_OUT0",
+              "nets": [
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[27].G_COL[26].u_pe/valid_out_reg_0",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[29].G_COL[26].u_pe/acc_r_reg/P[21]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[28].G_COL[26].u_pe/acc_r_reg/P[23]"
+              ]
+            },
+            {
+              "rank": 8,
+              "line": 35035,
+              "tile": "INT_X112Y194",
+              "node": "WW4_W_BEG0",
+              "nets": [
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[37].G_COL[45].u_pe/acc_r_reg/P[0]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[36].G_COL[47].u_pe/acc_r_reg/P[27]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[36].G_COL[39].u_pe/acc_r_reg/P[21]"
+              ]
+            },
+            {
+              "rank": 9,
+              "line": 35042,
+              "tile": "INT_X102Y178",
+              "node": "WW4_W_BEG4",
+              "nets": [
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[37].G_COL[38].u_pe/acc_r_reg/P[28]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[32].G_COL[2].u_pe/acc_r_reg/P[30]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[41].G_COL[39].u_pe/b_out_reg[15]_0[12]"
+              ]
+            },
+            {
+              "rank": 10,
+              "line": 35049,
+              "tile": "INT_X108Y176",
+              "node": "WW4_W_BEG5",
+              "nets": [
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[41].G_COL[11].u_pe/acc_r_reg/P[23]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[41].G_COL[46].u_pe/acc_r_reg/P[14]",
+                "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[41].G_COL[1].u_pe/acc_r_reg/P[36]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "b0002-10-hybrid": {
+      "original_terminal_status": "VIVADO_REPORT_INCOMPLETE",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 0,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 2,
+      "architecture_revision_limit": 10,
+      "review_counter": 0,
+      "review_limit": 5,
+      "source_sha256": {
+        "state/latest.json": "501708b6d1fb50c2982dc13ae3026df27e3f6d5068e4cc280026b3352f6d2204",
+        "completion.json": "f1a97ad5f98b542cfc120dd806b2a2028cdc715fe2f9a3e0119335048d572f2f"
+      },
+      "rejected_architecture": [
+        {
+          "member": "architecture/rejected_contract_v1_r0.json",
+          "sha256": "d0d99914a3347d9a14e8783946d392bd5efa7c05a4a434537b8a9a370e65f323",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: dimension gemm_engine bound parameter GEMM_ENGINE_COUNT default 2 lies outside [0, 1]; dimension gemm_row bound parameter GEMM_ROWS default 32 lies outside [0, 31]; dimension gemm_col bound parameter GEMM_COLS default 48 lies outside [0, 47]; dimension gemm_k bound parameter GEMM_K default 96 lies outside [0, 95]; dimension gemv_row bound parameter GEMV_ROWS default 128 lies outside [0, 127]; dimension gemv_k_lane_group bound parameter GEMV_K default 1024 lies outside [0, 127]; dimension gemv_lane bound parameter GEMV_LANES default 8 lies outside [0, 7]"
+        }
+      ],
+      "physical_decisions": [
+        {
+          "attempt": "synthesis/av2-r0-p0-v0-attempt7",
+          "historical_status": "REPORT_INCOMPLETE",
+          "original_error": "Cannot establish complete error-free routing",
+          "current_classifier": "IMPLEMENTATION_ROUTING_FAILURE",
+          "current_dispatch": "debugger",
+          "conflicting_nets": 75030,
+          "route_flags": {
+            "routed_fully": "0",
+            "routing_errors": "1"
+          },
+          "router_log_member": "synthesis/av2-r0-p0-v0-attempt7/vivado.log",
+          "router_log_sha256": "bb7118255be7f8ef9450b19c6699726ca83c20093f3c0c91adc07fce74a2857e",
+          "ranked_overlap_nodes": [
+            {
+              "rank": 1,
+              "line": 32983,
+              "tile": "INT_X77Y477",
+              "node": "BOUNCE_W_0_FT1",
+              "nets": [
+                "u_gemv_engine/rd_addr_step_reg_rep[0]_repN_42",
+                "u_gemv_engine/rd_addr_step_reg_rep[3]_repN_50",
+                "u_gemv_engine/rd_addr_step_reg_rep[5]_repN_50"
+              ]
+            },
+            {
+              "rank": 2,
+              "line": 33002,
+              "tile": "INT_X78Y440",
+              "node": "BYPASS_W12",
+              "nets": [
+                "u_gemv_engine/rd_addr_step_reg_rep[0]_repN_33",
+                "u_gemv_engine/rd_addr_step_reg_rep[4]_repN_40"
+              ]
+            },
+            {
+              "rank": 3,
+              "line": 33015,
+              "tile": "INT_X77Y474",
+              "node": "BYPASS_W1",
+              "nets": [
+                "u_gemv_engine/rd_addr_step_reg_rep[0]_repN_48",
+                "u_gemv_engine/rd_addr_step_reg_rep[1]_repN_52",
+                "u_gemv_engine/rd_addr_step_reg_rep[3]_repN_57"
+              ]
+            },
+            {
+              "rank": 4,
+              "line": 33033,
+              "tile": "INT_X85Y466",
+              "node": "BYPASS_W1",
+              "nets": [
+                "u_gemv_engine/rd_addr_step_reg_rep[0]_repN_37",
+                "u_gemv_engine/rd_addr_step_reg_rep[1]_repN_39",
+                "u_gemv_engine/rd_addr_step_reg_rep[3]_repN_42"
+              ]
+            },
+            {
+              "rank": 5,
+              "line": 33048,
+              "tile": "INT_X78Y456",
+              "node": "BYPASS_W4",
+              "nets": [
+                "u_gemv_engine/rd_addr_step_reg_rep[3]_repN_57",
+                "u_gemv_engine/rd_addr_step_reg_rep[5]_repN_58"
+              ]
+            },
+            {
+              "rank": 6,
+              "line": 33062,
+              "tile": "INT_X80Y428",
+              "node": "BYPASS_W5",
+              "nets": [
+                "u_gemv_engine/rd_addr_step_reg_rep[0]_repN_33",
+                "u_gemv_engine/rd_addr_step_reg_rep[4]_repN_40"
+              ]
+            },
+            {
+              "rank": 7,
+              "line": 33076,
+              "tile": "INT_X106Y430",
+              "node": "BYPASS_W7",
+              "nets": [
+                "u_gemv_engine/rd_addr_step_reg_rep[1]_repN_13",
+                "u_gemv_engine/rd_addr_step_reg_rep[3]_repN_15"
+              ]
+            },
+            {
+              "rank": 8,
+              "line": 33088,
+              "tile": "INT_X98Y430",
+              "node": "SS12_BEG7",
+              "nets": [
+                "G_GEMM[0].u_gemm_engine/G_PE_ROW[30].G_PE_COL[45].u_pe/accum_out_reg/P[24]",
+                "G_GEMM[0].u_gemm_engine/G_PE_ROW[16].G_PE_COL[34].u_pe/accum_out_reg/P[31]",
+                "G_GEMM[0].u_gemm_engine/G_PE_ROW[16].G_PE_COL[33].u_pe/accum_out_reg/P[39]"
+              ]
+            },
+            {
+              "rank": 9,
+              "line": 33095,
+              "tile": "INT_X77Y476",
+              "node": "INT_NODE_IMUX_55_INT_OUT1",
+              "nets": [
+                "u_gemv_engine/rd_addr_step_reg_rep[0]_repN_42",
+                "u_gemv_engine/rd_addr_step_reg_rep[3]_repN_50",
+                "u_gemv_engine/rd_addr_step_reg_rep[5]_repN_50"
+              ]
+            },
+            {
+              "rank": 10,
+              "line": 33112,
+              "tile": "INT_X77Y471",
+              "node": "INT_NODE_IMUX_55_INT_OUT1",
+              "nets": [
+                "u_gemv_engine/rd_addr_step_reg_rep[0]_repN_42",
+                "u_gemv_engine/rd_addr_step_reg_rep[1]_repN_44",
+                "u_gemv_engine/rd_addr_step_reg_rep[5]_repN_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "toy1-h02-groups6x24": {
+      "original_terminal_status": "FAILED",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 0,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 3,
+      "architecture_revision_limit": 4,
+      "review_counter": 1,
+      "review_limit": 3,
+      "source_sha256": {
+        "state/latest.json": "3434cf71905d90fcdecd7167940073f0513d58e73c2e58cfa7bfef8d085a08fa",
+        "completion.json": "9fdea4629e009e5f99c1be9edb305d8c9e8366ee7c7fbb2d58eaf4fbb07a7127"
+      },
+      "rejected_architecture": [
+        {
+          "member": "architecture/rejected_contract_v1_r0.json",
+          "sha256": "f0556fbd994c5b802684ebd5d0b41435bb7657f93dc3e7bc073fd4ddbd4f1806",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: Top module ports must match the external interface signals"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r2.json",
+          "sha256": "a6cf202e87d1eb41e34a170577afe6ec4d3052c060410be91a6a45194456be97",
+          "issue": "Architect local patch rejected: A local revision cannot remove a whole item in the named collection 'signals' (only leaf fields inside an existing named item may be added/replaced). Adding, removing, or wholesale-replacing a module, operation, channel, signal, data type, or parameter object is a structural change for a frozen contract. Draft repairs may append missing named declarations, but cannot replace existing ones."
+        }
+      ],
+      "spec_conflict": [
+        "Latest feedback requires deleting existing named interface signal objects (in_valid_b, in_ready_b, in_valid_tag, in_ready_tag, out_valid_tag, out_ready_tag). In this local-repair mode, named-object structural deletion in /interface_contract/signals is rejected (as already evidenced by the prior patch failure), and no leaf-field-only edit can make those extra top-level ports disappear. A non-local structural contract revision is required to resolve this."
+      ]
+    },
+    "toy1-h03-groups4x48": {
+      "original_terminal_status": "FAILED",
+      "ppa_iteration": 0,
+      "synthesis_repairs_used": 0,
+      "synthesis_repair_limit": 3,
+      "architecture_revisions_used": 3,
+      "architecture_revision_limit": 4,
+      "review_counter": 1,
+      "review_limit": 3,
+      "source_sha256": {
+        "state/latest.json": "23586b08a0f542d7f938631240011e7effac55b30ee2f76338cfddeee197fc71",
+        "completion.json": "9fdea4629e009e5f99c1be9edb305d8c9e8366ee7c7fbb2d58eaf4fbb07a7127"
+      },
+      "rejected_architecture": [
+        {
+          "member": "architecture/rejected_contract_v1_r0.json",
+          "sha256": "0d1483a0ae747cc37c88fbd4becdaf26c32a6c82b38948d519e9d3ddb88065c1",
+          "issue": "Architect returned a structurally valid but internally inconsistent READY contract: Top module ports must match the external interface signals"
+        },
+        {
+          "member": "architecture/rejected_contract_v2_r2.json",
+          "sha256": "017648b0d297667c1c85b60df53ce5d78639527ba3fe1e6472d3e8158e029bad",
+          "issue": "Architect local patch rejected: A local revision cannot remove a whole item in the named collection 'signals' (only leaf fields inside an existing named item may be added/replaced). Adding, removing, or wholesale-replacing a module, operation, channel, signal, data type, or parameter object is a structural change for a frozen contract. Draft repairs may append missing named declarations, but cannot replace existing ones."
+        }
+      ],
+      "spec_conflict": [
+        "Latest reviewer-required fix needs deleting six existing named interface signals (/interface_contract/signals name=in_valid_b,in_ready_b,in_valid_t,in_ready_t,out_valid_t,out_ready_t). Current local-repair rules for this revision reject removing whole items from named collections, and no leaf-field edit can make these top-level ports disappear. I can repair compute_top ports via full port-list replacement, but the interface mismatch remains unresolved unless named signal removal is explicitly permitted for this draft revision."
+      ]
+    }
+  }
+}

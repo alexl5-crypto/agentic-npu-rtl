@@ -2,6 +2,8 @@
 
 December 7, 2026. The original cohort contains 20 GEMM/GEMV trajectories from two batches of related prompts and 10 toy IP trajectories. **Twenty scored baselines failed physically, six stopped before implementation, and four met timing.** Fourteen completed both physical measurements. A complete four-tuple can contain two timing misses if both versions routed legally. The inspector replays are separate experiments.
 
+For the 13 baselines that stopped before legal routing, the [flow-exit and recovery analysis](stop-recovery.md) traces earlier retries, tests how the current branch dispatches each illegal-route result, and identifies which repairs the flow should undertake autonomously.
+
 | Scored baseline outcome | Trajectories | What happened in the ordinary optimization flow |
 |---|---:|---|
 | Illegal route | 7 | All stopped before round one. The historical flow rejected the physical result and exited before the PPA optimizer could use the routing evidence. |
