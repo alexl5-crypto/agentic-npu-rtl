@@ -13,6 +13,10 @@ The [failure analysis of all 30 original trajectories](reports/archive-20261207/
 | U55C | One original full-shell routing failure with source, packaged kernels, placement, route report, first-result-register timing sample and simulation evidence. The Test0 and Test1 directory copies refer to this same run. |
 | Rule material | The [18 historical rule cards](rules/historical-catalogue/), the [frozen zero-call inspector and fixtures](rules/accumulator-readout/), a separately labeled follow-up detector and [its offline replay](rules/accumulator-readout/followup/replay.json). |
 
+## Front-end recovery experiment
+
+The [December 7 front-end recovery report](reports/front-end-recovery-20261207/README.md) records architecture/review-only replays of the five corrected preimplementation cases. It includes the saved-source port-check results, development failures, follow-up repair phases and the final RTL handoff checks.
+
 ## Open a four-tuple after cloning
 
 Run the following from the repository root. Python 3 and the checkout are sufficient. The validator recomputes evidence hashes, checks the two route flags, binds each PPA point to its implemented RTL, verifies native optimizer lineage, and exercises the inspector fixtures.

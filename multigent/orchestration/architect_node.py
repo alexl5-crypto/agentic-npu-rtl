@@ -96,7 +96,17 @@ than a local repair, return SPEC_CONFLICT with a concise issue and no edits.
 Never ask RTL Generator to silently work around an unresolved external defect.
 """
     if not frozen:
-        task += "\nThis candidate is an UNAPPROVED DRAFT. You may remove complete named interface signals and matching top ports only when contract-review feedback explicitly names them for removal. Apply both deletions in one patch and keep all surviving widths, directions and identities. Update affected channel descriptions through scalar edits. You may add range_kind=index to an existing dimension to express [0, count) from its bound parameter. Python derives its bounds. An index with no count parameter may use an empty bound_parameter and a literal exclusive maximum. You may append a missing parameter declaration explicitly referenced by a module and identified by the validator as unknown, using /architecture_contract/parameters/- or /name=<parameter>. Resolve deterministic validation errors before returning CONTRACT_CONFIRMED."
+        task += (
+            "\nThis candidate is an UNAPPROVED DRAFT. You may remove complete named interface signals and "
+            "matching top ports only when contract-review feedback explicitly names them for removal. Apply "
+            "both deletions in one patch and keep all surviving widths, directions and identities. Update "
+            "affected channel descriptions through scalar edits. You may add range_kind=index to an "
+            "existing dimension to express [0, count) from its bound parameter. Python derives its bounds. "
+            "An index with no count parameter may use an empty bound_parameter and a literal exclusive "
+            "maximum. You may append a missing parameter declaration explicitly referenced by a module and "
+            "identified by the validator as unknown, using /architecture_contract/parameters/- or "
+            "/name=<parameter>. Resolve deterministic validation errors before returning CONTRACT_CONFIRMED."
+        )
     patch = agent.run_structured(
         task=task,
         schema_path=ARCHITECT_REVISION_PATCH_SCHEMA,

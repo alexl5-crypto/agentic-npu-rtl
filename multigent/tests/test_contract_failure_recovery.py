@@ -126,3 +126,20 @@ def test_two_scalar_appends_in_one_patch_are_ordered_and_atomic():
     repaired = apply_architect_revision_patch(previous, {}, patch)
     assert repaired['architecture_contract']['operations'][0]['inputs'] == ['a', 'busy', 'done']
     assert previous['architecture_contract']['operations'][0]['inputs'] == ['a']
+
+
+def test_index_maximum_is_rederived_for_each_compile_time_count():
+    from multigent.tests.test_architect import FakeArchitectAgent
+    candidate = FakeArchitectAgent().run_structured()
+    parameter = {'name': 'BANKS', 'default_value': '1', 'legality_constraint': '1 or 2',
+                 'description': 'Compile-time bank count'}
+    candidate['architecture_contract']['parameters'].append(parameter)
+    domain = {'name': 'bank_index', 'semantic': '0 <= bank < BANKS', 'minimum': 0,
+              'maximum': 1, 'bound_parameter': 'BANKS', 'runtime_configurable': True,
+              'range_kind': 'index'}
+    candidate['architecture_contract']['dimensions'].append(domain)
+    for count in ('1', '2'):
+        parameter['default_value'] = count
+        ArchitectAgent.derive_index_dimensions(candidate)
+        assert domain['maximum'] == int(count)
+        ArchitectAgent._validate_contract_references(candidate)

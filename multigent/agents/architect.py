@@ -435,7 +435,10 @@ Required design work:
    merely to attach MMIO transport state.
 3. Describe index domains with range_kind="index" and bound_parameter naming
    the element-count parameter. Python derives minimum=0 and maximum=count;
-   maximum is EXCLUSIVE for these tagged dimensions. If no count parameter exists,
+   maximum is EXCLUSIVE for these tagged dimensions. The numeric maximum describes
+   the default build. bound_parameter is the symbolic upper bound; another compile-time
+   parameter choice requires deriving the numeric bounds again for that build.
+   If no count parameter exists,
    leave bound_parameter empty and supply a positive literal exclusive maximum.
    For ROWS=32, legal row
    indices are 0 <= row < ROWS. Never compare ROWS itself as an index or change

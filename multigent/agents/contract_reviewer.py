@@ -17,7 +17,10 @@ class ContractReviewerAgent(APIAgent):
                 envelope[key] = context[key]
         instructions = (
             "Review this architecture contract. Dimensions tagged range_kind=index have an "
-            "EXCLUSIVE maximum derived from the count parameter: [0, count). Untagged legacy "
+            "EXCLUSIVE maximum derived from the count parameter: [0, count). Its numeric value "
+            "describes the default build; bound_parameter is the symbolic upper bound. For a "
+            "different compile-time count, derive the bounds again before checking its indices. "
+            "Untagged legacy "
             "bounds remain inclusive parameter-value domains. For atomic ready/valid transactions, "
             "several payload objects can share one channel and one physical handshake pair. "
             "Check any explicit user port list against both signal and module-port lists. "

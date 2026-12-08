@@ -1,0 +1,1805 @@
+[
+  {
+    "run_id": "b0002-01-qkv",
+    "kind": "fresh_architecture_and_review_only",
+    "started_at": "2026-12-08T02:36:32.445605+00:00",
+    "prompt_sha256": "ae436242574c501e4dc5c25fda7b54c681458e605ff1b0041ebdecbe928bd609",
+    "model": "gpt-5.3-codex",
+    "rtl_generator_invoked": false,
+    "vivado_invoked": false,
+    "work_directory": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207/b0002-01-qkv",
+    "status": "READY_FOR_RTL",
+    "events": [
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 0
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "REVISION_REQUIRED",
+        "findings": [
+          {
+            "contract_path": "frozen_architecture.architecture_contract.parameters[BANK_COUNT], frozen_architecture.architecture_contract.data_types[u_cmd], frozen_architecture.interface_contract.channels[load_chan].metadata",
+            "issue": "BANK_COUNT is declared legal for values >1, but the contract has no load-bank selector metadata and u_cmd is fixed at 9 bits. For BANK_COUNT>1, command width and load semantics become inconsistent/underspecified.",
+            "requested_change": "Either (A) freeze BANK_COUNT to exactly 1 across legality/semantics, or (B) add explicit load_bank_idx metadata and make start-command/u_cmd width fully parameter-consistent for BANK_COUNT>1."
+          },
+          {
+            "contract_path": "frozen_architecture.interface_contract.signals[load_group_idx], frozen_architecture.module_manifest.modules[gemm_projection_engine].ports[load_group_idx_i], frozen_architecture.architecture_contract.parameters[ROWS,COLS,LOAD_LANES]",
+            "issue": "load_group_idx width is derived only from COLS. Under currently legal parameter ranges, A-row grouping may be unaddressable when ROWS requires more groups than COLS-based sizing.",
+            "requested_change": "Define load_group_idx width from max(required A groups, required B groups), or tighten parameter legality so current width formula is always sufficient; keep A/B mapping rules explicit."
+          },
+          {
+            "contract_path": "frozen_architecture.architecture_contract.data_objects[operand_A_store], frozen_architecture.architecture_contract.storage[a_operand_banks], frozen_architecture.interface_contract.channels[load_chan]",
+            "issue": "User request specifies shared activation loading/broadcast for Q/K/V, but contract models A operand as per-engine private storage with per-engine loads only. This leaves the required sharing behavior absent/contradictory.",
+            "requested_change": "Add a normative executable rule for shared A activation across engines (shared A store or explicit broadcast-load behavior) while keeping per-engine distinct B weights and outputs."
+          }
+        ]
+      },
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 1
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "APPROVED",
+        "findings": []
+      }
+    ],
+    "finished_at": "2026-12-08T02:47:06.224479+00:00",
+    "interruptions": [
+      {
+        "status": "ERROR",
+        "error": "AgentRuntimeError: architect response status was 'incomplete': {'reason': 'max_output_tokens'}"
+      }
+    ],
+    "phase": "frontend-recovery-20261207",
+    "calls": [
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-01-qkv-arch-v1-attempt1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 13554,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 1280,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 16259,
+              "output_tokens_details": {
+                "reasoning_tokens": 8222
+              },
+              "total_tokens": 29813
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-01-qkv-arch-v1.json",
+        "status": "UNSUCCESSFUL",
+        "attempts": [
+          {
+            "model": null,
+            "usage": null,
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-01-qkv-arch-v2-r1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 22518,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 4203,
+              "output_tokens_details": {
+                "reasoning_tokens": 3024
+              },
+              "total_tokens": 26721
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-recovery-b0002-01-qkv-av1-ar0.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 13300,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 5402,
+              "output_tokens_details": {
+                "reasoning_tokens": 4960
+              },
+              "total_tokens": 18702
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-recovery-b0002-01-qkv-av2-ar1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 15292,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 2286,
+              "output_tokens_details": {
+                "reasoning_tokens": 2202
+              },
+              "total_tokens": 17578
+            },
+            "incomplete_details": null
+          }
+        ]
+      }
+    ],
+    "bundle": {
+      "path": "reports/front-end-recovery-20261207/frontend-recovery-20261207-b0002-01-qkv.zip",
+      "bytes": 62927,
+      "sha256": "fc83daef03c600d4859a0a8af17f6cebb3a87f2fc173c3ba8f9de597787fcaa7",
+      "members": 15
+    }
+  },
+  {
+    "run_id": "b0002-02-attention",
+    "kind": "fresh_architecture_and_review_only",
+    "started_at": "2026-12-08T02:36:32.470056+00:00",
+    "prompt_sha256": "4d26ce5fe001d4a0c18627b4d4e167e12c2dc5bc04ba6cc18d0fa229b6a6bfb0",
+    "model": "gpt-5.3-codex",
+    "rtl_generator_invoked": false,
+    "vivado_invoked": false,
+    "work_directory": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207/b0002-02-attention",
+    "status": "ARCHITECT_STOP",
+    "events": [
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 0
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 1
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 2
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 3
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 4
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 5
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 6
+      }
+    ],
+    "finished_at": "2026-12-08T02:42:43.450696+00:00",
+    "phase": "frontend-recovery-20261207",
+    "calls": [
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-02-attention-arch-v1-r1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 23412,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 2534,
+              "output_tokens_details": {
+                "reasoning_tokens": 2436
+              },
+              "total_tokens": 25946
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-02-attention-arch-v1-r2.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 23515,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1622,
+              "output_tokens_details": {
+                "reasoning_tokens": 1518
+              },
+              "total_tokens": 25137
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-02-attention-arch-v1-r3.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 23618,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 4080,
+              "output_tokens_details": {
+                "reasoning_tokens": 3964
+              },
+              "total_tokens": 27698
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-02-attention-arch-v1-r4.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 34331,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1525,
+              "output_tokens_details": {
+                "reasoning_tokens": 1348
+              },
+              "total_tokens": 35856
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-02-attention-arch-v1-r5.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 34516,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1391,
+              "output_tokens_details": {
+                "reasoning_tokens": 1117
+              },
+              "total_tokens": 35907
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-02-attention-arch-v1-r6.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 34640,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 2645,
+              "output_tokens_details": {
+                "reasoning_tokens": 2386
+              },
+              "total_tokens": 37285
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-02-attention-arch-v1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 13530,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 1280,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 16062,
+              "output_tokens_details": {
+                "reasoning_tokens": 6891
+              },
+              "total_tokens": 29592
+            },
+            "incomplete_details": null
+          }
+        ]
+      }
+    ],
+    "bundle": {
+      "path": "reports/front-end-recovery-20261207/frontend-recovery-20261207-b0002-02-attention.zip",
+      "bytes": 352362,
+      "sha256": "3a2aea7ef88b6b641fd93c9a5a450979c03e5d7df8837f67fef466ef6c78c391",
+      "members": 23
+    }
+  },
+  {
+    "run_id": "b0002-03-gated-ffn",
+    "kind": "fresh_architecture_and_review_only",
+    "started_at": "2026-12-08T02:36:32.461156+00:00",
+    "prompt_sha256": "c2b6f2d2136f32d2b93f3292ccb009971d820e27dcefce27f90173ea36d89af8",
+    "model": "gpt-5.3-codex",
+    "rtl_generator_invoked": false,
+    "vivado_invoked": false,
+    "work_directory": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207/b0002-03-gated-ffn",
+    "status": "ARCHITECT_STOP",
+    "events": [
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 0
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 1
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 2
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 3
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 4
+      },
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 5
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "REVISION_REQUIRED",
+        "findings": [
+          {
+            "contract_path": "/frozen_architecture/architecture_contract/interface_contract/channels/name=start_ch/backpressure",
+            "issue": "`start_ch` says ready is asserted only for legal commands, but `/control/error_behavior` and `/acceptance_criteria/verification` require an *accepted* zero-mask start command to raise `error_pulse`. These cannot all be true simultaneously.",
+            "requested_change": "Define zero-mask start behavior consistently: either (a) zero-mask is legal-to-accept and must produce `error_pulse` with no engine start, with `start_ready` allowed high, or (b) zero-mask is never accepted and remove the accepted-zero-mask requirement from control/acceptance artifacts."
+          },
+          {
+            "contract_path": "/frozen_architecture/architecture_contract/dimensions",
+            "issue": "Dimension/range declarations and parameter legality are inconsistent. Example: `ROWS_EXTENT` semantic text says legal domain 1..4096, but dimension max is 32; `COLS_EXTENT` says 1..4096 but max 64; `K_EXTENT` says 1..2048 but max 96. Meanwhile parameters `ROWS/COLS` allow `>=1` without matching upper bounds. This leaves legal configuration space ambiguous.",
+            "requested_change": "Make legal compile-time domains consistent across `dimensions`, semantic text, and `parameters`. For this fixed build, the minimal fix is to constrain legal values to the requested fixed defaults (ENGINES=2, ROWS=32, COLS=64, K_DEPTH=96), or explicitly broaden all dependent rules/encodings to truly support the larger stated domains."
+          }
+        ]
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 6
+      }
+    ],
+    "finished_at": "2026-12-08T02:43:04.998225+00:00",
+    "phase": "frontend-recovery-20261207",
+    "calls": [
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-03-gated-ffn-arch-v1-r1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 21984,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 976,
+              "output_tokens_details": {
+                "reasoning_tokens": 665
+              },
+              "total_tokens": 22960
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-03-gated-ffn-arch-v1-r2.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 22087,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 3564,
+              "output_tokens_details": {
+                "reasoning_tokens": 3276
+              },
+              "total_tokens": 25651
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-03-gated-ffn-arch-v1-r3.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 22189,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1039,
+              "output_tokens_details": {
+                "reasoning_tokens": 706
+              },
+              "total_tokens": 23228
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-03-gated-ffn-arch-v1-r4.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 22368,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1715,
+              "output_tokens_details": {
+                "reasoning_tokens": 1342
+              },
+              "total_tokens": 24083
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-03-gated-ffn-arch-v1-r5.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 22477,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 2208,
+              "output_tokens_details": {
+                "reasoning_tokens": 1779
+              },
+              "total_tokens": 24685
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-03-gated-ffn-arch-v1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 13542,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 1280,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 16042,
+              "output_tokens_details": {
+                "reasoning_tokens": 8274
+              },
+              "total_tokens": 29584
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-b0002-03-gated-ffn-arch-v2-r6.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 22209,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1929,
+              "output_tokens_details": {
+                "reasoning_tokens": 1202
+              },
+              "total_tokens": 24138
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-recovery-b0002-03-gated-ffn-av1-ar5.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 13635,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 4880,
+              "output_tokens_details": {
+                "reasoning_tokens": 4511
+              },
+              "total_tokens": 18515
+            },
+            "incomplete_details": null
+          }
+        ]
+      }
+    ],
+    "bundle": {
+      "path": "reports/front-end-recovery-20261207/frontend-recovery-20261207-b0002-03-gated-ffn.zip",
+      "bytes": 203620,
+      "sha256": "c2481af8fe528b3c5fb9e0bdb2716bdb1ce0a1c5930315bc763f54dcaea0e2ad",
+      "members": 28
+    }
+  },
+  {
+    "run_id": "toy1-h02-groups6x24",
+    "kind": "fresh_architecture_and_review_only",
+    "started_at": "2026-12-08T02:36:25.410470+00:00",
+    "prompt_sha256": "9945c643ea849b9cc75fef9dea3fd374d6c472efaadb167f2f7678dd6911a48f",
+    "model": "gpt-5.3-codex",
+    "rtl_generator_invoked": false,
+    "vivado_invoked": false,
+    "work_directory": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207/toy1-h02-groups6x24",
+    "status": "READY_FOR_RTL",
+    "events": [
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 0
+      },
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 1
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "APPROVED",
+        "findings": []
+      }
+    ],
+    "finished_at": "2026-12-08T02:39:53.128016+00:00",
+    "interruptions": [
+      {
+        "status": "ERROR",
+        "error": "JSONDecodeError: Expecting ',' delimiter: line 790 column 1 (char 20947)"
+      }
+    ],
+    "phase": "frontend-recovery-20261207",
+    "calls": [
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-toy1-h02-groups6x24-arch-v1-r1-attempt1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 18970,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 432,
+              "output_tokens_details": {
+                "reasoning_tokens": 262
+              },
+              "total_tokens": 19402
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-toy1-h02-groups6x24-arch-v1-r1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 18969,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 571,
+              "output_tokens_details": {
+                "reasoning_tokens": 413
+              },
+              "total_tokens": 19540
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-toy1-h02-groups6x24-arch-v1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 12811,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 10969,
+              "output_tokens_details": {
+                "reasoning_tokens": 5032
+              },
+              "total_tokens": 23780
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-recovery-toy1-h02-groups6x24-av1-ar1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 10208,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1593,
+              "output_tokens_details": {
+                "reasoning_tokens": 1493
+              },
+              "total_tokens": 11801
+            },
+            "incomplete_details": null
+          }
+        ]
+      }
+    ],
+    "bundle": {
+      "path": "reports/front-end-recovery-20261207/frontend-recovery-20261207-toy1-h02-groups6x24.zip",
+      "bytes": 52717,
+      "sha256": "727738370dcacbcf93a71fe09192702a47d9dbf46ddb6e1a5f07d7e02f6d3139",
+      "members": 15
+    }
+  },
+  {
+    "run_id": "toy1-h03-groups4x48",
+    "kind": "fresh_architecture_and_review_only",
+    "started_at": "2026-12-08T02:36:32.461188+00:00",
+    "prompt_sha256": "c3ee0f9a84e2a9bce8913662fbdcebb376bc8bdc6ed39b41d230a8d0c772e0e9",
+    "model": "gpt-5.3-codex",
+    "rtl_generator_invoked": false,
+    "vivado_invoked": false,
+    "work_directory": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207/toy1-h03-groups4x48",
+    "status": "READY_FOR_RTL",
+    "events": [
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 0
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "REVISION_REQUIRED",
+        "findings": [
+          {
+            "contract_path": "architecture/architecture_contract.yaml -> control -> state_progression",
+            "issue": "`outstanding_count` is described as being \"asynchronously ... cleared by rst\" while reset is globally defined as synchronous active-high. This creates conflicting required behavior at reset assertion/deassertion edges.",
+            "requested_change": "Replace the asynchronous wording with explicit synchronous reset semantics consistent with the reset section (clear `outstanding_count` on rising clock edge when `rst=1`, with no async clear behavior)."
+          }
+        ]
+      },
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 1
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "APPROVED",
+        "findings": []
+      }
+    ],
+    "finished_at": "2026-12-08T02:39:49.744663+00:00",
+    "phase": "frontend-recovery-20261207",
+    "calls": [
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-toy1-h03-groups4x48-arch-v1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 12810,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 1280,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 11199,
+              "output_tokens_details": {
+                "reasoning_tokens": 5319
+              },
+              "total_tokens": 24009
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-recovery-toy1-h03-groups4x48-arch-v2-r1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 18901,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 221,
+              "output_tokens_details": {
+                "reasoning_tokens": 94
+              },
+              "total_tokens": 19122
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-recovery-toy1-h03-groups4x48-av1-ar0.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 9969,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 2151,
+              "output_tokens_details": {
+                "reasoning_tokens": 2008
+              },
+              "total_tokens": 12120
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-recovery-toy1-h03-groups4x48-av2-ar1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 10242,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1809,
+              "output_tokens_details": {
+                "reasoning_tokens": 1709
+              },
+              "total_tokens": 12051
+            },
+            "incomplete_details": null
+          }
+        ]
+      }
+    ],
+    "bundle": {
+      "path": "reports/front-end-recovery-20261207/frontend-recovery-20261207-toy1-h03-groups4x48.zip",
+      "bytes": 44466,
+      "sha256": "a7211ae0ef25c2bfd948a07a2ff047d9df585d86982bf1394fd65ff9cfc061a0",
+      "members": 14
+    }
+  },
+  {
+    "run_id": "b0002-02-attention",
+    "kind": "new_repair_phase_from_saved_candidate",
+    "started_at": "2026-12-08T02:43:09.895439+00:00",
+    "prompt_sha256": "4d26ce5fe001d4a0c18627b4d4e167e12c2dc5bc04ba6cc18d0fa229b6a6bfb0",
+    "model": "gpt-5.3-codex",
+    "rtl_generator_invoked": false,
+    "vivado_invoked": false,
+    "work_directory": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207-r2/b0002-02-attention",
+    "status": "ARCHITECT_STOP",
+    "events": [
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 1
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 2
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 3
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 4
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 5
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 6
+      }
+    ],
+    "parent_state": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207/b0002-02-attention/state.json",
+    "parent_state_sha256": "67d042033aa7493319dd8d17a78ad2a23e1228e9de1ad60661e611c9403708d7",
+    "parent_architecture_revisions": 6,
+    "finished_at": "2026-12-08T02:45:19.179633+00:00",
+    "phase": "frontend-recovery-20261207-r2",
+    "calls": [
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v1-r1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 87815,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 835,
+              "output_tokens_details": {
+                "reasoning_tokens": 676
+              },
+              "total_tokens": 88650
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v1-r2.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 88002,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1761,
+              "output_tokens_details": {
+                "reasoning_tokens": 1612
+              },
+              "total_tokens": 89763
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v1-r3.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 88179,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1703,
+              "output_tokens_details": {
+                "reasoning_tokens": 1554
+              },
+              "total_tokens": 89882
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v1-r4.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 88364,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1660,
+              "output_tokens_details": {
+                "reasoning_tokens": 1493
+              },
+              "total_tokens": 90024
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v1-r5.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 88548,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1897,
+              "output_tokens_details": {
+                "reasoning_tokens": 1714
+              },
+              "total_tokens": 90445
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v1-r6.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 88747,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 2110,
+              "output_tokens_details": {
+                "reasoning_tokens": 1952
+              },
+              "total_tokens": 90857
+            },
+            "incomplete_details": null
+          }
+        ]
+      }
+    ],
+    "bundle": {
+      "path": "reports/front-end-recovery-20261207/frontend-recovery-20261207-r2-b0002-02-attention.zip",
+      "bytes": 763392,
+      "sha256": "616ff393d5c6d456b3d088133951bd77aaa41d307b6867a9b6956155db4cbb31",
+      "members": 28
+    }
+  },
+  {
+    "run_id": "b0002-03-gated-ffn",
+    "kind": "new_repair_phase_from_saved_candidate",
+    "started_at": "2026-12-08T02:43:35.744992+00:00",
+    "prompt_sha256": "c2b6f2d2136f32d2b93f3292ccb009971d820e27dcefce27f90173ea36d89af8",
+    "model": "gpt-5.3-codex",
+    "rtl_generator_invoked": false,
+    "vivado_invoked": false,
+    "work_directory": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207-r2/b0002-03-gated-ffn",
+    "status": "READY_FOR_RTL",
+    "events": [
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 1
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "REVISION_REQUIRED",
+        "findings": [
+          {
+            "contract_path": "/frozen_architecture/architecture_contract/interface_contract/signals/name=start_clear_accum/semantic",
+            "issue": "`start_clear_accum` behavior is under-specified versus the user requirement that INT48 sums are initialized per job. Current text allows multiple compliant interpretations for accepted `start_clear_accum=0` commands (accumulate-through, force-clear anyway, or reject), while operation semantics only conditionally clear on `clear_accum=1`.",
+            "requested_change": "Make start semantics unambiguous: for this design, require accumulator initialization on every accepted start. Either (a) mandate `start_clear_accum==1` as the only legal accepted encoding (define exact handling of 0), or (b) remove configurability and specify unconditional clear-per-job."
+          },
+          {
+            "contract_path": "/frozen_architecture/acceptance_criteria/verification",
+            "issue": "Verification criteria require randomized/regression/reset/backpressure test execution, but the user-authorized STATIC_ONLY trajectory explicitly requires functional verification status `NOT_RUN` and no independent testbench/simulation closure. These are conflicting acceptance requirements.",
+            "requested_change": "Scope `acceptance_criteria.verification` to non-STATIC_ONLY runs (or mark them N/A in this trajectory) so final acceptance criteria are consistent with the explicit STATIC_ONLY/`NOT_RUN` mandate."
+          }
+        ]
+      },
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 2
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "APPROVED",
+        "findings": []
+      }
+    ],
+    "parent_state": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207/b0002-03-gated-ffn/state.json",
+    "parent_state_sha256": "2f5c62718e962a893b48bbb206d9340de81089d525ec8d4d6c33890558d2d26b",
+    "parent_architecture_revisions": 6,
+    "finished_at": "2026-12-08T02:45:34.057214+00:00",
+    "phase": "frontend-recovery-20261207-r2",
+    "calls": [
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-03-gated-ffn-arch-v2-r1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 22407,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1643,
+              "output_tokens_details": {
+                "reasoning_tokens": 1079
+              },
+              "total_tokens": 24050
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-03-gated-ffn-arch-v3-r2.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 22255,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 2276,
+              "output_tokens_details": {
+                "reasoning_tokens": 1277
+              },
+              "total_tokens": 24531
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-refinement-b0002-03-gated-ffn-av2-ar1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 14183,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 4308,
+              "output_tokens_details": {
+                "reasoning_tokens": 3989
+              },
+              "total_tokens": 18491
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-refinement-b0002-03-gated-ffn-av3-ar2.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 14740,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1238,
+              "output_tokens_details": {
+                "reasoning_tokens": 1174
+              },
+              "total_tokens": 15978
+            },
+            "incomplete_details": null
+          }
+        ]
+      }
+    ],
+    "bundle": {
+      "path": "reports/front-end-recovery-20261207/frontend-recovery-20261207-r2-b0002-03-gated-ffn.zip",
+      "bytes": 204919,
+      "sha256": "18145612be900f84206c43ecb5287292299626e3841487e10932686f627b32c5",
+      "members": 27
+    }
+  },
+  {
+    "run_id": "b0002-02-attention",
+    "kind": "new_repair_phase_from_saved_candidate",
+    "started_at": "2026-12-08T02:45:41.085602+00:00",
+    "prompt_sha256": "4d26ce5fe001d4a0c18627b4d4e167e12c2dc5bc04ba6cc18d0fa229b6a6bfb0",
+    "model": "gpt-5.3-codex",
+    "rtl_generator_invoked": false,
+    "vivado_invoked": false,
+    "work_directory": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207-r3/b0002-02-attention",
+    "status": "READY_FOR_RTL",
+    "events": [
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 1
+      },
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 2
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "REVISION_REQUIRED",
+        "findings": [
+          {
+            "contract_path": "frozen_architecture.architecture_contract.dimensions[name=group_idx]",
+            "issue": "`group_idx` is untagged (legacy inclusive bounds), with maximum=1, while semantics/open_assumptions say default legal value is only 0. Under the stated review rule, this creates a legal-range contradiction.",
+            "requested_change": "Make `group_idx` bounds unambiguous for this design: either tag it as `range_kind:index` with exclusive max consistent with legal values, or explicitly constrain default build legality to `group_idx==0` everywhere it is consumed."
+          },
+          {
+            "contract_path": "frozen_architecture.architecture_contract.operations[name=operand_load].semantics",
+            "issue": "Lane-to-destination index mapping is not fully specified. Contract says group/lane_count behavior, but not the normative formula mapping lane i to row/column index for A/B writes.",
+            "requested_change": "Add explicit mapping rules (e.g., `row_idx = group_idx*LOAD_LANES + lane_idx` for A, `col_idx = group_idx*LOAD_LANES + lane_idx` for B, little-lane order from `load_data[16*i +:16]`, out-of-range lanes ignored)."
+          },
+          {
+            "contract_path": "frozen_architecture.architecture_contract.operations[name=result_read].semantics; frozen_architecture.architecture_contract.reset.required_state; frozen_architecture.interface_contract.channels[name=read_req_chan]",
+            "issue": "Read behavior when engine is idle but results are invalid (e.g., after reset or before first completion) is not defined. One implementation could return stale/zero data, another could reject.",
+            "requested_change": "Define a normative rule for invalid-result reads (accept-and-return-defined-value vs reject-with-error/no-response), and tie it to an explicit result-valid state transition model (set/clear conditions)."
+          },
+          {
+            "contract_path": "frozen_architecture.architecture_contract.control.error_behavior; frozen_architecture.interface_contract.channels[name=load_chan|start_chan|read_req_chan].backpressure",
+            "issue": "Error pulse trigger condition is ambiguous with ready deassertion on busy conflicts. Implementations may differ on whether error pulses occur on attempted invalid commands (`valid=1, ready=0`) and on pulse multiplicity if valid is held.",
+            "requested_change": "Specify exact error pulse condition and multiplicity for each defined error class (busy load, busy-selected start, busy read), e.g., pulse on each cycle with `valid=1` and busy-target conflict while not in reset, or one pulse per attempt edge."
+          },
+          {
+            "contract_path": "frozen_architecture.acceptance_criteria.verification",
+            "issue": "Verification acceptance requires randomized regression and protocol test suites, conflicting with the user-mandated STATIC_ONLY trajectory where functional verification is explicitly NOT_RUN.",
+            "requested_change": "Mode-gate acceptance criteria: mark these verification tests as not required for this run mode and add explicit required outcome `functional_verification_status=NOT_RUN` for STATIC_ONLY."
+          }
+        ]
+      },
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 3
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "REVISION_REQUIRED",
+        "findings": [
+          {
+            "contract_path": "frozen_architecture.architecture_contract.dimensions[name=bank_idx]",
+            "issue": "`bank_idx` is tagged `range_kind=index` (exclusive max), but `maximum` is fixed at 1 while `bound_parameter=NUM_GEMM_BANKS` and parameter legality allows `{1,2}`. With `NUM_GEMM_BANKS=2`, one section implies legal bank indices {0,1} while this dimension implies only {0}.",
+            "requested_change": "Make `bank_idx` legality consistent across artifacts: either constrain `NUM_GEMM_BANKS` to 1 for this contract, or update the dimension definition so the exclusive max tracks `NUM_GEMM_BANKS` (thus permitting bank 1 when configured to 2)."
+          },
+          {
+            "contract_path": "frozen_architecture.architecture_contract.control.state_progression; frozen_architecture.interface_contract.channels[name=load_chan|start_chan|read_req_chan]",
+            "issue": "Cross-channel same-cycle behavior is not normatively ordered for commands targeting the same engine (e.g., load+start, or read_req+start with `start_sum_clear=1`). Different implementations could legally choose different acceptance/ready outcomes and produce different externally observable behavior.",
+            "requested_change": "Add an explicit same-cycle arbitration/precedence rule (or explicit prohibition) for concurrent channel handshakes to the same engine, including whether read legality is evaluated before or after same-cycle start effects on `busy/result_valid`."
+          }
+        ]
+      },
+      {
+        "stage": "architect",
+        "status": "SEMANTIC_VALIDATION_FAILED",
+        "revision": 4
+      },
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 5
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "REVISION_REQUIRED",
+        "findings": [
+          {
+            "contract_path": "frozen_architecture.architecture_contract.dimensions[name=bank_idx]",
+            "issue": "`bank_idx` is an `index` dimension bound to `NUM_GEMM_BANKS`, and contract text allows `NUM_GEMM_BANKS in {1,2}` with legal banks `{0,1}` when set to 2, but `maximum` is still `1` (exclusive), which encodes only bank `0` and conflicts with that parameterized legality.",
+            "requested_change": "Make the `bank_idx` dimension\u2019s exclusive max consistent with parameterized count semantics (i.e., track `NUM_GEMM_BANKS` so bank 1 is legal when `NUM_GEMM_BANKS=2`), or constrain `NUM_GEMM_BANKS` to 1 everywhere."
+          }
+        ]
+      },
+      {
+        "stage": "architect",
+        "status": "READY",
+        "revision": 6
+      },
+      {
+        "stage": "contract_reviewer",
+        "status": "APPROVED",
+        "findings": []
+      }
+    ],
+    "parent_state": "/mnt/storage/alex/ppa-guidance-study-20261201/frontend-recovery-20261207-r2/b0002-02-attention/state.json",
+    "parent_state_sha256": "23e35befadce33eae7201a438a4dfb7bd70e112605980377a93c8d0590c9e8de",
+    "parent_architecture_revisions": 6,
+    "finished_at": "2026-12-08T02:51:35.884710+00:00",
+    "phase": "frontend-recovery-20261207-r3",
+    "calls": [
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v1-r1.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 152511,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1788,
+              "output_tokens_details": {
+                "reasoning_tokens": 1651
+              },
+              "total_tokens": 154299
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v1-r2.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 152808,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 1205,
+              "output_tokens_details": {
+                "reasoning_tokens": 1064
+              },
+              "total_tokens": 154013
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v2-r3.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 24082,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 3788,
+              "output_tokens_details": {
+                "reasoning_tokens": 2060
+              },
+              "total_tokens": 27870
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v3-r4.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 24350,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 2634,
+              "output_tokens_details": {
+                "reasoning_tokens": 1868
+              },
+              "total_tokens": 26984
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v3-r5.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 24481,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 2865,
+              "output_tokens_details": {
+                "reasoning_tokens": 2116
+              },
+              "total_tokens": 27346
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "architect",
+        "trace": "public-traces/architect-frontend-refinement-b0002-02-attention-arch-v4-r6.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 24416,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 639,
+              "output_tokens_details": {
+                "reasoning_tokens": 516
+              },
+              "total_tokens": 25055
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-refinement-b0002-02-attention-av1-ar2.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 14981,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 3776,
+              "output_tokens_details": {
+                "reasoning_tokens": 3128
+              },
+              "total_tokens": 18757
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-refinement-b0002-02-attention-av2-ar3.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 17888,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 4689,
+              "output_tokens_details": {
+                "reasoning_tokens": 4344
+              },
+              "total_tokens": 22577
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-refinement-b0002-02-attention-av3-ar5.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 16705,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 4685,
+              "output_tokens_details": {
+                "reasoning_tokens": 4474
+              },
+              "total_tokens": 21390
+            },
+            "incomplete_details": null
+          }
+        ]
+      },
+      {
+        "agent": "contract_reviewer",
+        "trace": "public-traces/contract-review-frontend-refinement-b0002-02-attention-av4-ar6.json",
+        "status": "COMPLETED",
+        "attempts": [
+          {
+            "model": "gpt-5.3-codex",
+            "usage": {
+              "input_tokens": 15913,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 2170,
+              "output_tokens_details": {
+                "reasoning_tokens": 2085
+              },
+              "total_tokens": 18083
+            },
+            "incomplete_details": null
+          }
+        ]
+      }
+    ],
+    "bundle": {
+      "path": "reports/front-end-recovery-20261207/frontend-recovery-20261207-r3-b0002-02-attention.zip",
+      "bytes": 771078,
+      "sha256": "8565be30252354881f52357e76318ea0d6354cf267acc365901ab21c1c446d59",
+      "members": 43
+    }
+  }
+]
