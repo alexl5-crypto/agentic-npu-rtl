@@ -1,5 +1,7 @@
 # agentic-npu-rtl
 
+Collaborators can start with [howto.md](howto.md) to add novel prompts and collect one-round RTL/PPA results on the experiment branch.
+
 Generic LangGraph-orchestrated RTL generation, independent verification, deterministic tool checking, and evidence-driven repair.
 
 ## Current workflow
