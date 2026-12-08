@@ -91,6 +91,42 @@ The final declarations contain the four ports. Their widths use comparisons such
 
 **Expected upstream behavior.** Yes, the same patch restriction and explicit conflict edge produce this exit. Increasing the remaining revision count alone does not give the architect a legal way to delete the six entries. Correct the unapproved interface and matching module declaration as one bounded operation, then rerun validation and review. A successful repair would still need the datapath and FIFO implementation checked for throughput, reset and timing. [Draft and trajectory](../../data/trajectories/toy1-h03-groups4x48.json) · [Distinct H03 patches](preimplementation-detail-evidence.json)
 
+### H02/H03 ports and the architect–reviewer–patcher interaction
+
+Both prompts specify the same **11 named top-level ports**. The group and lane counts determine the vector widths. All operands, tags and sums are packed into those vectors. Each group's input handshake accepts both operand vectors and their tag at the same edge.
+
+| Port | Direction at `compute_top` | H02 width, six groups × 24 lanes | H03 width, four groups × 48 lanes | Purpose |
+|---|---|---:|---:|---|
+| `clk` | Input | 1 | 1 | Clock |
+| `rst` | Input | 1 | 1 | Flush pending transactions |
+| `in_valid` | Input | 6 | 4 | One valid bit per group's complete input transaction |
+| `in_ready` | Output | 6 | 4 | One acceptance-ready bit per group |
+| `a_flat` | Input | 2,304 | 3,072 | All signed 16-bit A elements |
+| `b_flat` | Input | 2,304 | 3,072 | All signed 16-bit B elements |
+| `in_tags` | Input | 72 | 48 | One 12-bit tag per group |
+| `out_valid` | Output | 6 | 4 | One valid bit per completed sum/tag pair |
+| `out_ready` | Input | 6 | 4 | One consumer-ready bit per group |
+| `out_sums` | Output | 288 | 192 | One signed 48-bit sum per group |
+| `out_tags` | Output | 72 | 48 | Original tags paired with those sums |
+
+For H02 group 2, for example, `in_valid[2] && in_ready[2] && !rst` accepts all 24 A elements, all 24 B elements and that group's tag together. The group eventually presents their dot product and the same tag. `out_valid[2] && out_ready[2] && !rst` consumes both together. The handshake for group 2 is independent of the other five groups. H03 has exactly the same transaction semantics, with 48 products in each of four groups.
+
+The architect writes several related files. `module_manifest.json` specifies each module's ports. `interface_contract.yaml` separately specifies external signals and logical channels. The deterministic validator checks that the top module's port names match that external signal list. The reviewer compares the resulting contract to the user prompt and reports required changes. The architect then proposes explicit edits. A Python patcher applies only permitted edits to a copy and revalidates the candidate before saving it.
+
+The archived initial drafts show the exact sequence in both cases:
+
+1. **Architect emits two inconsistent lists.** The original top module already has the correct 11 prompt ports. The interface file invents six extra handshake signals, giving it 17 names. Its prose calls them aliases of the existing ready/valid signals. H02 calls the tag signals `in_valid_tag`, `in_ready_tag`, `out_valid_tag`, `out_ready_tag`. H03 uses the suffix `_t`. Both also add `in_valid_b` and `in_ready_b`.
+2. **Python validator catches the disagreement.** It reports “Top module ports must match the external interface signals.” This check compares the two lists. It does not decide which list matches the prompt.
+3. **Architect's first repair expands the wrong list.** It replaces the top module's port list with all 17 external signal names. The historical runtime permits this bounded top-port-list replacement in an unapproved draft. Internal consistency now passes, but the public interface has grown beyond the prompt.
+4. **Reviewer catches the user-visible error.** It requests removal of the six extra ports. The reviewer has read-only authority over the contract, so it returns a finding and proposed correction. The architect owns edits.
+5. **Architect proposes the correct deletion.** Its next patch explicitly removes the six entries from `/interface_contract/signals` and the corresponding six top-level port records. The deletion matches the reviewer's finding.
+6. **Python patcher blocks it.** The local-edit policy rejects removal of a whole named signal record. It allows certain scalar-field changes and permits the historical draft port-list correction, but has no equivalent operation to remove these invented interface signals. The patch fails before a corrected contract is committed.
+7. **Architect returns `SPEC_CONFLICT`.** The next architect response explains that the required fix exceeds its permitted edit scope. The graph immediately takes the failure edge. The run has used three of four architecture revisions. The RTL generator has never been called.
+
+The word “alias” in the contract prose does not connect two declared input ports electrically. An upstream module could drive `in_valid=1` and `in_valid_b=0`. The implementation would need an extra rule to decide which one authorizes capturing A and B. Similarly, separate `out_ready` and `out_ready_tag` inputs could disagree about whether the result was consumed. The requested atomic transaction avoids those extra decisions by using one handshake for the combined payload. A and B can remain separate data buses while sharing that handshake.
+
+The port list is straightforward. The failure came from duplicating its description across files, repairing consistency in the wrong direction, then prohibiting the deletion that would restore the prompt. A direct repair would retain the 11-port module declaration, delete the six invented signal records, and describe two logical transactions per group: input `{A, B, tag}` and output `{sum, tag}`. Apply the affected metadata updates together, then rerun schema validation, port-list consistency and prompt review. A bounded structural edit before approval can accomplish this while preserving the checks on an approved contract. [H02 source artifacts](../../data/trajectories/toy1-h02-groups6x24.json) · [H03 source artifacts](../../data/trajectories/toy1-h03-groups4x48.json) · [Patch paths and reviewer findings](preimplementation-detail-evidence.json)
+
 ### Batch 2 gated FFN — validator and reviewer pull the same bounds in different directions
 
 **Prompt.** Compute the two input projections of a gated feed-forward layer. A shared `A[32,96]` multiplies two distinct `B[96,64]` weight tiles, producing two `32×64` outputs concurrently at 275 MHz. Nonlinear gating, elementwise multiplication and the later projection are external. The host loads runtime operands and later reads retained results.

@@ -400,7 +400,51 @@
             "User request fixes compute_top ports to a single input handshake pair (in_valid/in_ready) and a single output handshake pair (out_valid/out_ready) across operands/tags. The contract adds separate alias handshake ports, which changes the observable top-level interface and allows ambiguous mismatched handshakes between A/B/tag or sum/tag channels."
           ]
         }
-      ]
+      ],
+      "initial_interface_mismatch": {
+        "member": "architecture/rejected_contract_v1_r0.json",
+        "sha256": "f0556fbd994c5b802684ebd5d0b41435bb7657f93dc3e7bc073fd4ddbd4f1806",
+        "module_ports": [
+          "clk",
+          "rst",
+          "in_valid",
+          "in_ready",
+          "a_flat",
+          "b_flat",
+          "in_tags",
+          "out_valid",
+          "out_ready",
+          "out_sums",
+          "out_tags"
+        ],
+        "interface_signal_names": [
+          "clk",
+          "rst",
+          "in_valid",
+          "in_ready",
+          "a_flat",
+          "in_valid_b",
+          "in_ready_b",
+          "b_flat",
+          "in_valid_tag",
+          "in_ready_tag",
+          "in_tags",
+          "out_valid",
+          "out_ready",
+          "out_sums",
+          "out_valid_tag",
+          "out_ready_tag",
+          "out_tags"
+        ],
+        "extra_interface_signals": [
+          "in_ready_b",
+          "in_ready_tag",
+          "in_valid_b",
+          "in_valid_tag",
+          "out_ready_tag",
+          "out_valid_tag"
+        ]
+      }
     },
     "toy1-h03-groups4x48": {
       "archive_key": "ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h03-groups4x48",
@@ -492,7 +536,51 @@
             "User request specifies compute_top ports exactly as: clk, rst, in_valid[3:0], in_ready[3:0], a_flat[3071:0], b_flat[3071:0], in_tags[47:0], out_valid[3:0], out_ready[3:0], out_sums[191:0], out_tags[47:0]. The contract introduces six additional top-level alias ports. Because in_valid_b/in_valid_t are separate inputs, two compliant implementations could diverge when these differ from in_valid, and the interface no longer matches the required external port set."
           ]
         }
-      ]
+      ],
+      "initial_interface_mismatch": {
+        "member": "architecture/rejected_contract_v1_r0.json",
+        "sha256": "0d1483a0ae747cc37c88fbd4becdaf26c32a6c82b38948d519e9d3ddb88065c1",
+        "module_ports": [
+          "clk",
+          "rst",
+          "in_valid",
+          "in_ready",
+          "a_flat",
+          "b_flat",
+          "in_tags",
+          "out_valid",
+          "out_ready",
+          "out_sums",
+          "out_tags"
+        ],
+        "interface_signal_names": [
+          "clk",
+          "rst",
+          "in_valid",
+          "in_ready",
+          "a_flat",
+          "b_flat",
+          "in_tags",
+          "out_valid",
+          "out_ready",
+          "out_sums",
+          "out_tags",
+          "in_valid_b",
+          "in_ready_b",
+          "in_valid_t",
+          "in_ready_t",
+          "out_valid_t",
+          "out_ready_t"
+        ],
+        "extra_interface_signals": [
+          "in_ready_b",
+          "in_ready_t",
+          "in_valid_b",
+          "in_valid_t",
+          "out_ready_t",
+          "out_valid_t"
+        ]
+      }
     },
     "b0002-03-gated-ffn": {
       "archive_key": "gemm-trajectories-20261201/runs/b0002-03-gated-ffn",
