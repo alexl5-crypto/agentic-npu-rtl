@@ -15,7 +15,15 @@ class ContractReviewerAgent(APIAgent):
         for key in ("previous_contract_review", "architect_revision_patch"):
             if context.get(key) is not None:
                 envelope[key] = context[key]
-        result = self.run_structured(task="Review this architecture contract.\n" + json.dumps(envelope),
+        instructions = (
+            "Review this architecture contract. Dimensions tagged range_kind=index have an "
+            "EXCLUSIVE maximum derived from the count parameter: [0, count). Untagged legacy "
+            "bounds remain inclusive parameter-value domains. For atomic ready/valid transactions, "
+            "several payload objects can share one channel and one physical handshake pair. "
+            "Check any explicit user port list against both signal and module-port lists. "
+            "Name extra signals explicitly in findings when requesting their removal.\n"
+        )
+        result = self.run_structured(task=instructions + json.dumps(envelope),
                    schema_path=SCHEMA_ROOT / "contract_review.schema.json",
                    log_name=f"contract-review-{run_id}.json")
         self.validate_result(result)

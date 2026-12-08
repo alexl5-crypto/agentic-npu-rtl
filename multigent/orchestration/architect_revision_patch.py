@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from typing import Any, Mapping
 
 
@@ -124,6 +125,7 @@ def _check_scope(parts: list[str], op: str, prior: Any, new_value: Any,
 
 def apply_architect_revision_patch(
     previous: Mapping[str, Any], feedback: Mapping[str, Any], patch: Mapping[str, Any],
+    *, frozen: bool = True,
 ) -> dict[str, Any]:
     """Return a new complete contract by applying only audited leaf-level edits."""
     if patch.get("status") != "PATCH_READY":
@@ -140,14 +142,14 @@ def apply_architect_revision_patch(
         path = edit.get("path")
         if op not in {"add", "replace", "remove"} or not isinstance(path, str):
             raise RevisionPatchError("Invalid patch operation/path")
-        if path in changed:
+        if path in changed and not (op == "add" and path.endswith("/-")):
             raise RevisionPatchError(f"Duplicate patch path {path!r}")
         changed.add(path)
         parts = _parts(path)
         parent = _parent(candidate, parts)
         key = parts[-1]
         try:
-            new_value = json.loads(str(edit.get("value_json", "null")))
+            new_value = None if op == "remove" else json.loads(str(edit.get("value_json", "null")))
         except json.JSONDecodeError as exc:
             raise RevisionPatchError(f"Invalid value_json at {path!r}") from exc
         if isinstance(parent, dict):
@@ -156,17 +158,33 @@ def apply_architect_revision_patch(
                 raise RevisionPatchError(f"Patch {op} does not match existing key at {path!r}")
             prior = parent.get(key)
         elif isinstance(parent, list):
+            parameter_addition = (not frozen and op == "add"
+                                  and _missing_parameter_addition(previous, feedback, parts, new_value))
             if op == "add":
+                if parameter_addition:
+                    key = "-"
                 if key != "-":
                     raise RevisionPatchError("List additions must append; no index shifting")
                 prior = None
+            elif key.startswith("name="):
+                matches = [i for i, item in enumerate(parent)
+                           if isinstance(item, Mapping) and item.get("name") == key[5:]]
+                if len(matches) != 1:
+                    raise RevisionPatchError(f"Named patch target is ambiguous or missing at {path!r}")
+                key = str(matches[0])
+                prior = parent[int(key)]
             elif not key.isdigit() or int(key) >= len(parent):
                 raise RevisionPatchError(f"Patch list index does not exist at {path!r}")
             else:
                 prior = parent[int(key)]
         else:
             raise RevisionPatchError(f"Patch parent is not a collection at {path!r}")
-        _check_scope(parts, op, prior, new_value, feedback)
+        draft_removal = (not frozen and op == "remove"
+                         and _reviewed_interface_removal(previous, feedback, parts, prior))
+        draft_parameter = (not frozen and op == "add"
+                           and _missing_parameter_addition(previous, feedback, parts, new_value))
+        if not draft_removal and not draft_parameter:
+            _check_scope(parts, op, prior, new_value, feedback)
         if op == "replace" and prior == new_value:
             raise RevisionPatchError(f"No-op replacement at {path!r}")
         if isinstance(parent, dict):
@@ -177,7 +195,48 @@ def apply_architect_revision_patch(
         elif op == "add":
             parent.append(new_value)
         elif op == "remove":
-            raise RevisionPatchError("List removal would shift unrelated frozen entries")
+            if not draft_removal:
+                raise RevisionPatchError("List removal would shift unrelated frozen entries")
+            del parent[int(key)]
         else:
             parent[int(key)] = new_value
     return candidate
+
+
+def _reviewed_interface_removal(previous, feedback, parts, prior):
+    """Allow only named top-level signal deletions explicitly identified by review."""
+    if not isinstance(prior, Mapping) or parts[-1] != "name=" + str(prior.get("name")):
+        return False
+    top = previous.get("module_manifest", {}).get("top")
+    signal_path = parts[:2] == ["interface_contract", "signals"] and len(parts) == 3
+    port_path = (parts[:4] == ["module_manifest", "modules", "name=" + str(top), "ports"]
+                 and len(parts) == 5)
+    if not (signal_path or port_path) or feedback.get("source") != "contract_reviewer":
+        return False
+    for finding in feedback.get("findings", []):
+        evidence = json.dumps(finding)
+        named = re.search(r"(?<![\w$])" + re.escape(prior["name"]) + r"(?![\w$])", evidence)
+        removal = re.search(r"\b(remove|delete|extra)\b", str(finding.get("requested_change", "")), re.I)
+        if named and removal:
+            return True
+    return False
+
+
+def _missing_parameter_addition(previous, feedback, parts, value):
+    """Declare a referenced parameter missing from an unapproved manifest."""
+    if parts[:2] != ["architecture_contract", "parameters"] or len(parts) != 3:
+        return False
+    if not isinstance(value, Mapping) or set(value) != {
+            "name", "default_value", "legality_constraint", "description"}:
+        return False
+    name = value["name"]
+    if not isinstance(name, str) or re.fullmatch(r"[A-Za-z_][A-Za-z0-9_$]*", name) is None:
+        return False
+    if parts[-1] not in {"-", "name=" + name}:
+        return False
+    declared = {p["name"] for p in previous["architecture_contract"]["parameters"]}
+    referenced = {p for module in previous["module_manifest"]["modules"]
+                  for p in module.get("parameters", [])}
+    issue = str(feedback.get("issue", ""))
+    return (name not in declared and name in referenced
+            and re.search(r"unknown parameter " + re.escape(name) + r"(?![\w$])", issue) is not None)

@@ -34,11 +34,14 @@ def _run_architect_revision(
     feedback: Mapping[str, Any],
     output_dir: Path,
     run_id: str,
+    frozen: bool = True,
 ) -> dict[str, Any]:
     """Run Architect with downstream technical evidence without changing user input."""
 
     previous_path = output_dir / "architect_result.json"
-    if previous_path.is_file():
+    if not frozen and isinstance(feedback.get("candidate_contract"), Mapping):
+        previous = feedback["candidate_contract"]
+    elif previous_path.is_file():
         previous = json.loads(previous_path.read_text(encoding="utf-8"))
     else:
         previous = feedback.get("candidate_contract")
@@ -92,6 +95,8 @@ regeneration on a revision. If the evidence requires a materially new design rat
 than a local repair, return SPEC_CONFLICT with a concise issue and no edits.
 Never ask RTL Generator to silently work around an unresolved external defect.
 """
+    if not frozen:
+        task += "\nThis candidate is an UNAPPROVED DRAFT. You may remove complete named interface signals and matching top ports only when contract-review feedback explicitly names them for removal. Apply both deletions in one patch and keep all surviving widths, directions and identities. Update affected channel descriptions through scalar edits. You may add range_kind=index to an existing dimension to express [0, count) from its bound parameter. Python derives its bounds. An index with no count parameter may use an empty bound_parameter and a literal exclusive maximum. You may append a missing parameter declaration explicitly referenced by a module and identified by the validator as unknown, using /architecture_contract/parameters/- or /name=<parameter>. Resolve deterministic validation errors before returning CONTRACT_CONFIRMED."
     patch = agent.run_structured(
         task=task,
         schema_path=ARCHITECT_REVISION_PATCH_SCHEMA,
@@ -125,7 +130,7 @@ Never ask RTL Generator to silently work around an unresolved external defect.
         result = json.loads(json.dumps(previous))
     else:
         try:
-            result = apply_architect_revision_patch(previous, feedback, patch)
+            result = apply_architect_revision_patch(previous, feedback, patch, frozen=frozen)
         except RevisionPatchError as exc:
             raise ContractValidationError(f"Architect local patch rejected: {exc}", previous) from exc
     schema = json.loads(ARCHITECT_OUTPUT_SCHEMA.read_text(encoding="utf-8"))
@@ -136,6 +141,7 @@ Never ask RTL Generator to silently work around an unresolved external defect.
             f"Architect local patch produced schema-invalid contract: {message}", result
         )
 
+    agent.derive_index_dimensions(result)
     agent._validate_contract_references(result)
     agent._write_yaml(
         output_dir / "architecture_contract.yaml", result["architecture_contract"]
@@ -181,6 +187,7 @@ def make_architect_node(agent: ArchitectAgent | None = None):
                     feedback=feedback,
                     output_dir=output_dir,
                     run_id=node_run_id,
+                    frozen=_contract_is_frozen(state),
                 )
                 revision = int(state.get("architecture_revision", 0)) + 1
             else:
@@ -338,3 +345,17 @@ def make_architect_node(agent: ArchitectAgent | None = None):
         return update
 
     return architect_node
+
+
+def _contract_is_frozen(state):
+    """Approval or downstream generation establishes the contract boundary."""
+    approved = (state.get("contract_review_status") == "APPROVED"
+                or bool(state.get("contract_review_hashes")))
+    downstream = any(state.get(key) for key in
+                     ("rtl_files", "rtl_result", "verification_plan", "verified_hashes"))
+    history = any(event.get("stage") == "contract_reviewer" and event.get("status") == "APPROVED"
+                  for event in state.get("history", []))
+    generated = state.get("rtl_status") == "RTL_GENERATED" or any(
+        event.get("stage") in {"generation_start", "generation_join", "rtl_generator", "verifier"}
+        for event in state.get("history", []))
+    return state.get("architecture_frozen") is True or approved or downstream or history or generated

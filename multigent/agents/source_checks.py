@@ -96,8 +96,36 @@ def sv_port_names(source, module):
     if not tail.startswith('('):return set()
     header,_=group(tail)
     names=set()
-    for port in header.split(','):
-        port=re.sub(r'\[[^]]*\]','',port.split('=')[0])
+    for port in _sv_port_declarations(header):
+        port=re.sub(r'\[[^]]*\]','',port)
         identifiers=re.findall(r'[A-Za-z_][\w$]*',port)
         if identifiers:names.add(identifiers[-1])
     return names
+
+
+def _sv_port_declarations(header):
+    """Split declarations and discard defaults at the module-header depth."""
+    start = 0
+    depth = 0
+    quoted = False
+    escaped = False
+    default_start = None
+    for index, char in enumerate(header + ','):
+        if quoted:
+            if char == '"' and not escaped:
+                quoted = False
+            escaped = char == '\\' and not escaped
+            continue
+        if char == '"':
+            quoted = True
+        elif char in '([{':
+            depth += 1
+        elif char in ')]}':
+            depth -= 1
+        elif depth == 0 and char == '=' and default_start is None:
+            default_start = index
+        elif depth == 0 and char == ',':
+            end = default_start if default_start is not None else index
+            yield header[start:end]
+            start = index + 1
+            default_start = None

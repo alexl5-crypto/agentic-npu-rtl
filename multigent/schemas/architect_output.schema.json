@@ -243,38 +243,84 @@
         "dimensions": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "name",
-              "semantic",
-              "minimum",
-              "maximum",
-              "runtime_configurable",
-              "bound_parameter"
-            ],
-            "properties": {
-              "name": {
-                "type": "string"
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "semantic",
+                  "minimum",
+                  "maximum",
+                  "runtime_configurable",
+                  "bound_parameter"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "semantic": {
+                    "type": "string"
+                  },
+                  "minimum": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "maximum": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "runtime_configurable": {
+                    "type": "boolean"
+                  },
+                  "bound_parameter": {
+                    "type": "string"
+                  }
+                }
               },
-              "semantic": {
-                "type": "string"
-              },
-              "minimum": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "maximum": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "runtime_configurable": {
-                "type": "boolean"
-              },
-              "bound_parameter": {
-                "type": "string"
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "semantic",
+                  "minimum",
+                  "maximum",
+                  "runtime_configurable",
+                  "bound_parameter",
+                  "range_kind"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "semantic": {
+                    "type": "string"
+                  },
+                  "minimum": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "maximum": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Exclusive upper bound, derived by Python from the bound count parameter default."
+                  },
+                  "runtime_configurable": {
+                    "type": "boolean"
+                  },
+                  "bound_parameter": {
+                    "type": "string"
+                  },
+                  "range_kind": {
+                    "type": "string",
+                    "enum": [
+                      "index"
+                    ]
+                  }
+                }
               }
-            }
+            ]
           }
         },
         "parameters": {

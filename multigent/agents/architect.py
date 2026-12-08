@@ -110,6 +110,7 @@ class ArchitectAgent(APIAgent):
                 "Architect returned READY while also reporting specification conflicts."
             )
 
+        self.derive_index_dimensions(result)
         self._validate_contract_references(result)
 
         self._write_yaml(
@@ -130,6 +131,29 @@ class ArchitectAgent(APIAgent):
         )
         self._write_json(target / "architect_result.json", result)
         return result
+
+    @staticmethod
+    def derive_index_dimensions(result):
+        """Canonicalize explicitly tagged zero-based index domains from their counts."""
+        arch = result["architecture_contract"]
+        parameters = {p["name"]: p for p in arch["parameters"]}
+        for dimension in arch["dimensions"]:
+            if dimension.get("range_kind") != "index":
+                continue
+            if not dimension["bound_parameter"]:
+                if dimension["maximum"] < 1:
+                    raise ContractValidationError("Literal index domain needs a positive exclusive upper bound", result)
+                dimension["minimum"] = 0
+                continue
+            parameter = parameters.get(dimension["bound_parameter"])
+            try:
+                count = int(str(parameter["default_value"]), 0)
+            except (TypeError, KeyError, ValueError):
+                raise ContractValidationError("Index dimension needs a declared integer count parameter", result)
+            if count < 1:
+                raise ContractValidationError("Index dimension count must be positive", result)
+            dimension["minimum"] = 0
+            dimension["maximum"] = count
 
     @staticmethod
     def _validate_contract_references(result: Mapping[str, Any]) -> None:
@@ -192,7 +216,10 @@ class ArchitectAgent(APIAgent):
                         default_int = int(default_value, 0)
                     except ValueError:
                         default_int = None
-                    if default_int is not None and not minimum <= default_int <= maximum:
+                    if dim.get("range_kind") == "index":
+                        if default_int is None or default_int < 1 or minimum != 0 or maximum != default_int:
+                            errors.append(f"index dimension {dim_name} must have bounds [0, {bound_parameter}) derived from its count")
+                    elif default_int is not None and not minimum <= default_int <= maximum:
                         errors.append(
                             f"dimension {dim_name} bound parameter {bound_parameter} "
                             f"default {default_int} lies outside [{minimum}, {maximum}]"
@@ -406,11 +433,15 @@ Required design work:
    invented as operation data objects. Every operation name referenced by a data
    object must actually be declared; never invent a producer/consumer operation
    merely to attach MMIO transport state.
-3. Define every runtime-varying dimension with concrete integer minimum/maximum
-   bounds and any compile-time bound parameter. A bound parameter's default build
-   must fall inside the declared dimension range. If no bound parameter applies,
-   use the schema's empty representation; never emit placeholders such as ``none``,
-   ``n/a``, or an undeclared parameter name.
+3. Describe index domains with range_kind="index" and bound_parameter naming
+   the element-count parameter. Python derives minimum=0 and maximum=count;
+   maximum is EXCLUSIVE for these tagged dimensions. If no count parameter exists,
+   leave bound_parameter empty and supply a positive literal exclusive maximum.
+   For ROWS=32, legal row
+   indices are 0 <= row < ROWS. Never compare ROWS itself as an index or change
+   ROWS to 31. The original untagged dimension format remains an inclusive
+   domain of PARAMETER VALUES, for compatibility. Use an empty bound_parameter
+   when no declared parameter applies. Keep extent bounds and index domains distinct.
 4. Define all compile-time parameters with concrete defaults, legality constraints,
    and purposes. Parameter-dependent signal widths and capacities must be expressed
    symbolically rather than frozen to values valid only at the defaults.
@@ -442,7 +473,11 @@ Required design work:
     one role from SIGNAL ROLE TAXONOMY below and set ``channel`` to the declared
     channel name required by that role, or null for standalone roles. Assign
     ``semantic_class`` from INTERFACE SEMANTICS when required by the role. Every
-    channel must select one ``protocol_profile``. Never infer any of these fields
+    channel must select one ``protocol_profile``. When several payload buses
+    transfer atomically under one ready/valid pair, put their objects on the same
+    channel. Declare the physical handshake signals once. Preserve an explicit
+    user-provided port list exactly in both interface signals and the top module.
+    Never infer any of these fields
     from the signal name; they are explicit parts of the frozen contract. A signal
     attached to a channel must have the direction required by that channel role:
     in particular, do not attach output status/error metadata to an input command
