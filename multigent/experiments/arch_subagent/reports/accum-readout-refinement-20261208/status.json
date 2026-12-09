@@ -1,0 +1,398 @@
+{
+  "updated_at": "2026-12-09T01:36:38.197834+00:00",
+  "scope": "MANUALLY_REFINED_ACCUMULATOR_READOUT",
+  "full_functional_regression": "NOT_RUN",
+  "cases": [
+    {
+      "case": "b0001-03-gated-ffn",
+      "attempts": [
+        {
+          "attempt": "r1",
+          "generation": "RTL_GENERATED",
+          "changed_modules": [
+            "result_selector"
+          ],
+          "review": "APPROVE",
+          "rtl_sha256": {
+            "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+            "gemm_engine.sv": "8c41c1e70b38069dd145c3211fce5d5d03298c476fc4bb804cbfc036a0e256c5",
+            "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+            "result_selector.sv": "aee1e9b6e1e620fe13b20392e1f06c8dc64522bf267d49888b10eca3b46008be"
+          },
+          "latency": {
+            "old_selector_registered_stages": 4,
+            "new_selector_registered_stages": 8,
+            "old_accept_to_valid_edge_intervals": 3,
+            "new_accept_to_valid_edge_intervals": 7,
+            "generator_summary_old_latency_incorrect": true
+          },
+          "focused_check": {
+            "status": "PASS",
+            "testbench": "checks/tb.sv",
+            "testbench_sha256": "a71e58b7847549ce90460c17360846af1f89a7e22fc073948a68bb5c260d1386",
+            "simulation_log_sha256": "601fbc5e5bddc90bc4634838a8ebf5fb42e8dcf92a70d58c038d666ad2050e5f",
+            "accepted": 4423,
+            "returned": 4411,
+            "scope": "Actual selector at full32x64 dimensions; changing signed payload every cycle; all coordinates exercised; bubbles and reset cancellation. Full GEMM arithmetic not tested."
+          },
+          "physical_status": "RUNNING",
+          "metrics": null,
+          "conflicting_nets": null,
+          "physical_error": null,
+          "physical_bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-03-gated-ffn/r1/physical",
+          "model_calls": 1,
+          "tokens": {
+            "input_tokens": 21303,
+            "output_tokens": 13991,
+            "total_tokens": 35294
+          },
+          "reported_models": [
+            "gpt-5.3-codex"
+          ]
+        }
+      ],
+      "config": {
+        "part": "xcu280-fsvh2892-2L-e",
+        "clock_port": "clk",
+        "period_ns": 3.6363636363636362,
+        "dataset_scope": "ACCUMULATOR_READOUT_PATCHUP_ROUTING_ONLY",
+        "recover_routing_timeouts": true,
+        "rtl_integrity_requirements": {
+          "minimum_dsp": 3277,
+          "modeled_dsp": 4096
+        },
+        "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+        "collect_one_optimization": true,
+        "allow_accumulator_readout_latency_change": true
+      },
+      "evidence_zip": "b0001-03-gated-ffn.zip",
+      "evidence_zip_sha256": "bef4956f04c10fda6947a513dd33b6a6514b07f5c8093e0f0cee9b9dd8ff1ffd"
+    },
+    {
+      "case": "b0001-05-tracking",
+      "attempts": [
+        {
+          "attempt": "r1",
+          "generation": "RTL_GENERATED",
+          "changed_modules": [
+            "gemm_engine"
+          ],
+          "review": "REVISE_BEFORE_IMPLEMENTATION",
+          "rtl_sha256": {
+            "b0001_05_tracking_top.sv": "509715d8a3510067d2aff8bc556e20ccdf48e789825fe3a914342095b877f4b1",
+            "gemm_engine.sv": "dcebc67f63a85331dad9124e3cd857fad91cdfb7a3e529e505c075d50ae73b2c",
+            "systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2"
+          },
+          "latency": null,
+          "focused_check": null,
+          "physical_status": "NOT_SUBMITTED",
+          "metrics": null,
+          "conflicting_nets": null,
+          "physical_error": null,
+          "physical_bundle": null,
+          "model_calls": 1,
+          "tokens": {
+            "input_tokens": 20804,
+            "output_tokens": 24514,
+            "total_tokens": 45318
+          },
+          "reported_models": [
+            "gpt-5.3-codex"
+          ]
+        },
+        {
+          "attempt": "r2",
+          "generation": "RTL_GENERATED",
+          "changed_modules": [
+            "gemm_engine"
+          ],
+          "review": "APPROVE",
+          "rtl_sha256": {
+            "b0001_05_tracking_top.sv": "509715d8a3510067d2aff8bc556e20ccdf48e789825fe3a914342095b877f4b1",
+            "gemm_engine.sv": "3e593c10d75ef8ffd26124bb0c21226cd5bbc2e3d2230fd4059174f5f942353b",
+            "systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2"
+          },
+          "latency": {
+            "accepted_edge_to_response_edge_intervals": 9,
+            "registered_data_stages_including_final_hold": 10,
+            "RESULT_RSP_LATENCY": "minimum padding at values above10; frozen default2 yields10 data registers"
+          },
+          "focused_check": {
+            "status": "PASS",
+            "scope": "Exact emitted readout blocks projected from actual gemm_engine, full48x48 arbitrary accumulator input. Compute bypassed only in harness, actualRTL used physically.",
+            "received": 2304,
+            "projection_sha256": "24b128a76d99e78bbd10b4b7baee6421ca117468abef1671274c12aeca9cc4f5",
+            "tb_sha256": "d7a360349c47d2b3acd9bcf8213d083326f260fe60f02a1ff6aa75c029b412bd",
+            "simulation_sha256": "08898b96c2d0e1403b71bb00051985778c42be1e7570e0453c240d2ca72aa61d"
+          },
+          "physical_status": "WAITING",
+          "metrics": null,
+          "conflicting_nets": null,
+          "physical_error": null,
+          "physical_bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/physical",
+          "model_calls": 1,
+          "tokens": {
+            "input_tokens": 25252,
+            "output_tokens": 15446,
+            "total_tokens": 40698
+          },
+          "reported_models": [
+            "gpt-5.3-codex"
+          ]
+        }
+      ],
+      "config": {
+        "part": "xcu280-fsvh2892-2L-e",
+        "clock_port": "clk",
+        "period_ns": 4.444444444444445,
+        "dataset_scope": "ACCUMULATOR_READOUT_PATCHUP_ROUTING_ONLY",
+        "recover_routing_timeouts": true,
+        "rtl_integrity_requirements": {
+          "minimum_dsp": 3687,
+          "modeled_dsp": 4608
+        },
+        "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+        "collect_one_optimization": true,
+        "allow_accumulator_readout_latency_change": true
+      },
+      "evidence_zip": "b0001-05-tracking.zip",
+      "evidence_zip_sha256": "eae62e5237e0ac949eea03da501413efc3c78f498e64398bf0bc37cd600373ed"
+    },
+    {
+      "case": "b0002-05-tracking",
+      "attempts": [
+        {
+          "attempt": "r1",
+          "generation": "RTL_GENERATED",
+          "changed_modules": [
+            "gemm_engine",
+            "result_read_mux"
+          ],
+          "review": "APPROVE",
+          "rtl_sha256": {
+            "gemm_engine.sv": "1929000869647682036953ac17963231c93a809832fc20afa587e06df61c2978",
+            "gemm_pe.sv": "a2e285218aa7bb277e8cf0cd39b8d503629fa9c299378e26c107e438e03cff11",
+            "result_read_mux.sv": "60f14bf5c13889a0fba83f0873be299de5499d006b7ff8bd02a304b4042f119f",
+            "tracking_covariance_top.sv": "1684b9d722228f91d3fbfb570fe2b6d45f31a84a3fb4bd1f0b4a6577a9716137"
+          },
+          "latency": {
+            "engine_accept_to_valid_edge_intervals": 10,
+            "external_accept_to_response_edge_intervals": 12,
+            "generator_summary_external_latency_off_by_one": true
+          },
+          "focused_check": {
+            "status": "PASS",
+            "scope": "Exact emitted readout blocks projected out of engine with arbitrary accumulator inputs, full48x48; actual standalone result_read_mux with engine response models. Compute bypassed only in verification harness, full actual RTL used physically.",
+            "received": 2961,
+            "projection_sha256": "9a0d945be1c594291f8aba9d11d78183aa22558427b9868a77774afceac5fae2",
+            "testbench_sha256": "80261d15c0192dacb26ef6ae031d55bd3d9a2d86b9de80f6f4317af3dc25cdfd",
+            "simulation_sha256": "59f154ac7433c03508258dba5232ebc903ba04ee9a2d6672bc5db86cf2b19aba",
+            "mux_tb_sha256": "5719504a7fa31fa7c7abc4a3ea3c902d6412a195777df9ef63bc966d6fd04670",
+            "mux_sim_sha256": "6273aec8bf1f21022d274a481fe8b23989aa80f5fbb29a50ef89fa23cdfc3b2c"
+          },
+          "physical_status": "RUNNING",
+          "metrics": null,
+          "conflicting_nets": null,
+          "physical_error": null,
+          "physical_bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0002-05-tracking/r1/physical",
+          "model_calls": 1,
+          "tokens": {
+            "input_tokens": 25836,
+            "output_tokens": 29078,
+            "total_tokens": 54914
+          },
+          "reported_models": [
+            "gpt-5.3-codex"
+          ]
+        }
+      ],
+      "config": {
+        "part": "xcu280-fsvh2892-2L-e",
+        "clock_port": "clk",
+        "period_ns": 4.444444444444445,
+        "dataset_scope": "ACCUMULATOR_READOUT_PATCHUP_ROUTING_ONLY",
+        "recover_routing_timeouts": true,
+        "rtl_integrity_requirements": {
+          "minimum_dsp": 3687,
+          "modeled_dsp": 4608
+        },
+        "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+        "collect_one_optimization": true,
+        "allow_accumulator_readout_latency_change": true
+      },
+      "evidence_zip": "b0002-05-tracking.zip",
+      "evidence_zip_sha256": "a2528d7a358663cceaf12f52ffe9f27d8e6f9492bbde4ac462e61989323b6b58"
+    },
+    {
+      "case": "b0002-10-hybrid",
+      "attempts": [
+        {
+          "attempt": "r1",
+          "generation": null,
+          "changed_modules": null,
+          "review": null,
+          "rtl_sha256": {
+            "b0002_10_hybrid_top.sv": "cd7a1c20cf5881317f1f26e7caa66ed5701f4cc86e78c29c63eefcca5eac6675",
+            "gemm_engine.sv": "09f0b34314e29ff4c62581d144b2e9283df37a65e99b0b77c630ec82c2f2d61a",
+            "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+            "gemv_engine.sv": "1c8c8de21ad59d45cddc7f8bf6d62d5f3a24b3bfd8ad93b79bd8ff1f5d2c91d7",
+            "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+          },
+          "latency": null,
+          "focused_check": null,
+          "physical_status": "NOT_SUBMITTED",
+          "metrics": null,
+          "conflicting_nets": null,
+          "physical_error": null,
+          "physical_bundle": null,
+          "model_calls": 1,
+          "tokens": {
+            "input_tokens": 27734,
+            "output_tokens": 32768,
+            "total_tokens": 60502
+          },
+          "reported_models": [
+            "gpt-5.3-codex"
+          ]
+        },
+        {
+          "attempt": "r2",
+          "generation": "RTL_GENERATED",
+          "changed_modules": [
+            "gemm_engine",
+            "gemv_engine",
+            "b0002_10_hybrid_top"
+          ],
+          "review": "REVISE_BEFORE_IMPLEMENTATION",
+          "rtl_sha256": {
+            "b0002_10_hybrid_top.sv": "cdfe810254431ea3512caf27dfcb18508b386086510a6614cdda68f553fafe40",
+            "gemm_engine.sv": "2edeb5a20fbb5db422f2ab66a7e355e897e245c9741874b2de8c6dce9f3924d8",
+            "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+            "gemv_engine.sv": "eda4e2e400284947ff79a23f364f11c41667e63113842153904e153421f974e4",
+            "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+          },
+          "latency": null,
+          "focused_check": null,
+          "physical_status": "NOT_SUBMITTED",
+          "metrics": null,
+          "conflicting_nets": null,
+          "physical_error": null,
+          "physical_bundle": null,
+          "model_calls": 1,
+          "tokens": {
+            "input_tokens": 27857,
+            "output_tokens": 25631,
+            "total_tokens": 53488
+          },
+          "reported_models": [
+            "gpt-5.3-codex"
+          ]
+        },
+        {
+          "attempt": "r3",
+          "generation": "RTL_GENERATED",
+          "changed_modules": [
+            "gemm_engine",
+            "gemv_engine",
+            "b0002_10_hybrid_top"
+          ],
+          "review": "REVISE_TOP_STATUS_SNAPSHOT_ONLY",
+          "rtl_sha256": {
+            "b0002_10_hybrid_top.sv": "94d5de01cfad11b5784e126a37ce2bd982403352594e62927fdace537f5e72c9",
+            "gemm_engine.sv": "e5ea28bc412479027bd4886c5b97382a014a54cab5d17f500330e1b702ea746d",
+            "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+            "gemv_engine.sv": "e3ef205715107c156515b0df10c01ae13c4ef209f59e37134252079898b61eac",
+            "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+          },
+          "latency": null,
+          "focused_check": null,
+          "physical_status": "NOT_SUBMITTED",
+          "metrics": null,
+          "conflicting_nets": null,
+          "physical_error": null,
+          "physical_bundle": null,
+          "model_calls": 1,
+          "tokens": {
+            "input_tokens": 32936,
+            "output_tokens": 17080,
+            "total_tokens": 50016
+          },
+          "reported_models": [
+            "gpt-5.3-codex"
+          ]
+        },
+        {
+          "attempt": "r4",
+          "generation": "RTL_GENERATED",
+          "changed_modules": [
+            "b0002_10_hybrid_top"
+          ],
+          "review": "APPROVE",
+          "rtl_sha256": {
+            "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+            "gemm_engine.sv": "e5ea28bc412479027bd4886c5b97382a014a54cab5d17f500330e1b702ea746d",
+            "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+            "gemv_engine.sv": "e3ef205715107c156515b0df10c01ae13c4ef209f59e37134252079898b61eac",
+            "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+          },
+          "latency": {
+            "gemm_engine_edge_intervals": 8,
+            "gemv_engine_edge_intervals": 6,
+            "external_gemm_raw_edge_intervals": 10,
+            "external_gemv_raw_edge_intervals": 8,
+            "external_gemv_pair_edge_intervals": 9,
+            "snapshot_edges": "external acceptance t0, first engine snapshot/done qualification t1, second GEMV snapshot t2"
+          },
+          "focused_check": {
+            "status": "PASS",
+            "scope": "R3 exact emitted engine readout projections at full dimensions; actual R4 top with ordered response models. Complete unmodified compute present in physical run.",
+            "tree_test_source_attempt": "r3",
+            "tree_log_sha256": "3daadee663d9604f58d0893fabb201904ba6621544d785a87a3a70ae577373cc",
+            "top_tb_sha256": "d7c6d1945de00f07be5e4400c65f73a4a78ee4a09aedd103a454561aad3a0d27",
+            "top_log_sha256": "e917d7f47c25d24ad12442e9f62bae8c5790e709820017bfe969a4721b107bce"
+          },
+          "physical_status": "WAITING",
+          "metrics": null,
+          "conflicting_nets": null,
+          "physical_error": null,
+          "physical_bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0002-10-hybrid/r4/physical",
+          "model_calls": 1,
+          "tokens": {
+            "input_tokens": 32694,
+            "output_tokens": 6451,
+            "total_tokens": 39145
+          },
+          "reported_models": [
+            "gpt-5.3-codex"
+          ]
+        }
+      ],
+      "config": {
+        "part": "xcu280-fsvh2892-2L-e",
+        "clock_port": "clk",
+        "period_ns": 4.0,
+        "dataset_scope": "ACCUMULATOR_READOUT_PATCHUP_ROUTING_ONLY",
+        "recover_routing_timeouts": true,
+        "rtl_integrity_requirements": {
+          "minimum_dsp": 3277,
+          "modeled_dsp": 4096
+        },
+        "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+        "collect_one_optimization": true,
+        "allow_accumulator_readout_latency_change": true
+      },
+      "evidence_zip": "b0002-10-hybrid.zip",
+      "evidence_zip_sha256": "2264038ddfb332d3ee6d4c191b3da13671b8e0e31fffca4f366b7249d5c7e2e9"
+    }
+  ],
+  "model_calls": 8,
+  "tokens": {
+    "input_tokens": 214416,
+    "output_tokens": 164959,
+    "total_tokens": 379375
+  },
+  "replay_support": {
+    "path": "replay-support.zip",
+    "sha256": "c3555fdf42c3f5b6ee2e6b4b94f1a7798599d1d3301d832b43f507cb40aa6b5e"
+  }
+}

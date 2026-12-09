@@ -18,6 +18,8 @@ The frozen Python detector identifies a large accumulator collection feeding a r
 
 The first patched implementation recovered routing in **3/7** replays, two had terminal illegal routes with conflict counts, one aborted routing and one stopped before implementation. Several archived workflow statuses remain `AWAITING_CODEX_REVIEW`. These physical outcomes remain subject to their recorded review and functional limits. The [follow-up detector](rules/accumulator-readout/followup/replay.json) was replayed offline on source. It has no separate physical results.
 
+A [December 8 refinement experiment](reports/accum-readout-refinement-20261208/README.md) reassesses the four unsuccessful cases and asks GPT-5.3 for contiguous 4×4 leaves followed by registered two-input merges at every level, including both GEMM and GEMV paths. That report records independent source review, focused readout checks, and new physical results separately from the seven historical first attempts. Investigator-supplied guidance is not an automatic improvement in the frozen inspector.
+
 An earlier temporary selector workflow also has two pairs. [Batch 2 stereo](data/pairs/temporary-b0002-04-stereo.json) improved WNS from −1.787 to −1.187 ns. [Batch 1 FFN](data/pairs/temporary-b0001-03-gated-ffn.json) had a legal control at −0.853 ns and a patched implementation failure. Those records have different lineage qualifications from the seven inspector replays.
 
 ## Generation guidance and fixed-source experiments
