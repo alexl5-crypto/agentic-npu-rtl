@@ -1,5 +1,7 @@
 # December 7 seed release
 
+The [ruleset/outcome index](RULESETS.md) maps each evaluated rule or guidance bundle to its per-design results and open validation.
+
 Start with the [all-design scorecard](reports/archive-20261207/README.md), the [numerical attempt table](reports/archive-20261207/attempts.csv), or the [guided/control comparison table](reports/archive-20261207/pairs.csv). The [cohort](cohorts/archive-20261207.json) indexes the prompt text hashes, run IDs and pair IDs. Everything in the release is historical development data. Hold-outs and collaborator assignments are open for the new study.
 
 The [failure analysis of all 30 original trajectories](reports/archive-20261207/failure-analysis.md) traces each baseline and available round-one result to its reported bottleneck. It includes a [searchable table of the 380 sampled setup paths](reports/archive-20261207/setup-paths.csv).
