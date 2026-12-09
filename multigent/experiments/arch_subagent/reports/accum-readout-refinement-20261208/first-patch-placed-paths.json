@@ -1,0 +1,302 @@
+[
+  {
+    "case": "b0001-03-gated-ffn",
+    "rank": 1,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.295",
+    "source": "GEN_ENG[1].u_engine/GEN_B_COL[59].GEN_B_BANK[0].b_mem_reg_bram_0/CLKARDCLK",
+    "destination": "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[59].u_pe/acc_q_reg/DSP_OUTPUT_INST/ALU_OUT[0]",
+    "data_path": "3.878ns  (logic 2.422ns (62.455%)  route 1.456ns (37.545%))",
+    "levels": "5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)"
+  },
+  {
+    "case": "b0001-03-gated-ffn",
+    "rank": 2,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.295",
+    "source": "GEN_ENG[1].u_engine/GEN_B_COL[59].GEN_B_BANK[0].b_mem_reg_bram_0/CLKARDCLK",
+    "destination": "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[59].u_pe/acc_q_reg/DSP_OUTPUT_INST/ALU_OUT[10]",
+    "data_path": "3.878ns  (logic 2.422ns (62.455%)  route 1.456ns (37.545%))",
+    "levels": "5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)"
+  },
+  {
+    "case": "b0001-03-gated-ffn",
+    "rank": 3,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.295",
+    "source": "GEN_ENG[1].u_engine/GEN_B_COL[59].GEN_B_BANK[0].b_mem_reg_bram_0/CLKARDCLK",
+    "destination": "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[59].u_pe/acc_q_reg/DSP_OUTPUT_INST/ALU_OUT[11]",
+    "data_path": "3.878ns  (logic 2.422ns (62.455%)  route 1.456ns (37.545%))",
+    "levels": "5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)"
+  },
+  {
+    "case": "b0001-03-gated-ffn",
+    "rank": 4,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.295",
+    "source": "GEN_ENG[1].u_engine/GEN_B_COL[59].GEN_B_BANK[0].b_mem_reg_bram_0/CLKARDCLK",
+    "destination": "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[59].u_pe/acc_q_reg/DSP_OUTPUT_INST/ALU_OUT[12]",
+    "data_path": "3.878ns  (logic 2.422ns (62.455%)  route 1.456ns (37.545%))",
+    "levels": "5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)"
+  },
+  {
+    "case": "b0001-03-gated-ffn",
+    "rank": 5,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.295",
+    "source": "GEN_ENG[1].u_engine/GEN_B_COL[59].GEN_B_BANK[0].b_mem_reg_bram_0/CLKARDCLK",
+    "destination": "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[59].u_pe/acc_q_reg/DSP_OUTPUT_INST/ALU_OUT[13]",
+    "data_path": "3.878ns  (logic 2.422ns (62.455%)  route 1.456ns (37.545%))",
+    "levels": "5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)"
+  },
+  {
+    "case": "b0001-03-gated-ffn",
+    "rank": 6,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.295",
+    "source": "GEN_ENG[1].u_engine/GEN_B_COL[59].GEN_B_BANK[0].b_mem_reg_bram_0/CLKARDCLK",
+    "destination": "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[59].u_pe/acc_q_reg/DSP_OUTPUT_INST/ALU_OUT[14]",
+    "data_path": "3.878ns  (logic 2.422ns (62.455%)  route 1.456ns (37.545%))",
+    "levels": "5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)"
+  },
+  {
+    "case": "b0001-03-gated-ffn",
+    "rank": 7,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.295",
+    "source": "GEN_ENG[1].u_engine/GEN_B_COL[59].GEN_B_BANK[0].b_mem_reg_bram_0/CLKARDCLK",
+    "destination": "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[59].u_pe/acc_q_reg/DSP_OUTPUT_INST/ALU_OUT[15]",
+    "data_path": "3.878ns  (logic 2.422ns (62.455%)  route 1.456ns (37.545%))",
+    "levels": "5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)"
+  },
+  {
+    "case": "b0001-03-gated-ffn",
+    "rank": 8,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.295",
+    "source": "GEN_ENG[1].u_engine/GEN_B_COL[59].GEN_B_BANK[0].b_mem_reg_bram_0/CLKARDCLK",
+    "destination": "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[59].u_pe/acc_q_reg/DSP_OUTPUT_INST/ALU_OUT[16]",
+    "data_path": "3.878ns  (logic 2.422ns (62.455%)  route 1.456ns (37.545%))",
+    "levels": "5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)"
+  },
+  {
+    "case": "b0001-03-gated-ffn",
+    "rank": 9,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.295",
+    "source": "GEN_ENG[1].u_engine/GEN_B_COL[59].GEN_B_BANK[0].b_mem_reg_bram_0/CLKARDCLK",
+    "destination": "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[59].u_pe/acc_q_reg/DSP_OUTPUT_INST/ALU_OUT[17]",
+    "data_path": "3.878ns  (logic 2.422ns (62.455%)  route 1.456ns (37.545%))",
+    "levels": "5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)"
+  },
+  {
+    "case": "b0001-03-gated-ffn",
+    "rank": 10,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.295",
+    "source": "GEN_ENG[1].u_engine/GEN_B_COL[59].GEN_B_BANK[0].b_mem_reg_bram_0/CLKARDCLK",
+    "destination": "GEN_ENG[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[59].u_pe/acc_q_reg/DSP_OUTPUT_INST/ALU_OUT[18]",
+    "data_path": "3.878ns  (logic 2.422ns (62.455%)  route 1.456ns (37.545%))",
+    "levels": "5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)"
+  },
+  {
+    "case": "b0001-05-tracking",
+    "rank": 1,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-1.672",
+    "source": "G_ENG[1].u_engine/busy_r_reg/C",
+    "destination": "G_ENG[1].u_engine/G_PE_R[47].G_PE_C[14].u_pe/acc_reg_reg/DSP_OUTPUT_INST/RSTP",
+    "data_path": "5.883ns  (logic 0.197ns (3.349%)  route 5.686ns (96.651%))",
+    "levels": "2  (BUFGCE=1 LUT6=1)"
+  },
+  {
+    "case": "b0001-05-tracking",
+    "rank": 2,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-1.670",
+    "source": "G_ENG[1].u_engine/busy_r_reg/C",
+    "destination": "G_ENG[1].u_engine/G_PE_R[43].G_PE_C[14].u_pe/acc_reg_reg/DSP_OUTPUT_INST/RSTP",
+    "data_path": "5.881ns  (logic 0.197ns (3.350%)  route 5.684ns (96.650%))",
+    "levels": "2  (BUFGCE=1 LUT6=1)"
+  },
+  {
+    "case": "b0001-05-tracking",
+    "rank": 3,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-1.668",
+    "source": "G_ENG[1].u_engine/busy_r_reg/C",
+    "destination": "G_ENG[1].u_engine/G_PE_R[41].G_PE_C[12].u_pe/acc_reg_reg/DSP_OUTPUT_INST/RSTP",
+    "data_path": "5.879ns  (logic 0.197ns (3.351%)  route 5.682ns (96.649%))",
+    "levels": "2  (BUFGCE=1 LUT6=1)"
+  },
+  {
+    "case": "b0001-05-tracking",
+    "rank": 4,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-1.665",
+    "source": "G_ENG[1].u_engine/busy_r_reg/C",
+    "destination": "G_ENG[1].u_engine/G_PE_R[45].G_PE_C[14].u_pe/acc_reg_reg/DSP_A_B_DATA_INST/RSTA",
+    "data_path": "5.881ns  (logic 0.197ns (3.350%)  route 5.684ns (96.650%))",
+    "levels": "2  (BUFGCE=1 LUT6=1)"
+  },
+  {
+    "case": "b0001-05-tracking",
+    "rank": 5,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-1.664",
+    "source": "G_ENG[1].u_engine/busy_r_reg/C",
+    "destination": "G_ENG[1].u_engine/G_PE_R[41].G_PE_C[8].u_pe/acc_reg_reg/DSP_OUTPUT_INST/RSTP",
+    "data_path": "5.875ns  (logic 0.197ns (3.353%)  route 5.678ns (96.647%))",
+    "levels": "2  (BUFGCE=1 LUT6=1)"
+  },
+  {
+    "case": "b0001-05-tracking",
+    "rank": 6,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-1.663",
+    "source": "G_ENG[1].u_engine/busy_r_reg/C",
+    "destination": "G_ENG[1].u_engine/G_PE_R[45].G_PE_C[14].u_pe/acc_reg_reg/DSP_OUTPUT_INST/RSTP",
+    "data_path": "5.874ns  (logic 0.197ns (3.354%)  route 5.677ns (96.646%))",
+    "levels": "2  (BUFGCE=1 LUT6=1)"
+  },
+  {
+    "case": "b0001-05-tracking",
+    "rank": 7,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-1.663",
+    "source": "G_ENG[1].u_engine/busy_r_reg/C",
+    "destination": "G_ENG[1].u_engine/G_PE_R[41].G_PE_C[14].u_pe/acc_reg_reg/DSP_A_B_DATA_INST/RSTA",
+    "data_path": "5.879ns  (logic 0.197ns (3.351%)  route 5.682ns (96.649%))",
+    "levels": "2  (BUFGCE=1 LUT6=1)"
+  },
+  {
+    "case": "b0001-05-tracking",
+    "rank": 8,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-1.661",
+    "source": "G_ENG[1].u_engine/busy_r_reg/C",
+    "destination": "G_ENG[1].u_engine/G_PE_R[41].G_PE_C[14].u_pe/acc_reg_reg/DSP_OUTPUT_INST/RSTP",
+    "data_path": "5.872ns  (logic 0.197ns (3.355%)  route 5.675ns (96.645%))",
+    "levels": "2  (BUFGCE=1 LUT6=1)"
+  },
+  {
+    "case": "b0001-05-tracking",
+    "rank": 9,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-1.660",
+    "source": "G_ENG[1].u_engine/busy_r_reg/C",
+    "destination": "G_ENG[1].u_engine/G_PE_R[41].G_PE_C[10].u_pe/acc_reg_reg/DSP_A_B_DATA_INST/RSTA",
+    "data_path": "5.876ns  (logic 0.197ns (3.353%)  route 5.679ns (96.647%))",
+    "levels": "2  (BUFGCE=1 LUT6=1)"
+  },
+  {
+    "case": "b0001-05-tracking",
+    "rank": 10,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-1.658",
+    "source": "G_ENG[1].u_engine/busy_r_reg/C",
+    "destination": "G_ENG[1].u_engine/G_PE_R[41].G_PE_C[4].u_pe/acc_reg_reg/DSP_OUTPUT_INST/RSTP",
+    "data_path": "5.869ns  (logic 0.197ns (3.357%)  route 5.672ns (96.643%))",
+    "levels": "2  (BUFGCE=1 LUT6=1)"
+  },
+  {
+    "case": "b0002-05-tracking",
+    "rank": 1,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.185",
+    "source": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[45].G_COL[47].u_pe/acc_r_reg/DSP_OUTPUT_INST/CLK",
+    "destination": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd1_group_pick_reg[3][3][40]/D",
+    "data_path": "4.579ns  (logic 0.527ns (11.509%)  route 4.052ns (88.491%))",
+    "levels": "5  (LUT6=5)"
+  },
+  {
+    "case": "b0002-05-tracking",
+    "rank": 2,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.184",
+    "source": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd0_col_reg[2]/C",
+    "destination": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd1_group_pick_reg[1][2][17]/D",
+    "data_path": "4.609ns  (logic 0.496ns (10.762%)  route 4.113ns (89.238%))",
+    "levels": "7  (LUT2=1 LUT6=6)"
+  },
+  {
+    "case": "b0002-05-tracking",
+    "rank": 3,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.184",
+    "source": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd0_col_reg[2]/C",
+    "destination": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd1_group_pick_reg[0][0][14]/D",
+    "data_path": "4.609ns  (logic 0.643ns (13.951%)  route 3.966ns (86.049%))",
+    "levels": "7  (LUT2=1 LUT5=2 LUT6=4)"
+  },
+  {
+    "case": "b0002-05-tracking",
+    "rank": 4,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.184",
+    "source": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd0_col_reg[2]/C",
+    "destination": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd1_group_pick_reg[2][3][18]/D",
+    "data_path": "4.608ns  (logic 0.510ns (11.068%)  route 4.098ns (88.932%))",
+    "levels": "7  (LUT2=1 LUT5=2 LUT6=4)"
+  },
+  {
+    "case": "b0002-05-tracking",
+    "rank": 5,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.184",
+    "source": "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd0_col_reg[0]/C",
+    "destination": "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd1_group_pick_reg[1][2][45]/D",
+    "data_path": "4.611ns  (logic 0.577ns (12.514%)  route 4.034ns (87.486%))",
+    "levels": "7  (LUT2=1 LUT5=1 LUT6=5)"
+  },
+  {
+    "case": "b0002-05-tracking",
+    "rank": 6,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.184",
+    "source": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[45].G_COL[45].u_pe/acc_r_reg/DSP_OUTPUT_INST/CLK",
+    "destination": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd1_group_pick_reg[3][3][46]/D",
+    "data_path": "4.578ns  (logic 0.574ns (12.538%)  route 4.004ns (87.462%))",
+    "levels": "5  (LUT6=5)"
+  },
+  {
+    "case": "b0002-05-tracking",
+    "rank": 7,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.184",
+    "source": "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd0_col_reg[0]/C",
+    "destination": "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd1_group_pick_reg[0][0][29]/D",
+    "data_path": "4.610ns  (logic 0.607ns (13.167%)  route 4.003ns (86.833%))",
+    "levels": "8  (LUT2=1 LUT4=1 LUT6=6)"
+  },
+  {
+    "case": "b0002-05-tracking",
+    "rank": 8,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.183",
+    "source": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd0_col_reg[2]/C",
+    "destination": "G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd1_group_pick_reg[1][0][10]/D",
+    "data_path": "4.607ns  (logic 0.488ns (10.593%)  route 4.119ns (89.407%))",
+    "levels": "7  (LUT2=1 LUT5=2 LUT6=4)"
+  },
+  {
+    "case": "b0002-05-tracking",
+    "rank": 9,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.183",
+    "source": "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd0_col_reg[0]/C",
+    "destination": "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd1_group_pick_reg[2][3][22]/D",
+    "data_path": "4.609ns  (logic 0.492ns (10.675%)  route 4.117ns (89.325%))",
+    "levels": "7  (LUT2=1 LUT6=6)"
+  },
+  {
+    "case": "b0002-05-tracking",
+    "rank": 10,
+    "report": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0002-05-tracking/synthesis/av2-r1-p0-v0-attempt5/pre_route_critical_paths.rpt",
+    "slack_ns": "-0.183",
+    "source": "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd0_col_reg[0]/C",
+    "destination": "G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd1_group_pick_reg[0][0][24]/D",
+    "data_path": "4.609ns  (logic 0.612ns (13.278%)  route 3.997ns (86.722%))",
+    "levels": "7  (LUT2=1 LUT6=6)"
+  }
+]

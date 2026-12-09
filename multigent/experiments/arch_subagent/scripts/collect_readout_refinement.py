@@ -57,7 +57,7 @@ def collect(root, export=False):
             route_path = attempt / 'physical/route_status.rpt'
             conflicts = None
             if route_path.is_file():
-                match = re.search(r'# of nets with resource conflicts\s*:?\s*([\d,]+)', route_path.read_text(), re.I)
+                match = re.search(r'# of nets with resource conflicts[^:\n]*:\s*([\d,]+)', route_path.read_text(), re.I)
                 if match:
                     conflicts = int(match[1].replace(',', ''))
             attempts.append({'attempt': attempt.name, 'generation': generation.get('status'),

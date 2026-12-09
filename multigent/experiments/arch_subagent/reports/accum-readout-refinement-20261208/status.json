@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T01:36:38.197834+00:00",
+  "updated_at": "2026-12-09T01:50:34.422929+00:00",
   "scope": "MANUALLY_REFINED_ACCUMULATOR_READOUT",
   "full_functional_regression": "NOT_RUN",
   "cases": [
@@ -66,7 +66,7 @@
         "allow_accumulator_readout_latency_change": true
       },
       "evidence_zip": "b0001-03-gated-ffn.zip",
-      "evidence_zip_sha256": "bef4956f04c10fda6947a513dd33b6a6514b07f5c8093e0f0cee9b9dd8ff1ffd"
+      "evidence_zip_sha256": "abbdfd29eee8a792fb26652689d15f8a7fb7ba114b68076a0ad7d53610c9fe17"
     },
     {
       "case": "b0001-05-tracking",
@@ -156,7 +156,7 @@
         "allow_accumulator_readout_latency_change": true
       },
       "evidence_zip": "b0001-05-tracking.zip",
-      "evidence_zip_sha256": "eae62e5237e0ac949eea03da501413efc3c78f498e64398bf0bc37cd600373ed"
+      "evidence_zip_sha256": "1aa160f33054a0b77b6d11780e836b94baef280263340c42fa214a80040e20e8"
     },
     {
       "case": "b0002-05-tracking",
@@ -221,7 +221,7 @@
         "allow_accumulator_readout_latency_change": true
       },
       "evidence_zip": "b0002-05-tracking.zip",
-      "evidence_zip_sha256": "a2528d7a358663cceaf12f52ffe9f27d8e6f9492bbde4ac462e61989323b6b58"
+      "evidence_zip_sha256": "f35bc78e9c5a22777f787b220eb2559c19be938e1ed9778aaf77b5346e8c843b"
     },
     {
       "case": "b0002-10-hybrid",
@@ -382,7 +382,7 @@
         "allow_accumulator_readout_latency_change": true
       },
       "evidence_zip": "b0002-10-hybrid.zip",
-      "evidence_zip_sha256": "2264038ddfb332d3ee6d4c191b3da13671b8e0e31fffca4f366b7249d5c7e2e9"
+      "evidence_zip_sha256": "9422fcfd0b029698fc135a56a49bd143844ca6bd5352de479466c129d71bd06d"
     }
   ],
   "model_calls": 8,
@@ -393,6 +393,6 @@
   },
   "replay_support": {
     "path": "replay-support.zip",
-    "sha256": "c3555fdf42c3f5b6ee2e6b4b94f1a7798599d1d3301d832b43f507cb40aa6b5e"
+    "sha256": "0885f1729a3b853e570b1478d4ddb2043038db6e496a6f1d5ae81cf510160fd5"
   }
 }
