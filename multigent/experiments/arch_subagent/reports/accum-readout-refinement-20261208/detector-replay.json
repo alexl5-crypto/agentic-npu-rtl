@@ -1,0 +1,455 @@
+[
+  {
+    "version": "frozen",
+    "case": "b0001-03-gated-ffn",
+    "attempt": "r1",
+    "report": {
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "NO_TRIGGER",
+      "model_calls": 0,
+      "minimum_words": 65,
+      "issues": [],
+      "registered_partition_candidates": [],
+      "affected_modules": [],
+      "protected_modules": [
+        "b0001_03_gated_ffn_top",
+        "gemm_engine",
+        "gemm_pe",
+        "result_selector"
+      ],
+      "hint": "A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+      "accumulator_roots_examined": [
+        {
+          "module": "gemm_engine",
+          "signal": "acc_flat",
+          "words": 2048
+        },
+        {
+          "module": "gemm_engine",
+          "signal": "pe_sum",
+          "words": 2048
+        },
+        {
+          "module": "gemm_pe",
+          "signal": "acc_q",
+          "words": 1
+        },
+        {
+          "module": "result_selector",
+          "signal": "acc_matrix_flat",
+          "words": 2048
+        }
+      ],
+      "rtl_sha256": {
+        "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+        "gemm_engine.sv": "8c41c1e70b38069dd145c3211fce5d5d03298c476fc4bb804cbfc036a0e256c5",
+        "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+        "result_selector.sv": "aee1e9b6e1e620fe13b20392e1f06c8dc64522bf267d49888b10eca3b46008be"
+      },
+      "limitations": "Source heuristic with register cuts; no-trigger/partition detection is not approval. Codex must independently inspect RTL, latency and locality before implementation."
+    }
+  },
+  {
+    "version": "frozen",
+    "case": "b0001-05-tracking",
+    "attempt": "r2",
+    "report": {
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "NO_TRIGGER",
+      "model_calls": 0,
+      "minimum_words": 65,
+      "issues": [],
+      "registered_partition_candidates": [
+        {
+          "module": "gemm_engine",
+          "file": "gemm_engine.sv",
+          "line": 499,
+          "destination": "leaf_data[rr][cc]",
+          "assignment": "leaf_data[rr][cc] <= leaf_sel_w[rr][cc];",
+          "accumulator_sources": [
+            {
+              "module": "gemm_engine",
+              "signal": "c_accum",
+              "words": 2304
+            }
+          ]
+        }
+      ],
+      "affected_modules": [],
+      "protected_modules": [
+        "b0001_05_tracking_top",
+        "gemm_engine",
+        "systolic_pe_int16"
+      ],
+      "hint": "A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+      "accumulator_roots_examined": [
+        {
+          "module": "gemm_engine",
+          "signal": "c_accum",
+          "words": 2304
+        },
+        {
+          "module": "systolic_pe_int16",
+          "signal": "acc_reg",
+          "words": 1
+        }
+      ],
+      "rtl_sha256": {
+        "b0001_05_tracking_top.sv": "509715d8a3510067d2aff8bc556e20ccdf48e789825fe3a914342095b877f4b1",
+        "gemm_engine.sv": "3e593c10d75ef8ffd26124bb0c21226cd5bbc2e3d2230fd4059174f5f942353b",
+        "systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2"
+      },
+      "limitations": "Source heuristic with register cuts; no-trigger/partition detection is not approval. Codex must independently inspect RTL, latency and locality before implementation."
+    }
+  },
+  {
+    "version": "frozen",
+    "case": "b0002-05-tracking",
+    "attempt": "r1",
+    "report": {
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "TRIGGERED",
+      "model_calls": 0,
+      "minimum_words": 65,
+      "issues": [
+        {
+          "module": "gemm_engine",
+          "file": "gemm_engine.sv",
+          "line": 299,
+          "destination": "leaf_data[tr][tc]",
+          "assignment": "leaf_data[tr][tc] <= leaf_sel_c;",
+          "accumulator_sources": [
+            {
+              "module": "gemm_engine",
+              "signal": "acc_mat",
+              "words": 2304
+            }
+          ]
+        }
+      ],
+      "registered_partition_candidates": [],
+      "affected_modules": [
+        "gemm_engine"
+      ],
+      "protected_modules": [
+        "gemm_pe",
+        "result_read_mux",
+        "tracking_covariance_top"
+      ],
+      "hint": "A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+      "accumulator_roots_examined": [
+        {
+          "module": "gemm_engine",
+          "signal": "acc_mat",
+          "words": 2304
+        },
+        {
+          "module": "gemm_pe",
+          "signal": "acc_r",
+          "words": 1
+        }
+      ],
+      "rtl_sha256": {
+        "gemm_engine.sv": "1929000869647682036953ac17963231c93a809832fc20afa587e06df61c2978",
+        "gemm_pe.sv": "a2e285218aa7bb277e8cf0cd39b8d503629fa9c299378e26c107e438e03cff11",
+        "result_read_mux.sv": "60f14bf5c13889a0fba83f0873be299de5499d006b7ff8bd02a304b4042f119f",
+        "tracking_covariance_top.sv": "1684b9d722228f91d3fbfb570fe2b6d45f31a84a3fb4bd1f0b4a6577a9716137"
+      },
+      "limitations": "Source heuristic with register cuts; no-trigger/partition detection is not approval. Codex must independently inspect RTL, latency and locality before implementation."
+    }
+  },
+  {
+    "version": "frozen",
+    "case": "b0002-10-hybrid",
+    "attempt": "r4",
+    "report": {
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "TRIGGERED",
+      "model_calls": 0,
+      "minimum_words": 65,
+      "issues": [
+        {
+          "module": "gemm_engine",
+          "file": "gemm_engine.sv",
+          "line": 302,
+          "destination": "col_stage_data[0][tr][tc]",
+          "assignment": "col_stage_data[0][tr][tc] <= sel;",
+          "accumulator_sources": [
+            {
+              "module": "gemm_engine",
+              "signal": "pe_accum",
+              "words": 1536
+            }
+          ]
+        }
+      ],
+      "registered_partition_candidates": [],
+      "affected_modules": [
+        "gemm_engine"
+      ],
+      "protected_modules": [
+        "b0002_10_hybrid_top",
+        "gemm_pe",
+        "gemv_engine",
+        "gemv_reduce8"
+      ],
+      "hint": "A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+      "accumulator_roots_examined": [
+        {
+          "module": "gemm_engine",
+          "signal": "pe_accum",
+          "words": 1536
+        },
+        {
+          "module": "gemm_pe",
+          "signal": "accum_out",
+          "words": 1
+        }
+      ],
+      "rtl_sha256": {
+        "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+        "gemm_engine.sv": "e5ea28bc412479027bd4886c5b97382a014a54cab5d17f500330e1b702ea746d",
+        "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+        "gemv_engine.sv": "e3ef205715107c156515b0df10c01ae13c4ef209f59e37134252079898b61eac",
+        "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+      },
+      "limitations": "Source heuristic with register cuts; no-trigger/partition detection is not approval. Codex must independently inspect RTL, latency and locality before implementation."
+    }
+  },
+  {
+    "version": "followup",
+    "case": "b0001-03-gated-ffn",
+    "attempt": "r1",
+    "report": {
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "NO_TRIGGER",
+      "model_calls": 0,
+      "minimum_words": 65,
+      "issues": [],
+      "registered_partition_candidates": [],
+      "affected_modules": [],
+      "protected_modules": [
+        "b0001_03_gated_ffn_top",
+        "gemm_engine",
+        "gemm_pe",
+        "result_selector"
+      ],
+      "hint": "A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+      "accumulator_roots_examined": [
+        {
+          "module": "gemm_engine",
+          "signal": "acc_flat",
+          "words": 2048
+        },
+        {
+          "module": "gemm_engine",
+          "signal": "pe_sum",
+          "words": 2048
+        },
+        {
+          "module": "gemm_pe",
+          "signal": "acc_q",
+          "words": 1
+        },
+        {
+          "module": "result_selector",
+          "signal": "acc_matrix_flat",
+          "words": 2048
+        }
+      ],
+      "rtl_sha256": {
+        "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+        "gemm_engine.sv": "8c41c1e70b38069dd145c3211fce5d5d03298c476fc4bb804cbfc036a0e256c5",
+        "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+        "result_selector.sv": "aee1e9b6e1e620fe13b20392e1f06c8dc64522bf267d49888b10eca3b46008be"
+      },
+      "limitations": "Source heuristic with register cuts; no-trigger/partition detection is not approval. Codex must independently inspect RTL, latency and locality before implementation."
+    }
+  },
+  {
+    "version": "followup",
+    "case": "b0001-05-tracking",
+    "attempt": "r2",
+    "report": {
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "NO_TRIGGER",
+      "model_calls": 0,
+      "minimum_words": 65,
+      "issues": [],
+      "registered_partition_candidates": [
+        {
+          "module": "gemm_engine",
+          "file": "gemm_engine.sv",
+          "line": 499,
+          "destination": "leaf_data[rr][cc]",
+          "assignment": "leaf_data[rr][cc] <= leaf_sel_w[rr][cc];",
+          "accumulator_sources": [
+            {
+              "module": "gemm_engine",
+              "signal": "c_accum",
+              "words": 2304
+            }
+          ]
+        }
+      ],
+      "affected_modules": [],
+      "protected_modules": [
+        "b0001_05_tracking_top",
+        "gemm_engine",
+        "systolic_pe_int16"
+      ],
+      "hint": "A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+      "accumulator_roots_examined": [
+        {
+          "module": "gemm_engine",
+          "signal": "c_accum",
+          "words": 2304
+        },
+        {
+          "module": "systolic_pe_int16",
+          "signal": "acc_reg",
+          "words": 1
+        }
+      ],
+      "rtl_sha256": {
+        "b0001_05_tracking_top.sv": "509715d8a3510067d2aff8bc556e20ccdf48e789825fe3a914342095b877f4b1",
+        "gemm_engine.sv": "3e593c10d75ef8ffd26124bb0c21226cd5bbc2e3d2230fd4059174f5f942353b",
+        "systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2"
+      },
+      "limitations": "Source heuristic with register cuts; no-trigger/partition detection is not approval. Codex must independently inspect RTL, latency and locality before implementation."
+    }
+  },
+  {
+    "version": "followup",
+    "case": "b0002-05-tracking",
+    "attempt": "r1",
+    "report": {
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "TRIGGERED",
+      "model_calls": 0,
+      "minimum_words": 65,
+      "issues": [
+        {
+          "module": "gemm_engine",
+          "file": "gemm_engine.sv",
+          "line": 299,
+          "destination": "leaf_data[tr][tc]",
+          "assignment": "leaf_data[tr][tc] <= leaf_sel_c;",
+          "accumulator_sources": [
+            {
+              "module": "gemm_engine",
+              "signal": "acc_mat",
+              "words": 2304
+            }
+          ]
+        }
+      ],
+      "registered_partition_candidates": [],
+      "affected_modules": [
+        "gemm_engine"
+      ],
+      "protected_modules": [
+        "gemm_pe",
+        "result_read_mux",
+        "tracking_covariance_top"
+      ],
+      "hint": "A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+      "accumulator_roots_examined": [
+        {
+          "module": "gemm_engine",
+          "signal": "acc_mat",
+          "words": 2304
+        },
+        {
+          "module": "gemm_pe",
+          "signal": "acc_r",
+          "words": 1
+        }
+      ],
+      "rtl_sha256": {
+        "gemm_engine.sv": "1929000869647682036953ac17963231c93a809832fc20afa587e06df61c2978",
+        "gemm_pe.sv": "a2e285218aa7bb277e8cf0cd39b8d503629fa9c299378e26c107e438e03cff11",
+        "result_read_mux.sv": "60f14bf5c13889a0fba83f0873be299de5499d006b7ff8bd02a304b4042f119f",
+        "tracking_covariance_top.sv": "1684b9d722228f91d3fbfb570fe2b6d45f31a84a3fb4bd1f0b4a6577a9716137"
+      },
+      "limitations": "Source heuristic with register cuts; no-trigger/partition detection is not approval. Codex must independently inspect RTL, latency and locality before implementation."
+    }
+  },
+  {
+    "version": "followup",
+    "case": "b0002-10-hybrid",
+    "attempt": "r4",
+    "report": {
+      "rule": "UNREGISTERED_GLOBAL_ACCUMULATOR_READOUT",
+      "status": "TRIGGERED",
+      "model_calls": 0,
+      "minimum_words": 65,
+      "issues": [
+        {
+          "module": "gemm_engine",
+          "file": "gemm_engine.sv",
+          "line": 302,
+          "destination": "col_stage_data[0][tr][tc]",
+          "assignment": "col_stage_data[0][tr][tc] <= sel;",
+          "accumulator_sources": [
+            {
+              "module": "gemm_engine",
+              "signal": "pe_accum",
+              "words": 1536
+            }
+          ]
+        },
+        {
+          "module": "gemv_engine",
+          "file": "gemv_engine.sv",
+          "line": 205,
+          "destination": "leaf_stage_data[g]",
+          "assignment": "leaf_stage_data[g] <= sel;",
+          "accumulator_sources": [
+            {
+              "module": "gemv_engine",
+              "signal": "accum",
+              "words": 128
+            }
+          ]
+        }
+      ],
+      "registered_partition_candidates": [],
+      "affected_modules": [
+        "gemm_engine",
+        "gemv_engine"
+      ],
+      "protected_modules": [
+        "b0002_10_hybrid_top",
+        "gemm_pe",
+        "gemv_reduce8"
+      ],
+      "hint": "A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+      "accumulator_roots_examined": [
+        {
+          "module": "gemm_engine",
+          "signal": "pe_accum",
+          "words": 1536
+        },
+        {
+          "module": "gemm_pe",
+          "signal": "accum_out",
+          "words": 1
+        },
+        {
+          "module": "gemv_engine",
+          "signal": "accum",
+          "words": 128
+        }
+      ],
+      "rtl_sha256": {
+        "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+        "gemm_engine.sv": "e5ea28bc412479027bd4886c5b97382a014a54cab5d17f500330e1b702ea746d",
+        "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+        "gemv_engine.sv": "e3ef205715107c156515b0df10c01ae13c4ef209f59e37134252079898b61eac",
+        "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+      },
+      "limitations": "Source heuristic with register cuts; no-trigger/partition detection is not approval. Codex must independently inspect RTL, latency and locality before implementation."
+    }
+  }
+]

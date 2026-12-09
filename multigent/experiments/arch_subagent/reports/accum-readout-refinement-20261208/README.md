@@ -95,6 +95,12 @@ Hybrid's initial refined guidance suggested waiting for the first result before 
 
 The old failure explanations identify expensive structures that remained after patching. They do not isolate those structures as each router failure's sole cause. The new source-controlled trials test whether removing them improves the physical outcome.
 
+## Inspector limits exposed by the new RTL
+
+An [offline replay of both detector versions](detector-replay.json) used zero model calls. Both report `NO_TRIGGER` for the reviewed FFN and batch 1 tracking trees. Both still trigger on batch 2 tracking; the frozen detector triggers on hybrid's GEMM and the follow-up triggers on its GEMM and GEMV. These remaining source flags are **overestimates of each leaf's readout fan-in**: the regex graph charges a leaf for its entire named accumulator array, without resolving the constant tile base and bounded local loops in that generated instance. Batch 2 tracking's flagged `leaf_data[tr][tc]` reads at most 16 raw values, not 2,304. Hybrid's flagged leaves read at most 16 GEMM values or four GEMV values, not 1,536 or 128.
+
+Manual source review and focused checks support the bounded structure despite those flags. Conversely, the old hybrid false negative showed that `NO_TRIGGER` cannot certify success. A production hook needs generated-instance and index-range analysis, plus inspection of later merge stages, before it can decide whether to retry a rewrite. No general-purpose detector fix is claimed in this experiment, and the frozen rule is unchanged. Physical results remain the test of congestion relief.
+
 ## Portable records and accounting
 
 [Machine-readable status and hashes](status.json) · [FFN evidence](b0001-03-gated-ffn.zip) · [Batch 1 tracking](b0001-05-tracking.zip) · [Batch 2 tracking](b0002-05-tracking.zip) · [Hybrid evidence](b0002-10-hybrid.zip) · [Frozen runtime and replay support](replay-support.zip)
