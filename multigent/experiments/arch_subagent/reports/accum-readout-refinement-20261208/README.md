@@ -19,6 +19,8 @@ WNS is the worst setup slack: −0.520 ns means the slowest checked path arrives
 
 The first three patched implementations used 96 BRAM tiles each, 4.8% of the device. Their synthesized LUT use was 4.6–9.9% and register use 2.4–3.3%. These are not obvious whole-device capacity failures. DSP placement and communication remain restrictive despite low LUT/FF percentages. Fitting arithmetic does not prove the inherited arithmetic implementation is correct: FFN has a separately documented operand-wavefront defect. The present experiment preserves that compute logic and assesses routing plus focused readout behavior. It cannot establish a fully verified accelerator.
 
+The old first-patch placed reports show the regional pressure more clearly. FFN occupied 2,048 DSPs in each of SLR1/SLR2, **66.67% per region**. Batch 1 tracking occupied 2,304 in each of SLR1/SLR2, **75% per region**. Batch 2 tracking's SLR0/SLR1 assignments occupied **80% and 75%**, respectively. Thus the two tracking designs have the same total DSP count but different regional density. For batch 2, testing SLR2 in place of SLR0 is a concrete separate placement candidate if the retained assignment remains congested. It is not included in the current source-controlled readout replay.
+
 ## Why the first repairs failed
 
 ### Batch 1 FFN
@@ -92,6 +94,16 @@ Temporary payload may advance each cycle while valid bits identify useful data. 
 
 This direction follows the user's requested accumulator-output pipeline. Register placement is still chosen by Vivado. RTL locality and bounded fan-in are stronger guidance, not a placement guarantee. The physical checks must confirm that registers survive optimization, arithmetic remains observable, and die-boundary/operand networks do not become the next limiting family.
 
+| Readout | Original maximum raw accumulator words before first data register | First proposed patch | New reviewed RTL |
+|---|---:|---:|---:|
+| FFN GEMM | 2,048 | 512 per stripe | 16 per 4×4 leaf |
+| Batch 1 tracking GEMM | 2,304 | 64 per 8×8 leaf, followed by central 36-word selection | 16 per leaf; at most two registered candidates per subsequent stage |
+| Batch 2 tracking GEMM | 2,304 | 144 per 12×12 leaf; later proposal used 192 scattered sources | 16 per leaf; at most two registered candidates per subsequent stage |
+| Hybrid GEMM | 1,536 | 384 per stripe | 16 per leaf |
+| Hybrid GEMV | 128 | 128, unchanged | Four per leaf |
+
+All later stages in the new trees select between at most two registered words. These counts describe the reviewed elaborated source structure, not measured wire lengths or congestion. The focused checks confirm data/valid selection behavior at the tested dimensions; they do not establish complete arithmetic correctness or timing closure.
+
 ## New trials and evidence
 
 The new isolated experiment is `/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208`. Each case retains original RTL and architecture hashes, the exact sharpened hint, GPT-5.3 structured responses and token usage, emitted source hashes, an independent source review, and any physical bundle. The previous December 3 campaigns and their scoped $15 ledger are untouched. The [driver](../../scripts/readout_refinement.py) uses the native RTL generator with the authorized response-latency exception and the previously tested port parser fix.
@@ -100,14 +112,18 @@ These trials include investigator analysis and case-specific hints. They test wh
 
 | Case | New generation | Independent review | New physical result |
 |---|---|---|---|
-| b0001-03-gated-ffn | r1 emitted `result_selector` only | Approved. Actual full-size selector simulation passed 4,423 accepted requests, including reset cancellation and bubbles. | Vivado running |
+| b0001-03-gated-ffn | r1 emitted `result_selector` only | Approved. Actual full-size selector simulation passed 4,423 accepted requests, including reset cancellation and bubbles. | Routing started; new placed slack −0.109 ns, diagnostic only |
 | b0001-05-tracking | r1 emitted a correct tree with a broad payload CE; r2 removed that CE | r2 approved. Exact readout projection passed all 2,304 coordinates, changing snapshots, stalls and reset cancellation. | Queued behind the two active implementations |
 | b0002-05-tracking | r1 emitted tree plus selected-engine valid wait | Approved. Exact readout projection returned 2,961 checked results; actual response mux passed 100 modeled requests with variable latency and backpressure. | Vivado running |
 | b0002-10-hybrid | r1 output truncated; r2 covered both trees; r3 removed payload CEs and corrected pair issue timing; r4 corrected the done-snapshot edge | r4 approved. Engine readout projections checked 4,251 GEMM and 4,255 GEMV returns; actual top with engine response models passed 100 mixed requests, including restart/stall/reset cases. | Queued behind the two active implementations |
 
 This table will be updated from the exact candidates and reports as work completes.
 
+[Latest collected physical status](LIVE_PHYSICAL_STATUS.md). The producing machine also maintains a continuously refreshed [local live status](/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/LIVE_STATUS.md). A bounded background collector watches these four submitted jobs, validates completed manifests, and refreshes the local evidence exports on result arrival. It makes no model calls, changes no RTL, and exits after collecting all four results or after 13 hours. Each physical job has a six-hour execution limit after queue admission. Collection updates local files; Git publication and interpretation of new failures require a subsequent review.
+
 The focused projections retain the exact generated readout logic and replace compute with arbitrary accumulator values in the verification harness. This tests selection, validity, snapshots and stalls cheaply. The physical bundles use the complete generated engine RTL, including the unchanged compute. FFN's test instantiates its actual complete selector module. Full GEMM/GEMV arithmetic regression remains unrun. Model-reported latency is checked manually: FFN's old selector has four registered stages, despite the generation summary calling it two; the new selector has eight. Tracking batch 1 has ten data registers including final response hold, nine edge intervals from acceptance to valid. Tracking batch 2 has ten edge intervals inside the engine, plus a registered request issue and response capture in the response mux.
+
+The first new placed report is FFN's: its ten worst sampled paths all run from operand BRAM through a PE MAC. Worst estimated slack is −0.109 ns, with 3.692 ns data delay split into 2.377 ns logic and 1.315 ns estimated wiring. This is consistent with the independent operand-to-MAC concern above. It is not a final timing result or a demonstrated congestion improvement. Synthesis retained 4,096 DSPs, 65,976 LUTs, 91,304 registers and 96 BRAM tiles. New batch 2 tracking synthesis retained 4,608 DSPs, 135,955 LUTs, 126,747 registers and 96 BRAM tiles. The additional tree registers cost area; only completed routing can establish the physical benefit.
 
 Hybrid's initial refined guidance suggested waiting for the first result before issuing the second. Independent review corrected that advice: the longer gap could let a restarted engine overwrite the second value. The accepted candidate issues the two reads on the original consecutive sampling clocks, then waits for the pipelined returns. A final small rewrite moved done/error sampling from external request acceptance to the first engine sampling edge, matching the original implementation. These are investigator-guided development rounds, and all calls belong in the attempt count. The final candidate keeps both engine compute regions, its PE, and its eight-lane reduction byte-identical to the original source. The hybrid physical bundle also saves read-only pre-route diagnostics and a placed checkpoint so a routing abort will retain placement evidence; its implementation commands and target clock are unchanged.
 

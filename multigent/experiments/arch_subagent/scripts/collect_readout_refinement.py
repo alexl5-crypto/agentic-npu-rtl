@@ -113,8 +113,9 @@ def collect(root, export=False):
                 if digest(source) != expected:
                     raise ValueError('Frozen generation runtime changed: ' + name)
                 archive.write(source, 'runtime/' + name)
-            for name in ('manifest.json', 'driver-revisions.json', 'run_sv.py'):
-                archive.write(root / name, name)
+            for name in ('manifest.json', 'driver-revisions.json', 'run_sv.py', 'watch_results.py'):
+                if (root / name).is_file():
+                    archive.write(root / name, name)
             for name in ('readout_refinement.py', 'collect_readout_refinement.py'):
                 archive.write(STUDY / 'scripts' / name, 'scripts/' + name)
         output['replay_support'] = {'path':support.name, 'sha256':digest(support)}
