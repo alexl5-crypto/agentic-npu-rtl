@@ -42,7 +42,7 @@ def main():
     assert len(rows) == 30
     DEST.mkdir(exist_ok=True)
     with (DEST / 'coverage.csv').open('w') as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
     (DEST / 'screen.json').write_text(json.dumps({
