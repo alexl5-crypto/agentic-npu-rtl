@@ -17,6 +17,8 @@ The remaining routed bottlenecks now differ. Batch 1 tracking's worst path start
 
 ## Scope and feasibility
 
+The [December 9 FFN/hybrid diagnosis](../ffn-hybrid-failure-20261209/README.md) adds native synthesis and placed-checkpoint evidence: FFN retains huge request-index broadcasts and increases hard-mux/control-set demand; hybrid's logical tiles are physically scattered, its worst reported congestion windows lie inside GEMM0, and a preserved RAM-bank module recovers BRAM mapping in a one-row GEMV synthesis probe. These diagnostics do not change the completed implementation outcomes above or demonstrate a new legal route.
+
 These are the four unsuccessful cases in the seven archived inspector replays: batch 1 FFN, both tracking designs, and batch 2 hybrid. Hybrid's first candidate stopped at manual review, so it did **not** have a first patched physical failure. The [ruleset table](../../RULESETS.md) retains those distinctions.
 
 All four frozen configurations target **U280 `xcu280-fsvh2892-2L-e`**, using Vivado 2023.2 out-of-context implementation. They are not U55C/HBM-shell builds. Physical I/O pads, shell capacity, HBM connections, and board throughput are outside these measurements. The device resource totals below come from the saved utilization reports: 9,024 DSPs, 2,016 BRAM tiles, 1,303,680 LUTs, and 2,607,360 registers. Capacity is a necessary test; placement, wiring locality, and die crossings determine whether that capacity is usable.

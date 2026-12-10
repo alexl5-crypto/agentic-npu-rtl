@@ -22,6 +22,8 @@ A [December 8 refinement experiment, completed December 9](reports/accum-readout
 
 An earlier temporary selector workflow also has two pairs. [Batch 2 stereo](data/pairs/temporary-b0002-04-stereo.json) improved WNS from −1.787 to −1.187 ns. [Batch 1 FFN](data/pairs/temporary-b0001-03-gated-ffn.json) had a legal control at −0.853 ns and a patched implementation failure. Those records have different lineage qualifications from the seven inspector replays.
 
+The [December 9 FFN/hybrid analysis](reports/ffn-hybrid-failure-20261209/README.md) identifies remaining request broadcasts, hard-mux mapping and misplaced logical tile groups. Native one-row GEMV synthesis also demonstrates BRAM recovery through preserved RAM-bank modules (592 → 0 distributed-RAM LUTs; 0 → 4 BRAM tiles). This is diagnostic evidence, with no new legal route or automatic inspector rule claimed.
+
 ## Generation guidance and fixed-source experiments
 
 These results evaluate prompt guidance or investigator-authored RTL changes. The C02/C04/C05 guidance bundles combine registered reductions, payload/valid separation and guarded reset cleanup. Their outcome does not isolate the benefit of any individual component. [Guidance text](rules/historical-guidance/)
