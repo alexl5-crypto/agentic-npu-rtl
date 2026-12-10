@@ -1,6 +1,19 @@
 # Accumulator readout: architectural reassessment and sharpened GPT-5.3 repairs
 
-December 8, 2026. Investigator analysis and new generation trials are in progress. **All four designs are plausible routing candidates. FFN already has a later legal route. None of the other three has evidence establishing that a readout-only repair will close timing.** The new trials preserve the original compute arrays and ask GPT-5.3 to implement a more specific readout network.
+Updated December 9, 2026. **All four new physical trials have finished. Both tracking designs recovered legal routing; FFN and hybrid failed routing at global congestion level 7. None met its target clock.** The trials preserve the original compute arrays and use GPT-5.3 to implement more specific readout networks. The architectural assessment below was made before these new measurements; FFN also has a separate earlier legal route at −0.520 ns.
+
+## Completed physical outcomes
+
+| Design | Earlier inspector attempt | Latest reviewed candidate | Did it get further? |
+|---|---|---|---|
+| b0001-03-gated-ffn | First patch: illegal route, 158,487 conflicts. A later separate repair routed at −0.520 ns. | r1: initial routing aborted, global congestion level 7; no accepted WNS. | **No routing recovery.** This candidate regresses relative to the previously recorded legal version. |
+| b0001-05-tracking | First patch: illegal route, 98,656 conflicting nets; original unpatched baseline had four. | r2: **legal route, zero routing errors**, WNS **−0.572 ns** at 225 MHz. | **Yes: recovered routing.** Setup timing still misses. |
+| b0002-05-tracking | First and subsequent repair both aborted routing at congestion level 7; original scored baseline had 19,865 conflicts. | r1: **legal route, zero routing errors**, WNS **−0.195 ns** at 225 MHz. | **Yes: recovered routing.** Setup timing still misses. |
+| b0002-10-hybrid | First proposed patch halted at manual review before synthesis; original baseline had 75,030 conflicting nets. | r4: synthesis and placement completed, then initial routing aborted at congestion level 7; no accepted WNS. | **Further in the workflow**, but no legal routing recovery or measured timing result. |
+
+The two tracking results have `routed_fully=1`, `routing_errors=0`, zero critical DRC violations and all 4,608 DSPs retained. This is **2/4 routing recoveries and 0/4 timing closures** in this new set. There are no live jobs left in these four trials. All results were collected by 00:43 on December 9, America/Chicago. Full arithmetic regression remains unrun, so these are physical implementation outcomes rather than fully verified IP acceptances.
+
+The remaining routed bottlenecks now differ. Batch 1 tracking's worst path starts at `issue_t_d_reg[2]_replica_4` and ends in a first-row PE MAC: 5.010 ns data delay, including 3.182 ns of wiring. Batch 2 tracking's worst path starts at `rd_row_q_reg[0]` and ends at a local readout leaf register: 4.622 ns delay, including **4.012 ns of wiring, 86.8%**. Thus batch 2 has recovered routability while retaining a request-index distribution timing problem. FFN and hybrid's `IMPLEMENTATION_FAILED` wrappers both reflect actual router congestion errors (`Route 35-3`), not synthesis failure or an API stop. Their failed routes provide no accepted WNS or comparable final conflict count.
 
 ## Scope and feasibility
 
@@ -112,14 +125,14 @@ These trials include investigator analysis and case-specific hints. They test wh
 
 | Case | New generation | Independent review | New physical result |
 |---|---|---|---|
-| b0001-03-gated-ffn | r1 emitted `result_selector` only | Approved. Actual full-size selector simulation passed 4,423 accepted requests, including reset cancellation and bubbles. | Routing started; new placed slack −0.109 ns, diagnostic only |
-| b0001-05-tracking | r1 emitted a correct tree with a broad payload CE; r2 removed that CE | r2 approved. Exact readout projection passed all 2,304 coordinates, changing snapshots, stalls and reset cancellation. | Queued behind the two active implementations |
-| b0002-05-tracking | r1 emitted tree plus selected-engine valid wait | Approved. Exact readout projection returned 2,961 checked results; actual response mux passed 100 modeled requests with variable latency and backpressure. | Vivado running |
-| b0002-10-hybrid | r1 output truncated; r2 covered both trees; r3 removed payload CEs and corrected pair issue timing; r4 corrected the done-snapshot edge | r4 approved. Engine readout projections checked 4,251 GEMM and 4,255 GEMV returns; actual top with engine response models passed 100 mixed requests, including restart/stall/reset cases. | Queued behind the two active implementations |
+| b0001-03-gated-ffn | r1 emitted `result_selector` only | Approved. Actual full-size selector simulation passed 4,423 accepted requests, including reset cancellation and bubbles. | Finished: routing aborted at congestion level 7. No accepted WNS. |
+| b0001-05-tracking | r1 emitted a correct tree with a broad payload CE; r2 removed that CE | r2 approved. Exact readout projection passed all 2,304 coordinates, changing snapshots, stalls and reset cancellation. | Finished: legal route, WNS −0.572 ns. |
+| b0002-05-tracking | r1 emitted tree plus selected-engine valid wait | Approved. Exact readout projection returned 2,961 checked results; actual response mux passed 100 modeled requests with variable latency and backpressure. | Finished: legal route, WNS −0.195 ns. |
+| b0002-10-hybrid | r1 output truncated; r2 covered both trees; r3 removed payload CEs and corrected pair issue timing; r4 corrected the done-snapshot edge | r4 approved. Engine readout projections checked 4,251 GEMM and 4,255 GEMV returns; actual top with engine response models passed 100 mixed requests, including restart/stall/reset cases. | Finished: routing aborted at congestion level 7. No accepted WNS. |
 
-This table will be updated from the exact candidates and reports as work completes.
+These completed outcomes have been checked against the exact reviewed sources and report hashes.
 
-[Latest collected physical status](LIVE_PHYSICAL_STATUS.md). The producing machine also maintains a continuously refreshed [local live status](/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/LIVE_STATUS.md). A bounded background collector watches these four submitted jobs, validates completed manifests, and refreshes the local evidence exports on result arrival. It makes no model calls, changes no RTL, and exits after collecting all four results or after 13 hours. Each physical job has a six-hour execution limit after queue admission. Collection updates local files; Git publication and interpretation of new failures require a subsequent review.
+[Final collected physical status](LIVE_PHYSICAL_STATUS.md) and [local status](/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/LIVE_STATUS.md). The bounded background collector finished after validating and collecting all four results. It made no model calls and changed no RTL. Each physical job had a six-hour execution limit after queue admission; none of these outcomes was a timeout. The completed records and evidence exports were reviewed on December 9.
 
 The focused projections retain the exact generated readout logic and replace compute with arbitrary accumulator values in the verification harness. This tests selection, validity, snapshots and stalls cheaply. The physical bundles use the complete generated engine RTL, including the unchanged compute. FFN's test instantiates its actual complete selector module. Full GEMM/GEMV arithmetic regression remains unrun. Model-reported latency is checked manually: FFN's old selector has four registered stages, despite the generation summary calling it two; the new selector has eight. Tracking batch 1 has ten data registers including final response hold, nine edge intervals from acceptance to valid. Tracking batch 2 has ten edge intervals inside the engine, plus a registered request issue and response capture in the response mux.
 

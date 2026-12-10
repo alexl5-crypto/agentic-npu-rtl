@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T02:05:12.607600+00:00",
+  "updated_at": "2026-12-10T03:24:09.250699+00:00",
   "scope": "MANUALLY_REFINED_ACCUMULATOR_READOUT",
   "full_functional_regression": "NOT_RUN",
   "cases": [
@@ -35,10 +35,10 @@
             "returned": 4411,
             "scope": "Actual selector at full32x64 dimensions; changing signed payload every cycle; all coordinates exercised; bubbles and reset cancellation. Full GEMM arithmetic not tested."
           },
-          "physical_status": "RUNNING",
+          "physical_status": "IMPLEMENTATION_FAILED",
           "metrics": null,
           "conflicting_nets": null,
-          "physical_error": null,
+          "physical_error": "ERROR: [Common 17-39] 'route_design' failed due to earlier errors.",
           "physical_bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-03-gated-ffn/r1/physical",
           "model_calls": 1,
           "tokens": {
@@ -66,7 +66,7 @@
         "allow_accumulator_readout_latency_change": true
       },
       "evidence_zip": "b0001-03-gated-ffn.zip",
-      "evidence_zip_sha256": "1ef0524d9ad8e28b882f1f9bff882f62fd42fbf905ed0985de7d6b3b8938cf85"
+      "evidence_zip_sha256": "ee87f1bdfbe81f643198c0fed32729e7395b9418fb481de3523abc3d6e4d401f"
     },
     {
       "case": "b0001-05-tracking",
@@ -125,8 +125,29 @@
             "tb_sha256": "d7a360349c47d2b3acd9bcf8213d083326f260fe60f02a1ff6aa75c029b412bd",
             "simulation_sha256": "08898b96c2d0e1403b71bb00051985778c42be1e7570e0453c240d2ca72aa61d"
           },
-          "physical_status": "WAITING",
-          "metrics": null,
+          "physical_status": "TIMING_FAILED",
+          "metrics": {
+            "wns_ns": -0.572,
+            "whs_ns": 0.019,
+            "critical_path_delay_ns": 5.01,
+            "lut": 73754.0,
+            "ff": 114082.0,
+            "dsp": 4608.0,
+            "bram_tiles": 96.0,
+            "uram": 0.0,
+            "estimated_power_w": 16.235,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 225.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
           "conflicting_nets": null,
           "physical_error": null,
           "physical_bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/physical",
@@ -156,7 +177,7 @@
         "allow_accumulator_readout_latency_change": true
       },
       "evidence_zip": "b0001-05-tracking.zip",
-      "evidence_zip_sha256": "5fe5b8469341419266a0560c678ece7f901203032d8bcc8e1d9a8cc87658d1dd"
+      "evidence_zip_sha256": "dca56d466e13b80edcada0c749c7e0a75566ed0732e04d9205a797205777e279"
     },
     {
       "case": "b0002-05-tracking",
@@ -190,8 +211,29 @@
             "mux_tb_sha256": "5719504a7fa31fa7c7abc4a3ea3c902d6412a195777df9ef63bc966d6fd04670",
             "mux_sim_sha256": "6273aec8bf1f21022d274a481fe8b23989aa80f5fbb29a50ef89fa23cdfc3b2c"
           },
-          "physical_status": "RUNNING",
-          "metrics": null,
+          "physical_status": "TIMING_FAILED",
+          "metrics": {
+            "wns_ns": -0.195,
+            "whs_ns": 0.027,
+            "critical_path_delay_ns": 4.622,
+            "lut": 135347.0,
+            "ff": 126749.0,
+            "dsp": 4608.0,
+            "bram_tiles": 96.0,
+            "uram": 0.0,
+            "estimated_power_w": 18.229,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 225.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
           "conflicting_nets": null,
           "physical_error": null,
           "physical_bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0002-05-tracking/r1/physical",
@@ -221,7 +263,7 @@
         "allow_accumulator_readout_latency_change": true
       },
       "evidence_zip": "b0002-05-tracking.zip",
-      "evidence_zip_sha256": "8f812866b295fb4818bba834d8cb243aa9a956c83b5997c40665c7dfba512780"
+      "evidence_zip_sha256": "b720d74aaff8d4152bce57240ad5d4702f81757094cbd8033d17477eb805f876"
     },
     {
       "case": "b0002-10-hybrid",
@@ -351,10 +393,10 @@
             "top_tb_sha256": "d7c6d1945de00f07be5e4400c65f73a4a78ee4a09aedd103a454561aad3a0d27",
             "top_log_sha256": "e917d7f47c25d24ad12442e9f62bae8c5790e709820017bfe969a4721b107bce"
           },
-          "physical_status": "WAITING",
+          "physical_status": "IMPLEMENTATION_FAILED",
           "metrics": null,
           "conflicting_nets": null,
-          "physical_error": null,
+          "physical_error": "ERROR: [Common 17-39] 'route_design' failed due to earlier errors.",
           "physical_bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0002-10-hybrid/r4/physical",
           "model_calls": 1,
           "tokens": {
@@ -382,7 +424,7 @@
         "allow_accumulator_readout_latency_change": true
       },
       "evidence_zip": "b0002-10-hybrid.zip",
-      "evidence_zip_sha256": "1101c780eb562b00b145b6620c22e7a91a2cd2ea6e933a4d646a6511b7a628e8"
+      "evidence_zip_sha256": "674ec84880450bc19545b10d23e34d9e3c289a4bdfc1a8af793ac0086fa5eb17"
     }
   ],
   "model_calls": 8,
