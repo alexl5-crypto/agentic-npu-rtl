@@ -45,6 +45,8 @@ C02, C04 and C05 are upfront generation comparisons. H06 forks a shared baseline
 
 ## Further timing-rule candidates from the original 30
 
+The [serial-reduction family report](reports/serial-reduction-family-20261209/README.md) now screens every original trajectory: six confirmed report/source matches, eleven report negatives and thirteen without a legal routed baseline. It maps the six old/new implementations, timing gains, resource costs and missing evidence. The [new cheap report screen](rules/serial-dsp-reduction/inspector.py) is retrospective and has no guided physical replay yet. The [accumulator inspector process](reports/accumulator-inspector-process-20261209.md) describes how source diagnosis, generation, independent review and physical evidence have been iterated.
+
 The following families are supported by the ordinary flow's first optimization round. Dedicated inspector-versus-control replays remain open. The frequency and thresholds were identified retrospectively. [Per-design explanation and measured paths](reports/archive-20261207/failure-analysis.md)
 
 | Candidate trigger → transformation | Designs with an observed gain | Failure, residual issue or missing comparison |

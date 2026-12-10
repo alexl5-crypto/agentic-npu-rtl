@@ -2,6 +2,8 @@
 
 December 9, 2026, America/Chicago. Both implementations abort initial routing at **global congestion level 7**. The requested accumulator pipeline exists in their RTL, and hybrid's placed netlist retains its data registers. The remaining problem is that reducing selector fan-in did not ensure short physical connections or local request distribution. Hybrid also has a separately demonstrated memory-mapping problem.
 
+**FFN status: DEFERRED — DESIGN-SPECIFIC FOLLOW-UP.** At the user's request, return to FFN after the broader family work. Its particular hard-mux mapping, command broadcast and packing regression merit a separate investigation; do not promote that combined diagnosis into a universal accumulator-readout rule. No new FFN run is launched in the hybrid follow-up.
+
 **FFN is known to be routable:** an earlier version legally routed at −0.520 ns. Its new readout increases hard-mux usage, register count and control diversity, while leaving request-index bits as enormous broadcasts. **Hybrid has two independent physical concerns:** its worst reported placed congestion window lies inside GEMM engine 0, and its GEMV weight/vector memories became LUTRAM rather than BRAM. A small native synthesis experiment now demonstrates a possible repair for that mapping. Neither latest failed implementation has an accepted routed WNS.
 
 ## What was inspected and tested

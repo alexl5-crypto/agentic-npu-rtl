@@ -19,7 +19,9 @@ def bbox(points):
             min(y for x, y in points), max(y for x, y in points)]
 
 
-def extract(folder: Path):
+def extract(folder: Path, tile_rows=4, tile_cols=4):
+    if tile_rows < 1 or tile_cols < 1:
+        raise ValueError('Readout source group dimensions must be positive')
     sources = defaultdict(dict)
     leaves = defaultdict(list)
     stages = defaultdict(Counter)
@@ -38,12 +40,16 @@ def extract(folder: Path):
             if ref == 'DSP48E2' and pe:
                 sources[e][(int(pe[1]), int(pe[2]))] = xy
             leaf = re.search(r'col_stage_data_reg\[0\]\[(\d+)\]\[(\d+)\]', name)
+            if leaf is None:
+                leaf = re.search(r'leaf_stage_data_reg\[(\d+)\]\[(\d+)\]', name)
             if ref.startswith('FD') and leaf:
                 leaves[e, int(leaf[1]), int(leaf[2])].append(xy)
             col = re.search(r'col_stage_data_reg\[(\d+)\]', name)
             row_stage = re.search(r'row_stage_data_reg\[(\d+)\]', name)
             stage = None
-            if col:
+            if leaf and 'leaf_stage_data_reg' in name:
+                stage = 'leaf'
+            elif col:
                 stage = 'col' + col[1]
             elif row_stage:
                 stage = 'row' + row_stage[1]
@@ -53,12 +59,13 @@ def extract(folder: Path):
                 stage = 'final_scalar'
             if stage:
                 stages[e, stage][ref, slr] += 1
-    result = {'coordinate_note': __doc__.split('\n\n')[1].strip(), 'engines': {}}
+    result = {'coordinate_note': __doc__.split('\n\n')[1].strip(),
+              'source_group_rows': tile_rows, 'source_group_cols': tile_cols, 'engines': {}}
     for e, pe_sites in sorted(sources.items()):
         engine_bbox = bbox(pe_sites.values())
         tile_sources = defaultdict(list)
         for (r, c), xy in pe_sites.items():
-            tile_sources[r // 4, c // 4].append(xy)
+            tile_sources[r // tile_rows, c // tile_cols].append(xy)
         tiles = []
         for (r, c), points in sorted(tile_sources.items()):
             bounds = bbox(points)
@@ -87,7 +94,9 @@ def extract(folder: Path):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path, help='Folder containing cells.tsv')
+    parser.add_argument('--tile-rows', type=int, default=4, help='Actual RTL first-gather row extent')
+    parser.add_argument('--tile-cols', type=int, default=4, help='Actual RTL first-gather column extent')
     args = parser.parse_args()
-    summary = extract(args.folder)
+    summary = extract(args.folder, args.tile_rows, args.tile_cols)
     print(json.dumps({e: {k: v for k, v in s.items() if k != 'tiles'}
                       for e, s in summary['engines'].items()}, indent=2))

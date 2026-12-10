@@ -43,6 +43,8 @@ Start with the [30-design failure analysis](multigent/experiments/arch_subagent/
 
 ## 3. Claim a family and write a prompt
 
+For worked family investigations, read the [accumulator-inspector process](multigent/experiments/arch_subagent/reports/accumulator-inspector-process-20261209.md) and [serial-reduction optimization with all-30 coverage](multigent/experiments/arch_subagent/reports/serial-reduction-family-20261209/README.md). The [hybrid physical follow-up](multigent/experiments/arch_subagent/reports/hybrid-physical-followup-20261209/README.md) is a labeled experimental driver, not the default shared graph.
+
 Use the [ruleset/outcome index](multigent/experiments/arch_subagent/RULESETS.md) to see which guidance has helped, regressed or lacks a measured comparison.
 
 Look through the existing [prompt corpus](multigent/experiments/arch_subagent/prompts/) and [failure families](multigent/experiments/arch_subagent/families/). Choose a computation or interface/scheduling problem with a real application motivation. A new matrix size alone stays in the same family. Useful directions include multichannel filtering, packet checksums, segmented aggregation, queue scheduling or streaming transforms. Aim for differences in communication, state or access pattern, alongside arithmetic.

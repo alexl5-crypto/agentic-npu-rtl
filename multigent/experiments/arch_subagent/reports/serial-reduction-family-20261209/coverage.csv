@@ -1,0 +1,31 @@
+design,classification,baseline,baseline_wns_ns,round1_wns_ns,gain_ns,worst_path_dsp_alu,sample_stage,matching_path_count,sample_size,proposal_modules,evidence_zip,reason
+b0001-01-qkv,NO_TRIGGER,LEGAL_TIMING_MISS,-0.523,-0.49,0.033,0,routed,0,10,qkv_gemm_engine,data/evidence/b0001-01-qkv.zip,Serial DSP depth is not dominant in this sample
+b0001-02-attention,NO_TRIGGER,LEGAL_TIMING_MISS,-0.986,-0.505,0.481,0,routed,0,10,"b0001_02_attention_top, attention_score_engine",data/evidence/b0001-02-attention.zip,Serial DSP depth is not dominant in this sample
+b0001-03-gated-ffn,UNKNOWN,ILLEGAL_ROUTE,,,,0,placed,0,10,,data/evidence/b0001-03-gated-ffn.zip,No legally routed setup-path sample
+b0001-04-stereo,UNKNOWN,ILLEGAL_ROUTE,,,,0,placed,0,10,,data/evidence/b0001-04-stereo.zip,No legally routed setup-path sample
+b0001-05-tracking,UNKNOWN,ILLEGAL_ROUTE,,,,0,placed,0,10,,data/evidence/b0001-05-tracking.zip,No legally routed setup-path sample
+b0001-06-gru,UNKNOWN,ILLEGAL_ROUTE,,,,1,placed,0,10,,data/evidence/b0001-06-gru.zip,No legally routed setup-path sample
+b0001-07-lstm,NO_TRIGGER,LEGAL_TIMING_MISS,-2.374,-1.638,0.736,0,routed,0,10,gemv_engine64x16,data/evidence/b0001-07-lstm.zip,Serial DSP depth is not dominant in this sample
+b0001-08-beamforming,NO_TRIGGER,LEGAL_TIMING_MISS,-1.425,-0.814,0.611,0,routed,0,10,"b0001_08_beamforming_top, bf_gemv_engine",data/evidence/b0001-08-beamforming.zip,Serial DSP depth is not dominant in this sample
+b0001-09-two-tower,NO_TRIGGER,LEGAL_TIMING_MISS,-0.553,-0.188,0.365,1,routed,0,10,"gemv_row_mac16, gemv_projection_engine",data/evidence/b0001-09-two-tower.zip,Serial DSP depth is not dominant in this sample
+b0001-10-hybrid,UNKNOWN,NO_PHYSICAL_BASELINE,,,,,,0,0,,data/evidence/b0001-10-hybrid.zip,No legally routed setup-path sample
+b0002-01-qkv,UNKNOWN,NO_PHYSICAL_BASELINE,,,,,,0,0,,data/evidence/b0002-01-qkv.zip,No legally routed setup-path sample
+b0002-02-attention,UNKNOWN,NO_PHYSICAL_BASELINE,,,,,,0,0,,data/evidence/b0002-02-attention.zip,No legally routed setup-path sample
+b0002-03-gated-ffn,UNKNOWN,NO_PHYSICAL_BASELINE,,,,,,0,0,,data/evidence/b0002-03-gated-ffn.zip,No legally routed setup-path sample
+b0002-04-stereo,UNKNOWN,ILLEGAL_ROUTE,,,,0,placed,0,10,,data/evidence/b0002-04-stereo.zip,No legally routed setup-path sample
+b0002-05-tracking,UNKNOWN,ILLEGAL_ROUTE,,,,0,placed,0,10,,data/evidence/b0002-05-tracking.zip,No legally routed setup-path sample
+b0002-06-gru,TRIGGERED_REPORT_CANDIDATE,LEGAL_TIMING_MISS,-6.652,-1.611,5.041,15,routed,10,10,gru_row_dot16,data/evidence/b0002-06-gru.zip,
+b0002-07-lstm,NO_TRIGGER,LEGAL_TIMING_MISS,-1.096,-0.835,0.261,0,routed,0,10,"b0002_07_lstm_top, gemv_engine",data/evidence/b0002-07-lstm.zip,Serial DSP depth is not dominant in this sample
+b0002-08-beamforming,TRIGGERED_REPORT_CANDIDATE,LEGAL_TIMING_MISS,-11.311,-2.39,8.921,16,routed,10,10,"lane16_dot_reduce, gemv_projection_engine",data/evidence/b0002-08-beamforming.zip,
+b0002-09-two-tower,TRIGGERED_REPORT_CANDIDATE,LEGAL_TIMING_MISS,-11.098,-2.731,8.367,16,routed,10,10,"lane_reduce16, gemv_row_mac",data/evidence/b0002-09-two-tower.zip,
+b0002-10-hybrid,UNKNOWN,ILLEGAL_ROUTE,,,,0,placed,0,10,,data/evidence/b0002-10-hybrid.zip,No legally routed setup-path sample
+toy1-d01-dot64,NO_TRIGGER,LEGAL_PASS,0.362,0.467,0.105,0,routed,0,10,dotp64_elastic_core,data/evidence/toy1-d01-dot64.zip,Baseline meets setup timing
+toy1-d02-groups8x16,TRIGGERED_REPORT_CANDIDATE,LEGAL_TIMING_MISS,-8.877,0.627,9.504,16,routed,10,10,dot16_pipe,data/evidence/toy1-d02-groups8x16.zip,
+toy1-d03-gemv32x128,TRIGGERED_REPORT_CANDIDATE,LEGAL_TIMING_MISS,-5.073,,,8,routed,10,10,gemv_engine,data/evidence/toy1-d03-gemv32x128.zip,
+toy1-d04-argmax64,NO_TRIGGER,LEGAL_PASS,1.181,0.924,-0.257,0,routed,0,10,argmax64_core,data/evidence/toy1-d04-argmax64.zip,Baseline meets setup timing
+toy1-d05-dot64-500mhz,TRIGGERED_REPORT_CANDIDATE,LEGAL_TIMING_MISS,-43.624,0.13,43.754,64,routed,10,10,dotp64_pipeline_core,data/evidence/toy1-d05-dot64-500mhz.zip,
+toy1-h01-dot96,NO_TRIGGER,LEGAL_PASS,0.333,,,0,routed,0,10,,data/evidence/toy1-h01-dot96.zip,Baseline meets setup timing
+toy1-h02-groups6x24,UNKNOWN,NO_PHYSICAL_BASELINE,,,,,,0,0,,data/evidence/toy1-h02-groups6x24.zip,No legally routed setup-path sample
+toy1-h03-groups4x48,UNKNOWN,NO_PHYSICAL_BASELINE,,,,,,0,0,,data/evidence/toy1-h03-groups4x48.zip,No legally routed setup-path sample
+toy1-h04-gemv48x192,NO_TRIGGER,LEGAL_TIMING_MISS,-3.362,,,1,routed,0,10,,data/evidence/toy1-h04-gemv48x192.zip,Serial DSP depth is not dominant in this sample
+toy1-h05-argmax96,NO_TRIGGER,LEGAL_PASS,1.086,1.395,0.309,0,routed,0,10,argmax96_pipeline,data/evidence/toy1-h05-argmax96.zip,Baseline meets setup timing

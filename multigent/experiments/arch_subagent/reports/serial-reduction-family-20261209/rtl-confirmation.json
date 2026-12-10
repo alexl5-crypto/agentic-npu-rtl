@@ -1,0 +1,116 @@
+[
+  {
+    "design": "b0002-06-gru",
+    "module": "gru_row_dot16",
+    "confirmed_by": "Codex manual source review, independent of GPT-5.3 generation",
+    "ordinary_change": "combinational balanced tree between existing product and partial-sum registers",
+    "sources": [
+      {
+        "round": 0,
+        "evidence_zip": "data/evidence/b0002-06-gru.zip",
+        "member": "synthesis/av1-r0-p0-v0-attempt5/rtl/gru_row_dot16.sv",
+        "sha256": "baf39f68d69bf20d3ca9ca2f1acc36de04603d63d6aa6f7da073f0e6d8d8e4c8"
+      },
+      {
+        "round": 1,
+        "evidence_zip": "data/evidence/b0002-06-gru.zip",
+        "member": "synthesis/av1-r0-p1-v0-attempt9/rtl/gru_row_dot16.sv",
+        "sha256": "0a8f415381bf372ab852674b24e24209815b26ece483d1487a161976bcfef0ac"
+      }
+    ]
+  },
+  {
+    "design": "b0002-08-beamforming",
+    "module": "lane16_dot_reduce",
+    "confirmed_by": "Codex manual source review, independent of GPT-5.3 generation",
+    "ordinary_change": "registered product/pair-sum tree",
+    "sources": [
+      {
+        "round": 0,
+        "evidence_zip": "data/evidence/b0002-08-beamforming.zip",
+        "member": "synthesis/av2-r0-p0-v0-attempt7/rtl/lane16_dot_reduce.sv",
+        "sha256": "01a122dedfd8209f77666126ddf1ef70eb478d674d4e99d9b12c1b0b64127e3b"
+      },
+      {
+        "round": 1,
+        "evidence_zip": "data/evidence/b0002-08-beamforming.zip",
+        "member": "synthesis/av2-r0-p1-v0-attempt11/rtl/lane16_dot_reduce.sv",
+        "sha256": "039b82cd1d91b82684335791fbfa647273cbf974a31ff1f6e41615c3f919d516"
+      }
+    ]
+  },
+  {
+    "design": "b0002-09-two-tower",
+    "module": "lane_reduce16",
+    "confirmed_by": "Codex manual source review, independent of GPT-5.3 generation",
+    "ordinary_change": "registered tree retimed into existing reduction latency",
+    "sources": [
+      {
+        "round": 0,
+        "evidence_zip": "data/evidence/b0002-09-two-tower.zip",
+        "member": "synthesis/av2-r0-p0-v0-attempt6/rtl/lane_reduce16.sv",
+        "sha256": "f66b46aa720205d64af53230cda75edcd3792dac9a2d04f03155d684fd4b16b9"
+      },
+      {
+        "round": 1,
+        "evidence_zip": "data/evidence/b0002-09-two-tower.zip",
+        "member": "synthesis/av2-r0-p1-v0-attempt10/rtl/lane_reduce16.sv",
+        "sha256": "a65d026a1aacad5b9a5ddb6e5740ade01151ae6288a02780011023f0c81d3f87"
+      }
+    ]
+  },
+  {
+    "design": "toy1-d02-groups8x16",
+    "module": "dot16_pipe",
+    "confirmed_by": "Codex manual source review, independent of GPT-5.3 generation",
+    "ordinary_change": "registered product/reduction tree in configured branch",
+    "sources": [
+      {
+        "round": 0,
+        "evidence_zip": "data/evidence/toy1-d02-groups8x16.zip",
+        "member": "synthesis/av1-r0-p0-v0-attempt5/rtl/dot16_pipe.sv",
+        "sha256": "64fbb561af039d0f865a3f2c2f5a741dce9d61cd42c3f2cbb5063e4e58126f57"
+      },
+      {
+        "round": 1,
+        "evidence_zip": "data/evidence/toy1-d02-groups8x16.zip",
+        "member": "synthesis/av1-r0-p1-v0-attempt9/rtl/dot16_pipe.sv",
+        "sha256": "f85ee8126a72cd75bff4f9c5f580b9500796a4d7ec7e64903d8cf0314b68918d"
+      }
+    ]
+  },
+  {
+    "design": "toy1-d03-gemv32x128",
+    "module": "gemv_engine",
+    "confirmed_by": "Codex manual source review, independent of GPT-5.3 generation",
+    "ordinary_change": "proposed block reduction pipeline; row-feedback scheduling and completion must be updated; no measured rewrite",
+    "sources": [
+      {
+        "round": 0,
+        "evidence_zip": "data/evidence/toy1-d03-gemv32x128.zip",
+        "member": "synthesis/av1-r0-p0-v0-attempt4/rtl/gemv_engine.sv",
+        "sha256": "3e1366630327063d537c9cb53dd96ae10c2d576401faaaba4ac0379cf150e2b2"
+      }
+    ]
+  },
+  {
+    "design": "toy1-d05-dot64-500mhz",
+    "module": "dotp64_pipeline_core",
+    "confirmed_by": "Codex manual source review, independent of GPT-5.3 generation",
+    "ordinary_change": "eight-stage input/product/reduction pipeline in configured branch",
+    "sources": [
+      {
+        "round": 0,
+        "evidence_zip": "data/evidence/toy1-d05-dot64-500mhz.zip",
+        "member": "synthesis/av1-r0-p0-v0-attempt4/rtl/dotp64_pipeline_core.sv",
+        "sha256": "c73ec008bcec843fd978b4eb9953d1471c84b78f60b21e6986fad4d5d08215fe"
+      },
+      {
+        "round": 1,
+        "evidence_zip": "data/evidence/toy1-d05-dot64-500mhz.zip",
+        "member": "synthesis/av1-r0-p1-v0-attempt8/rtl/dotp64_pipeline_core.sv",
+        "sha256": "b5fa013528a2ac1bf4d8ed749dcf490128ca46f6c99675303c51502639a1c5aa"
+      }
+    ]
+  }
+]
