@@ -1,0 +1,30 @@
+{
+  "design_id": "n12-01-adaptive-fir8x32",
+  "cohort": "novel-discovery-20261210",
+  "model": "gpt-5.3-codex",
+  "worker_live": false,
+  "status": "PREPARED",
+  "stage": null,
+  "ppa_iteration": 0,
+  "functional_verification": "NOT_RUN",
+  "prompt_sha256": "db4698bb59a88861cad6507b67a105bc1897dcd45a93487d2dbe67e56c0794fa",
+  "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+  "errors": null,
+  "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-01-adaptive-fir8x32",
+  "rounds": [
+    {
+      "round": 0,
+      "rtl": null,
+      "ppa": null,
+      "state": "NOT_STARTED"
+    },
+    {
+      "round": 1,
+      "rtl": null,
+      "ppa": null,
+      "state": "NOT_STARTED"
+    }
+  ],
+  "complete_four_tuple": false,
+  "two_implementation_results": false
+}

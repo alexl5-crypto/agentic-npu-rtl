@@ -1,0 +1,25 @@
+{
+  "design_id": "n12-10-byte-rle8",
+  "family": "variable-rate-packet-state-compaction",
+  "category": "non_matrix",
+  "owner": "codex-coordinator",
+  "split": "discovery",
+  "source": "new_user_authorized_prompt_batch",
+  "novelty_and_overlap": "New cross-beat run state and bounded variable-rate encoding; distinct from independent-mask compaction.",
+  "request_sha256": "8d0058bcf662d32d6a4193afd65aa51eb5c74a41c97752be48426e620983362b",
+  "contract": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_mhz": 350,
+    "period_ns": 2.857142857142857,
+    "clock_uncertainty_ns": 0.1,
+    "io_delay_ns": 0.25,
+    "ceilings": {
+      "lut": 200000,
+      "ff": 350000,
+      "dsp": 32,
+      "bram_tiles": 128
+    }
+  },
+  "functional_verification": "NOT_RUN",
+  "requested_tuple": "RTL0,PPA0,RTL1,PPA1"
+}

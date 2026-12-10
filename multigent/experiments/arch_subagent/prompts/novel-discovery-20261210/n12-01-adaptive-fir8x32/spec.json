@@ -1,0 +1,25 @@
+{
+  "design_id": "n12-01-adaptive-fir8x32",
+  "family": "stateful-multichannel-fir",
+  "category": "non_matrix",
+  "owner": "codex-coordinator",
+  "split": "discovery",
+  "source": "new_user_authorized_prompt_batch",
+  "novelty_and_overlap": "Shares multiply/sum arithmetic with dot products; new rolling history, eight synchronous channels and per-sample adaptive coefficients.",
+  "request_sha256": "db4698bb59a88861cad6507b67a105bc1897dcd45a93487d2dbe67e56c0794fa",
+  "contract": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_mhz": 350,
+    "period_ns": 2.857142857142857,
+    "clock_uncertainty_ns": 0.1,
+    "io_delay_ns": 0.25,
+    "ceilings": {
+      "lut": 200000,
+      "ff": 400000,
+      "dsp": 512,
+      "bram_tiles": 128
+    }
+  },
+  "functional_verification": "NOT_RUN",
+  "requested_tuple": "RTL0,PPA0,RTL1,PPA1"
+}

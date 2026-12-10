@@ -1,0 +1,25 @@
+{
+  "design_id": "n12-06-ternary-classifier128",
+  "family": "parallel-rule-match-priority",
+  "category": "non_matrix",
+  "owner": "codex-coordinator",
+  "split": "discovery",
+  "source": "new_user_authorized_prompt_batch",
+  "novelty_and_overlap": "New runtime key/mask table, parallel match and priority selection with opaque actions.",
+  "request_sha256": "957937c957bde7605d944c8597eca15bd1b3c6cd1925b9044b141283d9f81ea2",
+  "contract": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_mhz": 350,
+    "period_ns": 2.857142857142857,
+    "clock_uncertainty_ns": 0.1,
+    "io_delay_ns": 0.25,
+    "ceilings": {
+      "lut": 250000,
+      "ff": 300000,
+      "dsp": 32,
+      "bram_tiles": 128
+    }
+  },
+  "functional_verification": "NOT_RUN",
+  "requested_tuple": "RTL0,PPA0,RTL1,PPA1"
+}

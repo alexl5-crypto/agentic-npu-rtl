@@ -1,0 +1,388 @@
+{
+  "updated_at": "2026-12-10T06:35:47.480245+00:00",
+  "cohort": "novel-discovery-20261210",
+  "runs": [
+    {
+      "design_id": "n12-01-adaptive-fir8x32",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "db4698bb59a88861cad6507b67a105bc1897dcd45a93487d2dbe67e56c0794fa",
+      "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-01-adaptive-fir8x32",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-02-image-window3x3",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "2293d7abde52743da7346cf68a19cef0659ca0b78ff5dae705eb69872e2bee00",
+      "constraints_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-02-image-window3x3",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-03-stable-sort32",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "fa71c70e16489fe7bb19a4aa94e101c0c71697c2aed3d8c3b496ac67d373ff6b",
+      "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-03-stable-sort32",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-04-compact32",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "6fb8964d3badf0183b2abebdcb29037255419c3257c31f6f32a703f30fe69db0",
+      "constraints_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-04-compact32",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-05-packet-crc512",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "2bda1cc4d6b31d7c73b895b752c6992cef13b8f150347b5312446715e6cd20ae",
+      "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-05-packet-crc512",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-06-ternary-classifier128",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "957937c957bde7605d944c8597eca15bd1b3c6cd1925b9044b141283d9f81ea2",
+      "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-06-ternary-classifier128",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-07-histogram16x512",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "9bf686ebb835bc5f2cf075cf4ff1874ea57129ebbfc89cceb4f3e6277b00e0aa",
+      "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-07-histogram16x512",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-08-trellis-acs64",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "0b151161f2ba8597ff57c3b491067027df422b79a949b3abdcf367a6f0c2c68c",
+      "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-09-check-node16x12",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "c5c11f7c08349e40cbb3aba5fbea59abde8e745218156559b438f33840212272",
+      "constraints_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-09-check-node16x12",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-10-byte-rle8",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "8d0058bcf662d32d6a4193afd65aa51eb5c74a41c97752be48426e620983362b",
+      "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-10-byte-rle8",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-11-csr-spmv32x256",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "121b2f6bf9e969bf49d93c37212514b6bf47f61873600569f2c67fa3b17f97ee",
+      "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    },
+    {
+      "design_id": "n12-12-affine-gemm8x8",
+      "cohort": "novel-discovery-20261210",
+      "model": "gpt-5.3-codex",
+      "worker_live": false,
+      "status": "PREPARED",
+      "stage": null,
+      "ppa_iteration": 0,
+      "functional_verification": "NOT_RUN",
+      "prompt_sha256": "28f7ac696cf11797f3c498bc0699a92d3f3243dda6c4356bafbe9f505d1aa097",
+      "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+      "errors": null,
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-12-affine-gemm8x8",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "complete_four_tuple": false,
+      "two_implementation_results": false
+    }
+  ],
+  "complete_four_tuples": 0,
+  "two_implementation_results": 0,
+  "workers_live": 0,
+  "api_budget": {
+    "limit_nanos": 30000000000,
+    "carryover_upper_nanos": 0,
+    "spent_nanos": 0,
+    "estimated_nanos": 0,
+    "pending_nanos": 0,
+    "uncertain_nanos": 0,
+    "committed_nanos": 0,
+    "available_nanos": 30000000000,
+    "cumulative_estimate_nanos": 0,
+    "cumulative_settled_upper_nanos": 0,
+    "pending_count": 0,
+    "uncertain_count": 0,
+    "calls": 0,
+    "halt": null,
+    "admission_exhausted": false,
+    "runs": [],
+    "model_violations": 0
+  }
+}

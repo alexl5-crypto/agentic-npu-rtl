@@ -1,0 +1,25 @@
+{
+  "design_id": "n12-09-check-node16x12",
+  "family": "leave-one-out-min-sign",
+  "category": "non_matrix",
+  "owner": "codex-coordinator",
+  "split": "discovery",
+  "source": "new_user_authorized_prompt_batch",
+  "novelty_and_overlap": "New leave-one-out minima/sign-parity across edges, not a single argmin or dot product.",
+  "request_sha256": "c5c11f7c08349e40cbb3aba5fbea59abde8e745218156559b438f33840212272",
+  "contract": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_mhz": 400,
+    "period_ns": 2.5,
+    "clock_uncertainty_ns": 0.1,
+    "io_delay_ns": 0.25,
+    "ceilings": {
+      "lut": 250000,
+      "ff": 400000,
+      "dsp": 64,
+      "bram_tiles": 128
+    }
+  },
+  "functional_verification": "NOT_RUN",
+  "requested_tuple": "RTL0,PPA0,RTL1,PPA1"
+}

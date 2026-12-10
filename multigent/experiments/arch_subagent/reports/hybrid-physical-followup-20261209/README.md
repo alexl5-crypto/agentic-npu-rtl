@@ -1,6 +1,8 @@
 # Hybrid physical follow-up: preserved operand RAMs and source-local result collection
 
-December 9, 2026, America/Chicago. **GPT-5.3 generation, independent source review, focused checks and lint passed; Vivado launched at 22:11:17 local** (December 10 04:11:17 UTC). [Latest collected status](STATUS.md) · [Machine-readable status and evidence hashes](status.json) · [Launch/source/check evidence](evidence.zip). No new legal route or timing result is claimed while implementation is running.
+Updated December 10, 2026, America/Chicago. **The candidate legally routed, with setup WNS −2.044 ns and hold slack +0.019 ns at the unchanged 250 MHz clock.** Critical DRC count is zero; all 4,096 DSPs remain. BRAM use increased from 80 to **338 tiles**, matching the intended full GEMV bank mapping. LUTs are 118,862 and FFs 179,944. The combined repair recovered routing but did not close timing; full arithmetic verification remains NOT_RUN. [Final collected status](STATUS.md) · [Machine-readable status and evidence hashes](status.json) · [Source/check/implementation evidence](evidence.zip).
+
+Generation, independent review, focused checks and lint passed before Vivado launched on December 9 at 22:11:17 local (December 10 04:11:17 UTC). This result belongs to the combined memory/locality repair, not an isolated proof of either transformation's contribution.
 
 Run: `hybrid-physical-followup-20261209`, design `b0002-10-hybrid`, candidate `r1`. Lab root: `/mnt/storage/alex/ppa-guidance-study-20261201/hybrid-physical-followup-20261209`. The generator uses `gpt-5.3-codex`, high reasoning, a 32,768-output-token cap, and a separate candidate usage ledger. There are at most two generation attempts, with no unattended model-repair loop. Physical jobs use the shared two-slot EDA queue and eight Vivado threads.
 

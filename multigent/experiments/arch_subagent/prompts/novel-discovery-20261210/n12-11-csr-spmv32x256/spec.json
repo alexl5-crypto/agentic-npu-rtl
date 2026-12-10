@@ -1,0 +1,25 @@
+{
+  "design_id": "n12-11-csr-spmv32x256",
+  "family": "sparse-indexed-gather-reduction",
+  "category": "matrix_vector",
+  "owner": "codex-coordinator",
+  "split": "discovery",
+  "source": "new_user_authorized_prompt_batch",
+  "novelty_and_overlap": "Still SpMV, but adds runtime CSR row structure, arbitrary four-way vector gathers, empty rows and duplicate columns absent from dense row-bank GEMVs.",
+  "request_sha256": "121b2f6bf9e969bf49d93c37212514b6bf47f61873600569f2c67fa3b17f97ee",
+  "contract": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_mhz": 300,
+    "period_ns": 3.3333333333333335,
+    "clock_uncertainty_ns": 0.1,
+    "io_delay_ns": 0.25,
+    "ceilings": {
+      "lut": 200000,
+      "ff": 400000,
+      "dsp": 256,
+      "bram_tiles": 512
+    }
+  },
+  "functional_verification": "NOT_RUN",
+  "requested_tuple": "RTL0,PPA0,RTL1,PPA1"
+}

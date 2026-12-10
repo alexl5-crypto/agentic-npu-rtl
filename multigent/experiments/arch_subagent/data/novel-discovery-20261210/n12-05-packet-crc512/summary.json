@@ -1,0 +1,30 @@
+{
+  "design_id": "n12-05-packet-crc512",
+  "cohort": "novel-discovery-20261210",
+  "model": "gpt-5.3-codex",
+  "worker_live": false,
+  "status": "PREPARED",
+  "stage": null,
+  "ppa_iteration": 0,
+  "functional_verification": "NOT_RUN",
+  "prompt_sha256": "2bda1cc4d6b31d7c73b895b752c6992cef13b8f150347b5312446715e6cd20ae",
+  "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
+  "errors": null,
+  "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-05-packet-crc512",
+  "rounds": [
+    {
+      "round": 0,
+      "rtl": null,
+      "ppa": null,
+      "state": "NOT_STARTED"
+    },
+    {
+      "round": 1,
+      "rtl": null,
+      "ppa": null,
+      "state": "NOT_STARTED"
+    }
+  ],
+  "complete_four_tuple": false,
+  "two_implementation_results": false
+}

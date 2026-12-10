@@ -1,0 +1,25 @@
+{
+  "design_id": "n12-03-stable-sort32",
+  "family": "stable-key-payload-permutation",
+  "category": "non_matrix",
+  "owner": "codex-coordinator",
+  "split": "discovery",
+  "source": "new_user_authorized_prompt_batch",
+  "novelty_and_overlap": "Related to argmax comparators, but returns a complete stable permutation with payload preservation rather than one winner.",
+  "request_sha256": "fa71c70e16489fe7bb19a4aa94e101c0c71697c2aed3d8c3b496ac67d373ff6b",
+  "contract": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_mhz": 350,
+    "period_ns": 2.857142857142857,
+    "clock_uncertainty_ns": 0.1,
+    "io_delay_ns": 0.25,
+    "ceilings": {
+      "lut": 250000,
+      "ff": 400000,
+      "dsp": 64,
+      "bram_tiles": 64
+    }
+  },
+  "functional_verification": "NOT_RUN",
+  "requested_tuple": "RTL0,PPA0,RTL1,PPA1"
+}

@@ -1,0 +1,25 @@
+{
+  "design_id": "n12-12-affine-gemm8x8",
+  "family": "asymmetric-integer-matrix-correction",
+  "category": "matrix_matrix",
+  "owner": "codex-coordinator",
+  "split": "discovery",
+  "source": "new_user_authorized_prompt_batch",
+  "novelty_and_overlap": "Still GEMM; new unsigned8 operands, per-row/per-column zero points and per-column bias; deliberately modest64-result array avoids repeating huge dense readout benchmarks.",
+  "request_sha256": "28f7ac696cf11797f3c498bc0699a92d3f3243dda6c4356bafbe9f505d1aa097",
+  "contract": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_mhz": 350,
+    "period_ns": 2.857142857142857,
+    "clock_uncertainty_ns": 0.1,
+    "io_delay_ns": 0.25,
+    "ceilings": {
+      "lut": 200000,
+      "ff": 350000,
+      "dsp": 256,
+      "bram_tiles": 256
+    }
+  },
+  "functional_verification": "NOT_RUN",
+  "requested_tuple": "RTL0,PPA0,RTL1,PPA1"
+}

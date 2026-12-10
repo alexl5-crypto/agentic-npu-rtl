@@ -1,0 +1,25 @@
+{
+  "design_id": "n12-02-image-window3x3",
+  "family": "streaming-spatial-line-buffers",
+  "category": "non_matrix",
+  "owner": "codex-coordinator",
+  "split": "discovery",
+  "source": "new_user_authorized_prompt_batch",
+  "novelty_and_overlap": "New spatial neighborhood/window schedule and line-buffer reuse, not a matrix projection.",
+  "request_sha256": "2293d7abde52743da7346cf68a19cef0659ca0b78ff5dae705eb69872e2bee00",
+  "contract": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_mhz": 400,
+    "period_ns": 2.5,
+    "clock_uncertainty_ns": 0.1,
+    "io_delay_ns": 0.25,
+    "ceilings": {
+      "lut": 100000,
+      "ff": 200000,
+      "dsp": 64,
+      "bram_tiles": 128
+    }
+  },
+  "functional_verification": "NOT_RUN",
+  "requested_tuple": "RTL0,PPA0,RTL1,PPA1"
+}
