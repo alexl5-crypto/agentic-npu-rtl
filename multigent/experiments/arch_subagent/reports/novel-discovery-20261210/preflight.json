@@ -1,0 +1,98 @@
+[
+  {
+    "run_id": "n12-01-adaptive-fir8x32",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-02-image-window3x3",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-03-stable-sort32",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-04-compact32",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-05-packet-crc512",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-06-ternary-classifier128",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-07-histogram16x512",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-08-trellis-acs64",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-09-check-node16x12",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-10-byte-rle8",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-11-csr-spmv32x256",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "n12-12-affine-gemm8x8",
+    "initial_stage": "architect",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  }
+]

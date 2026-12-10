@@ -2,21 +2,30 @@
   "design_id": "n12-08-trellis-acs64",
   "cohort": "novel-discovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": false,
-  "status": "PREPARED",
-  "stage": null,
+  "worker_live": true,
+  "status": "ACTIVE",
+  "stage": "synthesis",
   "ppa_iteration": 0,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "0b151161f2ba8597ff57c3b491067027df422b79a949b3abdcf367a6f0c2c68c",
   "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-  "errors": null,
+  "errors": [],
+  "frontend_diagnostics": [],
+  "draft_rtl": {
+    "compute_top.sv": "768bccf9892ebe5af63f9dbccbbdc9c21d66bd5626eba20e6039e3c5519b197c"
+  },
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64",
   "rounds": [
     {
       "round": 0,
-      "rtl": null,
+      "rtl": {
+        "compute_top.sv": "768bccf9892ebe5af63f9dbccbbdc9c21d66bd5626eba20e6039e3c5519b197c"
+      },
       "ppa": null,
-      "state": "NOT_STARTED"
+      "state": "RUNNING",
+      "attempt": "av1-r0-p0-v0-attempt5",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64/synthesis/av1-r0-p0-v0-attempt5",
+      "manifest_sha256": "19ab078c9e6da72770d2b8b34c93bd29e1b97ef6c07e241d0c2e47137abd204a"
     },
     {
       "round": 1,

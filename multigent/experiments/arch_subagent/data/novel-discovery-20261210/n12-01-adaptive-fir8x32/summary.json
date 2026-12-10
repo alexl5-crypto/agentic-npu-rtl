@@ -3,13 +3,23 @@
   "cohort": "novel-discovery-20261210",
   "model": "gpt-5.3-codex",
   "worker_live": false,
-  "status": "PREPARED",
-  "stage": null,
+  "status": "FAILED",
+  "stage": "final_report",
   "ppa_iteration": 0,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "db4698bb59a88861cad6507b67a105bc1897dcd45a93487d2dbe67e56c0794fa",
   "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-  "errors": null,
+  "errors": [
+    "architect: SEMANTIC_VALIDATION_FAILED"
+  ],
+  "frontend_diagnostics": [
+    "Architect returned a structurally valid but internally inconsistent READY contract: signal in_coeffs semantic_class data does not allow role metadata; scalar serialization requires index_order; scalar serialization requires index_order; lifecycle policy extension 'lifecycle.fir_streaming_multi_inflight' must list '/operations/fir8x32_stream/lifecycle_policy/job_overlap' in replaces_contract_paths; lifecycle extension 'lifecycle.fir_streaming_multi_inflight' replacement '/architecture_contract/operations/0/lifecycle_policy/job_overlap' must name a lifecycle_policy field on operation 'fir8x32_stream'",
+    "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+    "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+    "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+    "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+  ],
+  "draft_rtl": {},
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-01-adaptive-fir8x32",
   "rounds": [
     {
@@ -26,5 +36,10 @@
     }
   ],
   "complete_four_tuple": false,
-  "two_implementation_results": false
+  "two_implementation_results": false,
+  "evidence": {
+    "path": "reports/novel-discovery-20261210/n12-01-adaptive-fir8x32.zip",
+    "sha256": "9ea0e9672baf8f9c0a6bff8edeb2732bf2bd1915035af9d61ddbb9aacc48c1f2",
+    "files": 18
+  }
 }

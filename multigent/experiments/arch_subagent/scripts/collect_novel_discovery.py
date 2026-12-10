@@ -59,7 +59,8 @@ def export_finished(folder,record):
         for f in (folder/name).rglob('*'):
             if f.is_file() and f.suffix in ('.sv','.v','.svh','.yaml','.json','.rpt','.tcl','.xdc'):
                 if not any(p in ('__pycache__','obj') for p in f.relative_to(folder).parts):inputs.append(f)
-    for name in ('request.md','spec.json','run-config.json','constraints.xdc','launch.json','completion.json','worker-error.json'):
+    for name in ('request.md','spec.json','run-config.json','constraints.xdc','launch.json','completion.json','worker-error.json',
+                 'state/seed.json','state/latest.json','reports/final.json'):
         if (folder/name).exists():inputs.append(folder/name)
     for f in (folder/'synthesis').glob('*/vivado.log'):inputs.append(f)
     hashes={}
@@ -78,16 +79,25 @@ def collect(export=False,final_exports=True):
         folder=Path(entry['root']);completion=campaign.read(folder/'completion.json',{})
         state=campaign.read(folder/'state/latest.json',{})
         phase=campaign.read(folder/'worker-phase.json',{})
+        events_file=folder/'state/events.jsonl'
+        events=[]
+        if events_file.exists():
+            for line in events_file.read_text().splitlines():
+                try:events.append(json.loads(line))
+                except ValueError:pass  # An active writer may be finishing a line.
         live=bool(entry.get('pid') and campaign.identity(entry['pid'])==entry.get('pid_birth'))
         review=campaign.read(folder/'reviews/pending.json',{})
         waiting_review=bool(review and not Path(review['receipt']).exists())
         record={'design_id':entry['run_id'],'cohort':campaign.COHORT,'model':'gpt-5.3-codex',
                 'worker_live':live,'status':completion.get('status') or
                   ('AWAITING_INDEPENDENT_REVIEW' if waiting_review else phase.get('status')) or entry['status'],
-                'stage':state.get('history',[])[-1].get('stage') if state.get('history') else None,
+                'stage':events[-1].get('stage') if events else
+                    (state.get('history',[])[-1].get('stage') if state.get('history') else None),
                 'ppa_iteration':state.get('ppa_iteration',0),'functional_verification':'NOT_RUN',
                 'prompt_sha256':entry['prompt_sha256'],'constraints_sha256':entry['xdc_sha256'],
-                'errors':completion.get('error') or campaign.read(folder/'worker-error.json'),
+                'errors':completion.get('error') or campaign.read(folder/'worker-error.json') or state.get('errors'),
+                'frontend_diagnostics':[h['validation_error'] for h in state.get('history',[]) if h.get('validation_error')],
+                'draft_rtl':{str(f.relative_to(folder/'rtl')):campaign.sha(f) for f in sorted((folder/'rtl').rglob('*.sv'))},
                 'artifact_root':str(folder),'rounds':slots(folder)}
         if not live and not completion:
             record['status']='WORKER_EXITED_WITHOUT_COMPLETION' if entry['status']=='LAUNCHED' else entry['status']
@@ -96,7 +106,10 @@ def collect(export=False,final_exports=True):
         if export:
             previous=campaign.read(DATA/entry['run_id']/'summary.json',{})
             if not live and entry['status']=='LAUNCHED' and final_exports:
-                record['evidence']=previous.get('evidence') or export_finished(folder,record)
+                evidence=previous.get('evidence')
+                if evidence and (not (STUDY/evidence['path']).exists() or campaign.sha(STUDY/evidence['path'])!=evidence['sha256']):
+                    evidence=None
+                record['evidence']=evidence or export_finished(folder,record)
             campaign.save(DATA/entry['run_id']/'summary.json',record)
         rows.append(record)
     # This accounting module is standard-library-only. Load it directly so the

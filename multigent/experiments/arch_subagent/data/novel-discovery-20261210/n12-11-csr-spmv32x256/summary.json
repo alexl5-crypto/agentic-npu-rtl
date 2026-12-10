@@ -2,14 +2,18 @@
   "design_id": "n12-11-csr-spmv32x256",
   "cohort": "novel-discovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": false,
-  "status": "PREPARED",
-  "stage": null,
+  "worker_live": true,
+  "status": "ACTIVE",
+  "stage": "contract_reviewer",
   "ppa_iteration": 0,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "121b2f6bf9e969bf49d93c37212514b6bf47f61873600569f2c67fa3b17f97ee",
   "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
-  "errors": null,
+  "errors": [],
+  "frontend_diagnostics": [
+    "Architect returned a structurally valid but internally inconsistent READY contract: signal job_tag semantic_class identifier does not allow role payload"
+  ],
+  "draft_rtl": {},
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256",
   "rounds": [
     {

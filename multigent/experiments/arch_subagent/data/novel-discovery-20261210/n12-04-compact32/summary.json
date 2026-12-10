@@ -2,14 +2,16 @@
   "design_id": "n12-04-compact32",
   "cohort": "novel-discovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": false,
-  "status": "PREPARED",
+  "worker_live": true,
+  "status": "WAITING_FOR_WORKER_SLOT",
   "stage": null,
   "ppa_iteration": 0,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "6fb8964d3badf0183b2abebdcb29037255419c3257c31f6f32a703f30fe69db0",
   "constraints_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
   "errors": null,
+  "frontend_diagnostics": [],
+  "draft_rtl": {},
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-04-compact32",
   "rounds": [
     {

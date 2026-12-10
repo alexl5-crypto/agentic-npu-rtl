@@ -3,13 +3,23 @@
   "cohort": "novel-discovery-20261210",
   "model": "gpt-5.3-codex",
   "worker_live": false,
-  "status": "PREPARED",
-  "stage": null,
+  "status": "FAILED",
+  "stage": "final_report",
   "ppa_iteration": 0,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "2293d7abde52743da7346cf68a19cef0659ca0b78ff5dae705eb69872e2bee00",
   "constraints_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
-  "errors": null,
+  "errors": [
+    "architect: SEMANTIC_VALIDATION_FAILED"
+  ],
+  "frontend_diagnostics": [
+    "Architect returned a structurally valid but internally inconsistent READY contract: signal frame_tag semantic_class identifier does not allow role payload; scalar serialization requires index_order",
+    "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+    "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+    "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+    "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+  ],
+  "draft_rtl": {},
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-02-image-window3x3",
   "rounds": [
     {
@@ -26,5 +36,10 @@
     }
   ],
   "complete_four_tuple": false,
-  "two_implementation_results": false
+  "two_implementation_results": false,
+  "evidence": {
+    "path": "reports/novel-discovery-20261210/n12-02-image-window3x3.zip",
+    "sha256": "f0d9f978892ce9c8f4aa23d0351fc8afb0978daec69c61f507055722ad74bb2e",
+    "files": 18
+  }
 }

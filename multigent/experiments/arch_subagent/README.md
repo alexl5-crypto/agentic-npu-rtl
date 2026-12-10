@@ -4,6 +4,8 @@ Three collaborators will start with a shared pool of design prompts, run each th
 
 ## Seed release
 
+The [December 10 discovery cohort](reports/novel-discovery-20261210/README.md) launches twelve fresh prompts, ten outside GEMM/GEMV. It uses a frozen opt-in static-only study runtime with the source inspector and an explicit two-submission budget; the first implementation-failure repair occupies study round one. This experimental wrapper is separate from the default production graph discussed below.
+
 The [dataset and extraction guide](DATASET.md) and [scorecard](reports/archive-20261207/README.md) are available in this checkout. The release includes the stored four-tuples, partial trajectories, official Vivado reports, compact source bundles and archived rule fixtures.
 
 ## What is already here

@@ -2,7 +2,13 @@
 
 This discovery cohort adds **12 prompts: ten non-GEMM/GEMV workloads, one sparse matrix-vector projection and one affine-quantized GEMM**. All are new requests rather than matrix-size reruns. They share primitives with earlier work where appropriate; the overlap is explicitly recorded below. They are discovery examples, not a held-out comparison or proof of twelve independent optimization families.
 
+**All twelve workers have been launched.** Initially six execute architecture generation and six wait for a worker slot without API calls. The prompt/driver revision was committed before generation (`5678042`), and all twelve native preflights plus six offline round-policy tests passed. Implementation results are pending; launch count is not a completed-tuple count.
+
+Early outcomes: **image-window3x3, packet-crc512, adaptive-fir8x32 and stable-sort32** exhausted the four architecture-revision allowance before RTL. Their first contracts omitted required `index_order` metadata for scalar serialization; some also assigned incompatible signal roles. FIR and sorting additionally used lifecycle-extension replacement paths inconsistent with the validator's expected named-operation paths. Later draft patches attempted whole-list additions/replacements that the local patcher rejected. These are contract/patcher stops, not physical PPA failures. Their original candidate contracts and validation history are retained in the finished-run evidence/state; no timing value or tuple is fabricated. The other workers continue under the same frozen profile and budget; trellis ACS has already reached RTL generation.
+
 Every trajectory targets **(RTL0, PPA0, RTL1, PPA1)** at unchanged constraints. A legal route with negative slack supplies a PPA point. An illegal route supplies diagnostics and null PPA. Generation/contract failures and optimizer STOP decisions are retained. [Latest exported status](STATUS.md) · [Machine-readable status](status.json) · [Frozen prompt/cohort manifest](../../cohorts/novel-discovery-20261210.json).
+
+[Campaign and launch manifest](campaign-manifest.json) · [Twelve zero-API preflight results](preflight.json) · [Frozen runtime/driver/config replay support](replay-support.zip) · [Replay-support integrity](replay-support.json). The compact support archive excludes credentials, checkpoints and raw API transports. Lab-local absolute paths identify this run; adapt path bindings explicitly on another machine.
 
 ## Workload pool
 

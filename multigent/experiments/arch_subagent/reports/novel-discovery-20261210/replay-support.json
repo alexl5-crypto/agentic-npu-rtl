@@ -1,0 +1,5 @@
+{
+  "archive_sha256": "d3f61d6ba7bb47043e83401ac433893408e59547a5864e35866aef9b67a39746",
+  "source_files": 473,
+  "note": "Frozen runtime, driver, configs and launches; no credentials, checkpoints or raw API transports."
+}
