@@ -2,17 +2,17 @@
   "design_id": "n12-08-trellis-acs64",
   "cohort": "novel-discovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": true,
-  "status": "ACTIVE",
-  "stage": "synthesis",
-  "ppa_iteration": 0,
+  "worker_live": false,
+  "status": "PPA_TARGET_REACHED_UNVERIFIED",
+  "stage": "final_report",
+  "ppa_iteration": 1,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "0b151161f2ba8597ff57c3b491067027df422b79a949b3abdcf367a6f0c2c68c",
   "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
   "errors": [],
   "frontend_diagnostics": [],
   "draft_rtl": {
-    "compute_top.sv": "768bccf9892ebe5af63f9dbccbbdc9c21d66bd5626eba20e6039e3c5519b197c"
+    "compute_top.sv": "7bf9301d3300c2d35af90e3404adea6750514258cf0d3e6093b42f93aeed887d"
   },
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64",
   "rounds": [
@@ -21,19 +21,73 @@
       "rtl": {
         "compute_top.sv": "768bccf9892ebe5af63f9dbccbbdc9c21d66bd5626eba20e6039e3c5519b197c"
       },
-      "ppa": null,
-      "state": "RUNNING",
+      "ppa": {
+        "wns_ns": 0.067,
+        "whs_ns": 0.032,
+        "critical_path_delay_ns": 2.67,
+        "lut": 6480.0,
+        "ff": 3183.0,
+        "dsp": 0.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.433,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 350.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "PASS",
       "attempt": "av1-r0-p0-v0-attempt5",
       "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64/synthesis/av1-r0-p0-v0-attempt5",
-      "manifest_sha256": "19ab078c9e6da72770d2b8b34c93bd29e1b97ef6c07e241d0c2e47137abd204a"
+      "manifest_sha256": "19ab078c9e6da72770d2b8b34c93bd29e1b97ef6c07e241d0c2e47137abd204a",
+      "result_sha256": "33a2e1c411877b0673283ef925e69f447f91acc62f1391bf3a23d144629ca18b"
     },
     {
       "round": 1,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "7bf9301d3300c2d35af90e3404adea6750514258cf0d3e6093b42f93aeed887d"
+      },
+      "ppa": {
+        "wns_ns": 0.234,
+        "whs_ns": 0.028,
+        "critical_path_delay_ns": 2.503,
+        "lut": 6489.0,
+        "ff": 3190.0,
+        "dsp": 0.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.433,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 350.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "PASS",
+      "attempt": "av1-r0-p1-v0-attempt10",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64/synthesis/av1-r0-p1-v0-attempt10",
+      "manifest_sha256": "8152a14b371490e06d4bb5980fb061f72ed2998389241e71597c89ffd64de3b2",
+      "result_sha256": "16029ae86408419031b3e782897538f69d631e73a035245e54afce46412fc47b"
     }
   ],
-  "complete_four_tuple": false,
-  "two_implementation_results": false
+  "complete_four_tuple": true,
+  "two_implementation_results": true,
+  "evidence": {
+    "path": "reports/novel-discovery-20261210/n12-08-trellis-acs64.zip",
+    "sha256": "b61c3744defde7a39fbcb891025773a2fd806882750680b41f3c470a7317aa5b",
+    "files": 62
+  }
 }

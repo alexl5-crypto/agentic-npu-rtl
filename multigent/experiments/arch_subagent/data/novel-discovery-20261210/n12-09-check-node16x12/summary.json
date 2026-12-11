@@ -2,15 +2,22 @@
   "design_id": "n12-09-check-node16x12",
   "cohort": "novel-discovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": true,
-  "status": "ACTIVE",
-  "stage": "contract_reviewer",
+  "worker_live": false,
+  "status": "FAILED",
+  "stage": "final_report",
   "ppa_iteration": 0,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "c5c11f7c08349e40cbb3aba5fbea59abde8e745218156559b438f33840212272",
   "constraints_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
-  "errors": [],
-  "frontend_diagnostics": [],
+  "errors": [
+    "architect: SEMANTIC_VALIDATION_FAILED"
+  ],
+  "frontend_diagnostics": [
+    "Architect local patch rejected: Scalar contract fields cannot be replaced with whole sections",
+    "Architect local patch rejected: Duplicate patch path '/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap'",
+    "Architect local patch rejected: Scalar contract fields cannot be replaced with whole sections",
+    "Architect local patch rejected: Duplicate patch path '/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap'"
+  ],
   "draft_rtl": {},
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-09-check-node16x12",
   "rounds": [
@@ -28,5 +35,10 @@
     }
   ],
   "complete_four_tuple": false,
-  "two_implementation_results": false
+  "two_implementation_results": false,
+  "evidence": {
+    "path": "reports/novel-discovery-20261210/n12-09-check-node16x12.zip",
+    "sha256": "659db9c62b384758be8387e9743f7567d2b85b6258f807ade46c5d2766fb4307",
+    "files": 22
+  }
 }

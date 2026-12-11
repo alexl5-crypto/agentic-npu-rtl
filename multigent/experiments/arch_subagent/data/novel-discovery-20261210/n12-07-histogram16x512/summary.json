@@ -2,15 +2,23 @@
   "design_id": "n12-07-histogram16x512",
   "cohort": "novel-discovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": true,
-  "status": "ACTIVE",
-  "stage": "architect",
+  "worker_live": false,
+  "status": "FAILED",
+  "stage": "final_report",
   "ppa_iteration": 0,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "9bf686ebb835bc5f2cf075cf4ff1874ea57129ebbfc89cceb4f3e6277b00e0aa",
   "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
-  "errors": null,
-  "frontend_diagnostics": [],
+  "errors": [
+    "architect: SEMANTIC_VALIDATION_FAILED"
+  ],
+  "frontend_diagnostics": [
+    "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order",
+    "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+    "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+    "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+    "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+  ],
   "draft_rtl": {},
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-07-histogram16x512",
   "rounds": [
@@ -28,5 +36,10 @@
     }
   ],
   "complete_four_tuple": false,
-  "two_implementation_results": false
+  "two_implementation_results": false,
+  "evidence": {
+    "path": "reports/novel-discovery-20261210/n12-07-histogram16x512.zip",
+    "sha256": "d25b510918657cd7355a029e464cf1aaae98da47e0539a321d3c5c548ff2bbad",
+    "files": 18
+  }
 }

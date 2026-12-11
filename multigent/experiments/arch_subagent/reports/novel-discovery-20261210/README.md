@@ -2,9 +2,16 @@
 
 This discovery cohort adds **12 prompts: ten non-GEMM/GEMV workloads, one sparse matrix-vector projection and one affine-quantized GEMM**. All are new requests rather than matrix-size reruns. They share primitives with earlier work where appropriate; the overlap is explicitly recorded below. They are discovery examples, not a held-out comparison or proof of twelve independent optimization families.
 
-**All twelve workers have been launched.** Initially six execute architecture generation and six wait for a worker slot without API calls. The prompt/driver revision was committed before generation (`5678042`), and all twelve native preflights plus six offline round-policy tests passed. Implementation results are pending; launch count is not a completed-tuple count.
+**Final outcome: two complete four-tuples, ten architecture/contract stops, zero live workers.** The prompt/driver revision was committed before generation (`5678042`), and all twelve native preflights plus six offline round-policy tests passed. All four physical submissions from the two completed designs routed legally. Functional verification remains NOT_RUN.
 
-Early outcomes: **image-window3x3, packet-crc512, adaptive-fir8x32 and stable-sort32** exhausted the four architecture-revision allowance before RTL. Their first contracts omitted required `index_order` metadata for scalar serialization; some also assigned incompatible signal roles. FIR and sorting additionally used lifecycle-extension replacement paths inconsistent with the validator's expected named-operation paths. Later draft patches attempted whole-list additions/replacements that the local patcher rejected. These are contract/patcher stops, not physical PPA failures. Their original candidate contracts and validation history are retained in the finished-run evidence/state; no timing value or tuple is fabricated. The other workers continue under the same frozen profile and budget; trellis ACS has already reached RTL generation.
+| Complete trajectory | Baseline WNS | Round-one WNS | Gain | Outcome |
+|---|---:|---:|---:|---|
+| Trellis ACS64, 350 MHz | +0.067 ns | +0.234 ns | +0.167 ns | Both implementations pass setup and hold. |
+| CSR SpMV32×256, 300 MHz | −2.785 ns | −2.721 ns | +0.064 ns | Both route legally; setup timing still misses. |
+
+The ten stopped designs are FIR, image window, stable sort, compaction, CRC, classifier, histogram, decoder check nodes, RLE and affine GEMM. They stopped in architecture/contract repair before RTL generation and Vivado. Most first contracts omitted required `index_order` metadata; several assigned incompatible signal roles or lifecycle-extension replacement paths. The attempted draft corrections then hit local-patcher restrictions on composite/list edits or duplicate patch paths and exhausted the revision allowance. The original candidates and validation histories are retained in finished-run evidence/state. These ten cases supply front-end failure examples, with no physical PPA point.
+
+The batch made **65 API calls**, with a configured-rate estimated cost of **$7.215**. No calls remain pending and the separate $30 campaign cap was not exhausted. Both completed comparisons came from the ordinary one-round optimization opportunity, not a new guided-versus-unguided experiment.
 
 Every trajectory targets **(RTL0, PPA0, RTL1, PPA1)** at unchanged constraints. A legal route with negative slack supplies a PPA point. An illegal route supplies diagnostics and null PPA. Generation/contract failures and optimizer STOP decisions are retained. [Latest exported status](STATUS.md) · [Machine-readable status](status.json) · [Frozen prompt/cohort manifest](../../cohorts/novel-discovery-20261210.json).
 

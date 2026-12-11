@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T06:43:49.561235+00:00",
+  "updated_at": "2026-12-11T05:31:18.358336+00:00",
   "cohort": "novel-discovery-20261210",
   "runs": [
     {
@@ -141,15 +141,23 @@
       "design_id": "n12-04-compact32",
       "cohort": "novel-discovery-20261210",
       "model": "gpt-5.3-codex",
-      "worker_live": true,
-      "status": "WAITING_FOR_WORKER_SLOT",
-      "stage": null,
+      "worker_live": false,
+      "status": "FAILED",
+      "stage": "final_report",
       "ppa_iteration": 0,
       "functional_verification": "NOT_RUN",
       "prompt_sha256": "6fb8964d3badf0183b2abebdcb29037255419c3257c31f6f32a703f30fe69db0",
       "constraints_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
-      "errors": null,
-      "frontend_diagnostics": [],
+      "errors": [
+        "architect: SEMANTIC_VALIDATION_FAILED"
+      ],
+      "frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
       "draft_rtl": {},
       "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-04-compact32",
       "rounds": [
@@ -167,7 +175,12 @@
         }
       ],
       "complete_four_tuple": false,
-      "two_implementation_results": false
+      "two_implementation_results": false,
+      "evidence": {
+        "path": "reports/novel-discovery-20261210/n12-04-compact32.zip",
+        "sha256": "7dd60fac22db8887b7186a53958de357d7f0ae17850d14661c63340d9e53e35a",
+        "files": 18
+      }
     },
     {
       "design_id": "n12-05-packet-crc512",
@@ -218,15 +231,23 @@
       "design_id": "n12-06-ternary-classifier128",
       "cohort": "novel-discovery-20261210",
       "model": "gpt-5.3-codex",
-      "worker_live": true,
-      "status": "ACTIVE",
-      "stage": "architect",
+      "worker_live": false,
+      "status": "FAILED",
+      "stage": "final_report",
       "ppa_iteration": 0,
       "functional_verification": "NOT_RUN",
       "prompt_sha256": "957937c957bde7605d944c8597eca15bd1b3c6cd1925b9044b141283d9f81ea2",
       "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-      "errors": null,
-      "frontend_diagnostics": [],
+      "errors": [
+        "architect: SEMANTIC_VALIDATION_FAILED"
+      ],
+      "frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: signal cfg_mask semantic_class data does not allow role metadata; signal cfg_action semantic_class data does not allow role metadata; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; lifecycle policy extension 'lifecycle.lookup_multi_inflight' must list '/operations/packet_lookup/lifecycle_policy/job_overlap' in replaces_contract_paths",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision"
+      ],
       "draft_rtl": {},
       "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-06-ternary-classifier128",
       "rounds": [
@@ -244,21 +265,34 @@
         }
       ],
       "complete_four_tuple": false,
-      "two_implementation_results": false
+      "two_implementation_results": false,
+      "evidence": {
+        "path": "reports/novel-discovery-20261210/n12-06-ternary-classifier128.zip",
+        "sha256": "951382f7f3077ff4d5a72e370b65dc9a95d43ff09eba1f7532fe7b92922b72de",
+        "files": 18
+      }
     },
     {
       "design_id": "n12-07-histogram16x512",
       "cohort": "novel-discovery-20261210",
       "model": "gpt-5.3-codex",
-      "worker_live": true,
-      "status": "ACTIVE",
-      "stage": "architect",
+      "worker_live": false,
+      "status": "FAILED",
+      "stage": "final_report",
       "ppa_iteration": 0,
       "functional_verification": "NOT_RUN",
       "prompt_sha256": "9bf686ebb835bc5f2cf075cf4ff1874ea57129ebbfc89cceb4f3e6277b00e0aa",
       "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
-      "errors": null,
-      "frontend_diagnostics": [],
+      "errors": [
+        "architect: SEMANTIC_VALIDATION_FAILED"
+      ],
+      "frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
       "draft_rtl": {},
       "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-07-histogram16x512",
       "rounds": [
@@ -276,23 +310,28 @@
         }
       ],
       "complete_four_tuple": false,
-      "two_implementation_results": false
+      "two_implementation_results": false,
+      "evidence": {
+        "path": "reports/novel-discovery-20261210/n12-07-histogram16x512.zip",
+        "sha256": "d25b510918657cd7355a029e464cf1aaae98da47e0539a321d3c5c548ff2bbad",
+        "files": 18
+      }
     },
     {
       "design_id": "n12-08-trellis-acs64",
       "cohort": "novel-discovery-20261210",
       "model": "gpt-5.3-codex",
-      "worker_live": true,
-      "status": "ACTIVE",
-      "stage": "synthesis",
-      "ppa_iteration": 0,
+      "worker_live": false,
+      "status": "PPA_TARGET_REACHED_UNVERIFIED",
+      "stage": "final_report",
+      "ppa_iteration": 1,
       "functional_verification": "NOT_RUN",
       "prompt_sha256": "0b151161f2ba8597ff57c3b491067027df422b79a949b3abdcf367a6f0c2c68c",
       "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
       "errors": [],
       "frontend_diagnostics": [],
       "draft_rtl": {
-        "compute_top.sv": "768bccf9892ebe5af63f9dbccbbdc9c21d66bd5626eba20e6039e3c5519b197c"
+        "compute_top.sv": "7bf9301d3300c2d35af90e3404adea6750514258cf0d3e6093b42f93aeed887d"
       },
       "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64",
       "rounds": [
@@ -301,35 +340,96 @@
           "rtl": {
             "compute_top.sv": "768bccf9892ebe5af63f9dbccbbdc9c21d66bd5626eba20e6039e3c5519b197c"
           },
-          "ppa": null,
-          "state": "RUNNING",
+          "ppa": {
+            "wns_ns": 0.067,
+            "whs_ns": 0.032,
+            "critical_path_delay_ns": 2.67,
+            "lut": 6480.0,
+            "ff": 3183.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.433,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
           "attempt": "av1-r0-p0-v0-attempt5",
           "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64/synthesis/av1-r0-p0-v0-attempt5",
-          "manifest_sha256": "19ab078c9e6da72770d2b8b34c93bd29e1b97ef6c07e241d0c2e47137abd204a"
+          "manifest_sha256": "19ab078c9e6da72770d2b8b34c93bd29e1b97ef6c07e241d0c2e47137abd204a",
+          "result_sha256": "33a2e1c411877b0673283ef925e69f447f91acc62f1391bf3a23d144629ca18b"
         },
         {
           "round": 1,
-          "rtl": null,
-          "ppa": null,
-          "state": "NOT_STARTED"
+          "rtl": {
+            "compute_top.sv": "7bf9301d3300c2d35af90e3404adea6750514258cf0d3e6093b42f93aeed887d"
+          },
+          "ppa": {
+            "wns_ns": 0.234,
+            "whs_ns": 0.028,
+            "critical_path_delay_ns": 2.503,
+            "lut": 6489.0,
+            "ff": 3190.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.433,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av1-r0-p1-v0-attempt10",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64/synthesis/av1-r0-p1-v0-attempt10",
+          "manifest_sha256": "8152a14b371490e06d4bb5980fb061f72ed2998389241e71597c89ffd64de3b2",
+          "result_sha256": "16029ae86408419031b3e782897538f69d631e73a035245e54afce46412fc47b"
         }
       ],
-      "complete_four_tuple": false,
-      "two_implementation_results": false
+      "complete_four_tuple": true,
+      "two_implementation_results": true,
+      "evidence": {
+        "path": "reports/novel-discovery-20261210/n12-08-trellis-acs64.zip",
+        "sha256": "b61c3744defde7a39fbcb891025773a2fd806882750680b41f3c470a7317aa5b",
+        "files": 62
+      }
     },
     {
       "design_id": "n12-09-check-node16x12",
       "cohort": "novel-discovery-20261210",
       "model": "gpt-5.3-codex",
-      "worker_live": true,
-      "status": "ACTIVE",
-      "stage": "contract_reviewer",
+      "worker_live": false,
+      "status": "FAILED",
+      "stage": "final_report",
       "ppa_iteration": 0,
       "functional_verification": "NOT_RUN",
       "prompt_sha256": "c5c11f7c08349e40cbb3aba5fbea59abde8e745218156559b438f33840212272",
       "constraints_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
-      "errors": [],
-      "frontend_diagnostics": [],
+      "errors": [
+        "architect: SEMANTIC_VALIDATION_FAILED"
+      ],
+      "frontend_diagnostics": [
+        "Architect local patch rejected: Scalar contract fields cannot be replaced with whole sections",
+        "Architect local patch rejected: Duplicate patch path '/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap'",
+        "Architect local patch rejected: Scalar contract fields cannot be replaced with whole sections",
+        "Architect local patch rejected: Duplicate patch path '/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap'"
+      ],
       "draft_rtl": {},
       "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-09-check-node16x12",
       "rounds": [
@@ -347,21 +447,34 @@
         }
       ],
       "complete_four_tuple": false,
-      "two_implementation_results": false
+      "two_implementation_results": false,
+      "evidence": {
+        "path": "reports/novel-discovery-20261210/n12-09-check-node16x12.zip",
+        "sha256": "659db9c62b384758be8387e9743f7567d2b85b6258f807ade46c5d2766fb4307",
+        "files": 22
+      }
     },
     {
       "design_id": "n12-10-byte-rle8",
       "cohort": "novel-discovery-20261210",
       "model": "gpt-5.3-codex",
-      "worker_live": true,
-      "status": "ACTIVE",
-      "stage": "architect",
+      "worker_live": false,
+      "status": "FAILED",
+      "stage": "final_report",
       "ppa_iteration": 0,
       "functional_verification": "NOT_RUN",
       "prompt_sha256": "8d0058bcf662d32d6a4193afd65aa51eb5c74a41c97752be48426e620983362b",
       "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-      "errors": null,
-      "frontend_diagnostics": [],
+      "errors": [
+        "architect: SEMANTIC_VALIDATION_FAILED"
+      ],
+      "frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
       "draft_rtl": {},
       "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-10-byte-rle8",
       "rounds": [
@@ -379,16 +492,21 @@
         }
       ],
       "complete_four_tuple": false,
-      "two_implementation_results": false
+      "two_implementation_results": false,
+      "evidence": {
+        "path": "reports/novel-discovery-20261210/n12-10-byte-rle8.zip",
+        "sha256": "9af4837690043c9f912f3388bc6c1d3ce773b47c1aaf15010529f2ccb69f4e31",
+        "files": 18
+      }
     },
     {
       "design_id": "n12-11-csr-spmv32x256",
       "cohort": "novel-discovery-20261210",
       "model": "gpt-5.3-codex",
-      "worker_live": true,
-      "status": "ACTIVE",
-      "stage": "contract_reviewer",
-      "ppa_iteration": 0,
+      "worker_live": false,
+      "status": "PPA_TARGET_UNMET_UNVERIFIED",
+      "stage": "final_report",
+      "ppa_iteration": 1,
       "functional_verification": "NOT_RUN",
       "prompt_sha256": "121b2f6bf9e969bf49d93c37212514b6bf47f61873600569f2c67fa3b17f97ee",
       "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
@@ -396,38 +514,113 @@
       "frontend_diagnostics": [
         "Architect returned a structurally valid but internally inconsistent READY contract: signal job_tag semantic_class identifier does not allow role payload"
       ],
-      "draft_rtl": {},
+      "draft_rtl": {
+        "cfg_store.sv": "9160a767a369784a972c51a293e7490fcb5fce08a70b74d309eaf9cd0a9be1a2",
+        "compute_top.sv": "d640e74f4cda6bdae1efcf722d13f85859de5dca2d59b04fec35ac538e99413f",
+        "spmv_engine.sv": "4a4a379e49bca745bdf2e5b2bd601e092058052d8e32f76299c2494364aaac1b"
+      },
       "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256",
       "rounds": [
         {
           "round": 0,
-          "rtl": null,
-          "ppa": null,
-          "state": "NOT_STARTED"
+          "rtl": {
+            "cfg_store.sv": "9160a767a369784a972c51a293e7490fcb5fce08a70b74d309eaf9cd0a9be1a2",
+            "compute_top.sv": "d640e74f4cda6bdae1efcf722d13f85859de5dca2d59b04fec35ac538e99413f",
+            "spmv_engine.sv": "03e762b19dee0f66f3052a7dd1cb49948d2a7d07caa806b146ccfda2065a2590"
+          },
+          "ppa": {
+            "wns_ns": -2.785,
+            "whs_ns": 0.002,
+            "critical_path_delay_ns": 5.89,
+            "lut": 728.0,
+            "ff": 100.0,
+            "dsp": 4.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.143,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 300.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av1-r1-p0-v0-attempt10",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/synthesis/av1-r1-p0-v0-attempt10",
+          "manifest_sha256": "a74501646b48c7f62b90ba5322031026ab51026f77875d503118e536b8d20c8a",
+          "result_sha256": "b2392fd402d8122696dc96e1cdc4edd422a25872bfd0131d9ba20da22601f625"
         },
         {
           "round": 1,
-          "rtl": null,
-          "ppa": null,
-          "state": "NOT_STARTED"
+          "rtl": {
+            "cfg_store.sv": "9160a767a369784a972c51a293e7490fcb5fce08a70b74d309eaf9cd0a9be1a2",
+            "compute_top.sv": "d640e74f4cda6bdae1efcf722d13f85859de5dca2d59b04fec35ac538e99413f",
+            "spmv_engine.sv": "4a4a379e49bca745bdf2e5b2bd601e092058052d8e32f76299c2494364aaac1b"
+          },
+          "ppa": {
+            "wns_ns": -2.721,
+            "whs_ns": 0.002,
+            "critical_path_delay_ns": 5.934,
+            "lut": 780.0,
+            "ff": 114.0,
+            "dsp": 4.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.144,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 300.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av1-r1-p1-v0-attempt15",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/synthesis/av1-r1-p1-v0-attempt15",
+          "manifest_sha256": "c1ccd9a47765540e513b994163edf80c4172bcc994709d138a06b9b781f0d805",
+          "result_sha256": "512c8f59495e1a50fa31ed76b076af472a59ae5ff7932b23eb7156957eed02ed"
         }
       ],
-      "complete_four_tuple": false,
-      "two_implementation_results": false
+      "complete_four_tuple": true,
+      "two_implementation_results": true,
+      "evidence": {
+        "path": "reports/novel-discovery-20261210/n12-11-csr-spmv32x256.zip",
+        "sha256": "a1da635f902359b8cdcf2877b230d8c3faaea24c6fc0f663f4f0f379af924bbe",
+        "files": 74
+      }
     },
     {
       "design_id": "n12-12-affine-gemm8x8",
       "cohort": "novel-discovery-20261210",
       "model": "gpt-5.3-codex",
-      "worker_live": true,
-      "status": "WAITING_FOR_WORKER_SLOT",
-      "stage": null,
+      "worker_live": false,
+      "status": "FAILED",
+      "stage": "final_report",
       "ppa_iteration": 0,
       "functional_verification": "NOT_RUN",
       "prompt_sha256": "28f7ac696cf11797f3c498bc0699a92d3f3243dda6c4356bafbe9f505d1aa097",
       "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-      "errors": null,
-      "frontend_diagnostics": [],
+      "errors": [
+        "architect: SEMANTIC_VALIDATION_FAILED"
+      ],
+      "frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
       "draft_rtl": {},
       "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-12-affine-gemm8x8",
       "rounds": [
@@ -445,26 +638,31 @@
         }
       ],
       "complete_four_tuple": false,
-      "two_implementation_results": false
+      "two_implementation_results": false,
+      "evidence": {
+        "path": "reports/novel-discovery-20261210/n12-12-affine-gemm8x8.zip",
+        "sha256": "b9a01344d23d6da581a5efc804db9a03bae3655614cc5a10fe1ab2d8f2e2607a",
+        "files": 18
+      }
     }
   ],
-  "complete_four_tuples": 0,
-  "two_implementation_results": 0,
-  "workers_live": 8,
+  "complete_four_tuples": 2,
+  "two_implementation_results": 2,
+  "workers_live": 0,
   "api_budget": {
     "limit_nanos": 30000000000,
     "carryover_upper_nanos": 0,
-    "spent_nanos": 3054280250,
-    "estimated_nanos": 3054280250,
-    "pending_nanos": 2785933500,
+    "spent_nanos": 7298616500,
+    "estimated_nanos": 7215154100,
+    "pending_nanos": 0,
     "uncertain_nanos": 0,
-    "committed_nanos": 5840213750,
-    "available_nanos": 24159786250,
-    "cumulative_estimate_nanos": 3054280250,
-    "cumulative_settled_upper_nanos": 3054280250,
-    "pending_count": 5,
+    "committed_nanos": 7298616500,
+    "available_nanos": 22701383500,
+    "cumulative_estimate_nanos": 7215154100,
+    "cumulative_settled_upper_nanos": 7298616500,
+    "pending_count": 0,
     "uncertain_count": 0,
-    "calls": 31,
+    "calls": 65,
     "halt": null,
     "admission_exhausted": false,
     "runs": [
@@ -502,6 +700,17 @@
         "uncertain": 0
       },
       {
+        "run_id": "n12-04-compact32",
+        "calls": 5,
+        "input_tokens": 145427,
+        "cached_tokens": 0,
+        "output_tokens": 13236,
+        "upper_nanos": 439801250,
+        "estimate_nanos": 439801250,
+        "pending": 0,
+        "uncertain": 0
+      },
+      {
         "run_id": "n12-05-packet-crc512",
         "calls": 5,
         "input_tokens": 152230,
@@ -514,68 +723,79 @@
       },
       {
         "run_id": "n12-06-ternary-classifier128",
-        "calls": 1,
-        "input_tokens": 0,
+        "calls": 5,
+        "input_tokens": 167141,
         "cached_tokens": 0,
-        "output_tokens": 0,
-        "upper_nanos": 0,
-        "estimate_nanos": 0,
-        "pending": 1,
+        "output_tokens": 21582,
+        "upper_nanos": 594644750,
+        "estimate_nanos": 594644750,
+        "pending": 0,
         "uncertain": 0
       },
       {
         "run_id": "n12-07-histogram16x512",
-        "calls": 1,
-        "input_tokens": 0,
+        "calls": 5,
+        "input_tokens": 165466,
         "cached_tokens": 0,
-        "output_tokens": 0,
-        "upper_nanos": 0,
-        "estimate_nanos": 0,
-        "pending": 1,
+        "output_tokens": 18865,
+        "upper_nanos": 553675500,
+        "estimate_nanos": 553675500,
+        "pending": 0,
         "uncertain": 0
       },
       {
         "run_id": "n12-08-trellis-acs64",
-        "calls": 3,
-        "input_tokens": 59906,
+        "calls": 5,
+        "input_tokens": 142059,
         "cached_tokens": 0,
-        "output_tokens": 22673,
-        "upper_nanos": 422257500,
-        "estimate_nanos": 422257500,
+        "output_tokens": 29360,
+        "upper_nanos": 659643250,
+        "estimate_nanos": 659643250,
         "pending": 0,
         "uncertain": 0
       },
       {
         "run_id": "n12-09-check-node16x12",
-        "calls": 2,
-        "input_tokens": 26093,
+        "calls": 6,
+        "input_tokens": 165980,
         "cached_tokens": 0,
-        "output_tokens": 11605,
-        "upper_nanos": 208132750,
-        "estimate_nanos": 208132750,
-        "pending": 1,
+        "output_tokens": 23926,
+        "upper_nanos": 625429000,
+        "estimate_nanos": 625429000,
+        "pending": 0,
         "uncertain": 0
       },
       {
         "run_id": "n12-10-byte-rle8",
-        "calls": 1,
-        "input_tokens": 0,
+        "calls": 5,
+        "input_tokens": 156329,
         "cached_tokens": 0,
-        "output_tokens": 0,
-        "upper_nanos": 0,
-        "estimate_nanos": 0,
-        "pending": 1,
+        "output_tokens": 16880,
+        "upper_nanos": 509895750,
+        "estimate_nanos": 509895750,
+        "pending": 0,
         "uncertain": 0
       },
       {
         "run_id": "n12-11-csr-spmv32x256",
-        "calls": 3,
-        "input_tokens": 63766,
+        "calls": 9,
+        "input_tokens": 320908,
+        "cached_tokens": 52992,
+        "output_tokens": 57406,
+        "upper_nanos": 1365273000,
+        "estimate_nanos": 1281810600,
+        "pending": 0,
+        "uncertain": 0
+      },
+      {
+        "run_id": "n12-12-affine-gemm8x8",
+        "calls": 5,
+        "input_tokens": 170854,
         "cached_tokens": 0,
-        "output_tokens": 24193,
-        "upper_nanos": 450292500,
-        "estimate_nanos": 450292500,
-        "pending": 1,
+        "output_tokens": 19833,
+        "upper_nanos": 576656500,
+        "estimate_nanos": 576656500,
+        "pending": 0,
         "uncertain": 0
       }
     ],

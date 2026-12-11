@@ -2,15 +2,23 @@
   "design_id": "n12-12-affine-gemm8x8",
   "cohort": "novel-discovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": true,
-  "status": "WAITING_FOR_WORKER_SLOT",
-  "stage": null,
+  "worker_live": false,
+  "status": "FAILED",
+  "stage": "final_report",
   "ppa_iteration": 0,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "28f7ac696cf11797f3c498bc0699a92d3f3243dda6c4356bafbe9f505d1aa097",
   "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-  "errors": null,
-  "frontend_diagnostics": [],
+  "errors": [
+    "architect: SEMANTIC_VALIDATION_FAILED"
+  ],
+  "frontend_diagnostics": [
+    "Architect returned a structurally valid but internally inconsistent READY contract: llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; scalar serialization requires index_order",
+    "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+    "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+    "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+    "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+  ],
   "draft_rtl": {},
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-12-affine-gemm8x8",
   "rounds": [
@@ -28,5 +36,10 @@
     }
   ],
   "complete_four_tuple": false,
-  "two_implementation_results": false
+  "two_implementation_results": false,
+  "evidence": {
+    "path": "reports/novel-discovery-20261210/n12-12-affine-gemm8x8.zip",
+    "sha256": "b9a01344d23d6da581a5efc804db9a03bae3655614cc5a10fe1ab2d8f2e2607a",
+    "files": 18
+  }
 }

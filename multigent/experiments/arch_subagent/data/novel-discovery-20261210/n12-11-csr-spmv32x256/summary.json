@@ -2,10 +2,10 @@
   "design_id": "n12-11-csr-spmv32x256",
   "cohort": "novel-discovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": true,
-  "status": "ACTIVE",
-  "stage": "contract_reviewer",
-  "ppa_iteration": 0,
+  "worker_live": false,
+  "status": "PPA_TARGET_UNMET_UNVERIFIED",
+  "stage": "final_report",
+  "ppa_iteration": 1,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "121b2f6bf9e969bf49d93c37212514b6bf47f61873600569f2c67fa3b17f97ee",
   "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
@@ -13,22 +13,89 @@
   "frontend_diagnostics": [
     "Architect returned a structurally valid but internally inconsistent READY contract: signal job_tag semantic_class identifier does not allow role payload"
   ],
-  "draft_rtl": {},
+  "draft_rtl": {
+    "cfg_store.sv": "9160a767a369784a972c51a293e7490fcb5fce08a70b74d309eaf9cd0a9be1a2",
+    "compute_top.sv": "d640e74f4cda6bdae1efcf722d13f85859de5dca2d59b04fec35ac538e99413f",
+    "spmv_engine.sv": "4a4a379e49bca745bdf2e5b2bd601e092058052d8e32f76299c2494364aaac1b"
+  },
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256",
   "rounds": [
     {
       "round": 0,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "cfg_store.sv": "9160a767a369784a972c51a293e7490fcb5fce08a70b74d309eaf9cd0a9be1a2",
+        "compute_top.sv": "d640e74f4cda6bdae1efcf722d13f85859de5dca2d59b04fec35ac538e99413f",
+        "spmv_engine.sv": "03e762b19dee0f66f3052a7dd1cb49948d2a7d07caa806b146ccfda2065a2590"
+      },
+      "ppa": {
+        "wns_ns": -2.785,
+        "whs_ns": 0.002,
+        "critical_path_delay_ns": 5.89,
+        "lut": 728.0,
+        "ff": 100.0,
+        "dsp": 4.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.143,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 300.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "TIMING_FAILED",
+      "attempt": "av1-r1-p0-v0-attempt10",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/synthesis/av1-r1-p0-v0-attempt10",
+      "manifest_sha256": "a74501646b48c7f62b90ba5322031026ab51026f77875d503118e536b8d20c8a",
+      "result_sha256": "b2392fd402d8122696dc96e1cdc4edd422a25872bfd0131d9ba20da22601f625"
     },
     {
       "round": 1,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "cfg_store.sv": "9160a767a369784a972c51a293e7490fcb5fce08a70b74d309eaf9cd0a9be1a2",
+        "compute_top.sv": "d640e74f4cda6bdae1efcf722d13f85859de5dca2d59b04fec35ac538e99413f",
+        "spmv_engine.sv": "4a4a379e49bca745bdf2e5b2bd601e092058052d8e32f76299c2494364aaac1b"
+      },
+      "ppa": {
+        "wns_ns": -2.721,
+        "whs_ns": 0.002,
+        "critical_path_delay_ns": 5.934,
+        "lut": 780.0,
+        "ff": 114.0,
+        "dsp": 4.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.144,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 300.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "TIMING_FAILED",
+      "attempt": "av1-r1-p1-v0-attempt15",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/synthesis/av1-r1-p1-v0-attempt15",
+      "manifest_sha256": "c1ccd9a47765540e513b994163edf80c4172bcc994709d138a06b9b781f0d805",
+      "result_sha256": "512c8f59495e1a50fa31ed76b076af472a59ae5ff7932b23eb7156957eed02ed"
     }
   ],
-  "complete_four_tuple": false,
-  "two_implementation_results": false
+  "complete_four_tuple": true,
+  "two_implementation_results": true,
+  "evidence": {
+    "path": "reports/novel-discovery-20261210/n12-11-csr-spmv32x256.zip",
+    "sha256": "a1da635f902359b8cdcf2877b230d8c3faaea24c6fc0f663f4f0f379af924bbe",
+    "files": 74
+  }
 }
