@@ -27,7 +27,10 @@
       "prompt_sha256": "db4698bb59a88861cad6507b67a105bc1897dcd45a93487d2dbe67e56c0794fa",
       "config_sha256": "85f48986ce1c27d7b9cf84007ffda087ba957582d049e89acab321c5812af226",
       "xdc_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-      "status": "PREPARED"
+      "status": "LAUNCHED",
+      "pid": 2042349,
+      "pid_birth": "71845117",
+      "started_at": "2026-12-11T05:50:29.287326+00:00"
     },
     {
       "run_id": "meta-r1-n12-02-image-window3x3",
@@ -38,7 +41,10 @@
       "prompt_sha256": "2293d7abde52743da7346cf68a19cef0659ca0b78ff5dae705eb69872e2bee00",
       "config_sha256": "c784153e30e50c98422ed22efd849a0a27bb0578006136f67d16b8752943657c",
       "xdc_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
-      "status": "PREPARED"
+      "status": "LAUNCHED",
+      "pid": 2042350,
+      "pid_birth": "71845117",
+      "started_at": "2026-12-11T05:50:29.290416+00:00"
     },
     {
       "run_id": "meta-r1-n12-03-stable-sort32",
@@ -49,7 +55,10 @@
       "prompt_sha256": "fa71c70e16489fe7bb19a4aa94e101c0c71697c2aed3d8c3b496ac67d373ff6b",
       "config_sha256": "8dcf9dc8fe491ab683965c3e52713e659ef39119b5b7f44d179c758c251063cb",
       "xdc_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-      "status": "PREPARED"
+      "status": "LAUNCHED",
+      "pid": 2042351,
+      "pid_birth": "71845117",
+      "started_at": "2026-12-11T05:50:29.293091+00:00"
     },
     {
       "run_id": "meta-r1-n12-04-compact32",
@@ -60,7 +69,10 @@
       "prompt_sha256": "6fb8964d3badf0183b2abebdcb29037255419c3257c31f6f32a703f30fe69db0",
       "config_sha256": "38dc250904a5f666619090498fc0e0f02cb132500d82a938e67cf5dbc589696d",
       "xdc_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
-      "status": "PREPARED"
+      "status": "LAUNCHED",
+      "pid": 2042352,
+      "pid_birth": "71845118",
+      "started_at": "2026-12-11T05:50:29.295613+00:00"
     },
     {
       "run_id": "meta-r1-n12-05-packet-crc512",
@@ -71,7 +83,10 @@
       "prompt_sha256": "2bda1cc4d6b31d7c73b895b752c6992cef13b8f150347b5312446715e6cd20ae",
       "config_sha256": "a8b074f360d1b56d81487f4f8641950e8a26cab0d0b8c4da12e2e10a83bfcc51",
       "xdc_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
-      "status": "PREPARED"
+      "status": "LAUNCHED",
+      "pid": 2042353,
+      "pid_birth": "71845118",
+      "started_at": "2026-12-11T05:50:29.298252+00:00"
     },
     {
       "run_id": "meta-r1-n12-06-ternary-classifier128",
@@ -82,7 +97,10 @@
       "prompt_sha256": "957937c957bde7605d944c8597eca15bd1b3c6cd1925b9044b141283d9f81ea2",
       "config_sha256": "6ce127f419185a1f0886f2fe57050e72500932e70a40a8b18f072146e05483bc",
       "xdc_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-      "status": "PREPARED"
+      "status": "LAUNCHED",
+      "pid": 2042354,
+      "pid_birth": "71845118",
+      "started_at": "2026-12-11T05:50:29.301113+00:00"
     },
     {
       "run_id": "meta-r1-n12-07-histogram16x512",
@@ -93,7 +111,10 @@
       "prompt_sha256": "9bf686ebb835bc5f2cf075cf4ff1874ea57129ebbfc89cceb4f3e6277b00e0aa",
       "config_sha256": "ed553c941fa6e61faffaf06170c6ec527656b4b72ac52186c769819c077a0cf3",
       "xdc_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
-      "status": "PREPARED"
+      "status": "LAUNCHED",
+      "pid": 2042355,
+      "pid_birth": "71845118",
+      "started_at": "2026-12-11T05:50:29.303859+00:00"
     },
     {
       "run_id": "meta-r1-n12-10-byte-rle8",
@@ -104,7 +125,10 @@
       "prompt_sha256": "8d0058bcf662d32d6a4193afd65aa51eb5c74a41c97752be48426e620983362b",
       "config_sha256": "29fad87d1cb436bf6aa26fd0421cffb05d7f860e7eda4196c282666d18d841d7",
       "xdc_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-      "status": "PREPARED"
+      "status": "LAUNCHED",
+      "pid": 2042356,
+      "pid_birth": "71845119",
+      "started_at": "2026-12-11T05:50:29.306459+00:00"
     },
     {
       "run_id": "meta-r1-n12-12-affine-gemm8x8",
@@ -115,7 +139,10 @@
       "prompt_sha256": "28f7ac696cf11797f3c498bc0699a92d3f3243dda6c4356bafbe9f505d1aa097",
       "config_sha256": "e943ca418d530d503b8cd69c06fb4b4afa003c7a188d8faf63b68d2a648b8ffb",
       "xdc_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-      "status": "PREPARED"
+      "status": "LAUNCHED",
+      "pid": 2042357,
+      "pid_birth": "71845119",
+      "started_at": "2026-12-11T05:50:29.310703+00:00"
     }
   ],
   "runtime_sha256": {
@@ -696,5 +723,6 @@
     ],
     "model_violations": 0
   },
-  "replay_input_archive_sha256": "abdc474faa67f78a3926ef77a860aa5ee086b36ce0a747e918eaf7274d88ed3b"
+  "replay_input_archive_sha256": "abdc474faa67f78a3926ef77a860aa5ee086b36ce0a747e918eaf7274d88ed3b",
+  "flow_commit": "45a9e6820caab89cdc519bc9e51db5f23ab9a913"
 }

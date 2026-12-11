@@ -2,7 +2,11 @@
 
 December 10, 2026, America/Chicago. **Nine stops share a generalizable draft-metadata repair gap; one decoder lifecycle proposal is held for manual analysis.** A narrow patcher change now accepts the original GPT-5.3 corrections for all nine eligible designs. The resulting nine contracts pass full schema/reference validation offline. This is contract admission evidence, not an RTL, routing or timing result.
 
+**All nine recovery workers are launched**, starting at fresh independent GPT-5.3 contract review: six active and three queued initially. Their continuation seeks baseline plus one optimization at the original constraints. [Live collected status](STATUS.md) · [Machine-readable status](status.json). No new RTL/PPA result is claimed before it is measured.
+
 The [original twelve-run cohort](../novel-discovery-20261210/README.md) remains unchanged: two complete four-tuples and ten pre-RTL stops. Its trellis and CSR results are not rerun here. This recovery reuses nine existing prompts; it does not create nine new design samples. [Classification records](classification.json) · [Exact offline replays](offline-replay.json) · [Rerun status](STATUS.md).
+
+[Campaign/lineage manifest](campaign-manifest.json) · [Nine zero-API preflights](preflight.json) · [Saved replay inputs and validated contracts](replay-inputs.zip) · [Frozen runtime and driver support](runtime-support.zip) · [Runtime-support integrity](runtime-support.json).
 
 ## Where the ten stopped
 
@@ -59,6 +63,8 @@ These extensions matter because a pipelined stream can have several accepted tra
 
 ## Why the decoder case is deliberately held
 
+[Original decoder state and review evidence](../novel-discovery-20261210/n12-09-check-node16x12.zip).
+
 The degree-12 min-sum decoder has sixteen independent check nodes. Each input transfer contains all 192 signed messages, and each accepted transaction must eventually emit its 192 edge results and tag. The application requires one input per clock with a ready sink, bounded pipeline latency and ordered retirement. Multiple transactions can therefore occupy different stages concurrently.
 
 The first architecture was internally well-formed enough to pass validation, but it declared `job_overlap: single_inflight` while also promising an elastic pipeline and continuous acceptance. The independent reviewer correctly identified two incompatible implementations allowed by those statements: serializing all work behind one outstanding transaction versus using bounded concurrent pipeline slots.
@@ -75,6 +81,6 @@ The [offline replay](offline-replay.json) applies the **same saved GPT-5.3 patch
 
 The nine separately labeled child runs use the same original prompts, clocks, I/O constraints and public semantics. They begin at the repaired contracts and **fresh GPT-5.3 ContractReviewer approval**, then proceed through RTL generation, source inspection, static/lint and baseline plus one optimization. A review can still find other problems; the usual bounded revision loop remains active. The unusual decoder is excluded. Original failures and the two original completed trajectories remain intact.
 
-The recovery shares the **original $30 ledger and remaining balance**. It does not reset spending or create a new allowance. Model pinning, six active worker slots, two Vivado slots, source hashes, two-submission accounting and functional verification NOT_RUN remain. No synthetic tuple is created from an offline contract.
+The recovery shares the **original $30 ledger and remaining balance**. It does not reset spending or create a new allowance. Each new recovery invocation retains a 14-call ceiling; the parent calls remain charged and visible in the shared ledger. Model pinning, six active worker slots, two Vivado slots, source hashes, two-submission accounting and functional verification NOT_RUN remain. No synthetic tuple is created from an offline contract.
 
 [Recovery driver](../../scripts/novel_metadata_recovery.py) · [Read-only collector](../../scripts/collect_novel_metadata_recovery.py) · [Tests](../../../../tests/test_draft_serialization_patch.py). Lab root: `/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210`. The frozen runtime changes only the patcher integration, draft-repair guidance and bounded helper; metadata replay does not change operation semantics or approved contracts.

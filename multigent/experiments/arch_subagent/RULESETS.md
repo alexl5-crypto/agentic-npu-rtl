@@ -59,7 +59,7 @@ The following families are supported by the ordinary flow's first optimization r
 
 ## Flow repairs and contract rules
 
-The [novel-cohort stop classification and metadata recovery](reports/novel-metadata-recovery-20261210/README.md) adds two narrow draft-only exceptions: a missing serialization `index_order`, and the exact validator-requested locator on an existing lifecycle extension. The same saved GPT-5.3 corrections change from 9/9 patch rejections to 9/9 fully validated contracts in a zero-model replay; 59 regression tests pass. Nine end-to-end child reruns are prepared with fresh independent review. The decoder's broader lifecycle/illegal-input proposal is held for manual analysis. This measures contract admission, with no new PPA gain claimed yet.
+The [novel-cohort stop classification and metadata recovery](reports/novel-metadata-recovery-20261210/README.md) adds two narrow draft-only exceptions: a missing serialization `index_order`, and the exact validator-requested locator on an existing lifecycle extension. The same saved GPT-5.3 corrections change from 9/9 patch rejections to 9/9 fully validated contracts in a zero-model replay; 59 regression tests pass. Nine end-to-end child reruns are launched with fresh independent review. The decoder's broader lifecycle/illegal-input proposal is held for manual analysis. This measures contract admission, with no new PPA gain claimed yet.
 
 These outcomes concern successful admission to later flow stages. The latest experiment ran architecture and review only. [Development phases and call totals](reports/front-end-recovery-20261207/README.md)
 

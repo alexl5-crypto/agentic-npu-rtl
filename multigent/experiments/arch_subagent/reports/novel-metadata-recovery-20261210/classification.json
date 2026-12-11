@@ -49,7 +49,13 @@
           "reason": "Use canonical lifecycle-policy replacement path required by verifier extension binding."
         }
       ],
-      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory",
+      "original_evidence": {
+        "path": "reports/novel-discovery-20261210/n12-01-adaptive-fir8x32.zip",
+        "sha256": "9ea0e9672baf8f9c0a6bff8edeb2732bf2bd1915035af9d61ddbb9aacc48c1f2",
+        "files": 18
+      },
+      "review_findings": []
     },
     {
       "design_id": "n12-02-image-window3x3",
@@ -83,7 +89,13 @@
           "reason": "Scalar serialization requires explicit index_order; replace existing serialization object with schema-complete scalar form without adding new list items."
         }
       ],
-      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory",
+      "original_evidence": {
+        "path": "reports/novel-discovery-20261210/n12-02-image-window3x3.zip",
+        "sha256": "f0d9f978892ce9c8f4aa23d0351fc8afb0978daec69c61f507055722ad74bb2e",
+        "files": 18
+      },
+      "review_findings": []
     },
     {
       "design_id": "n12-03-stable-sort32",
@@ -140,7 +152,13 @@
           "reason": "Lifecycle extension replacement path must reference the operation lifecycle_policy field using the required operation-scoped canonical path."
         }
       ],
-      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory",
+      "original_evidence": {
+        "path": "reports/novel-discovery-20261210/n12-03-stable-sort32.zip",
+        "sha256": "f0995eafc943361a7142783c05ee6b476a57e2bb0d60b3588e05b3ef62171e56",
+        "files": 18
+      },
+      "review_findings": []
     },
     {
       "design_id": "n12-04-compact32",
@@ -223,7 +241,13 @@
           "reason": "Complete scalar serialization object with required index_order."
         }
       ],
-      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory",
+      "original_evidence": {
+        "path": "reports/novel-discovery-20261210/n12-04-compact32.zip",
+        "sha256": "7dd60fac22db8887b7186a53958de357d7f0ae17850d14661c63340d9e53e35a",
+        "files": 18
+      },
+      "review_findings": []
     },
     {
       "design_id": "n12-05-packet-crc512",
@@ -262,7 +286,13 @@
           "reason": "Fix schema inconsistency: scalar serialization must explicitly include index_order."
         }
       ],
-      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory",
+      "original_evidence": {
+        "path": "reports/novel-discovery-20261210/n12-05-packet-crc512.zip",
+        "sha256": "f089a71355430f16a8909c61e639307cdffa50502ed95c3b2e8978e167374476",
+        "files": 18
+      },
+      "review_findings": []
     },
     {
       "design_id": "n12-06-ternary-classifier128",
@@ -418,7 +448,13 @@
           "reason": "Lifecycle extension must explicitly declare the lifecycle-policy contract path it replaces."
         }
       ],
-      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory",
+      "original_evidence": {
+        "path": "reports/novel-discovery-20261210/n12-06-ternary-classifier128.zip",
+        "sha256": "951382f7f3077ff4d5a72e370b65dc9a95d43ff09eba1f7532fe7b92922b72de",
+        "files": 18
+      },
+      "review_findings": []
     },
     {
       "design_id": "n12-07-histogram16x512",
@@ -446,7 +482,13 @@
           "reason": "Fix schema consistency for scalar serialization by providing required explicit index_order without adding a new list item path."
         }
       ],
-      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory",
+      "original_evidence": {
+        "path": "reports/novel-discovery-20261210/n12-07-histogram16x512.zip",
+        "sha256": "d25b510918657cd7355a029e464cf1aaae98da47e0539a321d3c5c548ff2bbad",
+        "files": 18
+      },
+      "review_findings": []
     },
     {
       "design_id": "n12-09-check-node16x12",
@@ -485,7 +527,21 @@
           "reason": "Align architectural invariants with the explicit overlap semantics to remove competing interpretations."
         }
       ],
-      "reason": "Lifecycle type/overlap plus excluded-input behavior requires semantic review"
+      "reason": "Lifecycle type/overlap plus excluded-input behavior requires semantic review",
+      "original_evidence": {
+        "path": "reports/novel-discovery-20261210/n12-09-check-node16x12.zip",
+        "sha256": "659db9c62b384758be8387e9743f7567d2b85b6258f807ade46c5d2766fb4307",
+        "files": 22
+      },
+      "review_findings": [
+        [
+          {
+            "contract_path": "architecture/architecture_contract.yaml -> operations[0].lifecycle_policy.job_overlap",
+            "issue": "`job_overlap` is set to `single_inflight`, but the same contract requires an elastic pipeline (`PIPE_DEPTH` stages), allows one accepted input per cycle, and defines ordered retirement after fixed latency. This is a direct semantic conflict: one compliant implementation could serialize to one outstanding job while another allows up to PIPE_DEPTH in flight.",
+            "requested_change": "Replace `single_inflight` with an explicit pipelined overlap rule (e.g., max outstanding = PIPE_DEPTH valid slots), and align lifecycle wording so legal jobs may overlap in-order while illegal `-128` transfers do not allocate an output-producing slot."
+          }
+        ]
+      ]
     },
     {
       "design_id": "n12-10-byte-rle8",
@@ -524,7 +580,13 @@
           "reason": "Fix schema consistency without adding a new path: scalar serialization must include required index_order."
         }
       ],
-      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory",
+      "original_evidence": {
+        "path": "reports/novel-discovery-20261210/n12-10-byte-rle8.zip",
+        "sha256": "9af4837690043c9f912f3388bc6c1d3ce773b47c1aaf15010529f2ccb69f4e31",
+        "files": 18
+      },
+      "review_findings": []
     },
     {
       "design_id": "n12-12-affine-gemm8x8",
@@ -619,7 +681,13 @@
           "reason": "Fix schema violation: scalar serialization requires index_order."
         }
       ],
-      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory",
+      "original_evidence": {
+        "path": "reports/novel-discovery-20261210/n12-12-affine-gemm8x8.zip",
+        "sha256": "b9a01344d23d6da581a5efc804db9a03bae3655614cc5a10fe1ab2d8f2e2607a",
+        "files": 18
+      },
+      "review_findings": []
     }
   ],
   "counts": {

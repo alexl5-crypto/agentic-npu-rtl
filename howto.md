@@ -47,6 +47,8 @@ For worked family investigations, read the [accumulator-inspector process](multi
 
 The [December 10 novel-workload collection](multigent/experiments/arch_subagent/reports/novel-discovery-20261210/README.md) provides twelve new prompts, including ten non-matrix IPs, with a frozen static-only driver and two-submission accounting. Its first failed-implementation repair occupies study round one; that opt-in policy is separate from the default graph described below.
 
+For front-end stops, the [ten-case classification and metadata recovery](multigent/experiments/arch_subagent/reports/novel-metadata-recovery-20261210/README.md) shows which draft repairs are generalizable, exact rejected-patch replay tests, and an example held for semantic analysis instead of an automatic scope expansion.
+
 Use the [ruleset/outcome index](multigent/experiments/arch_subagent/RULESETS.md) to see which guidance has helped, regressed or lacks a measured comparison.
 
 Look through the existing [prompt corpus](multigent/experiments/arch_subagent/prompts/) and [failure families](multigent/experiments/arch_subagent/families/). Choose a computation or interface/scheduling problem with a real application motivation. A new matrix size alone stays in the same family. Useful directions include multichannel filtering, packet checksums, segmented aggregation, queue scheduling or streaming transforms. Aim for differences in communication, state or access pattern, alongside arithmetic.
