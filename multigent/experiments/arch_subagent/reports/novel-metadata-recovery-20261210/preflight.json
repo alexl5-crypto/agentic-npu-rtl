@@ -1,0 +1,74 @@
+[
+  {
+    "run_id": "meta-r1-n12-01-adaptive-fir8x32",
+    "initial_stage": "contract_reviewer",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "meta-r1-n12-02-image-window3x3",
+    "initial_stage": "contract_reviewer",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "meta-r1-n12-03-stable-sort32",
+    "initial_stage": "contract_reviewer",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "meta-r1-n12-04-compact32",
+    "initial_stage": "contract_reviewer",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "meta-r1-n12-05-packet-crc512",
+    "initial_stage": "contract_reviewer",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "meta-r1-n12-06-ternary-classifier128",
+    "initial_stage": "contract_reviewer",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "meta-r1-n12-07-histogram16x512",
+    "initial_stage": "contract_reviewer",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "meta-r1-n12-10-byte-rle8",
+    "initial_stage": "contract_reviewer",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  },
+  {
+    "run_id": "meta-r1-n12-12-affine-gemm8x8",
+    "initial_stage": "contract_reviewer",
+    "static_only": true,
+    "model_calls": 0,
+    "max_physical_submissions": 2,
+    "max_ppa_iterations": 1
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "design_id": "meta-r1-n12-10-byte-rle8",
+  "parent_design_id": "n12-10-byte-rle8",
+  "cohort": "novel-metadata-recovery-20261210",
+  "model": "gpt-5.3-codex",
+  "worker_live": false,
+  "status": "PREPARED",
+  "stage": null,
+  "ppa_iteration": 0,
+  "functional_verification": "NOT_RUN",
+  "prompt_sha256": "8d0058bcf662d32d6a4193afd65aa51eb5c74a41c97752be48426e620983362b",
+  "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+  "errors": null,
+  "frontend_diagnostics": [],
+  "draft_rtl": {},
+  "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8",
+  "rounds": [
+    {
+      "round": 0,
+      "rtl": null,
+      "ppa": null,
+      "state": "NOT_STARTED"
+    },
+    {
+      "round": 1,
+      "rtl": null,
+      "ppa": null,
+      "state": "NOT_STARTED"
+    }
+  ],
+  "complete_four_tuple": false,
+  "two_implementation_results": false
+}

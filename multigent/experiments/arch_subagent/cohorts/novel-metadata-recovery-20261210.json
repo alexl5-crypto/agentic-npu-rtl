@@ -1,0 +1,35 @@
+{
+  "cohort_id": "novel-metadata-recovery-20261210",
+  "type": "recovery_replays_of_existing_prompts",
+  "parent_cohort": "novel-discovery-20261210",
+  "model": "gpt-5.3-codex",
+  "run_ids": [
+    "meta-r1-n12-01-adaptive-fir8x32",
+    "meta-r1-n12-02-image-window3x3",
+    "meta-r1-n12-03-stable-sort32",
+    "meta-r1-n12-04-compact32",
+    "meta-r1-n12-05-packet-crc512",
+    "meta-r1-n12-06-ternary-classifier128",
+    "meta-r1-n12-07-histogram16x512",
+    "meta-r1-n12-10-byte-rle8",
+    "meta-r1-n12-12-affine-gemm8x8"
+  ],
+  "parent_design_ids": [
+    "n12-01-adaptive-fir8x32",
+    "n12-02-image-window3x3",
+    "n12-03-stable-sort32",
+    "n12-04-compact32",
+    "n12-05-packet-crc512",
+    "n12-06-ternary-classifier128",
+    "n12-07-histogram16x512",
+    "n12-10-byte-rle8",
+    "n12-12-affine-gemm8x8"
+  ],
+  "excluded": {
+    "design_id": "n12-09-check-node16x12",
+    "reason": "Lifecycle type/overlap semantics and added out-of-contract error behavior require manual analysis."
+  },
+  "shared_budget_db": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/budget.sqlite3",
+  "new_api_allowance_usd": 0,
+  "contract_start": "Exact saved model-authored patches applied by patched engine; full schema/reference validation; fresh reviewer required."
+}

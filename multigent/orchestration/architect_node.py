@@ -107,6 +107,9 @@ Never ask RTL Generator to silently work around an unresolved external defect.
             "identified by the validator as unknown, using /architecture_contract/parameters/- or "
             "/name=<parameter>. Resolve deterministic validation errors before returning CONTRACT_CONFIRMED."
         )
+    if not frozen:
+        from .draft_serialization_patch import GUIDANCE
+        task += GUIDANCE
     patch = agent.run_structured(
         task=task,
         schema_path=ARCHITECT_REVISION_PATCH_SCHEMA,

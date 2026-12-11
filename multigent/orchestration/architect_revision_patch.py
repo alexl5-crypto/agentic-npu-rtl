@@ -11,6 +11,8 @@ import json
 import re
 from typing import Any, Mapping
 
+from .draft_serialization_patch import draft_serialization_order_addition, draft_lifecycle_locator_addition
+
 
 ARTIFACT_ROOTS = frozenset({
     "architecture_contract", "interface_contract", "module_manifest",
@@ -183,7 +185,11 @@ def apply_architect_revision_patch(
                          and _reviewed_interface_removal(previous, feedback, parts, prior))
         draft_parameter = (not frozen and op == "add"
                            and _missing_parameter_addition(previous, feedback, parts, new_value))
-        if not draft_removal and not draft_parameter:
+        draft_serialization = draft_serialization_order_addition(
+            candidate, feedback, parts, op, prior, new_value, frozen=frozen)
+        draft_locator = draft_lifecycle_locator_addition(
+            candidate, feedback, parts, op, prior, new_value, frozen=frozen)
+        if not draft_removal and not draft_parameter and not draft_serialization and not draft_locator:
             _check_scope(parts, op, prior, new_value, feedback)
         if op == "replace" and prior == new_value:
             raise RevisionPatchError(f"No-op replacement at {path!r}")

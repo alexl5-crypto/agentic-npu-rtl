@@ -21,6 +21,7 @@ import time
 STUDY=Path(__file__).resolve().parents[1]
 COHORT='novel-discovery-20261210'
 ROOT=Path('/mnt/storage/alex/ppa-guidance-study-20261201')/COHORT
+BUDGET_DB=ROOT/'budget.sqlite3'
 PARENT=ROOT.parent/'accum-readout-refinement-20261208/runtime'
 PYTHON=Path('/home/alex/agentic-npu-rtl-team-20261120/.venv/bin/python')
 LAB_ENV=Path('/home/alex/agentic-npu-rtl-team-20261120/.local-state/launch_moderate_runs.py')
@@ -52,7 +53,7 @@ def environment(folder):
         NPU_AGENT_MODEL='gpt-5.3-codex',NPU_AGENT_ALLOWED_MODELS='gpt-5.3-codex',
         NPU_AGENT_API_MODE='responses',NPU_AGENT_REASONING_EFFORT='medium',
         NPU_AGENT_MAX_OUTPUT_TOKENS='24576',NPU_AGENT_VERBOSITY='low',
-        NPU_CAMPAIGN_BUDGET_DB=str(ROOT/'budget.sqlite3'),
+        NPU_CAMPAIGN_BUDGET_DB=str(BUDGET_DB),
         NPU_DATASET_USAGE_LEDGER=str(folder/'logs/usage.jsonl'),
         NPU_TOOL_QUEUE_EDA_SLOTS='2',NPU_TOOL_QUEUE_SIMULATION_SLOTS='2',NPU_VIVADO_MAX_THREADS='8')
     return env
@@ -107,14 +108,14 @@ def prepare():
     save(ROOT/'manifest.json',manifest)
     sys.path.insert(0,str(ROOT/'runtime'))
     from multigent.campaign_budget import initialize
-    initialize(ROOT/'budget.sqlite3',limit=30)
+    initialize(BUDGET_DB,limit=30)
     print(json.dumps({'prepared':12,'root':str(ROOT),'api_cap_usd':30}))
 
 
 def state_for(entry):
     folder=Path(entry['root'])
     assert Path(os.environ['NPU_WORKSPACE_ROOT'])==folder
-    assert os.environ['NPU_CAMPAIGN_BUDGET_DB']==str(ROOT/'budget.sqlite3')
+    assert os.environ['NPU_CAMPAIGN_BUDGET_DB']==str(BUDGET_DB)
     assert os.environ['NPU_AGENT_MODEL']==os.environ['NPU_AGENT_ALLOWED_MODELS']=='gpt-5.3-codex'
     for name,key in [('request.md','prompt_sha256'),('run-config.json','config_sha256'),('constraints.xdc','xdc_sha256')]:
         assert sha(folder/name)==entry[key]
@@ -215,9 +216,11 @@ def worker(run_id,preflight=False):
     from multigent.tools.ppa_metrics import evaluate_requirements
     evaluate_requirements({'lut':0,'ff':0,'dsp':0,'bram_tiles':0},state['vivado_config']['ppa_requirements'])
     workflow=graph.build_workflow_graph()
-    assert static_route(state,route_start(state))=='architect'
+    initial=static_route(state,route_start(state))
+    expected='contract_reviewer' if state.get('architecture_status')=='READY' else 'architect'
+    assert initial==expected
     if preflight:
-        print(json.dumps({'run_id':run_id,'initial_stage':'architect','static_only':True,'model_calls':0,
+        print(json.dumps({'run_id':run_id,'initial_stage':initial,'static_only':True,'model_calls':0,
                           'max_physical_submissions':2,'max_ppa_iterations':1}));return
     lock=(folder/'worker.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     if (folder/'state/latest.json').exists():raise RuntimeError('Use explicit recovery, not duplicate fresh generation')
@@ -260,7 +263,7 @@ def preflight():
 
 def launch():
     manifest=read(ROOT/'manifest.json')
-    assert len(read(ROOT/'preflight.json'))==12
+    assert len(read(ROOT/'preflight.json'))==len(manifest['runs'])
     lock=(ROOT/'launch.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     for entry in manifest['runs']:
         if entry['status']!='PREPARED':raise RuntimeError('Explicit recovery needed; refusing duplicate launch')
@@ -274,7 +277,7 @@ def launch():
             'started_at':entry['started_at'],'model':'gpt-5.3-codex','driver_sha256':manifest['driver_sha256'],
             'budget_db':str(ROOT/'budget.sqlite3'),'personal_fallback':False})
         save(ROOT/'manifest.json',manifest)
-    print(json.dumps({'launched':12,'worker_slots':6,'eda_slots':2,'api_cap_usd':30}))
+    print(json.dumps({'launched':len(manifest['runs']),'worker_slots':6,'eda_slots':2,'api_cap_usd':30}))
 
 
 if __name__=='__main__':

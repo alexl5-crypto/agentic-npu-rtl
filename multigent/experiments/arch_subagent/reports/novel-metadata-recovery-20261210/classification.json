@@ -1,0 +1,631 @@
+{
+  "designs": [
+    {
+      "design_id": "n12-01-adaptive-fir8x32",
+      "decision": "GENERALIZABLE_METADATA_REPAIR",
+      "parent_state_sha256": "fd3d09bffc3ab26829ca09dc7edc27774627e367e2b1ffd061bda5035e18ab8d",
+      "errors": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: signal in_coeffs semantic_class data does not allow role metadata; scalar serialization requires index_order; scalar serialization requires index_order; lifecycle policy extension 'lifecycle.fir_streaming_multi_inflight' must list '/operations/fir8x32_stream/lifecycle_policy/job_overlap' in replaces_contract_paths; lifecycle extension 'lifecycle.fir_streaming_multi_inflight' replacement '/architecture_contract/operations/0/lifecycle_policy/job_overlap' must name a lifecycle_policy field on operation 'fir8x32_stream'",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "missing_orders": [
+        {
+          "object": "input_tag",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "output_tag",
+          "kind": "scalar",
+          "dimensions": []
+        }
+      ],
+      "saved_patch_edits": [
+        {
+          "op": "replace",
+          "path": "/interface_contract/signals/name=in_coeffs/semantic_class",
+          "value_json": "\"user_metadata\"",
+          "reason": "`in_coeffs` is a metadata-role signal; semantic class `data` is payload-only."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=input_tag/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Carries full in_tag[15:0] value for the accepted beat.\"}",
+          "reason": "Scalar serialization must include explicit `index_order` (empty for scalar)."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=output_tag/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Carries the same tag bits as input_tag of the associated accepted beat.\"}",
+          "reason": "Scalar serialization must include explicit `index_order` (empty for scalar)."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/verification_extensions/0/replaces_contract_paths/0",
+          "value_json": "\"/operations/fir8x32_stream/lifecycle_policy/job_overlap\"",
+          "reason": "Use canonical lifecycle-policy replacement path required by verifier extension binding."
+        }
+      ],
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+    },
+    {
+      "design_id": "n12-02-image-window3x3",
+      "decision": "GENERALIZABLE_METADATA_REPAIR",
+      "parent_state_sha256": "d89983fbef0e307d1bed5051acb141d44d5623b07e38cb12748ed6ac453008df",
+      "errors": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: signal frame_tag semantic_class identifier does not allow role payload; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "missing_orders": [
+        {
+          "object": "start_frame_tag",
+          "kind": "scalar",
+          "dimensions": []
+        }
+      ],
+      "saved_patch_edits": [
+        {
+          "op": "replace",
+          "path": "/interface_contract/signals/name=frame_tag/semantic_class",
+          "value_json": "\"data\"",
+          "reason": "Role payload cannot use semantic_class identifier; classify frame_tag payload as data to satisfy role/semantic taxonomy."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=start_frame_tag/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"one transfer carries one frame tag for one frame start\"}",
+          "reason": "Scalar serialization requires explicit index_order; replace existing serialization object with schema-complete scalar form without adding new list items."
+        }
+      ],
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+    },
+    {
+      "design_id": "n12-03-stable-sort32",
+      "decision": "GENERALIZABLE_METADATA_REPAIR",
+      "parent_state_sha256": "e5b18e793abab4e3426f355749a6cbb7b94f6cfa3c9b7885489adc7fe855d3c8",
+      "errors": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: signal in_payloads semantic_class data does not allow role metadata; signal out_payloads semantic_class data does not allow role metadata; scalar serialization requires index_order; scalar serialization requires index_order; lifecycle policy extension 'lifecycle.sort32.multi_inflight' must list '/operations/sort32_batch/lifecycle_policy/job_overlap' in replaces_contract_paths; lifecycle extension 'lifecycle.sort32.multi_inflight' replacement '/architecture_contract/operations/0/lifecycle_policy/job_overlap' must name a lifecycle_policy field on operation 'sort32_batch'",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "missing_orders": [
+        {
+          "object": "in_tag_scalar",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "out_tag_scalar",
+          "kind": "scalar",
+          "dimensions": []
+        }
+      ],
+      "saved_patch_edits": [
+        {
+          "op": "replace",
+          "path": "/interface_contract/signals/name=in_payloads/semantic_class",
+          "value_json": "\"user_metadata\"",
+          "reason": "Role taxonomy requires metadata signals to use a metadata-eligible semantic class; data is only valid for payload role."
+        },
+        {
+          "op": "replace",
+          "path": "/interface_contract/signals/name=out_payloads/semantic_class",
+          "value_json": "\"user_metadata\"",
+          "reason": "Role taxonomy requires metadata signals to use a metadata-eligible semantic class; data is only valid for payload role."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=in_tag_scalar/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"One 16-bit tag value per accepted input batch transfer.\"}",
+          "reason": "Scalar serialization requires explicit index_order; replace object to avoid local add of new field."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=out_tag_scalar/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"One 16-bit tag value emitted with the matching sorted batch.\"}",
+          "reason": "Scalar serialization requires explicit index_order; replace object to avoid local add of new field."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/verification_extensions/0/replaces_contract_paths/0",
+          "value_json": "\"/operations/sort32_batch/lifecycle_policy/job_overlap\"",
+          "reason": "Lifecycle extension replacement path must reference the operation lifecycle_policy field using the required operation-scoped canonical path."
+        }
+      ],
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+    },
+    {
+      "design_id": "n12-04-compact32",
+      "decision": "GENERALIZABLE_METADATA_REPAIR",
+      "parent_state_sha256": "6bd372afaa9d8811b25e225b56ef12d7d53f53e806cf3ea7d1707da7d6097bc2",
+      "errors": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "missing_orders": [
+        {
+          "object": "in_packet_data",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "in_packet_keep",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "in_packet_tag",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "out_packet_data",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "out_packet_count",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "out_packet_tag",
+          "kind": "scalar",
+          "dimensions": []
+        }
+      ],
+      "saved_patch_edits": [
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=in_packet_data/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Single transfer carries full 1024-bit packet payload; lane i is bits [32*i +: 32], i increasing from 0 to 31.\"}",
+          "reason": "Repair required-schema omission without adding new named declarations; scalar serialization must include index_order."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=in_packet_keep/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Single transfer carries 32-bit keep mask; bit i qualifies input lane i.\"}",
+          "reason": "Use local object replacement to add required scalar index_order field."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=in_packet_tag/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Single transfer carries 16-bit tag associated with the packet.\"}",
+          "reason": "Fix missing required serialization.index_order while preserving existing semantics."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=out_packet_data/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Single transfer carries full 1024-bit compacted payload; output lane j is bits [32*j +: 32].\"}",
+          "reason": "Schema requires index_order even for scalar serialization; replace avoids prohibited add pattern."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=out_packet_count/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Single transfer carries popcount(in_keep) in range 0..32.\"}",
+          "reason": "Local metadata repair for required scalar serialization field."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=out_packet_tag/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Single transfer carries tag copied from corresponding accepted input packet.\"}",
+          "reason": "Complete scalar serialization object with required index_order."
+        }
+      ],
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+    },
+    {
+      "design_id": "n12-05-packet-crc512",
+      "decision": "GENERALIZABLE_METADATA_REPAIR",
+      "parent_state_sha256": "4eff868cdafd2c04a0bc56084c1480bba2b1dc3a3111ee8935d20f9668ba6cf7",
+      "errors": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "missing_orders": [
+        {
+          "object": "packet_crc_result",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "packet_tag_result",
+          "kind": "scalar",
+          "dimensions": []
+        }
+      ],
+      "saved_patch_edits": [
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=packet_crc_result/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Exactly one scalar transferred per completed packet.\"}",
+          "reason": "Fix schema inconsistency: scalar serialization must explicitly include index_order."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=packet_tag_result/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Exactly one scalar transferred with packet_crc_result per completed packet.\"}",
+          "reason": "Fix schema inconsistency: scalar serialization must explicitly include index_order."
+        }
+      ],
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+    },
+    {
+      "design_id": "n12-06-ternary-classifier128",
+      "decision": "GENERALIZABLE_METADATA_REPAIR",
+      "parent_state_sha256": "9071fd8acc47f87e54e109a93ef334a071c43e576a911976f0848e354d3681b6",
+      "errors": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: signal cfg_mask semantic_class data does not allow role metadata; signal cfg_action semantic_class data does not allow role metadata; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; lifecycle policy extension 'lifecycle.lookup_multi_inflight' must list '/operations/packet_lookup/lifecycle_policy/job_overlap' in replaces_contract_paths",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision"
+      ],
+      "missing_orders": [
+        {
+          "object": "cfg_index_obj",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "cfg_key_obj",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "cfg_mask_obj",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "cfg_action_obj",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "cfg_enable_obj",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "in_key_obj",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "in_tag_obj",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "out_hit_obj",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "out_index_obj",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "out_action_obj",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "out_tag_obj",
+          "kind": "scalar",
+          "dimensions": []
+        }
+      ],
+      "saved_patch_edits": [
+        {
+          "op": "replace",
+          "path": "/interface_contract/signals/name=cfg_mask/semantic_class",
+          "value_json": "\"configuration\"",
+          "reason": "cfg_mask uses role=metadata; semantic_class=data is invalid for metadata and must be configuration."
+        },
+        {
+          "op": "replace",
+          "path": "/interface_contract/signals/name=cfg_action/semantic_class",
+          "value_json": "\"configuration\"",
+          "reason": "cfg_action uses role=metadata; semantic_class=data is invalid for metadata and must be configuration."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=cfg_index_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=cfg_key_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=cfg_mask_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=cfg_action_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=cfg_enable_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=in_key_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=in_tag_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=out_hit_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=out_index_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=out_action_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/data_objects/name=out_tag_obj/serialization/index_order",
+          "value_json": "[]",
+          "reason": "Scalar serialization must include explicit index_order."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/verification_extensions/0/replaces_contract_paths",
+          "value_json": "[\"/operations/packet_lookup/lifecycle_policy/job_overlap\"]",
+          "reason": "Lifecycle extension must explicitly declare the lifecycle-policy contract path it replaces."
+        }
+      ],
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+    },
+    {
+      "design_id": "n12-07-histogram16x512",
+      "decision": "GENERALIZABLE_METADATA_REPAIR",
+      "parent_state_sha256": "53b7a1d275de8c98a0a5eb5b3f1735e2e6d0c67eb2041ec87118cff1862810ef",
+      "errors": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "missing_orders": [
+        {
+          "object": "job_tag_in",
+          "kind": "scalar",
+          "dimensions": []
+        }
+      ],
+      "saved_patch_edits": [
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=job_tag_in/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Single 16-bit value on each accepted start transfer.\"}",
+          "reason": "Fix schema consistency for scalar serialization by providing required explicit index_order without adding a new list item path."
+        }
+      ],
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+    },
+    {
+      "design_id": "n12-09-check-node16x12",
+      "decision": "MANUAL_HOLD",
+      "parent_state_sha256": "8db51b270e1e165c63d0d14a98d147bc8af76af6e5774f34689f27cbd9049ee7",
+      "errors": [
+        "Architect local patch rejected: Scalar contract fields cannot be replaced with whole sections",
+        "Architect local patch rejected: Duplicate patch path '/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap'",
+        "Architect local patch rejected: Scalar contract fields cannot be replaced with whole sections",
+        "Architect local patch rejected: Duplicate patch path '/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap'"
+      ],
+      "missing_orders": [],
+      "saved_patch_edits": [
+        {
+          "op": "remove",
+          "path": "/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap",
+          "value_json": "",
+          "reason": "Remove conflicting single_inflight setting before applying explicit bounded pipeline-overlap lifecycle behavior."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap",
+          "value_json": "{\"extension_request\":\"lifecycle.cn_minsum_update.job_overlap_pipeline_slots\"}",
+          "reason": "Bind job_overlap policy to an explicit lifecycle extension that matches the pipelined one-transfer-per-cycle contract."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/verification_extensions/-",
+          "value_json": "{\"id\":\"lifecycle.cn_minsum_update.job_overlap_pipeline_slots\",\"domain\":\"lifecycle\",\"feature_name\":\"pipeline_overlap_depth_bound\",\"target\":{\"scope\":\"operation\",\"name\":\"cn_minsum_update\"},\"semantics\":{\"summary\":\"Legal jobs overlap in-order in a bounded elastic pipeline.\",\"trigger\":\"A legal transfer is accepted on in_chan when in_valid && in_ready && !rst and every 8-bit lane is in [-127,127] (not 8'h80).\",\"required_behavior\":[\"Each accepted legal transfer allocates exactly one output-producing in-flight slot.\",\"The number of simultaneously in-flight legal jobs is bounded by PIPE_DEPTH.\",\"When all PIPE_DEPTH slots are occupied, in_ready is deasserted until a legal job retires or reset aborts in-flight work.\",\"Legal-job retirement order is exactly legal-job acceptance order.\",\"An accepted transfer containing any lane equal to -128 (8'h80) is illegal, asserts error per lifecycle policy, allocates no output-producing slot, and produces no output transfer.\"],\"end_condition\":\"For each legal accepted transfer, the behavior ends at its matching output transfer retirement; reset may abort all in-flight legal jobs.\",\"forbidden_behavior\":[\"Serializing legal jobs to single-inflight while free le",
+          "reason": "Declare the lifecycle extension that explicitly defines bounded pipelined overlap and illegal-transfer non-allocation semantics."
+        },
+        {
+          "op": "add",
+          "path": "/architecture_contract/architectural_invariants/-",
+          "value_json": "\"At most PIPE_DEPTH legal output-producing jobs are in flight concurrently; accepted illegal transfers containing any -128 lane allocate no output-producing slot and produce no output transfer.\"",
+          "reason": "Align architectural invariants with the explicit overlap semantics to remove competing interpretations."
+        }
+      ],
+      "reason": "Lifecycle type/overlap plus excluded-input behavior requires semantic review"
+    },
+    {
+      "design_id": "n12-10-byte-rle8",
+      "decision": "GENERALIZABLE_METADATA_REPAIR",
+      "parent_state_sha256": "467bac81ecc393b98b9e513b84d4b44ef6448c97fcdadcc96e193b3481195694",
+      "errors": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "missing_orders": [
+        {
+          "object": "input_packet_tag",
+          "kind": "scalar",
+          "dimensions": []
+        },
+        {
+          "object": "output_packet_tag",
+          "kind": "scalar",
+          "dimensions": []
+        }
+      ],
+      "saved_patch_edits": [
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=input_packet_tag/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Single scalar tag value per packet; repeated on each beat of the packet at the interface.\"}",
+          "reason": "Fix schema consistency without adding a new path: scalar serialization must include required index_order."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=output_packet_tag/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"Single scalar tag per packet; repeated on each output beat of the packet.\"}",
+          "reason": "Fix schema consistency without adding a new path: scalar serialization must include required index_order."
+        }
+      ],
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+    },
+    {
+      "design_id": "n12-12-affine-gemm8x8",
+      "decision": "GENERALIZABLE_METADATA_REPAIR",
+      "parent_state_sha256": "cc785966da2bc9ddbfbada0202b37bdeb6721ff2daea6fb09686893091eb5d02",
+      "errors": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "missing_orders": [
+        {
+          "object": "A_matrix",
+          "kind": "llm_extension",
+          "dimensions": [
+            "M_COUNT",
+            "K_COUNT"
+          ]
+        },
+        {
+          "object": "B_matrix",
+          "kind": "llm_extension",
+          "dimensions": [
+            "K_COUNT",
+            "N_COUNT"
+          ]
+        },
+        {
+          "object": "zA_vector",
+          "kind": "llm_extension",
+          "dimensions": [
+            "M_COUNT"
+          ]
+        },
+        {
+          "object": "zB_vector",
+          "kind": "llm_extension",
+          "dimensions": [
+            "N_COUNT"
+          ]
+        },
+        {
+          "object": "bias_vector",
+          "kind": "llm_extension",
+          "dimensions": [
+            "N_COUNT"
+          ]
+        },
+        {
+          "object": "start_job_tag",
+          "kind": "scalar",
+          "dimensions": []
+        }
+      ],
+      "saved_patch_edits": [
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=A_matrix/serialization",
+          "value_json": "{\"kind\":\"llm_extension\",\"index_order\":[\"M_COUNT\",\"K_COUNT\"],\"description\":\"Addressed scalar writes on load channel with kind0; address map row*128+k.\"}",
+          "reason": "Fix schema violation: llm_extension serialization requires index_order."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=B_matrix/serialization",
+          "value_json": "{\"kind\":\"llm_extension\",\"index_order\":[\"K_COUNT\",\"N_COUNT\"],\"description\":\"Addressed scalar writes on load channel with kind1; address map k*8+col.\"}",
+          "reason": "Fix schema violation: llm_extension serialization requires index_order."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=zA_vector/serialization",
+          "value_json": "{\"kind\":\"llm_extension\",\"index_order\":[\"M_COUNT\"],\"description\":\"Addressed scalar writes on load channel with kind2 and address 0..7.\"}",
+          "reason": "Fix schema violation: llm_extension serialization requires index_order."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=zB_vector/serialization",
+          "value_json": "{\"kind\":\"llm_extension\",\"index_order\":[\"N_COUNT\"],\"description\":\"Addressed scalar writes on load channel with kind2 and address 8..15.\"}",
+          "reason": "Fix schema violation: llm_extension serialization requires index_order."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=bias_vector/serialization",
+          "value_json": "{\"kind\":\"llm_extension\",\"index_order\":[\"N_COUNT\"],\"description\":\"Addressed scalar writes on load channel with kind3 and address 0..7.\"}",
+          "reason": "Fix schema violation: llm_extension serialization requires index_order."
+        },
+        {
+          "op": "replace",
+          "path": "/architecture_contract/data_objects/name=start_job_tag/serialization",
+          "value_json": "{\"kind\":\"scalar\",\"index_order\":[],\"description\":\"One scalar per accepted start transfer.\"}",
+          "reason": "Fix schema violation: scalar serialization requires index_order."
+        }
+      ],
+      "reason": "Bounded existing-draft metadata additions/corrections; schema/reference validation remains mandatory"
+    }
+  ],
+  "counts": {
+    "generalizable": 9,
+    "manual_hold": 1,
+    "missing_scalar_orders": 28,
+    "missing_custom_orders": 5
+  }
+}

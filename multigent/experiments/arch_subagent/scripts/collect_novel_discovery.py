@@ -88,7 +88,8 @@ def collect(export=False,final_exports=True):
         live=bool(entry.get('pid') and campaign.identity(entry['pid'])==entry.get('pid_birth'))
         review=campaign.read(folder/'reviews/pending.json',{})
         waiting_review=bool(review and not Path(review['receipt']).exists())
-        record={'design_id':entry['run_id'],'cohort':campaign.COHORT,'model':'gpt-5.3-codex',
+        record={'design_id':entry['run_id'],'parent_design_id':entry.get('parent_design_id'),
+                'cohort':campaign.COHORT,'model':'gpt-5.3-codex',
                 'worker_live':live,'status':completion.get('status') or
                   ('AWAITING_INDEPENDENT_REVIEW' if waiting_review else phase.get('status')) or entry['status'],
                 'stage':events[-1].get('stage') if events else
@@ -115,13 +116,17 @@ def collect(export=False,final_exports=True):
     # This accounting module is standard-library-only. Load it directly so the
     # read-only collector does not initialize the API package or load credentials.
     accounting=campaign.load('novel_discovery_accounting',ROOT/'runtime/multigent/campaign_budget.py')
-    budget=accounting.summary(ROOT/'budget.sqlite3')
+    budget=accounting.summary(campaign.BUDGET_DB)
+    ids={entry['run_id'] for entry in manifest['runs']}
+    cohort_calls=sum(r['calls'] for r in budget['runs'] if r['run_id'] in ids)
+    cohort_estimate=sum(r['estimate_nanos'] for r in budget['runs'] if r['run_id'] in ids)
     result={'updated_at':datetime.now(timezone.utc).isoformat(),'cohort':campaign.COHORT,'runs':rows,
             'complete_four_tuples':sum(bool(x['complete_four_tuple']) for x in rows),
             'two_implementation_results':sum(bool(x['two_implementation_results']) for x in rows),
-            'workers_live':sum(x['worker_live'] for x in rows),'api_budget':budget}
+            'workers_live':sum(x['worker_live'] for x in rows),'api_budget':budget,
+            'cohort_api_calls':cohort_calls,'cohort_api_estimate_nanos':cohort_estimate}
     campaign.save(ROOT/'status.json',result)
-    lines=['# Novel discovery: twelve-run status','',f"Updated {result['updated_at']} (UTC).",'',
+    lines=[f'# {campaign.COHORT}: {len(rows)}-run status','',f"Updated {result['updated_at']} (UTC).",'',
            '| Design | Worker/status | Stage | RTL0 | PPA0 | RTL1 | PPA1 |',
            '|---|---|---|---|---|---|---|']
     def point(p):
@@ -129,8 +134,8 @@ def collect(export=False,final_exports=True):
     for row in rows:
         a,b=row['rounds']
         lines.append(f"| {row['design_id']} | {row['status']} | {row['stage'] or 'waiting'} | {'ready' if a['rtl'] else '—'} | {point(a)} | {'ready' if b['rtl'] else '—'} | {point(b)} |")
-    lines+=['',f"Complete four-tuples: **{result['complete_four_tuples']}/12**. Two finished implementation attempts: **{result['two_implementation_results']}/12**.",
-            f"Workers live (including slot waits): {result['workers_live']}. API calls: {budget['calls']}; configured cap $30, accounting estimate ${budget['estimated_nanos']/1e9:.3f}.",
+    lines+=['',f"Complete four-tuples: **{result['complete_four_tuples']}/{len(rows)}**. Two finished implementation attempts: **{result['two_implementation_results']}/{len(rows)}**.",
+            f"Workers live (including slot waits): {result['workers_live']}. Cohort API calls: {cohort_calls}, estimate ${cohort_estimate/1e9:.3f}. Shared cap $30; total ledger estimate ${budget['estimated_nanos']/1e9:.3f}.",
             '','All functional verification is NOT_RUN. Failed routes retain diagnostics and null PPA; pending slots are not complete results.',
             'The local monitor makes no API calls. Arithmetic correctness and public latency/throughput remain unverified.']
     (ROOT/'STATUS.md').write_text('\n'.join(lines)+'\n')

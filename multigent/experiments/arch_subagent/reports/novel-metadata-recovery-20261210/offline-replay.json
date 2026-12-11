@@ -1,0 +1,110 @@
+[
+  {
+    "run_id": "meta-r1-n12-01-adaptive-fir8x32",
+    "parent_design_id": "n12-01-adaptive-fir8x32",
+    "model_calls": 0,
+    "parent_contract_sha256": "d96ea306609458f6ab65e24318e1e28f387e18d6662feb3ee0195bedcf8f7799",
+    "patch_sha256": "eee012a8d7b685fd7fd09d8c99dc486709dd45d8bf6bcab95f6fe9f32fad1798",
+    "status": "VALIDATED_READY_FOR_FRESH_REVIEW",
+    "candidate_sha256": "82ac56fb6a9397033ff7ea13dd239e502b5c4596eddd96e7c887a7c29c824efe",
+    "edits": 4,
+    "original_patcher_status": "REJECTED",
+    "original_patcher_error": "Composite contract sections cannot be replaced or removed"
+  },
+  {
+    "run_id": "meta-r1-n12-02-image-window3x3",
+    "parent_design_id": "n12-02-image-window3x3",
+    "model_calls": 0,
+    "parent_contract_sha256": "46190c6c565d935737bfcc232d99dd574c3d933e1502d0bb3d968a1aceb5e36e",
+    "patch_sha256": "7927cbad21f9820551a9d99b5cb0805abcafdf0064f46047f83e24451778a548",
+    "status": "VALIDATED_READY_FOR_FRESH_REVIEW",
+    "candidate_sha256": "8fc6cba4c4b3e35dd7f0532e5164ed0f905b058e7adfea68688ba9162ed3554b",
+    "edits": 2,
+    "original_patcher_status": "REJECTED",
+    "original_patcher_error": "Composite contract sections cannot be replaced or removed"
+  },
+  {
+    "run_id": "meta-r1-n12-03-stable-sort32",
+    "parent_design_id": "n12-03-stable-sort32",
+    "model_calls": 0,
+    "parent_contract_sha256": "43e9abb2c834148bad051d309f37cd228c676588dcecc1a61c61c51c61a27351",
+    "patch_sha256": "fe3b3b5621e5316541edcfe0e5adbc564ea69094f09f1182a5399326e7d999a7",
+    "status": "VALIDATED_READY_FOR_FRESH_REVIEW",
+    "candidate_sha256": "06c1f8ca3e4f5c122688bc2ec06c322a922a469a5df2dc7bfc4659f2e1a40ba1",
+    "edits": 5,
+    "original_patcher_status": "REJECTED",
+    "original_patcher_error": "Composite contract sections cannot be replaced or removed"
+  },
+  {
+    "run_id": "meta-r1-n12-04-compact32",
+    "parent_design_id": "n12-04-compact32",
+    "model_calls": 0,
+    "parent_contract_sha256": "bc7426c2179b7f51a6e012da400273ba755ae91cc2b612b0933282f85a6bfd69",
+    "patch_sha256": "2b621d8b44caf1f040643df08621ecc977f5290bc16cb90b67f8cdd7ca07dae2",
+    "status": "VALIDATED_READY_FOR_FRESH_REVIEW",
+    "candidate_sha256": "7e327e183cf9a50c6cd28896e7e5c27ff39d34e1e24e752de44b45f2602c4b0c",
+    "edits": 6,
+    "original_patcher_status": "REJECTED",
+    "original_patcher_error": "Composite contract sections cannot be replaced or removed"
+  },
+  {
+    "run_id": "meta-r1-n12-05-packet-crc512",
+    "parent_design_id": "n12-05-packet-crc512",
+    "model_calls": 0,
+    "parent_contract_sha256": "6853bbeccc2e32f183e5bc558bd273bcea270c93554547f0a461b9832e0fe591",
+    "patch_sha256": "2721e9d72321bec93eeb54f63cd5cbc54b949f8cab11a4f0d4923ac640e71659",
+    "status": "VALIDATED_READY_FOR_FRESH_REVIEW",
+    "candidate_sha256": "eff3d393f1a39f8f369946e6e3806f27dfd103cb04e2a2ef342e65c32154b8ff",
+    "edits": 2,
+    "original_patcher_status": "REJECTED",
+    "original_patcher_error": "Composite contract sections cannot be replaced or removed"
+  },
+  {
+    "run_id": "meta-r1-n12-06-ternary-classifier128",
+    "parent_design_id": "n12-06-ternary-classifier128",
+    "model_calls": 0,
+    "parent_contract_sha256": "61b5c517cc43957cca7162c20c43112e0db345f6e6016bf3d1a4ea7a0fa6a64e",
+    "patch_sha256": "78c426c4ab47bd34e6994603187bda15582e55f36c0dd708a640edac95b0043a",
+    "status": "VALIDATED_READY_FOR_FRESH_REVIEW",
+    "candidate_sha256": "ccc35ec9fdb80ccf8591c9f92ac615bcce6493193c49f3d7456ba76ae76e32cd",
+    "edits": 14,
+    "original_patcher_status": "REJECTED",
+    "original_patcher_error": "New whole sections/list items cannot be added in a local revision"
+  },
+  {
+    "run_id": "meta-r1-n12-07-histogram16x512",
+    "parent_design_id": "n12-07-histogram16x512",
+    "model_calls": 0,
+    "parent_contract_sha256": "d5684969ae3a3de06a5e87bb188fb4117fe636f6c7b1015d14864cb28e147dbc",
+    "patch_sha256": "507f6a14072de3fa90ad1bcc98982627900bc0e070e82cfda42ddbe45a3b05a1",
+    "status": "VALIDATED_READY_FOR_FRESH_REVIEW",
+    "candidate_sha256": "9f7a1532b047aac3410f85b27b887ad05da3fc4bb2e412af1aa5f1a2e266bc19",
+    "edits": 1,
+    "original_patcher_status": "REJECTED",
+    "original_patcher_error": "Composite contract sections cannot be replaced or removed"
+  },
+  {
+    "run_id": "meta-r1-n12-10-byte-rle8",
+    "parent_design_id": "n12-10-byte-rle8",
+    "model_calls": 0,
+    "parent_contract_sha256": "50d4a602d68dcf7ee75388488f797059cacc8c817a6f80aa69ce2dea3185ae12",
+    "patch_sha256": "775bf3b736a76fa1747131ee123d21aa9ddcf97dc2c2266d98da89cdaa8bee1d",
+    "status": "VALIDATED_READY_FOR_FRESH_REVIEW",
+    "candidate_sha256": "b8fba554cf30545c9b91600be0417972fa13974d5b340b7c9d6f18de780cbae3",
+    "edits": 2,
+    "original_patcher_status": "REJECTED",
+    "original_patcher_error": "Composite contract sections cannot be replaced or removed"
+  },
+  {
+    "run_id": "meta-r1-n12-12-affine-gemm8x8",
+    "parent_design_id": "n12-12-affine-gemm8x8",
+    "model_calls": 0,
+    "parent_contract_sha256": "d97fd06d742f3b99a04a31adb1d436465cab19bd066f9aeaf31416edd99a0bdf",
+    "patch_sha256": "ddf539338d9680bc22e0fcf1a01ec0358304ce03537dd1359d426073268e3cd6",
+    "status": "VALIDATED_READY_FOR_FRESH_REVIEW",
+    "candidate_sha256": "9f6b0f8bd15c6a8612e62eea79cc4634e0dde9683ddad369de3268c017af2a9c",
+    "edits": 6,
+    "original_patcher_status": "REJECTED",
+    "original_patcher_error": "Composite contract sections cannot be replaced or removed"
+  }
+]
