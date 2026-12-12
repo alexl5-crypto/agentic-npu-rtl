@@ -20,6 +20,8 @@ These reruns started from the saved GPT-5.3 metadata corrections admitted by the
 
 All 18 implementations routed legally and reported nonnegative hold slack. Six ordinary round-one optimizations improve setup WNS; three regress. The four passing designs already passed at baseline, so no initially failing timing case closed in this round. These are OOC physical outcomes; unrun functional/latency/throughput checks prevent verified IP acceptance.
 
+The [December 12 optimizer audit](../optimizer-regression-audit-20261212/README.md) confirms that round one used the PPA Optimizer followed by RTL Generator, and explains the three regressions. A separate directed native RLE diagnostic now finds **both RLE versions incorrect on legal input**: baseline emits malformed partial-final packets; round one refuses those inputs. Those tuples remain physical measurements, with a known functional failure. The original full-regression status remains NOT_RUN; the new focused diagnostic is recorded separately.
+
 Together with the original trellis and CSR trajectories, **11 of the 12 prompt designs now have complete four-tuples**: five designs meet timing in their measured versions, six miss timing, and the decoder has no physical result because it remains on manual hold. Recovery reruns are descendants of existing prompts, not additional distinct designs.
 
 The recovery used **45 API calls**, estimated **$4.555** at the configured accounting rates. The original cohort plus recovery used **110 calls**, estimated **$11.771**, within the unchanged shared $30 cap. No calls are pending. This is accounting estimation, not an invoice reconciliation.

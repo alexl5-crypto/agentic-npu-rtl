@@ -1,0 +1,62 @@
+{
+  "scope": "Three legal single-beat packets; ready sink; 72-clock observation; not full verification",
+  "compile_returncode": 0,
+  "simulation_returncode": 0,
+  "inputs": {
+    "old_core": {
+      "source": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/synthesis/av2-r0-p0-v0-attempt7/rtl/rle8_core.sv",
+      "sha256": "d770265e846ae6948b93850ce3f5de8e81ef6eb876da31f23de1411b794abcb7",
+      "only_edit": "module identifier renamed for side-by-side test"
+    },
+    "new_core": {
+      "source": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/synthesis/av2-r0-p1-v0-attempt12/rtl/rle8_core.sv",
+      "sha256": "e6d744170648b8eb780f3e3a350a0500c891faabf109add7fe8ad81fffebb4cb",
+      "only_edit": "module identifier renamed for side-by-side test"
+    }
+  },
+  "testbench_sha256": "d2a2eb6474927e5cfe04c19274025d4e03ee2ac25f292de00e0534d90c1873ea",
+  "results": [
+    {
+      "scenario": 0,
+      "version": 0,
+      "accepted": 1,
+      "outputs": 2,
+      "wrong_outputs": 2
+    },
+    {
+      "scenario": 0,
+      "version": 1,
+      "accepted": 0,
+      "outputs": 0,
+      "wrong_outputs": 0
+    },
+    {
+      "scenario": 1,
+      "version": 0,
+      "accepted": 1,
+      "outputs": 2,
+      "wrong_outputs": 2
+    },
+    {
+      "scenario": 1,
+      "version": 1,
+      "accepted": 0,
+      "outputs": 0,
+      "wrong_outputs": 0
+    },
+    {
+      "scenario": 2,
+      "version": 0,
+      "accepted": 1,
+      "outputs": 1,
+      "wrong_outputs": 0
+    },
+    {
+      "scenario": 2,
+      "version": 1,
+      "accepted": 1,
+      "outputs": 1,
+      "wrong_outputs": 0
+    }
+  ]
+}

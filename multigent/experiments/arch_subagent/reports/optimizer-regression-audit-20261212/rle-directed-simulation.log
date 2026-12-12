@@ -1,0 +1,17 @@
+OUTPUT scenario=0 version=0 cycle=1 count=8 last=0 pairs=00000000000000000000000000004101
+OUTPUT scenario=0 version=0 cycle=2 count=9 last=1 pairs=00000000000000000000000000000000
+RESULT scenario=0 version=0 accepted=1 outputs=2 wrong_outputs=2
+RESULT scenario=0 version=1 accepted=0 outputs=0 wrong_outputs=0
+OUTPUT scenario=1 version=0 cycle=1 count=8 last=0 pairs=00000000000000000000000000004108
+OUTPUT scenario=1 version=0 cycle=2 count=9 last=1 pairs=00000000000000000000000000000000
+RESULT scenario=1 version=0 accepted=1 outputs=2 wrong_outputs=2
+RESULT scenario=1 version=1 accepted=0 outputs=0 wrong_outputs=0
+OUTPUT scenario=2 version=0 cycle=1 count=8 last=1 pairs=48014701460145014401430142014101
+OUTPUT scenario=2 version=1 cycle=1 count=8 last=1 pairs=48014701460145014401430142014101
+RESULT scenario=2 version=0 accepted=1 outputs=1 wrong_outputs=0
+RESULT scenario=2 version=1 accepted=1 outputs=1 wrong_outputs=0
+- /mnt/storage/alex/ppa-guidance-study-20261201/optimizer-regression-audit-20261212/rle-directed-check/tb.sv:35: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 2us; walltime 0.000 s; speed 7.635 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+
