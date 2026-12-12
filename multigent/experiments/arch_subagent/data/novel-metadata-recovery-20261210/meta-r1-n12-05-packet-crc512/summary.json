@@ -3,31 +3,98 @@
   "parent_design_id": "n12-05-packet-crc512",
   "cohort": "novel-metadata-recovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": true,
-  "status": "ACTIVE",
-  "stage": "rtl_generator",
-  "ppa_iteration": 0,
+  "worker_live": false,
+  "status": "PPA_TARGET_REACHED_UNVERIFIED",
+  "stage": "final_report",
+  "ppa_iteration": 1,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "2bda1cc4d6b31d7c73b895b752c6992cef13b8f150347b5312446715e6cd20ae",
   "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
   "errors": [],
   "frontend_diagnostics": [],
-  "draft_rtl": {},
+  "draft_rtl": {
+    "compute_top.sv": "6db6c2f689ef9069f260544e15fe94e15e059bb0a0f700b053f52e916679f210",
+    "crc512_update_comb.sv": "f60575b0ea704b0bd3e581dbc9bf744f1717958082049fe3f07dead61e5d9636",
+    "packet_crc_core.sv": "8f47271156b76808fab920c40325ae903be66d5636d4b09c6e0b8f36f64a4208"
+  },
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-05-packet-crc512",
   "rounds": [
     {
       "round": 0,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "6db6c2f689ef9069f260544e15fe94e15e059bb0a0f700b053f52e916679f210",
+        "crc512_update_comb.sv": "f60575b0ea704b0bd3e581dbc9bf744f1717958082049fe3f07dead61e5d9636",
+        "packet_crc_core.sv": "a8ac1c8c31e938c67d893b57cb9daa15818b530578947edaeae8f57b141ff998"
+      },
+      "ppa": {
+        "wns_ns": 0.795,
+        "whs_ns": 0.049,
+        "critical_path_delay_ns": 2.334,
+        "lut": 1142.0,
+        "ff": 104.0,
+        "dsp": 0.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.185,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 300.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "PASS",
+      "attempt": "av2-r0-p0-v0-attempt7",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-05-packet-crc512/synthesis/av2-r0-p0-v0-attempt7",
+      "manifest_sha256": "e43ae39f8ed1681dc1c0fed19e352911879283180b1015d558ceeff4ec2c3b97",
+      "result_sha256": "3368c9730f4007375e3d27e90fc69f213742ee766387ece157185f768d99fec3"
     },
     {
       "round": 1,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "6db6c2f689ef9069f260544e15fe94e15e059bb0a0f700b053f52e916679f210",
+        "crc512_update_comb.sv": "f60575b0ea704b0bd3e581dbc9bf744f1717958082049fe3f07dead61e5d9636",
+        "packet_crc_core.sv": "8f47271156b76808fab920c40325ae903be66d5636d4b09c6e0b8f36f64a4208"
+      },
+      "ppa": {
+        "wns_ns": 1.046,
+        "whs_ns": 0.012,
+        "critical_path_delay_ns": 2.167,
+        "lut": 1140.0,
+        "ff": 104.0,
+        "dsp": 0.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.184,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 300.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "PASS",
+      "attempt": "av2-r0-p1-v0-attempt12",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-05-packet-crc512/synthesis/av2-r0-p1-v0-attempt12",
+      "manifest_sha256": "ef89231828f86a4f6a5595e5b2ac0eaa57b11dfac7612ef9ef41177bcd300405",
+      "result_sha256": "69c049c2444f012cb4e893f31d24a1cad3689f8af5745c62970af9a479aa12a3"
     }
   ],
-  "complete_four_tuple": false,
-  "two_implementation_results": false
+  "complete_four_tuple": true,
+  "two_implementation_results": true,
+  "evidence": {
+    "path": "reports/novel-metadata-recovery-20261210/meta-r1-n12-05-packet-crc512.zip",
+    "sha256": "cc7807ac355d352235f51704cf0066d9856ba2f24275e425d9c36839171273d9",
+    "files": 69
+  }
 }

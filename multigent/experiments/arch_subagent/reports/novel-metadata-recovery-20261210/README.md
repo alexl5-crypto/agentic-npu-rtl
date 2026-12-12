@@ -1,8 +1,28 @@
 # Classification and bounded recovery of the ten stopped novel designs
 
-December 10, 2026, America/Chicago. **Nine stops share a generalizable draft-metadata repair gap; one decoder lifecycle proposal is held for manual analysis.** A narrow patcher change now accepts the original GPT-5.3 corrections for all nine eligible designs. The resulting nine contracts pass full schema/reference validation offline. This is contract admission evidence, not an RTL, routing or timing result.
+Updated December 12, 2026, America/Chicago. **All nine recovery runs completed both legally routed measurements and now have complete four-tuples.** Four designs meet timing in both versions; five still miss setup. There are no live recovery workers. The decoder lifecycle proposal remains held for manual analysis. Full functional verification remains NOT_RUN.
 
-**All nine recovery workers are launched**, starting at fresh independent GPT-5.3 contract review: six active and three queued initially. Their continuation seeks baseline plus one optimization at the original constraints. [Live collected status](STATUS.md) · [Machine-readable status](status.json). No new RTL/PPA result is claimed before it is measured.
+These reruns started from the saved GPT-5.3 metadata corrections admitted by the patched engine, then obtained fresh independent review before RTL and implementation. The original failures remain intact. [Final collected status](STATUS.md) · [Machine-readable status](status.json).
+
+## Completed physical outcomes
+
+| Design | Baseline WNS | Round-one WNS | Change | Timing outcome |
+|---|---:|---:|---:|---|
+| Adaptive FIR | +0.179 ns | +0.236 ns | +0.057 ns | Both pass |
+| Image window | −0.183 ns | −0.279 ns | −0.096 ns | Both miss; regression |
+| Stable sort | +0.149 ns | +0.174 ns | +0.025 ns | Both pass |
+| Compaction | −0.839 ns | −2.423 ns | −1.584 ns | Both miss; regression |
+| Packet CRC | +0.795 ns | +1.046 ns | +0.251 ns | Both pass |
+| Ternary classifier | −1.914 ns | −1.105 ns | +0.809 ns | Improved; still misses |
+| Histogram | +1.320 ns | +1.612 ns | +0.292 ns | Both pass |
+| Byte RLE | −3.324 ns | −3.510 ns | −0.186 ns | Both miss; regression |
+| Affine GEMM | −3.577 ns | −2.509 ns | +1.068 ns | Improved; still misses |
+
+All 18 implementations routed legally and reported nonnegative hold slack. Six ordinary round-one optimizations improve setup WNS; three regress. The four passing designs already passed at baseline, so no initially failing timing case closed in this round. These are OOC physical outcomes; unrun functional/latency/throughput checks prevent verified IP acceptance.
+
+Together with the original trellis and CSR trajectories, **11 of the 12 prompt designs now have complete four-tuples**: five designs meet timing in their measured versions, six miss timing, and the decoder has no physical result because it remains on manual hold. Recovery reruns are descendants of existing prompts, not additional distinct designs.
+
+The recovery used **45 API calls**, estimated **$4.555** at the configured accounting rates. The original cohort plus recovery used **110 calls**, estimated **$11.771**, within the unchanged shared $30 cap. No calls are pending. This is accounting estimation, not an invoice reconciliation.
 
 The [original twelve-run cohort](../novel-discovery-20261210/README.md) remains unchanged: two complete four-tuples and ten pre-RTL stops. Its trellis and CSR results are not rerun here. This recovery reuses nine existing prompts; it does not create nine new design samples. [Classification records](classification.json) · [Exact offline replays](offline-replay.json) · [Rerun status](STATUS.md).
 

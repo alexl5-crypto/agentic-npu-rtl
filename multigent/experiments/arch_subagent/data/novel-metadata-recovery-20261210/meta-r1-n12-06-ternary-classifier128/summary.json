@@ -3,31 +3,92 @@
   "parent_design_id": "n12-06-ternary-classifier128",
   "cohort": "novel-metadata-recovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": true,
-  "status": "WAITING_FOR_WORKER_SLOT",
-  "stage": null,
-  "ppa_iteration": 0,
+  "worker_live": false,
+  "status": "PPA_TARGET_UNMET_UNVERIFIED",
+  "stage": "final_report",
+  "ppa_iteration": 1,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "957937c957bde7605d944c8597eca15bd1b3c6cd1925b9044b141283d9f81ea2",
   "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
-  "errors": null,
+  "errors": [],
   "frontend_diagnostics": [],
-  "draft_rtl": {},
+  "draft_rtl": {
+    "compute_top.sv": "eb794aec83f99c62b9197c35ec901150273f03dfc651030c27de45ac4794bdfc"
+  },
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-06-ternary-classifier128",
   "rounds": [
     {
       "round": 0,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "7937ec63aed4918e15857cd80889afecd0197be47887a3f8bf5c2d880c8c759e"
+      },
+      "ppa": {
+        "wns_ns": -1.914,
+        "whs_ns": 0.014,
+        "critical_path_delay_ns": 4.651,
+        "lut": 7909.0,
+        "ff": 18686.0,
+        "dsp": 0.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.353,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 350.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "TIMING_FAILED",
+      "attempt": "av1-r0-p0-v0-attempt5",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-06-ternary-classifier128/synthesis/av1-r0-p0-v0-attempt5",
+      "manifest_sha256": "41b1ad77ae9e918a0899fefa2573bcce3616b8f8f17383f1c278e00ba0545622",
+      "result_sha256": "ce487249c0e0b5049bea1b00258514464f5cd83566c594dc1c237dfd6b2a8de5"
     },
     {
       "round": 1,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "eb794aec83f99c62b9197c35ec901150273f03dfc651030c27de45ac4794bdfc"
+      },
+      "ppa": {
+        "wns_ns": -1.105,
+        "whs_ns": 0.018,
+        "critical_path_delay_ns": 3.844,
+        "lut": 7259.0,
+        "ff": 18686.0,
+        "dsp": 0.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.36,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 350.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "TIMING_FAILED",
+      "attempt": "av1-r0-p1-v0-attempt10",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-06-ternary-classifier128/synthesis/av1-r0-p1-v0-attempt10",
+      "manifest_sha256": "ec2b6ed0a1efa8f6ec3fa59fdf6e3bf44bccfa0816871eac7126ff5616e7f305",
+      "result_sha256": "4f133e3ad45fe9157846a968a4fe4ce5b60b6a40a34762236836adedab24d069"
     }
   ],
-  "complete_four_tuple": false,
-  "two_implementation_results": false
+  "complete_four_tuple": true,
+  "two_implementation_results": true,
+  "evidence": {
+    "path": "reports/novel-metadata-recovery-20261210/meta-r1-n12-06-ternary-classifier128.zip",
+    "sha256": "2b90666d443bcbb0c8859ad7e8dfc26ccf46129981d78ab4d50890c17a39e3e3",
+    "files": 62
+  }
 }

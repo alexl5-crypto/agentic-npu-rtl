@@ -3,31 +3,98 @@
   "parent_design_id": "n12-07-histogram16x512",
   "cohort": "novel-metadata-recovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": true,
-  "status": "WAITING_FOR_WORKER_SLOT",
-  "stage": null,
-  "ppa_iteration": 0,
+  "worker_live": false,
+  "status": "PPA_TARGET_REACHED_UNVERIFIED",
+  "stage": "final_report",
+  "ppa_iteration": 1,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "9bf686ebb835bc5f2cf075cf4ff1874ea57129ebbfc89cceb4f3e6277b00e0aa",
   "constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
-  "errors": null,
+  "errors": [],
   "frontend_diagnostics": [],
-  "draft_rtl": {},
+  "draft_rtl": {
+    "compute_top.sv": "2f5974c24a5807e464ee79db82f83b6022d4c758a05570dd40e9ded766d582b2",
+    "histogram_core.sv": "f0672f7ed9336b96ee6625c2575abf19f1db19a57e9c75d67b8782c936826835",
+    "output_streamer.sv": "26fa64ae0e89534ddd278d533ed56d0598bc4522fdb305eef8d433699aba567c"
+  },
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-07-histogram16x512",
   "rounds": [
     {
       "round": 0,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "2f5974c24a5807e464ee79db82f83b6022d4c758a05570dd40e9ded766d582b2",
+        "histogram_core.sv": "f0672f7ed9336b96ee6625c2575abf19f1db19a57e9c75d67b8782c936826835",
+        "output_streamer.sv": "8fe4cc1d05d5746e78a285bb218b3ebb76e0392f14ca674146713528063701c5"
+      },
+      "ppa": {
+        "wns_ns": 1.32,
+        "whs_ns": 0.026,
+        "critical_path_delay_ns": 1.808,
+        "lut": 31.0,
+        "ff": 42.0,
+        "dsp": 0.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.129,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 300.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "PASS",
+      "attempt": "av1-r0-p0-v0-attempt5",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-07-histogram16x512/synthesis/av1-r0-p0-v0-attempt5",
+      "manifest_sha256": "e915697bb46ea98a741a451a46e579167f9adaafd4a25cf8136ef88ed3974ee7",
+      "result_sha256": "09cd1120f07efcb04a5517dd5e6b64652d7f9ea24fb178f11be454e783966874"
     },
     {
       "round": 1,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "2f5974c24a5807e464ee79db82f83b6022d4c758a05570dd40e9ded766d582b2",
+        "histogram_core.sv": "f0672f7ed9336b96ee6625c2575abf19f1db19a57e9c75d67b8782c936826835",
+        "output_streamer.sv": "26fa64ae0e89534ddd278d533ed56d0598bc4522fdb305eef8d433699aba567c"
+      },
+      "ppa": {
+        "wns_ns": 1.612,
+        "whs_ns": 0.01,
+        "critical_path_delay_ns": 1.515,
+        "lut": 34.0,
+        "ff": 42.0,
+        "dsp": 0.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.129,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 300.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "PASS",
+      "attempt": "av1-r0-p1-v0-attempt10",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-07-histogram16x512/synthesis/av1-r0-p1-v0-attempt10",
+      "manifest_sha256": "012b12a7dd798214e822f4f50c637f19f91417c80fe19ae2e74cb3479867509b",
+      "result_sha256": "71e4e4a94e4c97c82ade09b6f1f2fb2bd0796af7a8948fbce4365cc306396a10"
     }
   ],
-  "complete_four_tuple": false,
-  "two_implementation_results": false
+  "complete_four_tuple": true,
+  "two_implementation_results": true,
+  "evidence": {
+    "path": "reports/novel-metadata-recovery-20261210/meta-r1-n12-07-histogram16x512.zip",
+    "sha256": "8a597f18b2dd4e5e0e607fa81d1452973e92fc8710372f3557461691883ce52a",
+    "files": 68
+  }
 }

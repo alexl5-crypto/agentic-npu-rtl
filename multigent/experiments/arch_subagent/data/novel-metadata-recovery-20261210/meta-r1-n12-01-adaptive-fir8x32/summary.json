@@ -3,31 +3,92 @@
   "parent_design_id": "n12-01-adaptive-fir8x32",
   "cohort": "novel-metadata-recovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": true,
-  "status": "ACTIVE",
-  "stage": "rtl_generator",
-  "ppa_iteration": 0,
+  "worker_live": false,
+  "status": "PPA_TARGET_REACHED_UNVERIFIED",
+  "stage": "final_report",
+  "ppa_iteration": 1,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "db4698bb59a88861cad6507b67a105bc1897dcd45a93487d2dbe67e56c0794fa",
   "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
   "errors": [],
   "frontend_diagnostics": [],
-  "draft_rtl": {},
+  "draft_rtl": {
+    "compute_top.sv": "1e77788b46b083c037c0993614dbe9b58fa85f320e085edcb73188c6adb3cd1f"
+  },
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-01-adaptive-fir8x32",
   "rounds": [
     {
       "round": 0,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "e9f7ef08ffe8ba01e9a5698ed9daf91085737093a320b6b87ceca0035233dba5"
+      },
+      "ppa": {
+        "wns_ns": 0.179,
+        "whs_ns": 0.0,
+        "critical_path_delay_ns": 2.338,
+        "lut": 12.0,
+        "ff": 4264.0,
+        "dsp": 376.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.837,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 350.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "PASS",
+      "attempt": "av2-r0-p0-v0-attempt7",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-01-adaptive-fir8x32/synthesis/av2-r0-p0-v0-attempt7",
+      "manifest_sha256": "5d5ca35a91d3aeaa83ab2a27adee97054d19d86b2563ad73c575c8efe593e451",
+      "result_sha256": "1f08f73ef7dc3d6bda8b95408daca5536faad8d8dd4994a7c9e7a1bcbd14d027"
     },
     {
       "round": 1,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "1e77788b46b083c037c0993614dbe9b58fa85f320e085edcb73188c6adb3cd1f"
+      },
+      "ppa": {
+        "wns_ns": 0.236,
+        "whs_ns": 0.0,
+        "critical_path_delay_ns": 2.282,
+        "lut": 17.0,
+        "ff": 4264.0,
+        "dsp": 376.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 3.835,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 350.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "PASS",
+      "attempt": "av2-r0-p1-v0-attempt12",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-01-adaptive-fir8x32/synthesis/av2-r0-p1-v0-attempt12",
+      "manifest_sha256": "7de15628d1354fc57dbb4dbf3ea2cedee2403ff430931b3519eb306dc6833845",
+      "result_sha256": "7ea0e4e59f6bf4c76c517a17e9d93779c952777be8a9942e06355f6dc07d2491"
     }
   ],
-  "complete_four_tuple": false,
-  "two_implementation_results": false
+  "complete_four_tuple": true,
+  "two_implementation_results": true,
+  "evidence": {
+    "path": "reports/novel-metadata-recovery-20261210/meta-r1-n12-01-adaptive-fir8x32.zip",
+    "sha256": "513612d99fd006143bf7c25fa086ec8d2414e2baecad123ce64012e5154aa8be",
+    "files": 63
+  }
 }

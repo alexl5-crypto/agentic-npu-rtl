@@ -3,31 +3,92 @@
   "parent_design_id": "n12-12-affine-gemm8x8",
   "cohort": "novel-metadata-recovery-20261210",
   "model": "gpt-5.3-codex",
-  "worker_live": true,
-  "status": "ACTIVE",
-  "stage": "rtl_generator",
-  "ppa_iteration": 0,
+  "worker_live": false,
+  "status": "PPA_TARGET_UNMET_UNVERIFIED",
+  "stage": "final_report",
+  "ppa_iteration": 1,
   "functional_verification": "NOT_RUN",
   "prompt_sha256": "28f7ac696cf11797f3c498bc0699a92d3f3243dda6c4356bafbe9f505d1aa097",
   "constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
   "errors": [],
   "frontend_diagnostics": [],
-  "draft_rtl": {},
+  "draft_rtl": {
+    "compute_top.sv": "37e6d841cbde82f1d7e2c2ff4a695ec399d5c8f5cb24b4efbe82bbbc503fce86"
+  },
   "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8",
   "rounds": [
     {
       "round": 0,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "1ee2032e5c688b2777d83689b7b2330c589efb6407f3fe5f8949396e481ee984"
+      },
+      "ppa": {
+        "wns_ns": -3.577,
+        "whs_ns": 0.033,
+        "critical_path_delay_ns": 6.316,
+        "lut": 22961.0,
+        "ff": 20145.0,
+        "dsp": 0.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 4.131,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 350.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "TIMING_FAILED",
+      "attempt": "av2-r0-p0-v0-attempt7",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/synthesis/av2-r0-p0-v0-attempt7",
+      "manifest_sha256": "a839273d93af2f5b156435643fe6f4feadb14a6f6e422cd69cec1f2eb9ac0601",
+      "result_sha256": "37400ff4e33e2ddd684f00790b450103f919bc0665d8378535891a0bd9e2dca0"
     },
     {
       "round": 1,
-      "rtl": null,
-      "ppa": null,
-      "state": "NOT_STARTED"
+      "rtl": {
+        "compute_top.sv": "37e6d841cbde82f1d7e2c2ff4a695ec399d5c8f5cb24b4efbe82bbbc503fce86"
+      },
+      "ppa": {
+        "wns_ns": -2.509,
+        "whs_ns": 0.003,
+        "critical_path_delay_ns": 5.248,
+        "lut": 16171.0,
+        "ff": 23088.0,
+        "dsp": 64.0,
+        "bram_tiles": 0.0,
+        "uram": 0.0,
+        "estimated_power_w": 4.045,
+        "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+        "area_basis": "FPGA resource counts, not silicon area",
+        "vivado_version": "2023.2",
+        "clock_count": 1,
+        "critical_drc_count": 0,
+        "fmax_mhz": null,
+        "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+        "requested_clock_mhz": 350.0,
+        "clock_frequency_mhz": null,
+        "throughput_tops": null,
+        "throughput_basis": "Not available: no explicit workload performance model"
+      },
+      "state": "TIMING_FAILED",
+      "attempt": "av2-r0-p1-v0-attempt12",
+      "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/synthesis/av2-r0-p1-v0-attempt12",
+      "manifest_sha256": "bd5b8730c66cc688619f2cee6f6713f00fa077adc855026ff9302d54a5de19ec",
+      "result_sha256": "db6166d4c678cfa78653b087f57019aef1059ece91266a29f99df07484350800"
     }
   ],
-  "complete_four_tuple": false,
-  "two_implementation_results": false
+  "complete_four_tuple": true,
+  "two_implementation_results": true,
+  "evidence": {
+    "path": "reports/novel-metadata-recovery-20261210/meta-r1-n12-12-affine-gemm8x8.zip",
+    "sha256": "039bf3ca792e3c0a7ea20546c40af2ccf5422d06089a8207ee0b52ba448504ce",
+    "files": 63
+  }
 }
