@@ -6,6 +6,8 @@ This discovery cohort adds **12 prompts: ten non-GEMM/GEMV workloads, one sparse
 
 These are the original-attempt outcomes. By December 12, the [metadata-recovery child runs](../novel-metadata-recovery-20261210/README.md) completed nine more four-tuples, bringing the distinct-prompt total to **11/12**; decoder check nodes remain on manual hold. The original failed records below are preserved for comparison.
 
+The [latest detailed review](../novel-batch-review-20261212/README.md) combines both lineages, explains every design and optimization round, and identifies known functional failures in histogram and RLE. Tuple completeness and positive routed slack must be interpreted alongside those findings.
+
 | Complete trajectory | Baseline WNS | Round-one WNS | Gain | Outcome |
 |---|---:|---:|---:|---|
 | Trellis ACS64, 350 MHz | +0.067 ns | +0.234 ns | +0.167 ns | Both implementations pass setup and hold. |

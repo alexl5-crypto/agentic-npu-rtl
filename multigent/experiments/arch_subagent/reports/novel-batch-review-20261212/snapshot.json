@@ -1,0 +1,2883 @@
+{
+  "scope": "Twelve December 10 novel prompts; original attempts and nine metadata-recovery children; December 12 audit",
+  "distinct_prompts": 12,
+  "original_invocations": 12,
+  "metadata_recovery_invocations": 9,
+  "complete_four_tuples": 11,
+  "live_workers": 0,
+  "measured_optimizer_attempts": 11,
+  "legal_routed_measurements": 22,
+  "api_calls": 110,
+  "estimated_api_cost_usd": 11.7705,
+  "known_functional_failures": [
+    "n12-07-histogram16x512",
+    "n12-10-byte-rle8"
+  ],
+  "designs": [
+    {
+      "design_id": "n12-01-adaptive-fir8x32",
+      "selected_run": "meta-r1-n12-01-adaptive-fir8x32",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-01-adaptive-fir8x32",
+      "original_status": "FAILED",
+      "original_frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: signal in_coeffs semantic_class data does not allow role metadata; scalar serialization requires index_order; scalar serialization requires index_order; lifecycle policy extension 'lifecycle.fir_streaming_multi_inflight' must list '/operations/fir8x32_stream/lifecycle_policy/job_overlap' in replaces_contract_paths; lifecycle extension 'lifecycle.fir_streaming_multi_inflight' replacement '/architecture_contract/operations/0/lifecycle_policy/job_overlap' must name a lifecycle_policy field on operation 'fir8x32_stream'",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "current_status": "PPA_TARGET_REACHED_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "compute_top.sv": "e9f7ef08ffe8ba01e9a5698ed9daf91085737093a320b6b87ceca0035233dba5"
+          },
+          "ppa": {
+            "wns_ns": 0.179,
+            "whs_ns": 0.0,
+            "critical_path_delay_ns": 2.338,
+            "lut": 12.0,
+            "ff": 4264.0,
+            "dsp": 376.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.837,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av2-r0-p0-v0-attempt7",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-01-adaptive-fir8x32/synthesis/av2-r0-p0-v0-attempt7",
+          "manifest_sha256": "5d5ca35a91d3aeaa83ab2a27adee97054d19d86b2563ad73c575c8efe593e451",
+          "result_sha256": "1f08f73ef7dc3d6bda8b95408daca5536faad8d8dd4994a7c9e7a1bcbd14d027",
+          "representative_worst_path": {
+            "source": "s6_valid_reg/C",
+            "destination": "s2_sum_reg[1][2]/DSP_OUTPUT_INST/CEP",
+            "data_path": "2.338ns  (logic 0.339ns (14.502%)  route 1.999ns (85.498%))",
+            "logic_levels": "2  (LUT3=1 LUT6=1)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "compute_top.sv": "1e77788b46b083c037c0993614dbe9b58fa85f320e085edcb73188c6adb3cd1f"
+          },
+          "ppa": {
+            "wns_ns": 0.236,
+            "whs_ns": 0.0,
+            "critical_path_delay_ns": 2.282,
+            "lut": 17.0,
+            "ff": 4264.0,
+            "dsp": 376.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.835,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av2-r0-p1-v0-attempt12",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-01-adaptive-fir8x32/synthesis/av2-r0-p1-v0-attempt12",
+          "manifest_sha256": "7de15628d1354fc57dbb4dbf3ea2cedee2403ff430931b3519eb306dc6833845",
+          "result_sha256": "7ea0e4e59f6bf4c76c517a17e9d93779c952777be8a9942e06355f6dc07d2491",
+          "representative_worst_path": {
+            "source": "s7_valid_reg/C",
+            "destination": "s2_sum_reg[5][0]/DSP_OUTPUT_INST/CEP",
+            "data_path": "2.282ns  (logic 0.352ns (15.428%)  route 1.930ns (84.572%))",
+            "logic_levels": "2  (LUT3=1 LUT6=1)"
+          }
+        }
+      ],
+      "known_functional_failure": false,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "Routed timing is met, but worst paths are control-fanout dominated from s6_valid/in_ready logic into many DSP CEP/CEM pins (route-heavy, high fanout). Use the one remaining optimization attempt to localize/replicate this control path inside compute_top while preserving interface and latency contracts.",
+        "evidence_manifest_sha256": "5d5ca35a91d3aeaa83ab2a27adee97054d19d86b2563ad73c575c8efe593e451",
+        "affected_modules": [
+          "compute_top"
+        ],
+        "protected_modules": [],
+        "recommended_change": "In compute_top, restructure stage-enable generation so DSP clock-enable controls are produced as localized per-lane/per-cluster enables (replicated control logic close to DSP groups) instead of a single high-fanout shared enable net driving many CEP/CEM sinks. Keep the same pipeline stage boundaries, valid/ready semantics, reset behavior, arithmetic datapath, and beat ordering/tag alignment.",
+        "do_not_change": [
+          "Public port list/widths/protocol in interface_contract",
+          "Accepted-beat-gated history update semantics",
+          "Exact signed arithmetic and output representation",
+          "PIPELINE_LATENCY externally visible behavior and throughput contract",
+          "tests/*",
+          "reference/*",
+          "architecture/*",
+          "constraints.xdc"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "s0_accept_unpack",
+          "responsibility": "Capture accepted input beat; decode lane/tap fields; form per-channel tap window with current sample and prior history.",
+          "registered": true,
+          "valid_behavior": "s0_valid asserted only on accepted input transfer.",
+          "stall_behavior": "If downstream not ready, s0 holds valid/data; in_ready deasserts to block new acceptance."
+        },
+        {
+          "stage": "s1_multiply",
+          "responsibility": "Compute 256 signed s32 products (8 channels x 32 taps).",
+          "registered": true,
+          "valid_behavior": "Propagates valid from s0 when transfer into s1 occurs.",
+          "stall_behavior": "Hold products and tag stable while stalled."
+        },
+        {
+          "stage": "s2_add_level0",
+          "responsibility": "Per lane reduce 32 products to 16 partial sums.",
+          "registered": true,
+          "valid_behavior": "Valid follows elastic handshake from s1.",
+          "stall_behavior": "State-holding register stage; no recomputation while stalled."
+        },
+        {
+          "stage": "s3_add_level1",
+          "responsibility": "Per lane reduce 16 to 8 partial sums.",
+          "registered": true,
+          "valid_behavior": "Valid follows elastic handshake from s2.",
+          "stall_behavior": "Hold stable under backpressure."
+        },
+        {
+          "stage": "s4_add_level2",
+          "responsibility": "Per lane reduce 8 to 4 partial sums.",
+          "registered": true,
+          "valid_behavior": "Valid follows elastic handshake from s3.",
+          "stall_behavior": "Hold stable under backpressure."
+        },
+        {
+          "stage": "s5_add_level3",
+          "responsibility": "Per lane reduce 4 to 2 partial sums.",
+          "registered": true,
+          "valid_behavior": "Valid follows elastic handshake from s4.",
+          "stall_behavior": "Hold stable under backpressure."
+        },
+        {
+          "stage": "s6_add_level4",
+          "responsibility": "Per lane reduce 2 to final s48 result.",
+          "registered": true,
+          "valid_behavior": "Valid follows elastic handshake from s5.",
+          "stall_behavior": "Hold stable under backpressure."
+        },
+        {
+          "stage": "s7_output_pack",
+          "responsibility": "Pack eight s48 results and aligned tag to output channel payload fields.",
+          "registered": true,
+          "valid_behavior": "Drives out_valid when stage contains a beat.",
+          "stall_behavior": "When out_ready=0 and out_valid=1, out_valid and out payload fields remain stable until transfer."
+        }
+      ],
+      "frozen_latency_model": "Reference event is accepted input transfer at cycle t0 (sample edge where in_valid && in_ready && !rst). Completion event is accepted output transfer for the corresponding beat (out_valid && out_ready && !rst). With out_ready continuously high from t0 onward and no reset, transfer occurs at t0 + PIPELINE_LATENCY (default 8, contractual <=32). Input bubbles do not alter latency of already accepted beats. If output backpressure occurs when/after the beat reaches output stage, latency increases by the exact number of cycles that beat waits with out_valid=1 and out_ready=0. Reset between acceptance and retirement aborts that beat and no output transfer may occur for it.",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r0.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "compute_top.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "deterministic_saved_patch_replay",
+          "status": "VALIDATED",
+          "parent_design_id": "n12-01-adaptive-fir8x32",
+          "model_calls": 0
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            {
+              "contract_path": "acceptance_criteria/verification",
+              "issue": "This section requires defining/running verification-style test content (e.g., reset/backpressure tests and a randomized 100-beat campaign), which conflicts with the user request\u2019s fixed collection profile: GPT-5.3 STATIC_ONLY, no testbench/Cocotb/heavy verification generation, and functional verification status must be NOT_RUN.",
+              "requested_change": "Scope these verification items as deferred/non-applicable for this run profile (or move them behind an explicit non-STATIC mode), while retaining the requirement to record functional verification as NOT_RUN for this experiment."
+            }
+          ]
+        },
+        {
+          "stage": "architect",
+          "status": "READY",
+          "architecture_version": 2,
+          "revision": true,
+          "architect_decision": "CONTRACT_PATCHED",
+          "rtl_preserved": false
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 2,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "PASS",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 2,
+          "repair_iteration": 0,
+          "ppa_iteration": 1,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "PASS",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "TARGET_REACHED",
+          "iteration": 1,
+          "target_met": true
+        }
+      ],
+      "compared_constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c"
+    },
+    {
+      "design_id": "n12-02-image-window3x3",
+      "selected_run": "meta-r1-n12-02-image-window3x3",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-02-image-window3x3",
+      "original_status": "FAILED",
+      "original_frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: signal frame_tag semantic_class identifier does not allow role payload; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "current_status": "PPA_TARGET_UNMET_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "compute_top.sv": "60480e09dc75d16e7051a646e4a5a9b3e7f8cd53b2566156b70f605a9c500508"
+          },
+          "ppa": {
+            "wns_ns": -0.183,
+            "whs_ns": 0.004,
+            "critical_path_delay_ns": 2.268,
+            "lut": 228.0,
+            "ff": 137.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.135,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 400.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av1-r0-p0-v0-attempt5",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-02-image-window3x3/synthesis/av1-r0-p0-v0-attempt5",
+          "manifest_sha256": "bff75dfbb7609601e5ea44e7336d1c21ab62119c5fad82a43dfb8a49a77bcd65",
+          "result_sha256": "fed6896a14882fbf34299f1866f25bbb6f1c214469bb1a2d9fa0f7b9965e419a",
+          "representative_worst_path": {
+            "source": "in_col_reg[1]/C",
+            "destination": "out_sum[11]",
+            "data_path": "2.268ns  (logic 0.941ns (41.495%)  route 1.327ns (58.505%))",
+            "logic_levels": "7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=3 RAMS32=1)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "compute_top.sv": "cc6d97cb03dfad1d25c6541bb0093309b20564b7363d00d6302ca589532cf891"
+          },
+          "ppa": {
+            "wns_ns": -0.279,
+            "whs_ns": 0.014,
+            "critical_path_delay_ns": 2.365,
+            "lut": 214.0,
+            "ff": 139.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.135,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 400.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av1-r0-p1-v0-attempt10",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-02-image-window3x3/synthesis/av1-r0-p1-v0-attempt10",
+          "manifest_sha256": "2435e1edb692d103e2d1c5941df4d08ed69bb3c6e87b93d8c33c6d1056fb98c3",
+          "result_sha256": "e1b0ca22cdc670a3732d32b1c094bbadef1eca29d5f891fb7976153306e8ba14",
+          "representative_worst_path": {
+            "source": "in_col_reg[1]/C",
+            "destination": "out_sum[11]",
+            "data_path": "2.365ns  (logic 0.796ns (33.659%)  route 1.569ns (66.341%))",
+            "logic_levels": "8  (CARRY8=1 LUT3=2 LUT4=1 LUT6=3 RAMS32=1)"
+          }
+        }
+      ],
+      "known_functional_failure": false,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "Routed timing misses by WNS -0.183 ns at 2.5 ns; worst paths are from line-buffer/column state into out_sum[*] with 7\u20138 logic levels and route-dominated delay.",
+        "evidence_manifest_sha256": "bff75dfbb7609601e5ea44e7336d1c21ab62119c5fad82a43dfb8a49a77bcd65",
+        "affected_modules": [
+          "compute_top"
+        ],
+        "protected_modules": [],
+        "recommended_change": "In compute_top, refactor out_sum generation to a shared, balanced arithmetic cone instead of per-bit mixed LUT/mux logic: compute three explicit 3-pixel row partial sums (width-safe), then a final two-level add to 12-bit sum; isolate/gate validity/control separately so out_sum bits are not each recomputing control terms. Keep one-pixel-per-cycle behavior and current external sequencing/latency contract unchanged.",
+        "do_not_change": [
+          "Top-level ports, signal meanings, and ready/valid transfer rule (valid&&ready&&!rst)",
+          "Frame lifecycle/counts/order: 1024 accepted inputs, 900 outputs, center row-major order",
+          "Exact unsigned arithmetic result semantics (0..2295) and coordinate/tag alignment",
+          "Single-clock synchronous reset behavior and no frame overlap",
+          "XDC/clock constraints and target period (fixed 2.5 ns)"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "start_accept",
+          "responsibility": "accept new frame command and latch frame tag when idle",
+          "registered": true,
+          "valid_behavior": "stage acts when start_valid && start_ready && !rst",
+          "stall_behavior": "while busy, start_ready=0 and no command transfer occurs"
+        },
+        {
+          "stage": "pixel_window_update",
+          "responsibility": "accept pixel, update line-buffer/shift state, compute center-valid condition and candidate output fields",
+          "registered": true,
+          "valid_behavior": "advances only on accepted input pixel transfer",
+          "stall_behavior": "if pending output cannot retire (out_ready=0 with out_valid=1), stage is stalled and in_ready=0"
+        },
+        {
+          "stage": "output_retire",
+          "responsibility": "drive out_valid/out_sum/out_row/out_col/out_frame_tag and retire tuples in order",
+          "registered": true,
+          "valid_behavior": "out_valid asserted when a tuple is buffered; transfer on out_valid && out_ready && !rst",
+          "stall_behavior": "payload and valid remain stable under stall until accepted or reset abort"
+        }
+      ],
+      "frozen_latency_model": "Reference cycle is the first active edge with accepted start transfer. With continuous in_valid=1, out_ready=1, and rst=0 throughout, exactly one pixel is accepted each cycle and final output retires on the same cycle as the 1024th accepted pixel (1024 cycles from reference, counting reference as cycle 1), satisfying <=1100. Any legal input bubbles or output backpressure add exactly one cycle per cycle without accepted progress; outputs/coordinates always follow accepted pixel history.",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r0.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "compute_top.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "deterministic_saved_patch_replay",
+          "status": "VALIDATED",
+          "parent_design_id": "n12-02-image-window3x3",
+          "model_calls": 0
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 1,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "BUDGET_EXHAUSTED",
+          "iteration": 1,
+          "target_met": false
+        }
+      ],
+      "compared_constraints_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948"
+    },
+    {
+      "design_id": "n12-03-stable-sort32",
+      "selected_run": "meta-r1-n12-03-stable-sort32",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-03-stable-sort32",
+      "original_status": "FAILED",
+      "original_frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: signal in_payloads semantic_class data does not allow role metadata; signal out_payloads semantic_class data does not allow role metadata; scalar serialization requires index_order; scalar serialization requires index_order; lifecycle policy extension 'lifecycle.sort32.multi_inflight' must list '/operations/sort32_batch/lifecycle_policy/job_overlap' in replaces_contract_paths; lifecycle extension 'lifecycle.sort32.multi_inflight' replacement '/architecture_contract/operations/0/lifecycle_policy/job_overlap' must name a lifecycle_policy field on operation 'sort32_batch'",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "current_status": "PPA_TARGET_REACHED_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "compute_top.sv": "bb5751ba7024715234017c40dc3bb23ab79b3a82b5789bda66dedb24b1a1e7e6"
+          },
+          "ppa": {
+            "wns_ns": 0.149,
+            "whs_ns": 0.005,
+            "critical_path_delay_ns": 2.503,
+            "lut": 15483.0,
+            "ff": 18032.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 4.527,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av1-r0-p0-v0-attempt5",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-03-stable-sort32/synthesis/av1-r0-p0-v0-attempt5",
+          "manifest_sha256": "9212f3e0b9055946a55ef7010f5c6f085cd4b76d311b2a7a855667e554b3d0e4",
+          "result_sha256": "07544146e95c4d6c689d178494358da4c328a51d4418eeedafbc05f4d56d312b",
+          "representative_worst_path": {
+            "source": "stage_valid_reg[15]/C",
+            "destination": "stage_payloads_reg[15][25][13]/CE",
+            "data_path": "2.503ns  (logic 0.205ns (8.190%)  route 2.298ns (91.810%))",
+            "logic_levels": "1  (LUT3=1)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "compute_top.sv": "e3f2ae7d7e07739d48d6224a1fa7981043a9dfbe21abb6927b7134d765067408"
+          },
+          "ppa": {
+            "wns_ns": 0.174,
+            "whs_ns": 0.006,
+            "critical_path_delay_ns": 2.478,
+            "lut": 15483.0,
+            "ff": 18032.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 4.539,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av1-r0-p1-v0-attempt10",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-03-stable-sort32/synthesis/av1-r0-p1-v0-attempt10",
+          "manifest_sha256": "3e4a04acb773a99f38c0c1870ec556398747c962885a09ed9abc79268af1e899",
+          "result_sha256": "5b031b26a20a0b10c6c6f5abc8b20f36e7259673950bcb796a58b284ccc5b5e1",
+          "representative_worst_path": {
+            "source": "gen_stage_regs[15].stage_valid_reg[15]/C",
+            "destination": "gen_stage_regs[12].stage_payloads_reg[12][6][14]/CE",
+            "data_path": "2.478ns  (logic 0.191ns (7.707%)  route 2.287ns (92.293%))",
+            "logic_levels": "1  (LUT3=1)"
+          }
+        }
+      ],
+      "known_functional_failure": false,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "Critical path is a route-dominated high-fanout control net (`in_ready`, fanout ~16992) feeding many stage register CEs; setup slack margin is only 0.149 ns at 2.857 ns. One constrained RTL optimization is justified.",
+        "evidence_manifest_sha256": "9212f3e0b9055946a55ef7010f5c6f085cd4b76d311b2a7a855667e554b3d0e4",
+        "affected_modules": [
+          "compute_top"
+        ],
+        "protected_modules": [],
+        "recommended_change": "In `compute_top`, refactor the single global CE/control distribution so stage advance/hold enable is replicated locally (per stage, optionally per lane-group) instead of one very-high-fanout net directly driving all CEs. Keep pipeline depth/latency/throughput identical: same stall condition, same valid propagation, same reset-abort behavior, same sorted data path. Goal is to reduce routing delay on CE control trees without changing functional semantics.",
+        "do_not_change": [
+          "Top-level ports, protocol, and handshake semantics",
+          "Stable sort ordering and payload/tag association semantics",
+          "PIPELINE_DEPTH=16 visible latency model and one-batch-per-cycle throughput behavior",
+          "Clock/XDC constraints and target period"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "ingress_capture",
+          "responsibility": "Accept input batch on in_valid&&in_ready&&!rst, capture keys/payloads/tag, and attach fixed original lane indices 0..31.",
+          "registered": true,
+          "valid_behavior": "Valid bit set only on accepted transfer; cleared on downstream advance without replacement or on reset.",
+          "stall_behavior": "If global stall asserted, stage retains valid and all captured fields."
+        },
+        {
+          "stage": "sort_network_stages",
+          "responsibility": "15 registered compare-swap layers implementing stable total order by unsigned key then original lane index.",
+          "registered": true,
+          "valid_behavior": "Each stage valid propagates when pipeline advances; compare-swap acts only on valid entries.",
+          "stall_behavior": "Global stall freezes all stage valids and payload/key/tag/index fields without corruption."
+        },
+        {
+          "stage": "egress_hold",
+          "responsibility": "Present final sorted batch to output channel and hold it until accepted.",
+          "registered": true,
+          "valid_behavior": "out_valid asserted when final stage valid is set; deasserted only after successful output transfer or reset.",
+          "stall_behavior": "While out_valid&& !out_ready, out_keys/out_payloads/out_tag and out_valid remain stable; upstream pipeline freeze propagates backpressure to input."
+        }
+      ],
+      "frozen_latency_model": "Reference cycle 0 is the rising clock edge where an input batch transfer occurs (in_valid&&in_ready&&!rst). With continuous out_ready=1 and no reset before retirement, corresponding output transfer occurs exactly 16 cycles later (PIPELINE_DEPTH). This satisfies the required <=32-cycle bound. Any cycle where this batch is prevented from advancing by output backpressure adds one cycle to latency. Reset before retirement aborts the batch with no output.",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r0.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "compute_top.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "deterministic_saved_patch_replay",
+          "status": "VALIDATED",
+          "parent_design_id": "n12-03-stable-sort32",
+          "model_calls": 0
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "PASS",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 1,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "PASS",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "TARGET_REACHED",
+          "iteration": 1,
+          "target_met": true
+        }
+      ],
+      "compared_constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c"
+    },
+    {
+      "design_id": "n12-04-compact32",
+      "selected_run": "meta-r1-n12-04-compact32",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-04-compact32",
+      "original_status": "FAILED",
+      "original_frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "current_status": "PPA_TARGET_UNMET_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "compute_top.sv": "4af0534d39096cb99fc8fb46077850a1c559782121d580d2862ec132aef4469a"
+          },
+          "ppa": {
+            "wns_ns": -0.839,
+            "whs_ns": 0.07,
+            "critical_path_delay_ns": 3.0,
+            "lut": 12043.0,
+            "ff": 1047.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 4.388,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 400.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av1-r0-p0-v0-attempt5",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-04-compact32/synthesis/av1-r0-p0-v0-attempt5",
+          "manifest_sha256": "4124d5e38479c4c04fa45c5684b626aa0e36e73187e8eac43d04385c9ce0523b",
+          "result_sha256": "68fc974435967435fc1814c55ed8cf01d70bd0e4c3ea884306926db5f603f1ea",
+          "representative_worst_path": {
+            "source": "in_keep[6]",
+            "destination": "out_data_reg_reg[7]/D",
+            "data_path": "3.000ns  (logic 0.912ns (30.404%)  route 2.088ns (69.596%))",
+            "logic_levels": "9  (LUT4=2 LUT5=3 LUT6=4)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "compute_top.sv": "080bcbbfffc3c87fc999a781583619bc75299865833399980da2bb4809d2516e"
+          },
+          "ppa": {
+            "wns_ns": -2.423,
+            "whs_ns": 0.056,
+            "critical_path_delay_ns": 4.583,
+            "lut": 24979.0,
+            "ff": 1047.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 5.932,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 400.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av1-r0-p1-v0-attempt10",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-04-compact32/synthesis/av1-r0-p1-v0-attempt10",
+          "manifest_sha256": "7c5533dd456353faba1726923c2d9318889f163ce96324296a3006362edd92ad",
+          "result_sha256": "7e88c1a9d3d83ebff4e4b420fa4458568bc7abeb922e6c946f66440278b89a62",
+          "representative_worst_path": {
+            "source": "in_keep[13]",
+            "destination": "out_data_reg_reg[334]/D",
+            "data_path": "4.583ns  (logic 1.082ns (23.609%)  route 3.501ns (76.391%))",
+            "logic_levels": "13  (LUT3=1 LUT5=2 LUT6=10)"
+          }
+        }
+      ],
+      "known_functional_failure": false,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "Routed timing fails at 2.5 ns (WNS -0.839 ns) on deep, route-dominated in_keep\u2192out_data_reg paths with ~9 LUT levels and high control fanout; one constrained RTL restructuring attempt is justified.",
+        "evidence_manifest_sha256": "4124d5e38479c4c04fa45c5684b626aa0e36e73187e8eac43d04385c9ce0523b",
+        "affected_modules": [
+          "compute_top"
+        ],
+        "protected_modules": [],
+        "recommended_change": "In compute_top, replace the flat global compaction comb with a balanced hierarchical compaction network (e.g., 4x8 local compactors + prefix counts + final placement). Keep compaction fully combinational into the existing out_hold register (no new pipeline stage). Goal: reduce control fanout and mux depth on in_keep-driven select paths while preserving stable lane order, zero-fill, popcount count, tag passthrough, and one-packet-per-cycle behavior.",
+        "do_not_change": [
+          "Top-level ports/interface contract",
+          "Ready/valid transfer semantics and reset gating",
+          "Arithmetic/functional semantics of stable compaction and popcount",
+          "Architectural latency/throughput contract (base 1-cycle retire under ready sink)",
+          "Single in-flight policy and output hold behavior",
+          "External XDC/clock constraints (remain fixed at 2.5 ns)",
+          "Tests/reference artifacts"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "compact_comb",
+          "responsibility": "Compute popcount(keep), stable lane packing, and zero-fill of unused output lanes from current input packet.",
+          "registered": false,
+          "valid_behavior": "Active only for accepted input transfer.",
+          "stall_behavior": "No state; if input not accepted, no computation is committed."
+        },
+        {
+          "stage": "out_hold",
+          "responsibility": "Register and present one complete output packet with valid/ready backpressure handling.",
+          "registered": true,
+          "valid_behavior": "out_valid reflects register valid bit; payload fields correspond to stored packet.",
+          "stall_behavior": "When out_valid=1 and out_ready=0, valid and all output payload/metadata remain unchanged."
+        }
+      ],
+      "frozen_latency_model": "Reference accept event is a rising edge with in_valid && in_ready && !rst. Reference retirement event is rising edge with out_valid && out_ready && !rst for that packet. Internal base latency is exactly 1 cycle when sink is continuously ready and no reset occurs. Additional latency equals output stall cycles while packet is pending (out_valid=1 && out_ready=0). With out_ready=1 each cycle and no reset, every accepted packet retires in 1 cycle, satisfying bound <= MAX_INTERNAL_LATENCY_CYCLES (=24).",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r0.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "compute_top.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "deterministic_saved_patch_replay",
+          "status": "VALIDATED",
+          "parent_design_id": "n12-04-compact32",
+          "model_calls": 0
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 1,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "BUDGET_EXHAUSTED",
+          "iteration": 1,
+          "target_met": false
+        }
+      ],
+      "compared_constraints_sha256": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948"
+    },
+    {
+      "design_id": "n12-05-packet-crc512",
+      "selected_run": "meta-r1-n12-05-packet-crc512",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-05-packet-crc512",
+      "original_status": "FAILED",
+      "original_frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "current_status": "PPA_TARGET_REACHED_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "compute_top.sv": "6db6c2f689ef9069f260544e15fe94e15e059bb0a0f700b053f52e916679f210",
+            "crc512_update_comb.sv": "f60575b0ea704b0bd3e581dbc9bf744f1717958082049fe3f07dead61e5d9636",
+            "packet_crc_core.sv": "a8ac1c8c31e938c67d893b57cb9daa15818b530578947edaeae8f57b141ff998"
+          },
+          "ppa": {
+            "wns_ns": 0.795,
+            "whs_ns": 0.049,
+            "critical_path_delay_ns": 2.334,
+            "lut": 1142.0,
+            "ff": 104.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.185,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 300.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av2-r0-p0-v0-attempt7",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-05-packet-crc512/synthesis/av2-r0-p0-v0-attempt7",
+          "manifest_sha256": "e43ae39f8ed1681dc1c0fed19e352911879283180b1015d558ceeff4ec2c3b97",
+          "result_sha256": "3368c9730f4007375e3d27e90fc69f213742ee766387ece157185f768d99fec3",
+          "representative_worst_path": {
+            "source": "u_packet_crc_core/tag_latch_q_reg[8]/C",
+            "destination": "u_packet_crc_core/result_crc_q_reg[22]/CE",
+            "data_path": "2.334ns  (logic 0.420ns (17.998%)  route 1.914ns (82.002%))",
+            "logic_levels": "4  (LUT6=4)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "compute_top.sv": "6db6c2f689ef9069f260544e15fe94e15e059bb0a0f700b053f52e916679f210",
+            "crc512_update_comb.sv": "f60575b0ea704b0bd3e581dbc9bf744f1717958082049fe3f07dead61e5d9636",
+            "packet_crc_core.sv": "8f47271156b76808fab920c40325ae903be66d5636d4b09c6e0b8f36f64a4208"
+          },
+          "ppa": {
+            "wns_ns": 1.046,
+            "whs_ns": 0.012,
+            "critical_path_delay_ns": 2.167,
+            "lut": 1140.0,
+            "ff": 104.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.184,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 300.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av2-r0-p1-v0-attempt12",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-05-packet-crc512/synthesis/av2-r0-p1-v0-attempt12",
+          "manifest_sha256": "ef89231828f86a4f6a5595e5b2ac0eaa57b11dfac7612ef9ef41177bcd300405",
+          "result_sha256": "69c049c2444f012cb4e893f31d24a1cad3689f8af5745c62970af9a479aa12a3",
+          "representative_worst_path": {
+            "source": "u_packet_crc_core/FSM_sequential_state_q_reg[0]/C",
+            "destination": "u_packet_crc_core/crc_state_q_reg[10]/D",
+            "data_path": "2.167ns  (logic 0.616ns (28.426%)  route 1.551ns (71.574%))",
+            "logic_levels": "5  (LUT3=1 LUT4=1 LUT6=3)"
+          }
+        }
+      ],
+      "known_functional_failure": false,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "Use the single allowed optimization attempt: timing is met but worst path is route-dominated control to result_crc_q CE (WNS 0.795 ns, 82% routing, high-fanout control net).",
+        "evidence_manifest_sha256": "e43ae39f8ed1681dc1c0fed19e352911879283180b1015d558ceeff4ec2c3b97",
+        "affected_modules": [
+          "packet_crc_core"
+        ],
+        "protected_modules": [
+          "compute_top",
+          "crc512_update_comb"
+        ],
+        "recommended_change": "In packet_crc_core, refactor result-buffer write/control fanout: replace one global deep CE-driving expression with a balanced two-level local-enable structure (replicated per result_crc_q bit groups) so CE/load controls are generated closer to destination flops. Preserve exact state transitions, violation-priority behavior, packet/result latency, and I/O protocol semantics.",
+        "do_not_change": [
+          "module ports/widths",
+          "crc polynomial/bit order/init/finalization semantics",
+          "ready/valid transfer condition",
+          "latency/throughput contract",
+          "tests/reference artifacts"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "ingress_handshake",
+          "responsibility": "Determine in_ready from reset/state/output hold and capture accepted input beat/tag/last event.",
+          "registered": false,
+          "valid_behavior": "An input transfer occurs only when in_valid && in_ready && !rst.",
+          "stall_behavior": "When not accepted, no state update from input and source-held payload stability is required by interface contract."
+        },
+        {
+          "stage": "crc_update_and_finalize",
+          "responsibility": "Compute next CRC from current CRC and accepted beat; on accepted last beat compute final CRC complement and enqueue result.",
+          "registered": true,
+          "valid_behavior": "State/register updates happen on active clock edge for accepted input transfers only.",
+          "stall_behavior": "If no accepted input transfer, CRC and beat count remain unchanged except reset/abort paths."
+        },
+        {
+          "stage": "output_hold_and_retire",
+          "responsibility": "Drive out_valid/out_crc/out_tag from single-entry result buffer and retire on output handshake.",
+          "registered": true,
+          "valid_behavior": "out_valid is asserted when buffer valid and rst=0.",
+          "stall_behavior": "If out_valid && !out_ready, out_valid and payload remain stable until transfer or reset."
+        }
+      ],
+      "frozen_latency_model": "Reference cycle C0 is the cycle where the packet's final beat transfer is accepted (in_valid&&in_ready&&!rst with in_last=1). CRC finalization is computed for that accepted beat and captured at C0 edge; out_valid for that packet result asserts at C1 (one cycle after C0) independent of out_ready. If out_ready=1 at C1, transfer/retirement occurs at C1; else payload is held until first cycle Cs where out_ready=1, and retirement occurs at Cs. Thus result-availability latency to first out_valid assertion is fixed 1 cycle (<= RESULT_LATENCY_BOUND_CYCLES=16); retirement latency is 1 + downstream stall_cycles.",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r0.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "packet_crc_core.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "deterministic_saved_patch_replay",
+          "status": "VALIDATED",
+          "parent_design_id": "n12-05-packet-crc512",
+          "model_calls": 0
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            {
+              "contract_path": "architecture/architecture_contract.yaml :: control.state_progression",
+              "issue": "The phrase \"optional same-cycle next packet acceptance if output handshake occurs and input handshake also occurs\" makes overlap behavior permissive, but the user/acceptance requirement mandates sustaining one accepted beat per cycle when output is ready, including back-to-back single-beat packets. Two implementations could diverge (with or without same-cycle accept) and both appear locally compliant.",
+              "requested_change": "Make this overlap rule normative (not optional): when a result transfer retires and a new input beat is presented in the same cycle with out_ready=1 and !rst, the design must be able to accept that input beat so single-beat packet streams sustain 1 beat/cycle."
+            },
+            {
+              "contract_path": "architecture/architecture_contract.yaml :: operations[0].semantics; control.error_behavior; acceptance_criteria.verification(illegal tag mismatch)",
+              "issue": "Precedence is undefined when an accepted beat is both packet-final (in_last=1) and a tag-mismatch violation. One clause implies finalization/output on accepted last beat; another implies entering ERROR_HALT and suppressing out_valid. This can yield different observable outputs for the same illegal trace.",
+              "requested_change": "Add explicit precedence for simultaneous finalization and protocol violation (e.g., error has priority: no result enqueue/output, enter ERROR_HALT), and state the same deterministic rule for any violation detected on an accepted beat."
+            }
+          ]
+        },
+        {
+          "stage": "architect",
+          "status": "READY",
+          "architecture_version": 2,
+          "revision": true,
+          "architect_decision": "CONTRACT_PATCHED",
+          "rtl_preserved": false
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 2,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv",
+            "packet_crc_core.sv",
+            "crc512_update_comb.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "PASS",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 2,
+          "repair_iteration": 0,
+          "ppa_iteration": 1,
+          "files": [
+            "packet_crc_core.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "PASS",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "TARGET_REACHED",
+          "iteration": 1,
+          "target_met": true
+        }
+      ],
+      "compared_constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca"
+    },
+    {
+      "design_id": "n12-06-ternary-classifier128",
+      "selected_run": "meta-r1-n12-06-ternary-classifier128",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-06-ternary-classifier128",
+      "original_status": "FAILED",
+      "original_frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: signal cfg_mask semantic_class data does not allow role metadata; signal cfg_action semantic_class data does not allow role metadata; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; scalar serialization requires index_order; lifecycle policy extension 'lifecycle.lookup_multi_inflight' must list '/operations/packet_lookup/lifecycle_policy/job_overlap' in replaces_contract_paths",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision"
+      ],
+      "current_status": "PPA_TARGET_UNMET_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "compute_top.sv": "7937ec63aed4918e15857cd80889afecd0197be47887a3f8bf5c2d880c8c759e"
+          },
+          "ppa": {
+            "wns_ns": -1.914,
+            "whs_ns": 0.014,
+            "critical_path_delay_ns": 4.651,
+            "lut": 7909.0,
+            "ff": 18686.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.353,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av1-r0-p0-v0-attempt5",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-06-ternary-classifier128/synthesis/av1-r0-p0-v0-attempt5",
+          "manifest_sha256": "41b1ad77ae9e918a0899fefa2573bcce3616b8f8f17383f1c278e00ba0545622",
+          "result_sha256": "ce487249c0e0b5049bea1b00258514464f5cd83566c594dc1c237dfd6b2a8de5",
+          "representative_worst_path": {
+            "source": "rule_mask_store_reg[5][11]/C",
+            "destination": "pipe_action_reg[0][0]/D",
+            "data_path": "4.651ns  (logic 1.821ns (39.156%)  route 2.830ns (60.844%))",
+            "logic_levels": "19  (CARRY8=3 LUT4=3 LUT6=13)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "compute_top.sv": "eb794aec83f99c62b9197c35ec901150273f03dfc651030c27de45ac4794bdfc"
+          },
+          "ppa": {
+            "wns_ns": -1.105,
+            "whs_ns": 0.018,
+            "critical_path_delay_ns": 3.844,
+            "lut": 7259.0,
+            "ff": 18686.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.36,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av1-r0-p1-v0-attempt10",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-06-ternary-classifier128/synthesis/av1-r0-p1-v0-attempt10",
+          "manifest_sha256": "ec2b6ed0a1efa8f6ec3fa59fdf6e3bf44bccfa0816871eac7126ff5616e7f305",
+          "result_sha256": "4f133e3ad45fe9157846a968a4fe4ce5b60b6a40a34762236836adedab24d069",
+          "representative_worst_path": {
+            "source": "rule_mask_store_reg[32][28]/C",
+            "destination": "pipe_action_reg[0][3]/D",
+            "data_path": "3.844ns  (logic 1.513ns (39.364%)  route 2.331ns (60.636%))",
+            "logic_levels": "12  (CARRY8=2 LUT4=2 LUT6=8)"
+          }
+        }
+      ],
+      "known_functional_failure": false,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "Timing fails at 350 MHz (WNS -1.914 ns) with a 19-level rule-to-action priority/select path (`rule_mask_store_reg` -> `pipe_action_reg`), dominated by routing and deep LUT/CARRY select logic.",
+        "evidence_manifest_sha256": "41b1ad77ae9e918a0899fefa2573bcce3616b8f8f17383f1c278e00ba0545622",
+        "affected_modules": [
+          "compute_top"
+        ],
+        "protected_modules": [],
+        "recommended_change": "Refactor the lowest-index winner selection and action/index generation in `compute_top` into a balanced hierarchical priority network (e.g., grouped local winners then final winner) and align this logic within existing pipeline stage boundaries so no external latency/throughput contract changes occur. Goal: reduce logic depth/fanout and long interconnect on the current critical `pipe_index/pipe_action` cone.",
+        "do_not_change": [
+          "Top-level port list and signal widths",
+          "Ready/valid protocol behavior on cfg/in/out channels",
+          "Cfg-over-lookup acceptance priority and mutual exclusion",
+          "Ternary match predicate semantics and lowest-index match rule",
+          "Miss encoding (hit=0,index=255,action=0,tag passthrough)",
+          "Configured LOOKUP_PIPE_STAGES externally visible latency/ordering contract",
+          "Rule table storage semantics and reset behavior"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "s0_accept",
+          "responsibility": "Arbitrate cfg vs lookup acceptance; capture accepted cfg fields or lookup key/tag.",
+          "registered": true,
+          "valid_behavior": "Transfer only when valid && ready && !rst. If cfg_valid and in_valid together, only cfg may transfer.",
+          "stall_behavior": "If downstream lookup pipeline cannot advance, in_ready deasserts; cfg_ready also deasserts until pipeline empty."
+        },
+        {
+          "stage": "s1_match",
+          "responsibility": "Compute 128 match bits using ternary predicate against current rule tables.",
+          "registered": true,
+          "valid_behavior": "Stage valid advances only when next stage can accept.",
+          "stall_behavior": "On stall, valid and all computed match bits hold."
+        },
+        {
+          "stage": "s2_select",
+          "responsibility": "Priority-encode lowest matching index and form hit/index/action/tag result tuple.",
+          "registered": true,
+          "valid_behavior": "Produces output-stage valid when an input valid is present.",
+          "stall_behavior": "On output backpressure, hold tuple and valid stable until accepted."
+        }
+      ],
+      "frozen_latency_model": "Lookup latency is fixed LOOKUP_PIPE_STAGES cycles from accepted in transfer edge to first cycle with out_valid=1 for that lookup when no output stall and no reset. With out_ready=1 continuously, transfer occurs on that out_valid cycle. Additional output stall cycles add 1:1 to retirement latency. Contract bound: LOOKUP_PIPE_STAGES default 3 and must be <=16. Config write commits in acceptance cycle; cfg_ready is low while any earlier accepted lookup is unretired.",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r0.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "compute_top.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "deterministic_saved_patch_replay",
+          "status": "VALIDATED",
+          "parent_design_id": "n12-06-ternary-classifier128",
+          "model_calls": 0
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 1,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "BUDGET_EXHAUSTED",
+          "iteration": 1,
+          "target_met": false
+        }
+      ],
+      "compared_constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c"
+    },
+    {
+      "design_id": "n12-07-histogram16x512",
+      "selected_run": "meta-r1-n12-07-histogram16x512",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-07-histogram16x512",
+      "original_status": "FAILED",
+      "original_frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "current_status": "PPA_TARGET_REACHED_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "compute_top.sv": "2f5974c24a5807e464ee79db82f83b6022d4c758a05570dd40e9ded766d582b2",
+            "histogram_core.sv": "f0672f7ed9336b96ee6625c2575abf19f1db19a57e9c75d67b8782c936826835",
+            "output_streamer.sv": "8fe4cc1d05d5746e78a285bb218b3ebb76e0392f14ca674146713528063701c5"
+          },
+          "ppa": {
+            "wns_ns": 1.32,
+            "whs_ns": 0.026,
+            "critical_path_delay_ns": 1.808,
+            "lut": 31.0,
+            "ff": 42.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.129,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 300.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av1-r0-p0-v0-attempt5",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-07-histogram16x512/synthesis/av1-r0-p0-v0-attempt5",
+          "manifest_sha256": "e915697bb46ea98a741a451a46e579167f9adaafd4a25cf8136ef88ed3974ee7",
+          "result_sha256": "09cd1120f07efcb04a5517dd5e6b64652d7f9ea24fb178f11be454e783966874",
+          "representative_worst_path": {
+            "source": "u_output_streamer/bin_q_reg[3]/C",
+            "destination": "u_output_streamer/bin_q_reg[6]/CE",
+            "data_path": "1.808ns  (logic 0.472ns (26.113%)  route 1.336ns (73.887%))",
+            "logic_levels": "3  (LUT3=1 LUT5=2)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "compute_top.sv": "2f5974c24a5807e464ee79db82f83b6022d4c758a05570dd40e9ded766d582b2",
+            "histogram_core.sv": "f0672f7ed9336b96ee6625c2575abf19f1db19a57e9c75d67b8782c936826835",
+            "output_streamer.sv": "26fa64ae0e89534ddd278d533ed56d0598bc4522fdb305eef8d433699aba567c"
+          },
+          "ppa": {
+            "wns_ns": 1.612,
+            "whs_ns": 0.01,
+            "critical_path_delay_ns": 1.515,
+            "lut": 34.0,
+            "ff": 42.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.129,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 300.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av1-r0-p1-v0-attempt10",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-07-histogram16x512/synthesis/av1-r0-p1-v0-attempt10",
+          "manifest_sha256": "012b12a7dd798214e822f4f50c637f19f91417c80fe19ae2e74cb3479867509b",
+          "result_sha256": "71e4e4a94e4c97c82ade09b6f1f2fb2bd0796af7a8948fbce4365cc306396a10",
+          "representative_worst_path": {
+            "source": "u_output_streamer/bin_q_reg[2]/C",
+            "destination": "beat_count_q_reg[1]/CE",
+            "data_path": "1.515ns  (logic 0.311ns (20.524%)  route 1.204ns (79.476%))",
+            "logic_levels": "3  (LUT4=1 LUT6=2)"
+          }
+        }
+      ],
+      "known_functional_failure": true,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "One evidence-backed RTL optimization remains: simplify output_streamer bin-counter advance gating, where current worst setup paths are route-dominated CE feedback paths inside output_streamer (WNS 1.320 ns at 3.333 ns period).",
+        "evidence_manifest_sha256": "e915697bb46ea98a741a451a46e579167f9adaafd4a25cf8136ef88ed3974ee7",
+        "affected_modules": [
+          "output_streamer"
+        ],
+        "protected_modules": [
+          "compute_top",
+          "histogram_core"
+        ],
+        "recommended_change": "Refactor output_streamer counter control so bin_q register CE is driven by a single shared advance condition (e.g., active_q && out_ready) instead of per-bit CE logic that depends on bin_q decode. Move terminal-bin handling into D-path/control (done pulse + active drop) while keeping identical external timing/ordering/stall behavior and no added pipeline stage. Goal: reduce CE fanout/decode routing on the reported critical path.",
+        "do_not_change": [
+          "Top/module interfaces and port lists",
+          "Ready/valid protocol semantics and stall stability requirements",
+          "Job/tag/output ordering semantics (0..511 exactly)",
+          "Phase behavior/latency contract (no externally visible added cycle)",
+          "Counter arithmetic meaning and bin multiplicity semantics",
+          "compute_top and histogram_core RTL"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "start_accept_and_clear",
+          "responsibility": "Accept start handshake when idle, latch job_tag, clear all counters, enter accumulation.",
+          "registered": true,
+          "valid_behavior": "A start transfer occurs only on start_valid && start_ready && !rst.",
+          "stall_behavior": "If start_valid=1 while start_ready=0, no state change; source must hold job_tag stable."
+        },
+        {
+          "stage": "accumulate_beat",
+          "responsibility": "On each accepted input beat, compute per-bin multiplicity from 16 lanes and add to counters.",
+          "registered": true,
+          "valid_behavior": "Input transfer occurs only on in_valid && in_ready && !rst; empty keep is legal and increments none.",
+          "stall_behavior": "in_ready is held high for all legal accumulation cycles except reset/phase transition; no deassertion for collisions."
+        },
+        {
+          "stage": "emit_counts",
+          "responsibility": "Present out_bin/out_count/out_job_tag in bin order and advance only on accepted output transfer.",
+          "registered": true,
+          "valid_behavior": "out_valid asserted for pending outputs; transfer occurs on out_valid && out_ready && !rst.",
+          "stall_behavior": "When out_valid=1 and out_ready=0, out_bin/out_count/out_job_tag and out_valid remain stable until accepted or reset."
+        }
+      ],
+      "frozen_latency_model": "Reference cycle t_last is the cycle of accepted final input beat (in_valid&&in_ready&&in_last&&!rst). With out_ready continuously high and no reset after t_last, output phase starts at t_last+1 with bin0 and completes at t_last+512 with bin511 accepted; this is within the required <=2048 clocks. Each output stall cycle where out_valid=1 and out_ready=0 adds exactly one completion cycle. Input bubbles extend time to reach t_last but do not reduce per-accepted-beat throughput capability.",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r0.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "output_streamer.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "deterministic_saved_patch_replay",
+          "status": "VALIDATED",
+          "parent_design_id": "n12-07-histogram16x512",
+          "model_calls": 0
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv",
+            "histogram_core.sv",
+            "output_streamer.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "PASS",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 1,
+          "files": [
+            "output_streamer.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "PASS",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "TARGET_REACHED",
+          "iteration": 1,
+          "target_met": true
+        }
+      ],
+      "compared_constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
+      "functional_failure_evidence": {
+        "level": "source semantics plus native Vivado warnings; no new simulation",
+        "capacity": 512,
+        "index_width_bits": 9,
+        "capacity_after_slice": 0,
+        "read_guard": "rd_addr < NUM_BINS[BIN_WIDTH-1:0]",
+        "all_32_count_output_bits_constant_zero_in_both_rounds": true,
+        "core_unchanged_across_rounds": true
+      }
+    },
+    {
+      "design_id": "n12-08-trellis-acs64",
+      "selected_run": "n12-08-trellis-acs64",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64",
+      "original_status": "PPA_TARGET_REACHED_UNVERIFIED",
+      "original_frontend_diagnostics": [],
+      "current_status": "PPA_TARGET_REACHED_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "compute_top.sv": "768bccf9892ebe5af63f9dbccbbdc9c21d66bd5626eba20e6039e3c5519b197c"
+          },
+          "ppa": {
+            "wns_ns": 0.067,
+            "whs_ns": 0.032,
+            "critical_path_delay_ns": 2.67,
+            "lut": 6480.0,
+            "ff": 3183.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.433,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av1-r0-p0-v0-attempt5",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64/synthesis/av1-r0-p0-v0-attempt5",
+          "manifest_sha256": "19ab078c9e6da72770d2b8b34c93bd29e1b97ef6c07e241d0c2e47137abd204a",
+          "result_sha256": "33a2e1c411877b0673283ef925e69f447f91acc62f1391bf3a23d144629ca18b",
+          "representative_worst_path": {
+            "source": "metric_state_reg_reg[1023]/C",
+            "destination": "metric_state_reg_reg[508]/D",
+            "data_path": "2.670ns  (logic 0.627ns (23.486%)  route 2.043ns (76.514%))",
+            "logic_levels": "7  (CARRY8=5 LUT6=2)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "compute_top.sv": "7bf9301d3300c2d35af90e3404adea6750514258cf0d3e6093b42f93aeed887d"
+          },
+          "ppa": {
+            "wns_ns": 0.234,
+            "whs_ns": 0.028,
+            "critical_path_delay_ns": 2.503,
+            "lut": 6489.0,
+            "ff": 3190.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.433,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "PASS",
+          "attempt": "av1-r0-p1-v0-attempt10",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-08-trellis-acs64/synthesis/av1-r0-p1-v0-attempt10",
+          "manifest_sha256": "8152a14b371490e06d4bb5980fb061f72ed2998389241e71597c89ffd64de3b2",
+          "result_sha256": "16029ae86408419031b3e782897538f69d631e73a035245e54afce46412fc47b",
+          "representative_worst_path": {
+            "source": "job_active_reg_reg/C",
+            "destination": "out_decisions_reg_reg[47]/D",
+            "data_path": "2.503ns  (logic 0.129ns (5.153%)  route 2.374ns (94.847%))",
+            "logic_levels": "1  (LUT6=1)"
+          }
+        }
+      ],
+      "known_functional_failure": false,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "Routed timing passes but margin is very small (WNS 0.067 ns) and worst paths are route-dominated through ACS datapath/select logic and high-fanout control nets (e.g., start_fire fanout ~1554). Use the single allowed optimization to reduce routing pressure without changing behavior.",
+        "evidence_manifest_sha256": "19ab078c9e6da72770d2b8b34c93bd29e1b97ef6c07e241d0c2e47137abd204a",
+        "affected_modules": [
+          "compute_top"
+        ],
+        "protected_modules": [],
+        "recommended_change": "Refactor compute_top ACS combinational generation into explicitly lane-local logic (per-state unpacked wires for prev metrics, branch adds with explicit saturate-by-carry, compare, and selected metric) and duplicate high-fanout step/control enables into small local replicas per state-group (e.g., 4 banks of 16 states) so synthesis can place/replicate control near each bank. Keep the same single-cycle step acceptance/production behavior, recurrence, tie rule, and output timing contract.",
+        "do_not_change": [
+          "architecture/*",
+          "specs/*",
+          "tests/*",
+          "reference/*",
+          "verification/*",
+          "constraints.xdc",
+          "public ports/widths/protocol",
+          "step ordering/latency/throughput semantics"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "handshake_and_state_snapshot",
+          "responsibility": "Qualify accepted transfers (start/in/out) under !rst, detect legal progression, and expose current metric state and costs to ACS combinational network only on accepted input steps.",
+          "registered": false,
+          "valid_behavior": "Input step compute is enabled only on in_valid && in_ready && !rst and active job with remaining steps.",
+          "stall_behavior": "If output hold register is occupied and out_ready is low, in_ready is deasserted so no new step is accepted."
+        },
+        {
+          "stage": "acs_compute_and_commit",
+          "responsibility": "Compute all 64 new metrics and decisions from previous accepted-step metrics and current accepted costs; commit next metric state and write output hold registers.",
+          "registered": true,
+          "valid_behavior": "Registers update only on accepted input step event.",
+          "stall_behavior": "No state update occurs without accepted input step; recurrence state remains unchanged during bubbles/stalls."
+        },
+        {
+          "stage": "output_hold_and_retire",
+          "responsibility": "Drive out_valid/payload from hold registers; retire one record on out_valid && out_ready && !rst.",
+          "registered": true,
+          "valid_behavior": "out_valid reflects hold-register valid bit and is forced low in reset.",
+          "stall_behavior": "While stalled (out_valid && !out_ready), out_valid and all output payload fields remain stable until transfer or reset."
+        }
+      ],
+      "frozen_latency_model": "Reference event is accepted in_costs step transfer at cycle T (valid&&ready&&!rst). With no output stall at retirement time, corresponding out transfer occurs at T+1 (one-cycle pipeline). If out_ready is low when that output is presented, retirement latency increases by exactly the number of consecutive stall cycles while out_valid is asserted for that record. Under continuously ready sink, latency is 1 cycle and therefore <=16-cycle bound. Start transfer to first output retirement is 2 cycles minimum (start accept at T0, first in step accept at T0+1, first output retire at T0+2 with ready sink).",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r0.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "compute_top.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "architect",
+          "status": "READY",
+          "architecture_version": 1,
+          "revision": false,
+          "architect_decision": "INITIAL_CONTRACT",
+          "rtl_preserved": false
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "PASS",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 1,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "PASS",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "TARGET_REACHED",
+          "iteration": 1,
+          "target_met": true
+        }
+      ],
+      "compared_constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c"
+    },
+    {
+      "design_id": "n12-09-check-node16x12",
+      "selected_run": "n12-09-check-node16x12",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-09-check-node16x12",
+      "original_status": "FAILED",
+      "original_frontend_diagnostics": [
+        "Architect local patch rejected: Scalar contract fields cannot be replaced with whole sections",
+        "Architect local patch rejected: Duplicate patch path '/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap'",
+        "Architect local patch rejected: Scalar contract fields cannot be replaced with whole sections",
+        "Architect local patch rejected: Duplicate patch path '/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap'"
+      ],
+      "current_status": "FAILED",
+      "complete_four_tuple": false,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        },
+        {
+          "round": 1,
+          "rtl": null,
+          "ppa": null,
+          "state": "NOT_STARTED"
+        }
+      ],
+      "known_functional_failure": false,
+      "flow_history": [
+        {
+          "stage": "architect",
+          "status": "READY",
+          "architecture_version": 1,
+          "revision": false,
+          "architect_decision": "INITIAL_CONTRACT",
+          "rtl_preserved": false
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            {
+              "contract_path": "architecture/architecture_contract.yaml -> operations[0].lifecycle_policy.job_overlap",
+              "issue": "`job_overlap` is set to `single_inflight`, but the same contract requires an elastic pipeline (`PIPE_DEPTH` stages), allows one accepted input per cycle, and defines ordered retirement after fixed latency. This is a direct semantic conflict: one compliant implementation could serialize to one outstanding job while another allows up to PIPE_DEPTH in flight.",
+              "requested_change": "Replace `single_inflight` with an explicit pipelined overlap rule (e.g., max outstanding = PIPE_DEPTH valid slots), and align lifecycle wording so legal jobs may overlap in-order while illegal `-128` transfers do not allocate an output-producing slot."
+            }
+          ]
+        },
+        {
+          "stage": "architect",
+          "status": "SEMANTIC_VALIDATION_FAILED",
+          "architecture_version": 2,
+          "revision": 1,
+          "validation_error": "Architect local patch rejected: Scalar contract fields cannot be replaced with whole sections"
+        },
+        {
+          "stage": "architect",
+          "status": "SEMANTIC_VALIDATION_FAILED",
+          "architecture_version": 2,
+          "revision": 2,
+          "validation_error": "Architect local patch rejected: Duplicate patch path '/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap'"
+        },
+        {
+          "stage": "architect",
+          "status": "SEMANTIC_VALIDATION_FAILED",
+          "architecture_version": 2,
+          "revision": 3,
+          "validation_error": "Architect local patch rejected: Scalar contract fields cannot be replaced with whole sections"
+        },
+        {
+          "stage": "architect",
+          "status": "SEMANTIC_VALIDATION_FAILED",
+          "architecture_version": 2,
+          "revision": 4,
+          "validation_error": "Architect local patch rejected: Duplicate patch path '/architecture_contract/operations/name=cn_minsum_update/lifecycle_policy/job_overlap'"
+        },
+        {
+          "stage": "orchestrator",
+          "status": "FAILED",
+          "reason": "SEMANTIC_VALIDATION_FAILED"
+        }
+      ]
+    },
+    {
+      "design_id": "n12-10-byte-rle8",
+      "selected_run": "meta-r1-n12-10-byte-rle8",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8",
+      "original_status": "FAILED",
+      "original_frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: scalar serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "current_status": "PPA_TARGET_UNMET_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "compute_top.sv": "29490b81ebc1b1e6b62e7fc446566ead0401f71f396dc302155185092db65ea8",
+            "rle8_core.sv": "d770265e846ae6948b93850ce3f5de8e81ef6eb876da31f23de1411b794abcb7"
+          },
+          "ppa": {
+            "wns_ns": -3.324,
+            "whs_ns": 0.018,
+            "critical_path_delay_ns": 5.962,
+            "lut": 2102.0,
+            "ff": 226.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.184,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av2-r0-p0-v0-attempt7",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/synthesis/av2-r0-p0-v0-attempt7",
+          "manifest_sha256": "12efa6ad618545c11c784762bc9b1a51f5c67700e27b02c3f53a2d0ddb2fb8d0",
+          "result_sha256": "df6a6f6521c16df4d85398f24a7fd4198084d9e4eade90832fa33f4e069e1af1",
+          "representative_worst_path": {
+            "source": "u_rle8_core/run_value_q_reg[6]/C",
+            "destination": "u_rle8_core/packer_pairs_q_reg[67]/R",
+            "data_path": "5.962ns  (logic 2.191ns (36.748%)  route 3.771ns (63.252%))",
+            "logic_levels": "24  (CARRY8=2 LUT2=1 LUT3=1 LUT4=4 LUT5=1 LUT6=15)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "compute_top.sv": "29490b81ebc1b1e6b62e7fc446566ead0401f71f396dc302155185092db65ea8",
+            "rle8_core.sv": "e6d744170648b8eb780f3e3a350a0500c891faabf109add7fe8ad81fffebb4cb"
+          },
+          "ppa": {
+            "wns_ns": -3.51,
+            "whs_ns": 0.017,
+            "critical_path_delay_ns": 5.944,
+            "lut": 2361.0,
+            "ff": 228.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.182,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av2-r0-p1-v0-attempt12",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/synthesis/av2-r0-p1-v0-attempt12",
+          "manifest_sha256": "7cb39e77052515a6c0fff0a5f20493bd06b3a1335e3116c5b23d160cebb3ae4c",
+          "result_sha256": "74342609755a3fe81dfc7a06ade9c318721713556f70339426de658f102bb063",
+          "representative_worst_path": {
+            "source": "in_count[1]",
+            "destination": "u_rle8_core/fifo_pairs_mem_reg_0_15_112_125/RAMF_D1/I",
+            "data_path": "5.944ns  (logic 2.378ns (40.009%)  route 3.566ns (59.991%))",
+            "logic_levels": "26  (CARRY8=4 LUT1=1 LUT2=2 LUT4=2 LUT5=4 LUT6=13)"
+          }
+        }
+      ],
+      "known_functional_failure": true,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "Routed timing fails badly at 2.857 ns (WNS -3.324 ns) with deepest paths inside rle8_core packer/ready control (22\u201324 LUT levels, heavy route share, high-fanout control nets). Use the single allowed optimization attempt on local RTL restructuring of packer/ready logic only.",
+        "evidence_manifest_sha256": "12efa6ad618545c11c784762bc9b1a51f5c67700e27b02c3f53a2d0ddb2fb8d0",
+        "affected_modules": [
+          "rle8_core"
+        ],
+        "protected_modules": [
+          "compute_top"
+        ],
+        "recommended_change": "In rle8_core, refactor pair packer update and in_ready generation to remove long cross-coupled combinational cones: (1) compute emitted_pair_count/slot_write_mask from run-update results in a bounded local comb block, (2) update packer_pairs_q via slot-level write-enables instead of deep per-bit clear/write conditions, and (3) derive in_ready from FIFO space + packer_count/pending_emit_count summary signals only (not full pair data path). Also eliminate out-of-range index accesses reported at line 208 by explicit bounds guards. Preserve exact interface, packet semantics, throughput, storage depth, and externally visible latency behavior.",
+        "do_not_change": [
+          "compute_top.sv",
+          "architecture/*",
+          "specs/*",
+          "tests/*",
+          "reference/*",
+          "verification/*",
+          "constraints.xdc"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "ingress_handshake",
+          "responsibility": "Validate accepted input beat metadata (count range, packet-state legality, tag consistency), extract valid byte lanes, and gate acceptance.",
+          "registered": true,
+          "valid_behavior": "Consumes beat only on in_valid&&in_ready&&!rst.",
+          "stall_behavior": "If downstream storage full or boundary hold active, in_ready=0; no state advances."
+        },
+        {
+          "stage": "run_update_emit",
+          "responsibility": "Process accepted beat bytes in lane order, update run state, emit completed/split pairs in source order.",
+          "registered": true,
+          "valid_behavior": "Runs only for accepted beats; emitted pair list for this beat is deterministic function of prior run state and byte sequence.",
+          "stall_behavior": "No independent stall; blocked when ingress_handshake does not accept."
+        },
+        {
+          "stage": "pair_pack_fifo_enqueue",
+          "responsibility": "Pack emitted pairs into out_pairs slots, set out_count, set out_last only on packet-final beat, zero unused slots, enqueue to output FIFO.",
+          "registered": true,
+          "valid_behavior": "Enqueue when one full or final partial output beat is available.",
+          "stall_behavior": "If FIFO full, upstream in_ready deasserts and stage holds state."
+        },
+        {
+          "stage": "egress_handshake",
+          "responsibility": "Drive out_valid/payload from FIFO head and retire on out_valid&&out_ready&&!rst.",
+          "registered": true,
+          "valid_behavior": "out_valid asserted iff FIFO non-empty and !rst.",
+          "stall_behavior": "When out_valid&& !out_ready, out_pairs/out_count/out_last/out_tag remain stable until accepted or reset."
+        }
+      ],
+      "frozen_latency_model": "Variable latency. Reference last-input event is acceptance of packet's final input beat at rising edge t_last_in (in_valid&&in_ready&&!rst&&in_last). Completion event is acceptance of final output beat at rising edge t_last_out (out_valid&&out_ready&&!rst&&out_last). With out_ready=1 continuously from t_last_in onward, t_last_out - t_last_in <= 3 cycles for all legal packets; therefore <=64-cycle user bound is met. With downstream stalls, additional latency equals number of post-t_last_in cycles where final output beat is blocked by out_ready=0; output remains stable during those stalls.",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r0.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "rle8_core.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "deterministic_saved_patch_replay",
+          "status": "VALIDATED",
+          "parent_design_id": "n12-10-byte-rle8",
+          "model_calls": 0
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            {
+              "contract_path": "architecture/architecture_contract.yaml::control.error_recovery",
+              "issue": "ERROR_DRAIN exit is ambiguous when the same accepted beat that triggers the illegal event also has in_last=1. One implementation can return to IDLE immediately; another can require a later accepted in_last beat, causing different externally visible input dropping behavior.",
+              "requested_change": "Add an explicit rule for the illegal-event beat with in_last=1 (e.g., immediate recovery next cycle, or mandatory subsequent terminator), and make that rule normative."
+            },
+            {
+              "contract_path": "architecture/architecture_contract.yaml::control.error_behavior",
+              "issue": "\"Current packet is aborted; no further output for that packet is emitted\" does not explicitly state whether already-buffered but not-yet-accepted beats from that packet (packer/FIFO) must be purged or may still retire. Both behaviors are externally observable and currently both can be read as compliant.",
+              "requested_change": "State explicitly that on illegal event all unaccepted encoded data for the aborted packet in packer/FIFO is either (a) mandatorily discarded, or (b) mandatorily drained, and align out_valid behavior accordingly."
+            }
+          ]
+        },
+        {
+          "stage": "architect",
+          "status": "READY",
+          "architecture_version": 2,
+          "revision": true,
+          "architect_decision": "CONTRACT_PATCHED",
+          "rtl_preserved": false
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 2,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv",
+            "rle8_core.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 2,
+          "repair_iteration": 0,
+          "ppa_iteration": 1,
+          "files": [
+            "rle8_core.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "BUDGET_EXHAUSTED",
+          "iteration": 1,
+          "target_met": false
+        }
+      ],
+      "compared_constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+      "functional_failure_evidence": {
+        "level": "native directed simulation of both exact cores",
+        "report": "../optimizer-regression-audit-20261212/README.md",
+        "results": "../optimizer-regression-audit-20261212/rle-directed-result.json",
+        "baseline": "malformed partial-final outputs",
+        "round_one": "legal short encoded packets never accepted"
+      }
+    },
+    {
+      "design_id": "n12-11-csr-spmv32x256",
+      "selected_run": "n12-11-csr-spmv32x256",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256",
+      "original_status": "PPA_TARGET_UNMET_UNVERIFIED",
+      "original_frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: signal job_tag semantic_class identifier does not allow role payload"
+      ],
+      "current_status": "PPA_TARGET_UNMET_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "cfg_store.sv": "9160a767a369784a972c51a293e7490fcb5fce08a70b74d309eaf9cd0a9be1a2",
+            "compute_top.sv": "d640e74f4cda6bdae1efcf722d13f85859de5dca2d59b04fec35ac538e99413f",
+            "spmv_engine.sv": "03e762b19dee0f66f3052a7dd1cb49948d2a7d07caa806b146ccfda2065a2590"
+          },
+          "ppa": {
+            "wns_ns": -2.785,
+            "whs_ns": 0.002,
+            "critical_path_delay_ns": 5.89,
+            "lut": 728.0,
+            "ff": 100.0,
+            "dsp": 4.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.143,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 300.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av1-r1-p0-v0-attempt10",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/synthesis/av1-r1-p0-v0-attempt10",
+          "manifest_sha256": "a74501646b48c7f62b90ba5322031026ab51026f77875d503118e536b8d20c8a",
+          "result_sha256": "b2392fd402d8122696dc96e1cdc4edd422a25872bfd0131d9ba20da22601f625",
+          "representative_worst_path": {
+            "source": "u_cfg_store/x_mem2_reg_0_63_7_13/RAMB/CLK",
+            "destination": "u_spmv_engine/result_row_buffer_reg_0_31_28_41/RAME_D1/I",
+            "data_path": "5.890ns  (logic 4.442ns (75.419%)  route 1.448ns (24.581%))",
+            "logic_levels": "19  (CARRY8=5 DSP_A_B_DATA=1 DSP_ALU=4 DSP_C_DATA=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT3=1)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "cfg_store.sv": "9160a767a369784a972c51a293e7490fcb5fce08a70b74d309eaf9cd0a9be1a2",
+            "compute_top.sv": "d640e74f4cda6bdae1efcf722d13f85859de5dca2d59b04fec35ac538e99413f",
+            "spmv_engine.sv": "4a4a379e49bca745bdf2e5b2bd601e092058052d8e32f76299c2494364aaac1b"
+          },
+          "ppa": {
+            "wns_ns": -2.721,
+            "whs_ns": 0.002,
+            "critical_path_delay_ns": 5.934,
+            "lut": 780.0,
+            "ff": 114.0,
+            "dsp": 4.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 3.144,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 300.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av1-r1-p1-v0-attempt15",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/synthesis/av1-r1-p1-v0-attempt15",
+          "manifest_sha256": "c1ccd9a47765540e513b994163edf80c4172bcc994709d138a06b9b781f0d805",
+          "result_sha256": "512c8f59495e1a50fa31ed76b076af472a59ae5ff7932b23eb7156957eed02ed",
+          "representative_worst_path": {
+            "source": "u_spmv_engine/row_end_ptr_r_reg[2]/C",
+            "destination": "u_spmv_engine/row_accum_r_reg[46]/D",
+            "data_path": "5.934ns  (logic 3.146ns (53.014%)  route 2.788ns (46.986%))",
+            "logic_levels": "27  (CARRY8=8 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT4=3 LUT5=3 LUT6=4 RAMD64E=2)"
+          }
+        }
+      ],
+      "known_functional_failure": false,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "Routed timing fails at 3.333 ns (WNS -2.785 ns) on a cfg_store RAM -> DSP chain -> LUT/CARRY -> result_row_buffer write path in spmv_engine; logic depth (19 levels) is dominated by datapath accumulation before RAMD32 write.",
+        "evidence_manifest_sha256": "a74501646b48c7f62b90ba5322031026ab51026f77875d503118e536b8d20c8a",
+        "affected_modules": [
+          "spmv_engine"
+        ],
+        "protected_modules": [
+          "compute_top",
+          "cfg_store"
+        ],
+        "recommended_change": "In spmv_engine, decouple final row-buffer write data from same-cycle combinational batch accumulation: ensure row_accum is fully registered each compute batch and result_row_buffer write uses only a pre-registered row_accum value on row completion (no direct DSP->LUT/CARRY->RAM write-data combinational path). Keep lane count, FSM states, row/output ordering, and handshake behavior unchanged.",
+        "do_not_change": [
+          "Public interface ports/signals/protocol",
+          "Clock/XDC constraints and period",
+          "Arithmetic definition (signed16*signed16 accumulated to signed48)",
+          "Job scheduling semantics and no-overlap behavior",
+          "Module hierarchy and ownership outside spmv_engine",
+          "tests/* and reference/* artifacts"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "accept",
+          "responsibility": "Arbitrate load/start in idle, capture accepted control fields, and block illegal simultaneous start acceptance when load is accepted.",
+          "registered": true,
+          "valid_behavior": "load_fire/start_fire pulses only on valid&&ready&&!rst.",
+          "stall_behavior": "No internal stall in idle arbitration; backpressure expressed via ready outputs."
+        },
+        {
+          "stage": "row_setup",
+          "responsibility": "Read row_ptr bounds, initialize row accumulator and nz cursor for current row.",
+          "registered": true,
+          "valid_behavior": "Runs while busy in compute phase; advances row when current row complete.",
+          "stall_behavior": "Independent of out_ready because emit occurs in later phase."
+        },
+        {
+          "stage": "nz_fetch",
+          "responsibility": "Form up to 4 nz addresses for current row and fetch nz value + gathered x values.",
+          "registered": true,
+          "valid_behavior": "Batch valid when row_remaining > 0; lane enables mark tail lanes.",
+          "stall_behavior": "No external stall source; deterministic advance each compute cycle."
+        },
+        {
+          "stage": "mul_reduce_accumulate",
+          "responsibility": "Compute 4 signed16 products, reduce enabled lanes, add into signed48 row accumulator in increasing k order.",
+          "registered": true,
+          "valid_behavior": "Only enabled lanes contribute; repeated column indexes are independent lane reads.",
+          "stall_behavior": "No external stall source; sequential accumulator update prevents duplication."
+        },
+        {
+          "stage": "emit",
+          "responsibility": "Drive out_valid/out_row/out_value/out_job_tag from result buffer in row order.",
+          "registered": true,
+          "valid_behavior": "out_valid asserted when an unsent row is pending; transfer occurs on out_valid&&out_ready&&!rst.",
+          "stall_behavior": "While stalled, out_valid and payload fields remain stable; row index advances only on accepted transfer."
+        }
+      ],
+      "frozen_latency_model": "Reference cycle 0 is the sampled edge where start transfer is accepted (start_valid&&start_ready&&!rst). With continuous out_ready=1 and no reset, total cycles to final accepted output are bounded by: 1 (enter compute) + sum_r ceil((row_ptr[r+1]-row_ptr[r])/P_LANES) + P_ROW_COUNT (row finalize writes) + P_ROW_COUNT (32 output transfers). Under legal bounds P_LANES>=4, P_ROW_COUNT=32, total NNZ<=512, this is <= 1 + 152 + 32 + 32 = 217, which satisfies the required <=512-cycle completion bound. Each cycle where out_valid=1 and out_ready=0 adds exactly one cycle to retirement time. Reset aborts and invalidates the bound for the aborted job.",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r1.json": "NO_TRIGGER",
+        "inspection-p0-r1.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "spmv_engine.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "architect",
+          "status": "SEMANTIC_VALIDATION_FAILED",
+          "architecture_version": 1,
+          "revision": 0,
+          "validation_error": "Architect returned a structurally valid but internally inconsistent READY contract: signal job_tag semantic_class identifier does not allow role payload"
+        },
+        {
+          "stage": "architect",
+          "status": "READY",
+          "architecture_version": 1,
+          "revision": true,
+          "architect_decision": "CONTRACT_PATCHED",
+          "rtl_preserved": false
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv",
+            "cfg_store.sv",
+            "spmv_engine.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "COMPILE_FAILURE",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "debugger",
+          "status": "REPAIR_PLAN_READY",
+          "failure_class": "SV_SYNTAX_ERROR",
+          "failure_phase": "VERIFICATION",
+          "synthesis_repair_iteration": 0,
+          "repair_iteration_before": 0,
+          "repair_iteration_after": 1,
+          "affected_modules": [
+            "spmv_engine"
+          ]
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 1,
+          "ppa_iteration": 0,
+          "files": [
+            "spmv_engine.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 1,
+          "repair_iteration": 1,
+          "ppa_iteration": 1,
+          "files": [
+            "spmv_engine.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "BUDGET_EXHAUSTED",
+          "iteration": 1,
+          "target_met": false
+        }
+      ],
+      "compared_constraints_sha256": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca"
+    },
+    {
+      "design_id": "n12-12-affine-gemm8x8",
+      "selected_run": "meta-r1-n12-12-affine-gemm8x8",
+      "artifact_root": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8",
+      "original_status": "FAILED",
+      "original_frontend_diagnostics": [
+        "Architect returned a structurally valid but internally inconsistent READY contract: llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; llm_extension serialization requires index_order; scalar serialization requires index_order",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed",
+        "Architect local patch rejected: New whole sections/list items cannot be added in a local revision",
+        "Architect local patch rejected: Composite contract sections cannot be replaced or removed"
+      ],
+      "current_status": "PPA_TARGET_UNMET_UNVERIFIED",
+      "complete_four_tuple": true,
+      "worker_live": false,
+      "full_functional_verification": "NOT_RUN",
+      "rounds": [
+        {
+          "round": 0,
+          "rtl": {
+            "compute_top.sv": "1ee2032e5c688b2777d83689b7b2330c589efb6407f3fe5f8949396e481ee984"
+          },
+          "ppa": {
+            "wns_ns": -3.577,
+            "whs_ns": 0.033,
+            "critical_path_delay_ns": 6.316,
+            "lut": 22961.0,
+            "ff": 20145.0,
+            "dsp": 0.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 4.131,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av2-r0-p0-v0-attempt7",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/synthesis/av2-r0-p0-v0-attempt7",
+          "manifest_sha256": "a839273d93af2f5b156435643fe6f4feadb14a6f6e422cd69cec1f2eb9ac0601",
+          "result_sha256": "37400ff4e33e2ddd684f00790b450103f919bc0665d8378535891a0bd9e2dca0",
+          "representative_worst_path": {
+            "source": "k_counter_reg[2]_replica_2/C",
+            "destination": "accum_reg[7][3][45]/D",
+            "data_path": "6.316ns  (logic 1.774ns (28.089%)  route 4.542ns (71.911%))",
+            "logic_levels": "19  (CARRY8=6 LUT2=1 LUT3=1 LUT5=1 LUT6=7 MUXF7=2 MUXF8=1)"
+          }
+        },
+        {
+          "round": 1,
+          "rtl": {
+            "compute_top.sv": "37e6d841cbde82f1d7e2c2ff4a695ec399d5c8f5cb24b4efbe82bbbc503fce86"
+          },
+          "ppa": {
+            "wns_ns": -2.509,
+            "whs_ns": 0.003,
+            "critical_path_delay_ns": 5.248,
+            "lut": 16171.0,
+            "ff": 23088.0,
+            "dsp": 64.0,
+            "bram_tiles": 0.0,
+            "uram": 0.0,
+            "estimated_power_w": 4.045,
+            "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+            "area_basis": "FPGA resource counts, not silicon area",
+            "vivado_version": "2023.2",
+            "clock_count": 1,
+            "critical_drc_count": 0,
+            "fmax_mhz": null,
+            "fmax_note": "Not measured; a passing implementation establishes only the tested clock period",
+            "requested_clock_mhz": 350.0,
+            "clock_frequency_mhz": null,
+            "throughput_tops": null,
+            "throughput_basis": "Not available: no explicit workload performance model"
+          },
+          "state": "TIMING_FAILED",
+          "attempt": "av2-r0-p1-v0-attempt12",
+          "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/synthesis/av2-r0-p1-v0-attempt12",
+          "manifest_sha256": "bd5b8730c66cc688619f2cee6f6713f00fa077adc855026ff9302d54a5de19ec",
+          "result_sha256": "db6166d4c678cfa78653b087f57019aef1059ece91266a29f99df07484350800",
+          "representative_worst_path": {
+            "source": "k_counter_reg[0]_replica_14/C",
+            "destination": "p_20_out_i_35_psdsp/D",
+            "data_path": "5.248ns  (logic 2.206ns (42.036%)  route 3.042ns (57.964%))",
+            "logic_levels": "16  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT3=2 LUT5=2 LUT6=3 MUXF7=2 MUXF8=1)"
+          }
+        }
+      ],
+      "known_functional_failure": false,
+      "optimizer_plan": {
+        "action": "OPTIMIZE",
+        "summary": "Routed timing fails badly at 2.857 ns (WNS -3.577 ns). Critical paths are compute-lane update paths from k_counter-driven operand selection into accumulator D, with deep LUT/MUXF + CARRY logic and dominant routing delay.",
+        "evidence_manifest_sha256": "a839273d93af2f5b156435643fe6f4feadb14a6f6e422cd69cec1f2eb9ac0601",
+        "affected_modules": [
+          "compute_top"
+        ],
+        "protected_modules": [],
+        "recommended_change": "In compute_top, refactor the 64-lane k-step update logic to reduce mux depth/fanout without changing cycle semantics: (1) explicitly build row-local a_diff[0..7] and col-local b_diff[0..7] once per k from banked A/B storage reads, (2) drive each lane product/accumulate from these local arrays (avoid repeated per-bit conditional expressions that infer large shared MUXF trees), and (3) code lane MAC as explicit signed multiply-add with DSP inference intent (e.g., use_dsp attributes) while keeping one k-step per cycle and exact s48 accumulation behavior. Goal is to shorten the k_counter/operand-select\u2192accum_reg combinational cone and reduce route-heavy control/data fanout.",
+        "do_not_change": [
+          "Top-level ports/protocol/reset behavior in interface contract",
+          "Arithmetic semantics (u8 zero-point subtraction, exact s9*s9, exact s48 accumulation, no saturation/requantization/activation)",
+          "Job schedule/throughput/latency contract (INIT + 128 compute steps + 64 outputs, no extra externally visible pipeline stage)",
+          "Output ordering/tag behavior and busy semantics",
+          "Tests/reference artifacts and external XDC/clock constraints"
+        ],
+        "preserve_contract": true,
+        "regression_required": "STATIC_ONLY",
+        "target_period_ns": null,
+        "source_candidate_iteration": null
+      },
+      "frozen_pipeline": [
+        {
+          "stage": "idle_load_or_start",
+          "responsibility": "When not busy, accept load transfers; accept start transfer only if no load transfer is accepted in the same cycle.",
+          "registered": true,
+          "valid_behavior": "load transfer updates addressed storage immediately on accepted handshake; start transfer captures tag and launches init.",
+          "stall_behavior": "If ready low or valid low, no state update; load has priority over simultaneous start."
+        },
+        {
+          "stage": "init_accumulators",
+          "responsibility": "Initialize 64 accumulators from bias and set k counter to zero.",
+          "registered": true,
+          "valid_behavior": "Executed once per accepted start before reduction loop.",
+          "stall_behavior": "No external stall dependency in this stage."
+        },
+        {
+          "stage": "k_reduction_step",
+          "responsibility": "For current k, read A/B/zero-points, compute 64 products, and update 64 accumulators.",
+          "registered": true,
+          "valid_behavior": "One logical k step per active compute cycle until k reaches K_COUNT.",
+          "stall_behavior": "Not externally backpressured; progresses one k per cycle while in compute state."
+        },
+        {
+          "stage": "output_stream",
+          "responsibility": "Emit C in row-major order with row/col/tag metadata.",
+          "registered": true,
+          "valid_behavior": "out_valid remains asserted while an unsent element is pending; element advances only on accepted out handshake.",
+          "stall_behavior": "On out_valid && !out_ready, out_value/out_row/out_col/out_job_tag and out_valid stay stable; no duplication or loss."
+        }
+      ],
+      "frozen_latency_model": "Reference event is accepted start transfer at cycle t0 (valid&&ready&&!rst). Under continuously ready output sink and no reset: completion event (final accepted output transfer for out_index=63) occurs by t0+193 cycles (1 init + 128 compute + 64 output). This bound is <=512. Every cycle with out_valid&& !out_ready during OUTPUT adds exactly +1 cycle to completion. Loads are disallowed during busy and do not overlap compute/output.",
+      "inspections": {
+        "inspection-p0-r0.json": "NO_TRIGGER",
+        "inspection-p1-r0.json": "NO_TRIGGER"
+      },
+      "changed_files": [
+        "compute_top.sv"
+      ],
+      "flow_history": [
+        {
+          "stage": "deterministic_saved_patch_replay",
+          "status": "VALIDATED",
+          "parent_design_id": "n12-12-affine-gemm8x8",
+          "model_calls": 0
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "REVISION_REQUIRED",
+          "findings": [
+            {
+              "contract_path": "interface_coverage_plan.obligations[id=channel.start_chan.command_legality]",
+              "issue": "The required bin `illegal` is unreachable. `start_chan` command payload is `job_tag[15:0]`, and the contract declares all 16-bit values legal (`0..65535`), so no accepted start transfer can ever be classified as illegal.",
+              "requested_change": "Update this obligation so `illegal` is marked inapplicable/non-required for `start_chan`, or explicitly restrict the legal `job_tag` set in the interface/architecture contract if illegal encodings are intended to exist."
+            }
+          ]
+        },
+        {
+          "stage": "architect",
+          "status": "READY",
+          "architecture_version": 2,
+          "revision": true,
+          "architect_decision": "CONTRACT_PATCHED",
+          "rtl_preserved": false
+        },
+        {
+          "stage": "contract_reviewer",
+          "status": "APPROVED",
+          "findings": []
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 2,
+          "repair_iteration": 0,
+          "ppa_iteration": 0,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 0
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "OPTIMIZE",
+          "iteration": 1
+        },
+        {
+          "stage": "rtl_generator",
+          "status": "RTL_GENERATED",
+          "architecture_version": 2,
+          "repair_iteration": 0,
+          "ppa_iteration": 1,
+          "files": [
+            "compute_top.sv"
+          ]
+        },
+        {
+          "stage": "accumulator_readout_patchup",
+          "status": "AWAIT_CODEX_REVIEW",
+          "issue_count": 0,
+          "model_calls": 0,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "deterministic_verification",
+          "status": "STATIC_CHECKS_PASS",
+          "functional_verification": "NOT_RUN"
+        },
+        {
+          "stage": "vivado",
+          "status": "TIMING_FAILED",
+          "timeout_seconds": 10800,
+          "ppa_iteration": 1
+        },
+        {
+          "stage": "ppa_optimizer",
+          "status": "BUDGET_EXHAUSTED",
+          "iteration": 1,
+          "target_met": false
+        }
+      ],
+      "compared_constraints_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c"
+    }
+  ]
+}
