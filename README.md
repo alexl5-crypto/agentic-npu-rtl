@@ -4,6 +4,8 @@ Collaborators can start with [howto.md](howto.md) to add novel prompts and colle
 
 [Project state as of December 13, 2026](PROJECT_STATE_20261213.md) covers datasets, implemented rules, results, parked workers, known failures and remaining work.
 
+[December 14 design-status table](DESIGN_STATUS_20261214.md) lists all 42 primary design IDs, available four-tuples, last failure points and detector-versus-ordinary-optimizer outcomes.
+
 Generic LangGraph-orchestrated RTL generation, independent verification, deterministic tool checking, and evidence-driven repair.
 
 ## Current workflow
