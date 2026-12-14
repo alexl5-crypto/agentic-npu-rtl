@@ -14,7 +14,7 @@ These are retrospective thresholds and diagnostic candidates, not causal proof o
 
 The current hybrid replay takes the latest reviewed r4 source and supplies [specific guidance](hint.md) through [the experimental driver](../../../scripts/hybrid_physical_followup.py). GPT-5.3 may modify GEMM readout, GEMV memory decomposition and necessary top-level read-response integration; PE and GEMV reduction modules remain protected. The new `gemv_operand_bank` manifest entry explicitly authorizes a memory-leaf extraction. A driver-local subclass allows only that new module/file to bypass the production generator's “must already exist” restriction, while retaining complete-module, port, affected-module and protected-file checks. No production generator validation is weakened.
 
-The shared default LangGraph and both historical inspector versions remain unchanged. A full mapping/routing result for the combined repair is pending. Codex must independently inspect the emitted RTL before its physical run; model self-review is not approval. No FFN candidate is launched here.
+The shared default LangGraph and both historical inspector versions remain unchanged. The combined repair has now completed independent review, focused checks and physical implementation: it legally routed at WNS −2.044 ns with 338 BRAM tiles and all 4,096 DSPs retained. It still misses timing; full arithmetic verification remains NOT_RUN. See the [final physical result](../../../reports/hybrid-physical-followup-20261209/README.md). Model self-review is not independent approval. No FFN candidate was launched here.
 
 Example command, using saved reports:
 

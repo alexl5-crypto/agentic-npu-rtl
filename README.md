@@ -2,6 +2,8 @@
 
 Collaborators can start with [howto.md](howto.md) to add novel prompts and collect one-round RTL/PPA results on the experiment branch.
 
+[Project state as of December 13, 2026](PROJECT_STATE_20261213.md) covers datasets, implemented rules, results, parked workers, known failures and remaining work.
+
 Generic LangGraph-orchestrated RTL generation, independent verification, deterministic tool checking, and evidence-driven repair.
 
 ## Current workflow

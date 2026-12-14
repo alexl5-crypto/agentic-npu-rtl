@@ -2,6 +2,8 @@
 
 Three collaborators will start with a shared pool of design prompts, run each through one round of physical optimization, then replay selected failures with a targeted rule enabled or disabled. At the first milestone, a collaborator on a second machine should be able to check out this branch, resolve an archived trajectory, and reconstruct its four slots without calling a model or running Vivado. The pilot then tests the same path on fresh designs. [Study workflow, diagrams and scoring tiers](STUDY_WORKFLOW.md)
 
+The [December 13 full-project snapshot](../../../PROJECT_STATE_20261213.md) summarizes current datasets, physical outcomes, rules, integration work, known incorrect designs, budgets and parked processes. The dated release reports below preserve their original measurement scopes.
+
 ## Seed release
 
 The [December 10 discovery cohort](reports/novel-discovery-20261210/README.md) launches twelve fresh prompts, ten outside GEMM/GEMV. It uses a frozen opt-in static-only study runtime with the source inspector and an explicit two-submission budget; the first implementation-failure repair occupies study round one. This experimental wrapper is separate from the default production graph discussed below.

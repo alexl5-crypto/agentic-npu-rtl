@@ -4,6 +4,8 @@ Use this checkout to write new hardware prompts, collect a baseline and at most 
 
 A trajectory aims to collect **(RTL0, PPA0, RTL1, PPA1)**. A legally routed timing miss supplies a PPA point. Keep failed routes, stopped generations and passing baselines in the results too.
 
+Read the [December 13 project-state snapshot](PROJECT_STATE_20261213.md) for current counts, implemented rules, integration gaps, parked workers and known correctness failures. It separates the original archive from newer prompts and replay candidates.
+
 ## 1. Set up the checkout
 
 Use Python 3.11 or 3.12. Run the commands below in Bash.
