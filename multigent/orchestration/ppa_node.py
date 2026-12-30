@@ -5,11 +5,18 @@ from multigent.agents.ppa_optimizer import PPAOptimizerAgent
 from multigent.intake.request_builder import WORKSPACE_ROOT, load_frozen_architecture
 from multigent.tools.vivado import prepare_bundle, run_bundle, write_json, import_result, digest
 from multigent.tools.synthesis_failure import capture_failure, repair_available
+from multigent.comp_pipe.integration import SELECTION_FILE, elaborate_selection, load_selection
 
 
 def synthesis_node(state):
     if state.get('verification_status') != 'PASS' or state.get('needs_regression'):
         raise ValueError('Vivado requires fresh full functional regression')
+    architecture = Path(state.get('architecture_dir', WORKSPACE_ROOT/'architecture'))
+    if (architecture/SELECTION_FILE).is_file():
+        manifest = load_frozen_architecture(architecture)['module_manifest']
+        selection, _ = load_selection(architecture, manifest)
+        elaborate_selection(WORKSPACE_ROOT/'rtl', manifest, selection,
+                            verilator=state.get('verilator_executable') or 'verilator')
     if state.get('external_vivado_bundle') and state.get('ppa_iteration',0)==0:
         result = import_result(Path(state['external_vivado_bundle']), WORKSPACE_ROOT/'rtl', state.get('vivado_config',{}))
         return {'synthesis_result':result,'status':'VIVADO_'+result['status'],
@@ -46,7 +53,13 @@ def make_ppa_node(agent=None):
         candidate = {'synthesis_result': current, 'verification_evidence':state['verification_evidence'],
                      'objective':objective, 'architecture_version':state.get('architecture_version')}
         if current['status'] == 'PASS':
-            if best and best['architecture_version'] == candidate['architecture_version'] and current['metrics'][objective] >= best['synthesis_result']['metrics'][objective]:
+            # Area and delay are minimized. A larger setup or hold margin wins.
+            same_contract = best and best['architecture_version'] == candidate['architecture_version']
+            if same_contract:
+                score = current['metrics'][objective]
+                previous = best['synthesis_result']['metrics'][objective]
+                improved = score > previous if objective in {'wns_ns','whs_ns'} else score < previous
+            if same_contract and not improved:
                 return {'ppa_status':'NO_IMPROVEMENT', 'status':'SUCCESS', 'best_candidate':best}
             best = candidate
         if state.get('ppa_iteration',0) >= state.get('max_ppa_iterations',0):
@@ -64,6 +77,18 @@ def make_ppa_node(agent=None):
         context = {'report_excerpts':excerpts, 'frozen_architecture' :load_frozen_architecture(Path(state['architecture_dir'])),
                    'synthesis_result':current, 'objective':objective,
                    'prior_plan':state.get('optimization_plan')}
+        if objective == 'wns_ns' and 'critical_paths.rpt' in excerpts:
+            from multigent.comp_pipe.timing_rules import classify, RULES
+            score = current['metrics']['wns_ns']
+            rule = classify(excerpts['critical_paths.rpt']['text'], score, score)
+            if rule:
+                old, new, advice = RULES[rule]
+                context['component_timing_review'] = {
+                    'match': rule, 'candidate': new, 'preconditions': advice,
+                    'scope': 'Keep frozen components immutable. A different catalog binding requires '
+                             'a new architecture selection in a separate trial. Otherwise restrict edits '
+                             'to eligible generated adapters or stop.'
+                }
         plan = runtime.run(context, run_id=f"{state['run_id']}-p{state.get('ppa_iteration',0)}")
         # Validate injected agents too, before authorizing RTL mutation.
         PPAOptimizerAgent.validate(plan, context)

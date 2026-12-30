@@ -60,6 +60,10 @@ def _run_architect_revision(
         "downstream_revision_feedback"
     )
     intake["provenance"]["runtime_injected_fields"].append("previous_contract")
+    from multigent.comp_pipe.integration import SELECTION_FILE
+    selection_path = output_dir / SELECTION_FILE
+    if selection_path.is_file():
+        intake["comp_pipe_selection"] = json.loads(selection_path.read_text(encoding="utf-8"))
 
     intake_dir = output_dir.parent / "specs"
     persist_intake(intake, run_id=run_id, output_dir=intake_dir)
@@ -155,7 +159,15 @@ Never ask RTL Generator to silently work around an unresolved external defect.
         )
 
     agent.derive_index_dimensions(result)
-    agent._validate_contract_references(result)
+    if selection_path.is_file():
+        from multigent.comp_pipe.integration import component_parameters, load_selection
+        try:
+            selection, _ = load_selection(output_dir, result["module_manifest"])
+        except AgentRuntimeError as exc:
+            raise ContractValidationError(f"Architecture revision changed frozen comp_pipe selection: {exc}", previous) from exc
+        agent._validate_contract_references(result, local_parameters=component_parameters(selection))
+    else:
+        agent._validate_contract_references(result)
     agent._write_yaml(
         output_dir / "architecture_contract.yaml", result["architecture_contract"]
     )

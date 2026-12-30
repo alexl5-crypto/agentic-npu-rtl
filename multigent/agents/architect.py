@@ -74,6 +74,8 @@ class ArchitectAgent(APIAgent):
         *,
         output_dir: Path | None = None,
         run_id: str = "manual",
+        comp_pipe_catalog: Path | None = None,
+        comp_pipe_feedback: str | None = None,
     ) -> dict[str, Any]:
         """Create and persist architecture contracts for ``request``."""
 
@@ -91,9 +93,63 @@ class ArchitectAgent(APIAgent):
                 "legacy_user_specification"
             )
 
+        catalog = None
+        catalog_path = comp_pipe_catalog or os.getenv("NPU_COMP_PIPE_CATALOG")
+        if catalog_path:
+            from multigent.comp_pipe.integration import read_catalog
+            catalog, component_sources = read_catalog(Path(catalog_path))
+            intake["comp_pipe_catalog"] = catalog
+            intake["provenance"]["runtime_injected_fields"].append("comp_pipe_catalog")
+        if comp_pipe_feedback:
+            intake["comp_pipe_feedback"] = comp_pipe_feedback
+            intake["provenance"]["runtime_injected_fields"].append("comp_pipe_feedback")
+
         intake_dir = WORKSPACE_ROOT / "specs" if output_dir is None else target.parent / "specs"
         persist_intake(intake, run_id=run_id, output_dir=intake_dir)
         task = self._build_architecture_task(intake)
+        if catalog is not None:
+            task += """
+
+PREBUILT COMPUTE PIPELINES
+--------------------------
+Plan comp_pipe reuse from the optional catalog in the intake. Its component names,
+ports, parameters, dependency requirements and clock/flow-control contracts are
+fixed. Select components whose computation, rate, latency, reset and transport
+contracts fit the workload, including input and output boundaries when those are
+the bottleneck. Honor the public latency bound without inventing a tighter exact
+cycle limit. Keep producer/consumer throughput and account for every in-flight
+record. Describe any adapter, reservation, elastic storage, metadata alignment,
+and consumer-local staging in the ordinary pipeline, control and storage fields.
+Represent each selected component as a module manifest entry using its exact
+catalog module name. Copy its typed ports and declare its exact required component
+dependencies. Declare the component as a dependency of each parent expected to
+instantiate it. Select transitive source dependencies too, even when a compile-time
+option uses just one implementation. The top is a generated adapter or application
+module. Copy every public catalog parameter name into the selected module manifest
+entry, including those bound at the default value. These parameter declarations
+are component-local. Put any mapping from differently named application parameters
+or width expressions into the parent responsibility or pipeline schedule. Use exact
+catalog names on the component side. Catalog parameter values are source defaults.
+Record the actual per-instance binding, including any fixed dependency binding
+shown in the catalog, when it affects capacity, latency or arithmetic width.
+Put every declared external logical object on a carrying channel. Include atomic
+metadata such as a last-beat flag, a lane count and a tag in that same channel's
+data_objects list when each is declared as an external object. If the prompt
+declares STATIC_ONLY discovery, keep agent-stage verification expectations at
+lint/elaboration and record functional work as NOT_RUN. Populate open assumptions with the
+reason for each selection or why no available component applies. Use comp_pipe
+feedback, if supplied, to fix catalog use while preserving the user request.
+
+For a wide reply with reservation credits, estimate the number of RAM address
+loads per pointer, including metadata. Where the catalog offers a striped sink,
+use it for a wire-limited queue with atomic slices and common commit/retire.
+Never give the individual slices separate backpressure. Verify queue capacity.
+For a nonstalling systolic engine, document the first product edge, drain,
+read snapshot and reset/restart behavior. Use a wave-clear implementation only
+with guaranteed idle zeros, an invalidated result after abort and forced fresh
+first launch. A stallable grid must advance the clear token with its data.
+Do not apply this transformation to an arbitrary enabled accumulator.
+"""
         result = self.run_structured(
             task=task,
             schema_path=ARCHITECT_OUTPUT_SCHEMA,
@@ -110,8 +166,22 @@ class ArchitectAgent(APIAgent):
                 "Architect returned READY while also reporting specification conflicts."
             )
 
+        self._persist_ready_candidate(result, target, catalog, component_sources if catalog is not None else {})
+        return result
+
+    def _persist_ready_candidate(self, result, target, catalog, component_sources):
+        """Validate and persist a reviewed-format candidate independently of API transport."""
         self.derive_index_dimensions(result)
-        self._validate_contract_references(result)
+        if catalog is not None:
+            from multigent.comp_pipe.integration import component_parameters, save_selection, select_components
+            try:
+                selection = select_components(result["module_manifest"], catalog)
+            except AgentRuntimeError as exc:
+                raise ContractValidationError(f"Invalid comp_pipe selection: {exc}", result) from exc
+            self._validate_contract_references(result, local_parameters=component_parameters(selection))
+            save_selection(target, selection, component_sources)
+        else:
+            self._validate_contract_references(result)
 
         self._write_yaml(
             target / "architecture_contract.yaml",
@@ -130,7 +200,6 @@ class ArchitectAgent(APIAgent):
             result["acceptance_criteria"],
         )
         self._write_json(target / "architect_result.json", result)
-        return result
 
     @staticmethod
     def derive_index_dimensions(result):
@@ -156,7 +225,9 @@ class ArchitectAgent(APIAgent):
             dimension["maximum"] = count
 
     @staticmethod
-    def _validate_contract_references(result: Mapping[str, Any]) -> None:
+    def _validate_contract_references(
+        result: Mapping[str, Any], *, local_parameters: Mapping[str, set[str]] | None = None,
+    ) -> None:
         """Deterministically reject broken relational invariants in READY output.
 
         JSON Schema validates structure and primitive types. This second layer checks
@@ -345,8 +416,9 @@ class ArchitectAgent(APIAgent):
                         f"module {module['name']} references unknown dependency "
                         f"{dependency}"
                     )
+            scoped_parameters = parameter_names | (local_parameters or {}).get(module["name"], set())
             for parameter in module["parameters"]:
-                if parameter not in parameter_names:
+                if parameter not in scoped_parameters:
                     errors.append(
                         f"module {module['name']} references unknown parameter {parameter}"
                     )
@@ -607,6 +679,10 @@ def main() -> None:
     )
     parser.add_argument("--run-id", default="manual")
     parser.add_argument("--model", default=None, help="Override NPU_AGENT_MODEL")
+    parser.add_argument("--comp-pipe-catalog", type=Path, default=None)
+    parser.add_argument("--comp-pipe-feedback", default=None)
+    parser.add_argument("--saved-candidate", type=Path, default=None,
+                        help="Revalidate a saved READY structured result without a new agent call")
     parser.add_argument(
         "--api-mode",
         choices=["responses", "chat_completions"],
@@ -623,11 +699,25 @@ def main() -> None:
         request = load_legacy_spec(args.spec)
 
     agent = ArchitectAgent(model=args.model, api_mode=args.api_mode)
-    result = agent.run(
-        request,
-        output_dir=args.output_dir,
-        run_id=args.run_id,
-    )
+    if args.saved_candidate is not None:
+        from jsonschema import Draft202012Validator
+        from multigent.comp_pipe.integration import read_catalog
+        result = load_legacy_spec(args.saved_candidate)
+        Draft202012Validator(json.loads(ARCHITECT_OUTPUT_SCHEMA.read_text(encoding="utf-8"))).validate(result)
+        if result["status"] != "READY" or result["conflicts"]:
+            raise AgentRuntimeError("Saved candidate must contain a conflict-free READY result")
+        catalog_path = args.comp_pipe_catalog or os.getenv("NPU_COMP_PIPE_CATALOG")
+        catalog, sources = read_catalog(Path(catalog_path)) if catalog_path else (None, {})
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        agent._persist_ready_candidate(result, args.output_dir, catalog, sources)
+    else:
+        result = agent.run(
+            request,
+            output_dir=args.output_dir,
+            run_id=args.run_id,
+            comp_pipe_catalog=args.comp_pipe_catalog,
+            comp_pipe_feedback=args.comp_pipe_feedback,
+        )
     print(json.dumps({"status": result["status"]}, indent=2))
 
 

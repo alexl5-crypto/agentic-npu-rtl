@@ -1,0 +1,3 @@
+# Simulation receipts contain hashes of the exact inputs.
+tests/*.sv -text whitespace=-blank-at-eol
+rtl/*.sv -text

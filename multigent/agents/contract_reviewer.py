@@ -12,7 +12,7 @@ class ContractReviewerAgent(APIAgent):
     def review(self, context, *, run_id):
         # Explicit allowlist: callers cannot accidentally attach downstream code.
         envelope = {key: context[key] for key in ("user_request", "frozen_architecture")}
-        for key in ("previous_contract_review", "architect_revision_patch"):
+        for key in ("previous_contract_review", "architect_revision_patch", "comp_pipe_selection"):
             if context.get(key) is not None:
                 envelope[key] = context[key]
         instructions = (
@@ -26,6 +26,15 @@ class ContractReviewerAgent(APIAgent):
             "Check any explicit user port list against both signal and module-port lists. "
             "Name extra signals explicitly in findings when requesting their removal.\n"
         )
+        if context.get("comp_pipe_selection") is not None:
+            instructions += (
+                "For prebuilt comp_pipe modules, check that the reviewed architecture uses their exact "
+                "catalog interfaces and that adapters meet workload rate, latency, reset, ordering, "
+                "and backpressure. In particular an unstalled producer needs reserved space for in-flight results.\n"
+                "Catalog parameter values are SystemVerilog definition defaults. Use the design's parent "
+                "instance bindings and the supplied trusted dependency_bindings when checking effective capacity "
+                "and widths. An overridden default is normal.\n"
+            )
         result = self.run_structured(task=instructions + json.dumps(envelope),
                    schema_path=SCHEMA_ROOT / "contract_review.schema.json",
                    log_name=f"contract-review-{run_id}.json")

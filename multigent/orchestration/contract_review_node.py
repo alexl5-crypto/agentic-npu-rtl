@@ -14,6 +14,10 @@ def make_contract_review_node(agent=None):
         context = build_verification_context(user_request=state["user_request"], architecture_dir=directory)
         context["previous_contract_review"] = state.get("contract_review_result")
         context["architect_revision_patch"] = state.get("architecture_revision_patch")
+        from multigent.comp_pipe.integration import load_selection
+        selection, _ = load_selection(directory, context["frozen_architecture"]["module_manifest"])
+        if selection is not None:
+            context["comp_pipe_selection"] = selection
         result = runtime.review(context, run_id=f"{state['run_id']}-av{state.get('architecture_version',0)}-ar{state.get('architecture_revision',0)}")
         ContractReviewerAgent.validate_result(result)
         artifact_hashes = hashes(directory)

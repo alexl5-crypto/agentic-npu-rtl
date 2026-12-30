@@ -1,0 +1,52 @@
+{
+  "toy1-d04-argmax64": {
+    "components": ["cp_argmax_tree"],
+    "control": "reserve output space",
+    "boundary": "Registered signed compare levels and ordered result FIFO. Accept each vector against one FIFO credit."
+  },
+  "n12-04-compact32": {
+    "components": ["cp_compact_tree"],
+    "control": "reserve output space",
+    "boundary": "Local keep-mask rank and staged stable payload merge. Reserve one result even for an empty mask."
+  },
+  "n12-02-image-window3x3": {
+    "components": ["cp_window_sum3x3"],
+    "control": "reserve output space",
+    "boundary": "RAM read, window formation and registered addition. Reserve a result for each accepted interior window and return coordinates with data."
+  },
+  "n12-10-byte-rle8": {
+    "components": ["cp_byte_rle"],
+    "control": "reserve output space",
+    "boundary": "Private output token per accepted beat. Staged transition/dense run detection and pair packing, with one carried run across input beats."
+  },
+  "n12-11-csr-spmv32x256": {
+    "components": ["cp_csr_gather_sum"],
+    "control": "reserve scheduled row-result capacity",
+    "boundary": "Registered independent nonzero-address, dependent vector gather, product and balanced sum cuts. Retain row-segment flags and zeros for empty rows."
+  },
+  "b0001-01-qkv": {
+    "components": ["cp_indexed_readout", "cp_systolic_skew"],
+    "control": "reserve output space",
+    "boundary": "Local 4x4 PE snapshots, registered merges, and selected-engine result-valid. Preserve the public indexed read protocol and verify consecutive distinct coordinates. Add lane skew to repair the observed operand-alignment defect."
+  },
+  "b0001-06-gru": {
+    "components": ["cp_operand_broadcast"],
+    "control": "reserve complete active compute window",
+    "boundary": "Group-local vector/weight delivery before the first product stage. Align every other operand and done/drain token with the cut."
+  },
+  "b0002-07-lstm": {
+    "components": ["cp_operand_broadcast"],
+    "control": "reserve complete active compute window",
+    "boundary": "Group-local vector/weight delivery in each of four engines. Align word valid/K index and retain independent bank ownership."
+  },
+  "b0001-09-two-tower": {
+    "components": ["cp_operand_broadcast"],
+    "control": "reserve complete active compute window",
+    "boundary": "Physically replicated vector-word feed into row groups. Align row weights, phase validity and final accumulation."
+  },
+  "b0001-02-attention": {
+    "components": ["cp_load_dispatch"],
+    "control": "elastic queues with registered backpressure",
+    "boundary": "Separate accepted load command from engine-local BRAM writes. Merge load control and payload atomically and ensure queued writes commit before compute start."
+  }
+}

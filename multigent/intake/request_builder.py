@@ -118,12 +118,21 @@ def build_rtl_context(
     """
 
     project = load_project_constraints()
-    return {
+    context = {
         "user_request": user_request.strip(),
         "fixed_rtl_constraints": project["rtl_constraints"],
         "synthesis_policy": project["synthesis_policy"],
         "frozen_architecture": load_frozen_architecture(architecture_dir),
     }
+    from multigent.comp_pipe.integration import load_selection
+    selection, sources = load_selection(
+        architecture_dir or WORKSPACE_ROOT / "architecture",
+        context["frozen_architecture"]["module_manifest"],
+    )
+    if selection is not None:
+        context["comp_pipe_selection"] = selection
+        context["_comp_pipe_sources"] = sources
+    return context
 
 
 def build_verification_context(

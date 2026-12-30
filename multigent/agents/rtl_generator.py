@@ -61,10 +61,17 @@ class RTLGeneratorAgent(APIAgent):
         if task_type not in TASK_TYPES:
             raise ValueError(f"Unsupported RTL task type: {task_type}")
         self._validate_context(context)
+        from multigent.comp_pipe.integration import sources_from_context
+        comp_pipe_sources = sources_from_context(context)
 
         target = output_dir or (WORKSPACE_ROOT / "rtl")
         target.mkdir(parents=True, exist_ok=True)
         existing_rtl = self._load_existing_rtl(target) if task_type != "INITIAL_GENERATION" else {}
+        if task_type != "INITIAL_GENERATION":
+            for path, content in comp_pipe_sources.items():
+                staged = target / path
+                if not staged.is_file() or staged.read_bytes() != content.encode("utf-8"):
+                    raise AgentRuntimeError(f"Existing RTL changed or omitted frozen comp_pipe source {path}")
         if task_type != "INITIAL_GENERATION" and not existing_rtl:
             raise AgentRuntimeError(
                 f"{task_type} requires existing RTL in {target}; run INITIAL_GENERATION first."
@@ -102,17 +109,24 @@ class RTLGeneratorAgent(APIAgent):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 content = str(item["content"])
                 path.write_text(content if content.endswith("\n") else content + "\n", encoding="utf-8")
+            if task_type == "INITIAL_GENERATION":
+                for path, content in comp_pipe_sources.items():
+                    destination = target / path
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_bytes(content.encode("utf-8"))
         return result
 
     def run_from_state(self, state: Mapping[str, Any]) -> dict[str, Any]:
         context = state.get("rtl_context")
-        if not isinstance(context, Mapping):
+        from multigent.comp_pipe.integration import SELECTION_FILE
+        architecture_dir = Path(state.get("architecture_dir", WORKSPACE_ROOT / "architecture"))
+        if not isinstance(context, Mapping) or (architecture_dir / SELECTION_FILE).is_file():
             user_request = state.get("user_request")
             if not isinstance(user_request, str) or not user_request.strip():
                 raise AgentRuntimeError("RTL LangGraph node requires rtl_context or user_request")
             context = build_rtl_context(
                 user_request=user_request,
-                architecture_dir=Path(state.get("architecture_dir", WORKSPACE_ROOT / "architecture")),
+                architecture_dir=architecture_dir,
             )
 
         task_type = str(state.get("rtl_task_type", "INITIAL_GENERATION"))
@@ -127,7 +141,10 @@ class RTLGeneratorAgent(APIAgent):
             run_id=str(state.get("run_id", "langgraph")),
         )
         emitted_files = [item["path"] for item in result["files"]]
-        if result["status"] == "RTL_GENERATED" and task_type == "CONTRACT_FIXED" and not emitted_files:
+        if result["status"] == "RTL_GENERATED" and (
+            context.get("comp_pipe_selection", {}).get("components")
+            or (task_type == "CONTRACT_FIXED" and not emitted_files)
+        ):
             emitted_files = sorted(self._load_existing_rtl(WORKSPACE_ROOT / "rtl"))
         return {
             "rtl_status": result["status"],
@@ -200,6 +217,10 @@ class RTLGeneratorAgent(APIAgent):
 
         manifest_modules = cls._manifest_modules(context)
         manifest = context["frozen_architecture"]["module_manifest"]
+        from multigent.comp_pipe.integration import SOURCE_DIRECTORY, sources_from_context, validate_instances
+        selection = context.get("comp_pipe_selection")
+        comp_pipe_sources = sources_from_context(context)
+        component_modules = {entry["module"] for entry in (selection or {}).get("components", [])}
         status = result["status"]
         files = list(result["files"])
         changed_modules = [str(name) for name in result["changed_modules"]]
@@ -208,6 +229,9 @@ class RTLGeneratorAgent(APIAgent):
         unknown_changed = sorted(set(changed_modules) - manifest_modules)
         if unknown_changed:
             raise AgentRuntimeError(f"RTL Generator attempted undeclared modules: {unknown_changed}")
+        protected_changed = sorted(set(changed_modules) & component_modules)
+        if protected_changed:
+            raise AgentRuntimeError(f"RTL Generator attempted immutable comp_pipe modules: {protected_changed}")
 
         if result["architecture_changed"] or result["interface_changed"] or result["latency_changed"]:
             raise AgentRuntimeError(
@@ -236,6 +260,8 @@ class RTLGeneratorAgent(APIAgent):
             for item in files:
                 relative = cls._safe_relative_sv_path(str(item["path"]))
                 normalized = relative.as_posix()
+                if selection is not None and relative.parts[0] == SOURCE_DIRECTORY:
+                    raise AgentRuntimeError(f"Path {normalized} is reserved for immutable comp_pipe sources")
                 if normalized in paths:
                     raise AgentRuntimeError(f"Duplicate RTL output path: {normalized}")
                 paths.add(normalized)
@@ -264,9 +290,10 @@ class RTLGeneratorAgent(APIAgent):
                 raise AgentRuntimeError("changed_modules must exactly match modules emitted in files")
 
             if task_type == "INITIAL_GENERATION":
-                if file_modules != manifest_modules:
-                    missing = sorted(manifest_modules - file_modules)
-                    extra = sorted(file_modules - manifest_modules)
+                generated_modules = manifest_modules - component_modules
+                if file_modules != generated_modules:
+                    missing = sorted(generated_modules - file_modules)
+                    extra = sorted(file_modules - generated_modules)
                     raise AgentRuntimeError(
                         f"Initial RTL must implement exactly the frozen manifest; missing={missing}, extra={extra}"
                     )
@@ -282,6 +309,11 @@ class RTLGeneratorAgent(APIAgent):
                     raise AgentRuntimeError(f"{task_type} RTL changes require FULL regression")
                 if task_type == "CONTRACT_FIXED" and result["regression_required"] != "FULL":
                     raise AgentRuntimeError("CONTRACT_FIXED requires full verification even when RTL is unchanged")
+            if component_modules:
+                candidate = dict(existing_rtl)
+                candidate.update(comp_pipe_sources)
+                candidate.update({cls._safe_relative_sv_path(item["path"]).as_posix(): item["content"] for item in files})
+                validate_instances(candidate, manifest, selection)
 
         elif status == "ARCHITECTURE_CONFLICT":
             if files or changed_modules:
@@ -380,13 +412,34 @@ class RTLGeneratorAgent(APIAgent):
         feedback: Mapping[str, Any] | None,
         existing_rtl: Mapping[str, str],
     ) -> str:
+        public_context = {key: value for key, value in context.items() if key != "_comp_pipe_sources"}
+        selection = context.get("comp_pipe_selection", {}).get("components", [])
+        prebuilt_paths = {entry["path"] for entry in selection}
         envelope = {
             "task_type": task_type,
-            "rtl_context": dict(context),
+            "rtl_context": public_context,
             "feedback": dict(feedback) if feedback is not None else None,
-            "existing_rtl": dict(existing_rtl),
+            "existing_rtl": {path: text for path, text in existing_rtl.items() if path not in prebuilt_paths},
         }
         serialized = yaml.safe_dump(envelope, sort_keys=False, default_flow_style=False)
+        source_instruction = (
+            "Initial generation emits one .sv file for every generated manifest module. Runtime materializes the "
+            "immutable comp_pipe_selection sources. Instantiate each selected comp_pipe with its named catalog "
+            "ports in its declared parent and preserve it in repairs. Never emit a selected module or write a "
+            "comp_pipe/ path. Follow the chosen latency, parameter, valid and capacity bindings in the frozen contract."
+            if selection else "INITIAL_GENERATION emits exactly one .sv file per manifest module."
+        )
+        names = {entry["module"] for entry in selection}
+        if "cp_striped_credit_sink" in names:
+            source_instruction += (
+                " Use one atomic reservation per word, one common result_valid and a single retirement. "
+                "Never qualify stripes independently or bypass a stalled head."
+            )
+        if "cp_wave_stereo_engine" in names:
+            source_instruction += (
+                " Keep the engine unstalled through drain. Do not add a global PE enable. "
+                "Invalidate done on abort, preserve the first-job clear and sample pre-restart reads."
+            )
         return f"""Implement the frozen hardware architecture as synthesizable SystemVerilog.
 
 AUTHORITY AND COMMUNICATION
@@ -400,7 +453,7 @@ GENERIC RULES
 -------------
 1. Derive operations, types, widths, dimensions, parameters, storage, scheduling,
    protocols, reset, and module names only from supplied frozen contracts.
-2. INITIAL_GENERATION emits exactly one .sv file per manifest module.
+2. {source_instruction}
 3. Preserve the interface, latency semantics, arithmetic, storage, and control contract.
 4. Generate synthesizable SystemVerilog and never claim deterministic tool PASS.
 5. For repair modes, use existing RTL and authorized feedback. Emit only modules that

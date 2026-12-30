@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["components", "handoff"],
+  "properties": {
+    "components": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["module", "boundary", "admission", "parameter_bindings"],
+        "properties": {
+          "module": {"type": "string"},
+          "boundary": {"type": "string"},
+          "admission": {"type": "string"},
+          "parameter_bindings": {"type": "string"}
+        }
+      }
+    },
+    "handoff": {"type": "string"}
+  }
+}
