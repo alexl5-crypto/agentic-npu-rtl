@@ -1,0 +1,298 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec 16 12:27:46 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -from [get_pins -quiet -of_objects [get_cells -quiet -hierarchical -regexp {.*u_pe/accum_out_reg/DSP_OUTPUT_INST$}] -filter {REF_PIN_NAME == C || REF_PIN_NAME == CLK || REF_PIN_NAME == CLKARDCLK || REF_PIN_NAME == CLKBWRCLK}] -delay_type max -max_paths 5 -nworst 1 -path_type full_clock_expanded -file pe_data.rpt
+| Design            : b0001_02_attention_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.114ns  (required time - arrival time)
+  Source:                 gen_eng[0].u_engine/gen_row[0].gen_col[14].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][15]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        3.397ns  (logic 0.421ns (12.393%)  route 2.976ns (87.607%))
+  Logic Levels:           3  (LUT6=1 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=181127, unset)       0.060     0.060    gen_eng[0].u_engine/gen_row[0].gen_col[14].u_pe/accum_out_reg/CLK
+    DSP48E2_X27Y58       DSP_OUTPUT                                   r  gen_eng[0].u_engine/gen_row[0].gen_col[14].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X27Y58       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[15])
+                                                      0.193     0.253 r  gen_eng[0].u_engine/gen_row[0].gen_col[14].u_pe/accum_out_reg/DSP_OUTPUT_INST/P[15]
+                         net (fo=1, routed)           2.933     3.186    gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][47]_i_2_0[111]
+    SLICE_X86Y138        LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.146     3.332 r  gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words[0][3][15]_i_4/O
+                         net (fo=1, routed)           0.009     3.341    gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words[0][3][15]_i_4_n_0
+    SLICE_X86Y138        MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.056     3.397 r  gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][15]_i_2/O
+                         net (fo=1, routed)           0.000     3.397    gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][15]_i_2_n_0
+    SLICE_X86Y138        MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     3.423 r  gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][15]_i_1/O
+                         net (fo=1, routed)           0.034     3.457    gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][47]_0[15]
+    SLICE_X86Y138        FDRE                                         r  gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=181127, unset)       0.020     3.353    gen_eng[0].u_engine/u_result_readout/clk
+    SLICE_X86Y138        FDRE                                         r  gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][15]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.035     3.318    
+    SLICE_X86Y138        FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     3.343    gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][15]
+  -------------------------------------------------------------------
+                         required time                          3.343    
+                         arrival time                          -3.457    
+  -------------------------------------------------------------------
+                         slack                                 -0.114    
+
+Slack (VIOLATED) :        -0.055ns  (required time - arrival time)
+  Source:                 gen_eng[0].u_engine/gen_row[12].gen_col[11].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[3].g_col[2].g_leaf.g_pick.words_reg[3][2][21]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        3.338ns  (logic 0.453ns (13.571%)  route 2.885ns (86.429%))
+  Logic Levels:           3  (LUT6=1 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=181127, unset)       0.060     0.060    gen_eng[0].u_engine/gen_row[12].gen_col[11].u_pe/accum_out_reg/CLK
+    DSP48E2_X16Y104      DSP_OUTPUT                                   r  gen_eng[0].u_engine/gen_row[12].gen_col[11].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X16Y104      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[21])
+                                                      0.225     0.285 r  gen_eng[0].u_engine/gen_row[12].gen_col[11].u_pe/accum_out_reg/DSP_OUTPUT_INST/P[21]
+                         net (fo=1, routed)           2.842     3.127    gen_eng[0].u_engine/gen_row[12].gen_col[11].u_pe/read_words[18981]
+    SLICE_X132Y348       LUT6 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.146     3.273 r  gen_eng[0].u_engine/gen_row[12].gen_col[11].u_pe/g_level[0].g_row[3].g_col[2].g_leaf.g_pick.words[3][2][21]_i_4/O
+                         net (fo=1, routed)           0.009     3.282    gen_eng[0].u_engine/gen_row[12].gen_col[11].u_pe/g_level[0].g_row[3].g_col[2].g_leaf.g_pick.words[3][2][21]_i_4_n_0
+    SLICE_X132Y348       MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.056     3.338 r  gen_eng[0].u_engine/gen_row[12].gen_col[11].u_pe/g_level[0].g_row[3].g_col[2].g_leaf.g_pick.words_reg[3][2][21]_i_2/O
+                         net (fo=1, routed)           0.000     3.338    gen_eng[0].u_engine/gen_row[12].gen_col[11].u_pe/g_level[0].g_row[3].g_col[2].g_leaf.g_pick.words_reg[3][2][21]_i_2_n_0
+    SLICE_X132Y348       MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     3.364 r  gen_eng[0].u_engine/gen_row[12].gen_col[11].u_pe/g_level[0].g_row[3].g_col[2].g_leaf.g_pick.words_reg[3][2][21]_i_1/O
+                         net (fo=1, routed)           0.034     3.398    gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[3].g_col[2].g_leaf.g_pick.words_reg[3][2][47]_0[21]
+    SLICE_X132Y348       FDRE                                         r  gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[3].g_col[2].g_leaf.g_pick.words_reg[3][2][21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=181127, unset)       0.020     3.353    gen_eng[0].u_engine/u_result_readout/clk
+    SLICE_X132Y348       FDRE                                         r  gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[3].g_col[2].g_leaf.g_pick.words_reg[3][2][21]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.035     3.318    
+    SLICE_X132Y348       FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     3.343    gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[3].g_col[2].g_leaf.g_pick.words_reg[3][2][21]
+  -------------------------------------------------------------------
+                         required time                          3.343    
+                         arrival time                          -3.398    
+  -------------------------------------------------------------------
+                         slack                                 -0.055    
+
+Slack (VIOLATED) :        -0.035ns  (required time - arrival time)
+  Source:                 gen_eng[0].u_engine/gen_row[0].gen_col[14].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][37]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        3.318ns  (logic 0.491ns (14.798%)  route 2.827ns (85.202%))
+  Logic Levels:           3  (LUT6=1 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=181127, unset)       0.060     0.060    gen_eng[0].u_engine/gen_row[0].gen_col[14].u_pe/accum_out_reg/CLK
+    DSP48E2_X27Y58       DSP_OUTPUT                                   r  gen_eng[0].u_engine/gen_row[0].gen_col[14].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X27Y58       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[37])
+                                                      0.263     0.323 r  gen_eng[0].u_engine/gen_row[0].gen_col[14].u_pe/accum_out_reg/DSP_OUTPUT_INST/P[37]
+                         net (fo=1, routed)           2.784     3.107    gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][47]_i_2_0[133]
+    SLICE_X89Y144        LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.146     3.253 r  gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words[0][3][37]_i_4/O
+                         net (fo=1, routed)           0.009     3.262    gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words[0][3][37]_i_4_n_0
+    SLICE_X89Y144        MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.056     3.318 r  gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][37]_i_2/O
+                         net (fo=1, routed)           0.000     3.318    gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][37]_i_2_n_0
+    SLICE_X89Y144        MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     3.344 r  gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][37]_i_1/O
+                         net (fo=1, routed)           0.034     3.378    gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][47]_0[37]
+    SLICE_X89Y144        FDRE                                         r  gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][37]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=181127, unset)       0.020     3.353    gen_eng[0].u_engine/u_result_readout/clk
+    SLICE_X89Y144        FDRE                                         r  gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][37]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.035     3.318    
+    SLICE_X89Y144        FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     3.343    gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][37]
+  -------------------------------------------------------------------
+                         required time                          3.343    
+                         arrival time                          -3.378    
+  -------------------------------------------------------------------
+                         slack                                 -0.035    
+
+Slack (VIOLATED) :        -0.016ns  (required time - arrival time)
+  Source:                 gen_eng[2].u_engine/gen_row[15].gen_col[27].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[2].u_engine/u_result_readout/g_level[0].g_row[3].g_col[6].g_leaf.g_pick.words_reg[3][6][24]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        3.300ns  (logic 0.488ns (14.788%)  route 2.812ns (85.212%))
+  Logic Levels:           3  (LUT6=1 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=181127, unset)       0.060     0.060    gen_eng[2].u_engine/gen_row[15].gen_col[27].u_pe/accum_out_reg/CLK
+    DSP48E2_X16Y103      DSP_OUTPUT                                   r  gen_eng[2].u_engine/gen_row[15].gen_col[27].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X16Y103      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[24])
+                                                      0.277     0.337 r  gen_eng[2].u_engine/gen_row[15].gen_col[27].u_pe/accum_out_reg/DSP_OUTPUT_INST/P[24]
+                         net (fo=1, routed)           2.762     3.099    gen_eng[2].u_engine/gen_row[15].gen_col[27].u_pe/read_words[24360]
+    SLICE_X106Y343       LUT6 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.125     3.224 r  gen_eng[2].u_engine/gen_row[15].gen_col[27].u_pe/g_level[0].g_row[3].g_col[6].g_leaf.g_pick.words[3][6][24]_i_7__1/O
+                         net (fo=1, routed)           0.011     3.235    gen_eng[2].u_engine/gen_row[14].gen_col[27].u_pe/g_level[0].g_row[3].g_col[6].g_leaf.g_pick.words_reg[3][6][24]
+    SLICE_X106Y343       MUXF7 (Prop_F7MUX_AB_SLICEM_I1_O)
+                                                      0.058     3.293 r  gen_eng[2].u_engine/gen_row[14].gen_col[27].u_pe/g_level[0].g_row[3].g_col[6].g_leaf.g_pick.words_reg[3][6][24]_i_3__1/O
+                         net (fo=1, routed)           0.000     3.293    gen_eng[2].u_engine/gen_row[12].gen_col[27].u_pe/g_level[0].g_row[3].g_col[6].g_leaf.g_pick.words_reg[3][6][24]
+    SLICE_X106Y343       MUXF8 (Prop_F8MUX_BOT_SLICEM_I1_O)
+                                                      0.028     3.321 r  gen_eng[2].u_engine/gen_row[12].gen_col[27].u_pe/g_level[0].g_row[3].g_col[6].g_leaf.g_pick.words_reg[3][6][24]_i_1__1/O
+                         net (fo=1, routed)           0.039     3.360    gen_eng[2].u_engine/u_result_readout/g_level[0].g_row[3].g_col[6].g_leaf.g_pick.words_reg[3][6][47]_0[24]
+    SLICE_X106Y343       FDRE                                         r  gen_eng[2].u_engine/u_result_readout/g_level[0].g_row[3].g_col[6].g_leaf.g_pick.words_reg[3][6][24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=181127, unset)       0.021     3.354    gen_eng[2].u_engine/u_result_readout/clk
+    SLICE_X106Y343       FDRE                                         r  gen_eng[2].u_engine/u_result_readout/g_level[0].g_row[3].g_col[6].g_leaf.g_pick.words_reg[3][6][24]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.035     3.319    
+    SLICE_X106Y343       FDRE (Setup_CFF_SLICEM_C_D)
+                                                      0.025     3.344    gen_eng[2].u_engine/u_result_readout/g_level[0].g_row[3].g_col[6].g_leaf.g_pick.words_reg[3][6][24]
+  -------------------------------------------------------------------
+                         required time                          3.344    
+                         arrival time                          -3.360    
+  -------------------------------------------------------------------
+                         slack                                 -0.016    
+
+Slack (MET) :             0.010ns  (required time - arrival time)
+  Source:                 gen_eng[0].u_engine/gen_row[0].gen_col[12].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][2]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        3.274ns  (logic 0.457ns (13.958%)  route 2.817ns (86.042%))
+  Logic Levels:           3  (LUT6=1 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=181127, unset)       0.060     0.060    gen_eng[0].u_engine/gen_row[0].gen_col[12].u_pe/accum_out_reg/CLK
+    DSP48E2_X28Y60       DSP_OUTPUT                                   r  gen_eng[0].u_engine/gen_row[0].gen_col[12].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X28Y60       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[2])
+                                                      0.218     0.278 r  gen_eng[0].u_engine/gen_row[0].gen_col[12].u_pe/accum_out_reg/DSP_OUTPUT_INST/P[2]
+                         net (fo=1, routed)           2.763     3.041    gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][47]_i_2_0[2]
+    SLICE_X88Y134        LUT6 (Prop_H6LUT_SLICEM_I5_O)
+                                                      0.152     3.193 r  gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words[0][3][2]_i_4/O
+                         net (fo=1, routed)           0.014     3.207    gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words[0][3][2]_i_4_n_0
+    SLICE_X88Y134        MUXF7 (Prop_F7MUX_GH_SLICEM_I0_O)
+                                                      0.059     3.266 r  gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][2]_i_2/O
+                         net (fo=1, routed)           0.000     3.266    gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][2]_i_2_n_0
+    SLICE_X88Y134        MUXF8 (Prop_F8MUX_TOP_SLICEM_I0_O)
+                                                      0.028     3.294 r  gen_eng[0].u_engine/gen_row[0].gen_col[15].u_pe/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][2]_i_1/O
+                         net (fo=1, routed)           0.040     3.334    gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][47]_0[2]
+    SLICE_X88Y134        FDRE                                         r  gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=181127, unset)       0.021     3.354    gen_eng[0].u_engine/u_result_readout/clk
+    SLICE_X88Y134        FDRE                                         r  gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][2]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.035     3.319    
+    SLICE_X88Y134        FDRE (Setup_GFF_SLICEM_C_D)
+                                                      0.025     3.344    gen_eng[0].u_engine/u_result_readout/g_level[0].g_row[0].g_col[3].g_leaf.g_pick.words_reg[0][3][2]
+  -------------------------------------------------------------------
+                         required time                          3.344    
+                         arrival time                          -3.334    
+  -------------------------------------------------------------------
+                         slack                                  0.010    
+
+
+
+

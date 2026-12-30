@@ -1,0 +1,326 @@
+design:
+  name: b0001_05_tracking_covariance_products
+  version: '1.0'
+  description: Two concurrent 48x48x64 signed INT16 GEMM engines for tracking covariance/Gram
+    panel products with addressed operand loading and scalar result readback.
+operations:
+- name: panel_product_compute
+  kind: integer_matrix_multiply
+  coverage_family: integer_matrix_multiply
+  coverage_family_source: catalog
+  features:
+  - signed_inputs
+  - signed_accumulation
+  - fixed_tile
+  feature_extensions:
+  - dual_engine_concurrent_execution
+  - systolic_nearest_neighbor_forwarding
+  - 48bit_accumulator_state
+  semantics: For each selected idle engine e, compute C[e,r,c] = sum_{k=0..K_DEPTH-1}(A[e,r,k]
+    * B[e,k,c]) with signed INT16 operands, exact signed INT32 products, and exact
+    signed INT48 accumulation; accumulators are cleared at job start.
+  inputs:
+  - A_matrix_loaded
+  - B_matrix_loaded
+  outputs:
+  - C_matrix_retained
+- name: scalar_result_read
+  kind: indexed_scalar_read
+  coverage_family: indexed_tensor_readout
+  coverage_family_source: novel
+  features:
+  - single_outstanding_request
+  - fixed_response_pipeline
+  feature_extensions: []
+  semantics: After compute completion, one addressed element C[e,r,c] is returned
+    per accepted read request as sign-extended 64-bit data. One request in flight
+    at a time.
+  inputs:
+  - C_matrix_retained
+  - result_index_req
+  outputs:
+  - result_word_rsp
+data_types:
+- name: sint16
+  role: runtime_operand_element
+  width_bits: 16
+  signed: true
+  representation: two_complement
+  conversion_semantics: Input accepted as exact 16-bit signed value.
+  overflow_semantics: Not applicable at input capture.
+  rounding_semantics: None
+- name: sint32
+  role: product_element
+  width_bits: 32
+  signed: true
+  representation: two_complement
+  conversion_semantics: Exact signed multiplication result from two sint16 operands.
+  overflow_semantics: No overflow for 16x16 product.
+  rounding_semantics: None
+- name: sint48
+  role: accumulator_element
+  width_bits: 48
+  signed: true
+  representation: two_complement
+  conversion_semantics: Products are sign-extended to 48 bits before accumulation.
+  overflow_semantics: Wrap on two_complement overflow; default K_DEPTH=64 is within
+    safe bound.
+  rounding_semantics: None
+- name: sint64
+  role: readout_word
+  width_bits: 64
+  signed: true
+  representation: two_complement
+  conversion_semantics: Readout sign-extends sint48 result into bits [47:0], bits
+    [63:48] replicate sign bit.
+  overflow_semantics: None
+  rounding_semantics: None
+- name: u512
+  role: loader_data_word
+  width_bits: 512
+  signed: false
+  representation: bit_vector
+  conversion_semantics: Lane extraction by fixed 16-bit slices.
+  overflow_semantics: Unused high lanes ignored per group.
+  rounding_semantics: None
+- name: u13
+  role: result_index_word
+  width_bits: 13
+  signed: false
+  representation: bit_vector
+  conversion_semantics: Packed as {col[5:0],row[5:0],engine[0]}
+  overflow_semantics: Out-of-range indices illegal.
+  rounding_semantics: None
+data_objects:
+- name: A_matrix_loaded
+  role: engine A operand store image
+  data_type: sint16
+  dimensions:
+  - engine
+  - row
+  - k_iter
+  producer: external
+  consumers:
+  - panel_product_compute
+  external: true
+- name: B_matrix_loaded
+  role: engine B operand store image
+  data_type: sint16
+  dimensions:
+  - engine
+  - k_iter
+  - col
+  producer: external
+  consumers:
+  - panel_product_compute
+  external: true
+- name: C_matrix_retained
+  role: retained GEMM sums
+  data_type: sint48
+  dimensions:
+  - engine
+  - row
+  - col
+  producer: panel_product_compute
+  consumers:
+  - scalar_result_read
+  external: false
+- name: result_index_req
+  role: addressed scalar result index request
+  data_type: u13
+  dimensions:
+  - scalar_req
+  producer: external
+  consumers:
+  - scalar_result_read
+  external: true
+- name: result_word_rsp
+  role: addressed scalar result response
+  data_type: sint64
+  dimensions:
+  - scalar_rsp
+  producer: scalar_result_read
+  consumers:
+  - external
+  external: true
+dimensions:
+- name: engine
+  semantic: Physical GEMM engine index.
+  minimum: 2
+  maximum: 2
+  runtime_configurable: false
+  bound_parameter: ENGINES
+- name: row
+  semantic: Output row / A row index, fixed tile height.
+  minimum: 48
+  maximum: 48
+  runtime_configurable: false
+  bound_parameter: GEMM_ROWS
+- name: col
+  semantic: Output column / B column index, fixed tile width.
+  minimum: 48
+  maximum: 48
+  runtime_configurable: false
+  bound_parameter: GEMM_COLS
+- name: k_iter
+  semantic: Inner product iteration count per invocation.
+  minimum: 64
+  maximum: 64
+  runtime_configurable: false
+  bound_parameter: K_DEPTH
+- name: scalar_req
+  semantic: One accepted result request transfer.
+  minimum: 1
+  maximum: 1
+  runtime_configurable: true
+  bound_parameter: MAX_OUTSTANDING_RESULT_REQ
+- name: scalar_rsp
+  semantic: One accepted result response transfer.
+  minimum: 1
+  maximum: 1
+  runtime_configurable: true
+  bound_parameter: MAX_OUTSTANDING_RESULT_REQ
+parameters:
+- name: ENGINES
+  default_value: '2'
+  legality_constraint: ENGINES == 2
+  description: Frozen simultaneous GEMM engine count.
+- name: GEMM_ROWS
+  default_value: '48'
+  legality_constraint: GEMM_ROWS == 48
+  description: Frozen row dimension per engine.
+- name: GEMM_COLS
+  default_value: '48'
+  legality_constraint: GEMM_COLS == 48
+  description: Frozen column dimension per engine.
+- name: K_DEPTH
+  default_value: '64'
+  legality_constraint: K_DEPTH == 64
+  description: Inner-product depth; default fixed build is 64.
+- name: GEMM_OPERAND_BANKS
+  default_value: '1'
+  legality_constraint: GEMM_OPERAND_BANKS in {1,2}
+  description: A/B bank count per row/column; default one bank.
+- name: LOAD_LANES_PER_BEAT
+  default_value: '32'
+  legality_constraint: LOAD_LANES_PER_BEAT == 32
+  description: 16-bit lanes carried by one 512-bit load beat.
+- name: BANK_SEL_W
+  default_value: '1'
+  legality_constraint: BANK_SEL_W >= 1 and BANK_SEL_W >= ceil(log2(GEMM_OPERAND_BANKS))
+  description: Encoded bank select width, forced non-zero.
+- name: MAX_OUTSTANDING_RESULT_REQ
+  default_value: '1'
+  legality_constraint: MAX_OUTSTANDING_RESULT_REQ == 1
+  description: Single outstanding read request policy.
+- name: RESULT_RSP_LATENCY
+  default_value: '2'
+  legality_constraint: RESULT_RSP_LATENCY >= 1
+  description: Fixed request-to-response pipeline latency when not stalled.
+compute:
+  organization: Two physically instantiated concurrent systolic GEMM engines.
+  dataflow: Outer-product update with nearest-neighbor forwarding across PE mesh;
+    one k step per cycle after start.
+  parallelism: 2 engines * 48x48 active PE accumulators.
+  scheduling: 'Phased: host load while engine idle, then start selected idle engines,
+    fixed-iteration compute, then addressed scalar readback.'
+storage:
+- name: a_operand_banks
+  stored_objects:
+  - A_matrix_loaded
+  capacity_expression: ENGINES*GEMM_ROWS*GEMM_OPERAND_BANKS*K_DEPTH*16 bits
+  capacity_at_default_parameters: 98304
+  access_pattern: 'During load: single write per targeted bank process. During compute:
+    one synchronous read per row bank per cycle from selected bank.'
+  port_requirements: 'Per row bank: 1R/1W simple dual-port BRAM behavior, independent
+    generate-scoped process.'
+  implementation_hint: RAM_STYLE=block, no reset on memory array.
+  reuse_semantics: Loaded once per job and reused across all columns in k traversal.
+  lifetime: Valid from successful load until overwritten.
+- name: b_operand_banks
+  stored_objects:
+  - B_matrix_loaded
+  capacity_expression: ENGINES*GEMM_COLS*GEMM_OPERAND_BANKS*K_DEPTH*16 bits
+  capacity_at_default_parameters: 98304
+  access_pattern: 'During load: single write per targeted bank process. During compute:
+    one synchronous read per column bank per cycle from selected bank.'
+  port_requirements: 'Per column bank: 1R/1W simple dual-port BRAM behavior, independent
+    generate-scoped process.'
+  implementation_hint: RAM_STYLE=block, no reset on memory array.
+  reuse_semantics: Loaded once per job and reused across all rows in k traversal.
+  lifetime: Valid from successful load until overwritten.
+- name: c_accumulator_registers
+  stored_objects:
+  - C_matrix_retained
+  capacity_expression: ENGINES*GEMM_ROWS*GEMM_COLS*48 bits
+  capacity_at_default_parameters: 221184
+  access_pattern: Updated each compute step by local PE MAC path; read synchronously
+    by hierarchical selector for scalar response.
+  port_requirements: One write path per PE (local register/DSP P state), one muxed
+    read path for readback.
+  implementation_hint: PE-local registers or DSP P feedback state; no monolithic multiwrite
+    RAM.
+  reuse_semantics: Retained after done until next accepted start with mandatory clear.
+  lifetime: From compute completion until next job clear/reset.
+pipeline:
+- stage: ingress_decode
+  responsibility: Accept command/load/read handshakes; decode control fields; route
+    to selected engine.
+  registered: true
+  valid_behavior: Input transfer when valid&&ready.
+  stall_behavior: Backpressure deasserts ready; payload must remain stable while valid
+    high.
+- stage: operand_memory_access
+  responsibility: Synchronous BRAM write on accepted load; synchronous BRAM read for
+    next compute k.
+  registered: true
+  valid_behavior: Read addresses advance only while engine compute active.
+  stall_behavior: No external stall path into active compute; load interface blocked
+    while engine busy.
+- stage: systolic_mac
+  responsibility: Per-cycle PE multiply-accumulate and nearest-neighbor forwarding.
+  registered: true
+  valid_behavior: MAC enable asserted for each active k step and drain propagation.
+  stall_behavior: Internal fixed-rate pipeline; no backpressure accepted in this stage.
+- stage: result_select_response
+  responsibility: Select addressed accumulator, sign-extend to 64b, and return via
+    ready/valid response.
+  registered: true
+  valid_behavior: Response valid asserted at fixed latency after request accept.
+  stall_behavior: If rsp_ready low, hold rsp_valid/data until transfer occurs.
+control:
+  strategy: Per-engine FSM plus global ingress arbiter.
+  state_progression: IDLE -> COMPUTE -> DONE/IDLE. Start mask launches all selected
+    idle engines same cycle; non-selected engines unchanged.
+  counters:
+  - k_counter[e] width clog2(K_DEPTH+1), counts accepted compute steps and represents
+    K_DEPTH sentinel
+  - drain_counter[e] for systolic pipeline drain completion
+  - result_req_inflight flag (single outstanding)
+  error_behavior: Illegal load/start/read timing or out-of-range index raises sticky
+    error bit and rejects command transfer effect.
+  error_recovery: Synchronous reset clears sticky error and control state.
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: Clear FSM state, busy/done/error/valid flags, counters, inflight
+    tracking, and result-valid pipeline; operand memories remain unchanged/unreset;
+    retained sums invalidated until next completed job.
+latency_model: 'No strict minimum promised. For each started engine under no interface
+  stalls: compute completion occurs within K_DEPTH + GEMM_ROWS + GEMM_COLS + 8 cycles
+  from start acceptance. Result read response appears RESULT_RSP_LATENCY cycles after
+  request acceptance; additional cycles equal response-channel stall duration.'
+architectural_invariants:
+- Exactly ENGINES=2 GEMM engines are instantiated and can run concurrently.
+- Each engine contains full 48x48 PE accumulation state with signed INT48 sums.
+- All loader writes to operand memories are legal only when targeted engine busy=0.
+- Each row/column operand bank is declared in its own generate scope with local synchronous
+  process.
+- No bulk reset/clear of operand BRAM arrays.
+- One scalar result response returns one sign-extended retained sum.
+open_assumptions:
+- Host provides complete required operand images before start.
+- Host does not issue start for an engine unless required operands for selected bank
+  are loaded.
+- K_DEPTH is fixed to 64 in this frozen contract; no larger compile-time K variants
+  are supported by this interface.

@@ -1,0 +1,1 @@
+{"case": "n12-02-image-window3x3", "expected": ["cp_window_sum3x3"], "timing_evidence": "400 MHz. All worst paths run from the column address through line buffers and nine-pixel summation to the output. Frame deadline 1,100 cycles."}

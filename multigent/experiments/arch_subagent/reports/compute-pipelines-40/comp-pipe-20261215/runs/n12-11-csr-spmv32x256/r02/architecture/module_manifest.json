@@ -1,0 +1,249 @@
+{
+  "top": "compute_top",
+  "modules": [
+    {
+      "name": "compute_top",
+      "responsibility": "Public interface adapter, control FSM, resident memories, scheduler, accumulator and output serializer.",
+      "dependencies": [
+        "cp_csr_gather_sum"
+      ],
+      "parameters": [
+        "ROWS",
+        "COLS",
+        "NZ_CAPACITY",
+        "ROW_PTR_COUNT",
+        "LANES",
+        "ACC_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "synchronous active-high reset"
+        },
+        {
+          "name": "load_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "load channel valid"
+        },
+        {
+          "name": "load_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "load channel ready"
+        },
+        {
+          "name": "load_kind",
+          "direction": "input",
+          "width": "2",
+          "signed": false,
+          "semantics": "load command kind"
+        },
+        {
+          "name": "load_addr",
+          "direction": "input",
+          "width": "9",
+          "signed": false,
+          "semantics": "load address"
+        },
+        {
+          "name": "load_data",
+          "direction": "input",
+          "width": "32",
+          "signed": false,
+          "semantics": "load payload"
+        },
+        {
+          "name": "start_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start valid"
+        },
+        {
+          "name": "start_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "start ready"
+        },
+        {
+          "name": "job_tag",
+          "direction": "input",
+          "width": "16",
+          "signed": false,
+          "semantics": "start tag"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "job active level"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "output valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "output ready"
+        },
+        {
+          "name": "out_row",
+          "direction": "output",
+          "width": "5",
+          "signed": false,
+          "semantics": "result row index"
+        },
+        {
+          "name": "out_value",
+          "direction": "output",
+          "width": "48",
+          "signed": true,
+          "semantics": "result value"
+        },
+        {
+          "name": "out_job_tag",
+          "direction": "output",
+          "width": "16",
+          "signed": false,
+          "semantics": "result tag"
+        }
+      ]
+    },
+    {
+      "name": "cp_csr_gather_sum",
+      "responsibility": "Internal 4-lane nz gather, x gather, signed products and group reduction pipeline.",
+      "dependencies": [],
+      "parameters": [
+        "LANES",
+        "NZ_ADDR_W",
+        "COL_W",
+        "DATA_W",
+        "ACC_W",
+        "META_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "issue valid"
+        },
+        {
+          "name": "in_lane_valid",
+          "direction": "input",
+          "width": "LANES",
+          "signed": false,
+          "semantics": "per-lane mask"
+        },
+        {
+          "name": "in_nz_addr",
+          "direction": "input",
+          "width": "LANES*NZ_ADDR_W",
+          "signed": false,
+          "semantics": "issued nz addresses"
+        },
+        {
+          "name": "in_meta",
+          "direction": "input",
+          "width": "META_W",
+          "signed": false,
+          "semantics": "row metadata bits {row_idx,first,last}"
+        },
+        {
+          "name": "nz_addr",
+          "direction": "output",
+          "width": "LANES*NZ_ADDR_W",
+          "signed": false,
+          "semantics": "nz memory read addresses"
+        },
+        {
+          "name": "nz_col",
+          "direction": "input",
+          "width": "LANES*COL_W",
+          "signed": false,
+          "semantics": "nz columns from memory"
+        },
+        {
+          "name": "nz_value",
+          "direction": "input",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "nz signed values from memory"
+        },
+        {
+          "name": "x_addr",
+          "direction": "output",
+          "width": "LANES*COL_W",
+          "signed": false,
+          "semantics": "x memory read addresses"
+        },
+        {
+          "name": "x_value",
+          "direction": "input",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "x signed values from memory"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "group sum valid"
+        },
+        {
+          "name": "out_meta",
+          "direction": "output",
+          "width": "META_W",
+          "signed": false,
+          "semantics": "aligned row metadata"
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "ACC_W",
+          "signed": true,
+          "semantics": "signed reduced group sum"
+        }
+      ]
+    }
+  ]
+}

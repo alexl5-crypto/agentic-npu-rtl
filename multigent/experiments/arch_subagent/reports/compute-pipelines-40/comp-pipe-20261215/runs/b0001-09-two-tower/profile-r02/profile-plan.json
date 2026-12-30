@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "module": "cp_operand_broadcast",
+      "boundary": "Critical boundary is GEMV vector-word BRAM read output -> per-row DSP operand inputs inside each GEMV engine (current 1,920-sink net, no logic cut).",
+      "admission": "Keep current loader/result paths unchanged. Admit one vector word per compute step as today; place one registered broadcast cut at this boundary and replicate into physical row groups so each accepted step still sustains II=1.",
+      "parameter_bindings": "WORD_W=256 (16 lanes \u00d7 INT16), GROUPS=16 (128 rows / 8 rows per group). Metadata carried with the word: step-valid and end-of-K indicator; no numeric transform."
+    }
+  ],
+  "handoff": "Integrate cp_operand_broadcast inside each GEMV engine, replacing/relocating the existing vector operand register to the BRAM->row-group boundary. Fanout becomes two-level (source->16 groups->8 rows/group), preserving public throughput (1 vector word per cycle once running). No loader protocol change, no indexed-readout change, no extra compute stage beyond the already-existing register relocation; numerical behavior and INT16xINT16->INT32->INT48 accumulation are unchanged.",
+  "selected": [
+    "cp_operand_broadcast"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

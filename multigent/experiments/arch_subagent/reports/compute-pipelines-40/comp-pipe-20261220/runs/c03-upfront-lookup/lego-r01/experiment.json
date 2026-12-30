@@ -1,0 +1,13 @@
+{
+  "case": "c03-upfront-lookup",
+  "arm": "lego-r01",
+  "components": [
+    "cp_credit_sink",
+    "cp_p4_feature_lookup"
+  ],
+  "testbench": "tb_p4_feature_lookup",
+  "placement": "automatic",
+  "scope": "U280 OOC, exhaustive address scan and randomized data",
+  "author": "Local Codex",
+  "latency": 7
+}

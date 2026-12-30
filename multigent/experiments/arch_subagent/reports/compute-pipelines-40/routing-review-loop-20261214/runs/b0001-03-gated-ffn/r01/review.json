@@ -1,0 +1,12 @@
+{
+  "decision": "APPROVE",
+  "reviewer": "Independent Codex source review",
+  "rtl_sha256": {
+    "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+    "gemm_engine.sv": "9478d3d0c4aa386bc04cd2aa5d04f46a7098e59feae049ce282aee0bb4f5ed0c",
+    "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+    "result_selector.sv": "f9e83d5a78616928975aebc23d161b98980a67c4b139106937f8acf608c9b7c3"
+  },
+  "notes": "APPROVE. Only the temporary read_row_reg payload moves to unconditional capture. Top, PE, selector, and non-readout engine logic are unchanged. The earliest subsequent clearing start leaves the pre-clear snapshot stable at both relevant sample edges. Exact-source 4x8 K4 Verilator miter passed 33 responses, with immediate read-to-clear-start, both engines, response holds and reset cancellation. See checks/r01/readout-check.json. Full-size arithmetic verification remains unrun.\n",
+  "at": "2026-12-14T08:39:09.444338+00:00"
+}

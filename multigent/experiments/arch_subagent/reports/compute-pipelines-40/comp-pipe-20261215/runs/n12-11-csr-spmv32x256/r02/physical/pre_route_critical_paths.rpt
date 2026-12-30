@@ -1,0 +1,666 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec 16 00:21:07 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file pre_route_critical_paths.rpt
+| Design            : compute_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Physopt postPlace
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.501ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/nz_addr_reg[19]_rep__7/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_cp_csr_gather_sum/product_reg[2]_i_29_psdsp/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.714ns  (logic 0.573ns (21.113%)  route 2.141ns (78.887%))
+  Logic Levels:           7  (LUT2=1 LUT4=1 LUT6=3 MUXF7=2)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=19148, unset)        0.029     0.029    u_cp_csr_gather_sum/clk
+    SLICE_X173Y22        FDRE                                         r  u_cp_csr_gather_sum/nz_addr_reg[19]_rep__7/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X173Y22        FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  u_cp_csr_gather_sum/nz_addr_reg[19]_rep__7/Q
+                         net (fo=146, estimated)      0.539     0.647    u_cp_csr_gather_sum/nz_addr_reg[19]_rep__7_n_0
+    SLICE_X159Y15        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.149     0.796 r  u_cp_csr_gather_sum/product_reg[2]_i_5961/O
+                         net (fo=1, estimated)        0.422     1.218    u_cp_csr_gather_sum/product_reg[2]_i_5961_n_0
+    SLICE_X152Y15        LUT4 (Prop_C6LUT_SLICEM_I3_O)
+                                                      0.037     1.255 r  u_cp_csr_gather_sum/product_reg[2]_i_2901/O
+                         net (fo=1, routed)           0.021     1.276    u_cp_csr_gather_sum/product_reg[2]_i_2901_n_0
+    SLICE_X152Y15        MUXF7 (Prop_F7MUX_CD_SLICEM_I1_O)
+                                                      0.068     1.344 r  u_cp_csr_gather_sum/product_reg[2]_i_1055/O
+                         net (fo=1, estimated)        0.571     1.915    u_cp_csr_gather_sum/product_reg[2]_i_1055_n_0
+    SLICE_X169Y13        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.090     2.005 r  u_cp_csr_gather_sum/product_reg[2]_i_351/O
+                         net (fo=1, routed)           0.009     2.014    u_cp_csr_gather_sum/product_reg[2]_i_351_n_0
+    SLICE_X169Y13        MUXF7 (Prop_F7MUX_AB_SLICEL_I0_O)
+                                                      0.063     2.077 r  u_cp_csr_gather_sum/product_reg[2]_i_147/O
+                         net (fo=1, estimated)        0.241     2.318    u_cp_csr_gather_sum/product_reg[2]_i_147_n_0
+    SLICE_X169Y20        LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.049     2.367 r  u_cp_csr_gather_sum/product_reg[2]_i_61/O
+                         net (fo=1, estimated)        0.143     2.510    u_cp_csr_gather_sum/cp_nz_value[35]
+    SLICE_X167Y21        LUT2 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     2.548 r  u_cp_csr_gather_sum/product_reg[2]_i_29/O
+                         net (fo=1, estimated)        0.195     2.743    u_cp_csr_gather_sum/A[3]
+    SLICE_X167Y22        FDRE                                         r  u_cp_csr_gather_sum/product_reg[2]_i_29_psdsp/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=19148, unset)        0.021     3.354    u_cp_csr_gather_sum/clk
+    SLICE_X167Y22        FDRE                                         r  u_cp_csr_gather_sum/product_reg[2]_i_29_psdsp/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X167Y22        FDRE (Setup_AFF_SLICEM_C_D)
+                                                      0.025     3.244    u_cp_csr_gather_sum/product_reg[2]_i_29_psdsp
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.743    
+  -------------------------------------------------------------------
+                         slack                                  0.501    
+
+Slack (MET) :             0.502ns  (required time - arrival time)
+  Source:                 load_addr[2]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            nz_bank_reg[2][101][6]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.406ns  (logic 0.464ns (19.285%)  route 1.942ns (80.715%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT5=1 LUT6=3)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 f  load_addr[2] (IN)
+                         net (fo=146, unset)          0.000     0.250    u_cp_csr_gather_sum/load_addr[2]
+    SLICE_X179Y67        LUT5 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.125     0.375 r  u_cp_csr_gather_sum/load_ready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.087     0.462    u_cp_csr_gather_sum/load_ready_INST_0_i_2_n_0
+    SLICE_X179Y68        LUT6 (Prop_C6LUT_SLICEM_I4_O)
+                                                      0.051     0.513 r  u_cp_csr_gather_sum/load_ready_INST_0_i_1/O
+                         net (fo=1, estimated)        0.038     0.551    u_cp_csr_gather_sum/load_ready_INST_0_i_1_n_0
+    SLICE_X179Y68        LUT6 (Prop_D6LUT_SLICEM_I5_O)
+                                                      0.037     0.588 r  u_cp_csr_gather_sum/load_ready_INST_0/O
+                         net (fo=32, estimated)       0.149     0.737    load_ready
+    SLICE_X179Y68        LUT3 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.090     0.827 r  nz_bank[3][120][23]_i_3/O
+                         net (fo=85, estimated)       0.231     1.058    nz_bank[3][120][23]_i_3_n_0
+    SLICE_X180Y66        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     1.109 r  nz_bank[2][32][23]_i_2/O
+                         net (fo=71, estimated)       0.717     1.826    nz_bank[2][32][23]_i_2_n_0
+    SLICE_X206Y56        LUT2 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.110     1.936 r  nz_bank[2][101][23]_i_1/O
+                         net (fo=24, estimated)       0.720     2.656    nz_bank[2][101][23]_i_1_n_0
+    SLICE_X196Y22        FDRE                                         r  nz_bank_reg[2][101][6]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=19148, unset)        0.021     3.354    clk
+    SLICE_X196Y22        FDRE                                         r  nz_bank_reg[2][101][6]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X196Y22        FDRE (Setup_HFF2_SLICEM_C_CE)
+                                                     -0.061     3.158    nz_bank_reg[2][101][6]
+  -------------------------------------------------------------------
+                         required time                          3.158    
+                         arrival time                          -2.656    
+  -------------------------------------------------------------------
+                         slack                                  0.502    
+
+Slack (MET) :             0.502ns  (required time - arrival time)
+  Source:                 load_addr[2]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            nz_bank_reg[2][21][6]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.406ns  (logic 0.477ns (19.825%)  route 1.929ns (80.175%))
+  Logic Levels:           6  (LUT3=1 LUT5=1 LUT6=4)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.020ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 f  load_addr[2] (IN)
+                         net (fo=146, unset)          0.000     0.250    u_cp_csr_gather_sum/load_addr[2]
+    SLICE_X179Y67        LUT5 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.125     0.375 r  u_cp_csr_gather_sum/load_ready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.087     0.462    u_cp_csr_gather_sum/load_ready_INST_0_i_2_n_0
+    SLICE_X179Y68        LUT6 (Prop_C6LUT_SLICEM_I4_O)
+                                                      0.051     0.513 r  u_cp_csr_gather_sum/load_ready_INST_0_i_1/O
+                         net (fo=1, estimated)        0.038     0.551    u_cp_csr_gather_sum/load_ready_INST_0_i_1_n_0
+    SLICE_X179Y68        LUT6 (Prop_D6LUT_SLICEM_I5_O)
+                                                      0.037     0.588 r  u_cp_csr_gather_sum/load_ready_INST_0/O
+                         net (fo=32, estimated)       0.149     0.737    load_ready
+    SLICE_X179Y68        LUT3 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.090     0.827 r  nz_bank[3][120][23]_i_3/O
+                         net (fo=85, estimated)       0.231     1.058    nz_bank[3][120][23]_i_3_n_0
+    SLICE_X180Y66        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     1.109 r  nz_bank[2][32][23]_i_2/O
+                         net (fo=71, estimated)       0.397     1.506    nz_bank[2][32][23]_i_2_n_0
+    SLICE_X175Y65        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.123     1.629 r  nz_bank[2][21][23]_i_1/O
+                         net (fo=24, estimated)       1.027     2.656    nz_bank[2][21][23]_i_1_n_0
+    SLICE_X151Y19        FDRE                                         r  nz_bank_reg[2][21][6]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=19148, unset)        0.020     3.353    clk
+    SLICE_X151Y19        FDRE                                         r  nz_bank_reg[2][21][6]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X151Y19        FDRE (Setup_HFF_SLICEL_C_CE)
+                                                     -0.060     3.158    nz_bank_reg[2][21][6]
+  -------------------------------------------------------------------
+                         required time                          3.158    
+                         arrival time                          -2.656    
+  -------------------------------------------------------------------
+                         slack                                  0.502    
+
+Slack (MET) :             0.503ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/nz_addr_reg[2]_rep__2/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_cp_csr_gather_sum/product_reg[0]_i_30_psdsp/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.711ns  (logic 0.539ns (19.882%)  route 2.172ns (80.118%))
+  Logic Levels:           6  (LUT2=1 LUT5=1 LUT6=2 MUXF7=2)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=19148, unset)        0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X197Y28        FDRE                                         r  u_cp_csr_gather_sum/nz_addr_reg[2]_rep__2/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X197Y28        FDRE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  u_cp_csr_gather_sum/nz_addr_reg[2]_rep__2/Q
+                         net (fo=198, estimated)      1.239     1.349    u_cp_csr_gather_sum/nz_addr_reg[2]_rep__2_n_0
+    SLICE_X153Y8         LUT5 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.123     1.472 r  u_cp_csr_gather_sum/product_reg[0]_i_3028/O
+                         net (fo=1, routed)           0.008     1.480    u_cp_csr_gather_sum/product_reg[0]_i_3028_n_0
+    SLICE_X153Y8         MUXF7 (Prop_F7MUX_GH_SLICEL_I1_O)
+                                                      0.063     1.543 r  u_cp_csr_gather_sum/product_reg[0]_i_1099/O
+                         net (fo=1, estimated)        0.495     2.038    u_cp_csr_gather_sum/product_reg[0]_i_1099_n_0
+    SLICE_X164Y21        LUT6 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.098     2.136 r  u_cp_csr_gather_sum/product_reg[0]_i_364/O
+                         net (fo=1, routed)           0.021     2.157    u_cp_csr_gather_sum/product_reg[0]_i_364_n_0
+    SLICE_X164Y21        MUXF7 (Prop_F7MUX_CD_SLICEM_I1_O)
+                                                      0.068     2.225 r  u_cp_csr_gather_sum/product_reg[0]_i_152/O
+                         net (fo=1, estimated)        0.251     2.476    u_cp_csr_gather_sum/product_reg[0]_i_152_n_0
+    SLICE_X164Y29        LUT6 (Prop_D6LUT_SLICEM_I5_O)
+                                                      0.037     2.513 r  u_cp_csr_gather_sum/product_reg[0]_i_62/O
+                         net (fo=1, estimated)        0.135     2.648    u_cp_csr_gather_sum/cp_nz_value[2]
+    SLICE_X164Y30        LUT2 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.070     2.718 r  u_cp_csr_gather_sum/product_reg[0]_i_30/O
+                         net (fo=1, routed)           0.023     2.741    u_cp_csr_gather_sum/product_reg[0]_i_30_n_0
+    SLICE_X164Y30        FDRE                                         r  u_cp_csr_gather_sum/product_reg[0]_i_30_psdsp/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=19148, unset)        0.021     3.354    u_cp_csr_gather_sum/clk
+    SLICE_X164Y30        FDRE                                         r  u_cp_csr_gather_sum/product_reg[0]_i_30_psdsp/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X164Y30        FDRE (Setup_AFF2_SLICEM_C_D)
+                                                      0.025     3.244    u_cp_csr_gather_sum/product_reg[0]_i_30_psdsp
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.741    
+  -------------------------------------------------------------------
+                         slack                                  0.503    
+
+Slack (MET) :             0.503ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/x_addr_reg[25]_rep__13/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_cp_csr_gather_sum/product_reg[3]_i_1_psdsp/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.711ns  (logic 0.558ns (20.583%)  route 2.153ns (79.417%))
+  Logic Levels:           7  (LUT2=1 LUT6=2 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=19148, unset)        0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X179Y85        FDRE                                         r  u_cp_csr_gather_sum/x_addr_reg[25]_rep__13/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X179Y85        FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  u_cp_csr_gather_sum/x_addr_reg[25]_rep__13/Q
+                         net (fo=64, estimated)       0.955     1.065    u_cp_csr_gather_sum/x_addr_reg[25]_rep__13_n_0
+    SLICE_X152Y108       LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.100     1.165 r  u_cp_csr_gather_sum/product_reg[3]_i_3283/O
+                         net (fo=1, routed)           0.017     1.182    u_cp_csr_gather_sum/product_reg[3]_i_3283_n_0
+    SLICE_X152Y108       MUXF7 (Prop_F7MUX_AB_SLICEM_I0_O)
+                                                      0.060     1.242 r  u_cp_csr_gather_sum/product_reg[3]_i_1194/O
+                         net (fo=1, routed)           0.000     1.242    u_cp_csr_gather_sum/product_reg[3]_i_1194_n_0
+    SLICE_X152Y108       MUXF8 (Prop_F8MUX_BOT_SLICEM_I1_O)
+                                                      0.028     1.270 r  u_cp_csr_gather_sum/product_reg[3]_i_397/O
+                         net (fo=1, estimated)        0.600     1.870    u_cp_csr_gather_sum/product_reg[3]_i_397_n_0
+    SLICE_X172Y97        LUT6 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.099     1.969 r  u_cp_csr_gather_sum/product_reg[3]_i_164/O
+                         net (fo=1, routed)           0.007     1.976    u_cp_csr_gather_sum/product_reg[3]_i_164_n_0
+    SLICE_X172Y97        MUXF7 (Prop_F7MUX_EF_SLICEL_I1_O)
+                                                      0.056     2.032 r  u_cp_csr_gather_sum/product_reg[3]_i_66/O
+                         net (fo=1, routed)           0.000     2.032    u_cp_csr_gather_sum/product_reg[3]_i_66_n_0
+    SLICE_X172Y97        MUXF8 (Prop_F8MUX_TOP_SLICEL_I1_O)
+                                                      0.026     2.058 r  u_cp_csr_gather_sum/product_reg[3]_i_33/O
+                         net (fo=1, estimated)        0.554     2.612    u_cp_csr_gather_sum/x_rf[15]
+    SLICE_X167Y63        LUT2 (Prop_H5LUT_SLICEM_I1_O)
+                                                      0.109     2.721 r  u_cp_csr_gather_sum/product_reg[3]_i_1/O
+                         net (fo=1, routed)           0.020     2.741    u_cp_csr_gather_sum/product_reg[3]_i_1_n_0
+    SLICE_X167Y63        FDRE                                         r  u_cp_csr_gather_sum/product_reg[3]_i_1_psdsp/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=19148, unset)        0.021     3.354    u_cp_csr_gather_sum/clk
+    SLICE_X167Y63        FDRE                                         r  u_cp_csr_gather_sum/product_reg[3]_i_1_psdsp/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X167Y63        FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     3.244    u_cp_csr_gather_sum/product_reg[3]_i_1_psdsp
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.741    
+  -------------------------------------------------------------------
+                         slack                                  0.503    
+
+Slack (MET) :             0.503ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/nz_addr_reg[29]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_cp_csr_gather_sum/x_addr_reg[24]_rep/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.712ns  (logic 0.463ns (17.072%)  route 2.249ns (82.928%))
+  Logic Levels:           4  (LUT6=3 MUXF7=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=19148, unset)        0.029     0.029    u_cp_csr_gather_sum/clk
+    SLICE_X183Y56        FDRE                                         r  u_cp_csr_gather_sum/nz_addr_reg[29]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X183Y56        FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  u_cp_csr_gather_sum/nz_addr_reg[29]/Q
+                         net (fo=211, estimated)      0.918     1.026    u_cp_csr_gather_sum/cp_nz_addr__0[29]
+    SLICE_X151Y82        LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.122     1.148 r  u_cp_csr_gather_sum/x_addr[24]_i_16/O
+                         net (fo=1, estimated)        0.531     1.679    u_cp_csr_gather_sum/x_addr[24]_i_16_n_0
+    SLICE_X167Y80        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.101     1.780 r  u_cp_csr_gather_sum/x_addr[24]_i_6/O
+                         net (fo=1, estimated)        0.415     2.195    u_cp_csr_gather_sum/x_addr[24]_i_6_n_0
+    SLICE_X183Y77        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.098     2.293 r  u_cp_csr_gather_sum/x_addr[24]_i_2/O
+                         net (fo=1, routed)           0.009     2.302    u_cp_csr_gather_sum/x_addr[24]_i_2_n_0
+    SLICE_X183Y77        MUXF7 (Prop_F7MUX_AB_SLICEL_I0_O)
+                                                      0.063     2.365 r  u_cp_csr_gather_sum/x_addr_reg[24]_i_1/O
+                         net (fo=16, estimated)       0.376     2.741    u_cp_csr_gather_sum/nz_bank[16]
+    SLICE_X182Y80        FDRE                                         r  u_cp_csr_gather_sum/x_addr_reg[24]_rep/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=19148, unset)        0.021     3.354    u_cp_csr_gather_sum/clk
+    SLICE_X182Y80        FDRE                                         r  u_cp_csr_gather_sum/x_addr_reg[24]_rep/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X182Y80        FDRE (Setup_EFF_SLICEM_C_D)
+                                                      0.025     3.244    u_cp_csr_gather_sum/x_addr_reg[24]_rep
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.741    
+  -------------------------------------------------------------------
+                         slack                                  0.503    
+
+Slack (MET) :             0.504ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/nz_addr_reg[18]_replica_19/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_cp_csr_gather_sum/x_addr_reg[21]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.712ns  (logic 0.464ns (17.109%)  route 2.248ns (82.891%))
+  Logic Levels:           6  (LUT4=1 LUT5=1 LUT6=2 MUXF7=2)
+  Clock Path Skew:        -0.007ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=19148, unset)        0.028     0.028    u_cp_csr_gather_sum/clk
+    SLICE_X188Y69        FDRE                                         r  u_cp_csr_gather_sum/nz_addr_reg[18]_replica_19/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X188Y69        FDRE (Prop_DFF2_SLICEL_C_Q)
+                                                      0.081     0.109 r  u_cp_csr_gather_sum/nz_addr_reg[18]_replica_19/Q
+                         net (fo=199, estimated)      0.665     0.774    u_cp_csr_gather_sum/cp_nz_addr[18]_repN_19
+    SLICE_X173Y80        LUT4 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.097     0.871 r  u_cp_csr_gather_sum/x_addr[21]_i_221/O
+                         net (fo=1, estimated)        0.594     1.465    u_cp_csr_gather_sum/x_addr[21]_i_221_n_0
+    SLICE_X148Y84        LUT5 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.050     1.515 r  u_cp_csr_gather_sum/x_addr[21]_i_106/O
+                         net (fo=1, routed)           0.009     1.524    u_cp_csr_gather_sum/x_addr[21]_i_106_n_0
+    SLICE_X148Y84        MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.063     1.587 r  u_cp_csr_gather_sum/x_addr_reg[21]_i_35/O
+                         net (fo=1, estimated)        0.709     2.296    u_cp_csr_gather_sum/x_addr_reg[21]_i_35_n_0
+    SLICE_X180Y83        LUT6 (Prop_D6LUT_SLICEM_I3_O)
+                                                      0.051     2.347 r  u_cp_csr_gather_sum/x_addr[21]_i_12/O
+                         net (fo=1, routed)           0.025     2.372    u_cp_csr_gather_sum/x_addr[21]_i_12_n_0
+    SLICE_X180Y83        MUXF7 (Prop_F7MUX_CD_SLICEM_I0_O)
+                                                      0.069     2.441 r  u_cp_csr_gather_sum/x_addr_reg[21]_i_4/O
+                         net (fo=1, estimated)        0.193     2.634    u_cp_csr_gather_sum/x_addr_reg[21]_i_4_n_0
+    SLICE_X182Y81        LUT6 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.053     2.687 r  u_cp_csr_gather_sum/x_addr[21]_i_1/O
+                         net (fo=1, routed)           0.053     2.740    u_cp_csr_gather_sum/x_addr[21]_i_1_n_0
+    SLICE_X182Y81        FDRE                                         r  u_cp_csr_gather_sum/x_addr_reg[21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=19148, unset)        0.021     3.354    u_cp_csr_gather_sum/clk
+    SLICE_X182Y81        FDRE                                         r  u_cp_csr_gather_sum/x_addr_reg[21]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X182Y81        FDRE (Setup_AFF_SLICEM_C_D)
+                                                      0.025     3.244    u_cp_csr_gather_sum/x_addr_reg[21]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.740    
+  -------------------------------------------------------------------
+                         slack                                  0.504    
+
+Slack (MET) :             0.505ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/nz_addr_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_cp_csr_gather_sum/product_reg[2]_i_22_psdsp/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.710ns  (logic 0.486ns (17.934%)  route 2.224ns (82.066%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT6=3 MUXF7=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=19148, unset)        0.028     0.028    u_cp_csr_gather_sum/clk
+    SLICE_X183Y75        FDRE                                         r  u_cp_csr_gather_sum/nz_addr_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X183Y75        FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_cp_csr_gather_sum/nz_addr_reg[20]/Q
+                         net (fo=176, estimated)      0.744     0.851    u_cp_csr_gather_sum/cp_nz_addr__0__0[20]
+    SLICE_X197Y50        LUT3 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.089     0.940 r  u_cp_csr_gather_sum/product_reg[2]_i_2184/O
+                         net (fo=1, estimated)        0.194     1.134    u_cp_csr_gather_sum/product_reg[2]_i_2184_n_0
+    SLICE_X200Y50        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.036     1.170 r  u_cp_csr_gather_sum/product_reg[2]_i_811/O
+                         net (fo=1, routed)           0.009     1.179    u_cp_csr_gather_sum/product_reg[2]_i_811_n_0
+    SLICE_X200Y50        MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.063     1.242 r  u_cp_csr_gather_sum/product_reg[2]_i_277/O
+                         net (fo=1, estimated)        0.579     1.821    u_cp_csr_gather_sum/product_reg[2]_i_277_n_0
+    SLICE_X183Y44        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.051     1.872 r  u_cp_csr_gather_sum/product_reg[2]_i_117/O
+                         net (fo=1, estimated)        0.585     2.457    u_cp_csr_gather_sum/product_reg[2]_i_117_n_0
+    SLICE_X158Y37        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.098     2.555 r  u_cp_csr_gather_sum/product_reg[2]_i_54/O
+                         net (fo=1, estimated)        0.095     2.650    u_cp_csr_gather_sum/cp_nz_value[42]
+    SLICE_X158Y37        LUT2 (Prop_E5LUT_SLICEL_I1_O)
+                                                      0.070     2.720 r  u_cp_csr_gather_sum/product_reg[2]_i_22/O
+                         net (fo=1, routed)           0.018     2.738    u_cp_csr_gather_sum/A[10]
+    SLICE_X158Y37        FDRE                                         r  u_cp_csr_gather_sum/product_reg[2]_i_22_psdsp/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=19148, unset)        0.020     3.353    u_cp_csr_gather_sum/clk
+    SLICE_X158Y37        FDRE                                         r  u_cp_csr_gather_sum/product_reg[2]_i_22_psdsp/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X158Y37        FDRE (Setup_EFF2_SLICEL_C_D)
+                                                      0.025     3.243    u_cp_csr_gather_sum/product_reg[2]_i_22_psdsp
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -2.738    
+  -------------------------------------------------------------------
+                         slack                                  0.505    
+
+Slack (MET) :             0.505ns  (required time - arrival time)
+  Source:                 load_addr[2]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            nz_bank_reg[0][34][2]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.403ns  (logic 0.389ns (16.188%)  route 2.014ns (83.812%))
+  Logic Levels:           6  (LUT3=1 LUT5=2 LUT6=3)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 f  load_addr[2] (IN)
+                         net (fo=146, unset)          0.000     0.250    u_cp_csr_gather_sum/load_addr[2]
+    SLICE_X179Y67        LUT5 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.125     0.375 r  u_cp_csr_gather_sum/load_ready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.087     0.462    u_cp_csr_gather_sum/load_ready_INST_0_i_2_n_0
+    SLICE_X179Y68        LUT6 (Prop_C6LUT_SLICEM_I4_O)
+                                                      0.051     0.513 r  u_cp_csr_gather_sum/load_ready_INST_0_i_1/O
+                         net (fo=1, estimated)        0.038     0.551    u_cp_csr_gather_sum/load_ready_INST_0_i_1_n_0
+    SLICE_X179Y68        LUT6 (Prop_D6LUT_SLICEM_I5_O)
+                                                      0.037     0.588 r  u_cp_csr_gather_sum/load_ready_INST_0/O
+                         net (fo=32, estimated)       0.149     0.737    load_ready
+    SLICE_X179Y68        LUT3 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.090     0.827 r  nz_bank[3][120][23]_i_3/O
+                         net (fo=85, estimated)       0.222     1.049    nz_bank[3][120][23]_i_3_n_0
+    SLICE_X178Y66        LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.051     1.100 r  nz_bank[0][17][23]_i_2/O
+                         net (fo=25, estimated)       0.384     1.484    nz_bank[0][17][23]_i_2_n_0
+    SLICE_X173Y68        LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.035     1.519 r  nz_bank[0][34][23]_i_1/O
+                         net (fo=24, estimated)       1.134     2.653    nz_bank[0][34][23]_i_1_n_0
+    SLICE_X149Y8         FDRE                                         r  nz_bank_reg[0][34][2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=19148, unset)        0.021     3.354    clk
+    SLICE_X149Y8         FDRE                                         r  nz_bank_reg[0][34][2]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X149Y8         FDRE (Setup_AFF_SLICEM_C_CE)
+                                                     -0.061     3.158    nz_bank_reg[0][34][2]
+  -------------------------------------------------------------------
+                         required time                          3.158    
+                         arrival time                          -2.653    
+  -------------------------------------------------------------------
+                         slack                                  0.505    
+
+Slack (MET) :             0.505ns  (required time - arrival time)
+  Source:                 load_addr[2]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            nz_bank_reg[0][74][9]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.403ns  (logic 0.429ns (17.853%)  route 1.974ns (82.147%))
+  Logic Levels:           6  (LUT3=1 LUT5=1 LUT6=4)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.020ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 f  load_addr[2] (IN)
+                         net (fo=146, unset)          0.000     0.250    u_cp_csr_gather_sum/load_addr[2]
+    SLICE_X179Y67        LUT5 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.125     0.375 r  u_cp_csr_gather_sum/load_ready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.087     0.462    u_cp_csr_gather_sum/load_ready_INST_0_i_2_n_0
+    SLICE_X179Y68        LUT6 (Prop_C6LUT_SLICEM_I4_O)
+                                                      0.051     0.513 r  u_cp_csr_gather_sum/load_ready_INST_0_i_1/O
+                         net (fo=1, estimated)        0.038     0.551    u_cp_csr_gather_sum/load_ready_INST_0_i_1_n_0
+    SLICE_X179Y68        LUT6 (Prop_D6LUT_SLICEM_I5_O)
+                                                      0.037     0.588 r  u_cp_csr_gather_sum/load_ready_INST_0/O
+                         net (fo=32, estimated)       0.149     0.737    load_ready
+    SLICE_X179Y68        LUT3 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.090     0.827 r  nz_bank[3][120][23]_i_3/O
+                         net (fo=85, estimated)       0.569     1.396    nz_bank[3][120][23]_i_3_n_0
+    SLICE_X196Y64        LUT6 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     1.486 r  nz_bank[2][93][23]_i_2/O
+                         net (fo=11, estimated)       0.310     1.796    nz_bank[2][93][23]_i_2_n_0
+    SLICE_X200Y60        LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.036     1.832 r  nz_bank[0][74][23]_i_1/O
+                         net (fo=24, estimated)       0.821     2.653    nz_bank[0][74][23]_i_1_n_0
+    SLICE_X188Y14        FDRE                                         r  nz_bank_reg[0][74][9]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=19148, unset)        0.020     3.353    clk
+    SLICE_X188Y14        FDRE                                         r  nz_bank_reg[0][74][9]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X188Y14        FDRE (Setup_HFF_SLICEL_C_CE)
+                                                     -0.060     3.158    nz_bank_reg[0][74][9]
+  -------------------------------------------------------------------
+                         required time                          3.158    
+                         arrival time                          -2.653    
+  -------------------------------------------------------------------
+                         slack                                  0.505    
+
+
+
+

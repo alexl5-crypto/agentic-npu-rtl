@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.3333333333333335,
+    "xdc": "constraints.xdc",
+    "ppa_requirements": {
+      "dsp": {
+        "max": 256
+      },
+      "lut": {
+        "max": 40000
+      },
+      "ff": {
+        "max": 80000
+      },
+      "bram_tiles": {
+        "max": 32
+      }
+    },
+    "collect_one_optimization": true,
+    "dataset_scope": "FRESH_TOY_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": false,
+    "optimization_request": "Collect one concrete RTL optimization proposal from the baseline measured reports, even when baseline passes. Improve routed critical path at the identical frozen clock, I/O constraints and resource ceilings. Retain all operands, outputs and contract. No optimization guidance is supplied.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "72389731d5d964c5b788c6fcbc5caf58cbc13f61e58b136c545bef1538412b01",
+    "run.tcl": "cafac9df5bcbbf12c55368d4eb01602bd0d27e59ae7d92f8c4e835393869d676",
+    "rtl/compute_top.sv": "0b636fe9898bf79a6001923fa7ab046510d912cc3da59ebd7e082078d4888513",
+    "rtl/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "rtl/cp_p2_dot_tree.sv": "7dcf2bb5cfc7ee0cdeddb10e1fb3950c2eb7ef4685b700b7a05ec82576bbf430"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p2_groups8x16.sv",
+    "testbench_sha256": "40b2e3ecd26d678d35f28809aadd01f61e06bd44242a18958522622e3cf78fa8",
+    "rtl": {
+      "compute_top.sv": "0b636fe9898bf79a6001923fa7ab046510d912cc3da59ebd7e082078d4888513",
+      "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "cp_p2_dot_tree.sv": "7dcf2bb5cfc7ee0cdeddb10e1fb3950c2eb7ef4685b700b7a05ec82576bbf430"
+    }
+  }
+}

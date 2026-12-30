@@ -1,0 +1,68 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Thu Dec 17 16:06:01 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -from [get_pins -quiet -hierarchical -regexp {g_eng\[2\]\.u_engine/busy_reg[^/]*/C}] -to [get_pins -quiet -hierarchical -regexp u_readout/.*p1_(payload|error)_reg.*/D] -delay_type max -max_paths 3 -nworst 1 -path_type full_clock_expanded -file busy_response.rpt
+| Design            : b0001_01_qkv_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             2.493ns  (required time - arrival time)
+  Source:                 g_eng[2].u_engine/busy_reg_replica_6/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            u_readout/p1_error_reg/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        1.489ns  (logic 0.129ns (8.663%)  route 1.360ns (91.337%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=113668, unset)       0.029     0.029    g_eng[2].u_engine/clk
+    SLICE_X119Y149       FDRE                                         r  g_eng[2].u_engine/busy_reg_replica_6/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X119Y149       FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  g_eng[2].u_engine/busy_reg_replica_6/Q
+                         net (fo=152, routed)         0.828     0.936    g_eng[1].u_engine/busy_repN_6_alias
+    SLICE_X120Y217       LUT5 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.050     0.986 r  g_eng[1].u_engine/p1_payload[47]_i_3/O
+                         net (fo=2, routed)           0.532     1.518    u_readout/req_error_fmt
+    SLICE_X122Y225       FDRE                                         r  u_readout/p1_error_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=113668, unset)       0.021     4.021    u_readout/clk
+    SLICE_X122Y225       FDRE                                         r  u_readout/p1_error_reg/C
+                         clock pessimism              0.000     4.021    
+                         clock uncertainty           -0.035     3.986    
+    SLICE_X122Y225       FDRE (Setup_EFF_SLICEM_C_D)
+                                                      0.025     4.011    u_readout/p1_error_reg
+  -------------------------------------------------------------------
+                         required time                          4.011    
+                         arrival time                          -1.518    
+  -------------------------------------------------------------------
+                         slack                                  2.493    
+
+
+
+

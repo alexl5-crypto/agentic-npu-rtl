@@ -1,0 +1,1021 @@
+{
+  "status": "READY",
+  "conflicts": [],
+  "architecture_contract": {
+    "design": {
+      "name": "n12_11_csr_spmv32x256",
+      "version": "1.0",
+      "description": "Resident CSR SpMV accelerator for fixed 32x256 matrix/vector shape with runtime CSR contents and non-overlapping jobs."
+    },
+    "operations": [
+      {
+        "name": "load_resident_state",
+        "kind": "state_update",
+        "coverage_family": "csr_resident_load",
+        "coverage_family_source": "novel",
+        "features": [
+          "vector_element_write",
+          "row_pointer_write",
+          "nonzero_record_write",
+          "idle_only_acceptance",
+          "load_priority_over_start"
+        ],
+        "feature_extensions": [
+          "kind0_signed16_x_write",
+          "kind1_u10_row_ptr_write",
+          "kind2_packed_nz_write",
+          "kind3_not_accepted",
+          "address_legality_gating"
+        ],
+        "semantics": "On load channel transfer while idle, decode load_kind and write exactly one addressed resident entry: kind0 writes x[addr] from load_data[15:0]; kind1 writes row_ptr[addr] from load_data[9:0]; kind2 writes nz[addr]={col=load_data[23:16],value=load_data[15:0]}. kind3 and illegal address combinations are not accepted (load_ready=0), no state update.",
+        "inputs": [
+          "load_cmd"
+        ],
+        "outputs": [
+          "resident_x",
+          "resident_row_ptr",
+          "resident_nz"
+        ]
+      },
+      {
+        "name": "accept_start",
+        "kind": "lifecycle_control",
+        "coverage_family": "job_control_single_issue",
+        "coverage_family_source": "novel",
+        "features": [
+          "single_outstanding_job",
+          "tag_snapshot",
+          "idle_only_start",
+          "start_blocked_by_simultaneous_load"
+        ],
+        "feature_extensions": [],
+        "semantics": "A start transfer is accepted only when idle and no load transfer is accepted that cycle. job_tag is snapshotted for all 32 outputs of the job. No overlap/queueing.",
+        "inputs": [
+          "start_cmd",
+          "load_cmd"
+        ],
+        "outputs": [
+          "active_job_tag",
+          "job_active"
+        ]
+      },
+      {
+        "name": "csr_spmv_compute",
+        "kind": "compute",
+        "coverage_family": "csr_spmv",
+        "coverage_family_source": "novel",
+        "features": [
+          "fixed_rows_32",
+          "fixed_cols_256",
+          "runtime_nnz_via_row_ptr32",
+          "four_lane_signed16x16_products",
+          "rowwise_accumulate_int48",
+          "runtime_sparse_index_observable"
+        ],
+        "feature_extensions": [
+          "empty_rows_supported",
+          "repeated_columns_supported",
+          "no_dense_substitution"
+        ],
+        "semantics": "For each row r in ascending order, compute y[r]=sum_{k=row_ptr[r]}^{row_ptr[r+1]-1}(nz[k].value*x[nz[k].column]) with signed 16x16 multiply and signed 48-bit accumulation. Processing uses 4 physical lanes per issued group; masked lanes for row tails. All nonzero indices used are strictly < 512; row_ptr[32]=NNZ where NNZ may equal 512.",
+        "inputs": [
+          "resident_x",
+          "resident_row_ptr",
+          "resident_nz",
+          "job_active",
+          "active_job_tag"
+        ],
+        "outputs": [
+          "row_results_buffer"
+        ]
+      },
+      {
+        "name": "emit_row_results",
+        "kind": "stream_emit",
+        "coverage_family": "ordered_result_stream",
+        "coverage_family_source": "novel",
+        "features": [
+          "fixed_32_outputs_per_job",
+          "ascending_row_order",
+          "backpressure_holding",
+          "busy_clears_after_last_transfer"
+        ],
+        "feature_extensions": [],
+        "semantics": "Emit exactly 32 transfers per accepted start in row order 0..31. Each transfer carries out_row, out_value=y[row], and out_job_tag snapshotted at start. While stalled, out_valid and payload hold stable. busy deasserts only after row31 transfer is accepted.",
+        "inputs": [
+          "row_results_buffer",
+          "active_job_tag",
+          "job_active"
+        ],
+        "outputs": [
+          "out_stream"
+        ]
+      }
+    ],
+    "data_types": [
+      {
+        "name": "s16",
+        "role": "signed operand value",
+        "width_bits": 16,
+        "signed": true,
+        "representation": "two_complement",
+        "conversion_semantics": "load_data low 16 bits cast to signed16",
+        "overflow_semantics": "wrap on truncation into 16-bit storage only",
+        "rounding_semantics": "exact integer"
+      },
+      {
+        "name": "u8",
+        "role": "column index",
+        "width_bits": 8,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "load_data[23:16] stored directly",
+        "overflow_semantics": "n/a",
+        "rounding_semantics": "n/a"
+      },
+      {
+        "name": "u10",
+        "role": "row pointer / NNZ count field",
+        "width_bits": 10,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "load_data[9:0] stored directly",
+        "overflow_semantics": "n/a",
+        "rounding_semantics": "n/a"
+      },
+      {
+        "name": "s32",
+        "role": "load payload container",
+        "width_bits": 32,
+        "signed": false,
+        "representation": "bit_vector",
+        "conversion_semantics": "subfields extracted by kind",
+        "overflow_semantics": "n/a",
+        "rounding_semantics": "n/a"
+      },
+      {
+        "name": "s48",
+        "role": "row accumulation/result",
+        "width_bits": 48,
+        "signed": true,
+        "representation": "two_complement",
+        "conversion_semantics": "each lane product sign-extends to 48 before summation",
+        "overflow_semantics": "two_complement wrap modulo 2^48",
+        "rounding_semantics": "exact integer"
+      },
+      {
+        "name": "u16",
+        "role": "job tag",
+        "width_bits": 16,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "snapshotted at accepted start",
+        "overflow_semantics": "n/a",
+        "rounding_semantics": "n/a"
+      },
+      {
+        "name": "nz_record24",
+        "role": "stored nonzero record",
+        "width_bits": 24,
+        "signed": false,
+        "representation": "packed_bits[col8|value16]",
+        "conversion_semantics": "value field interpreted as signed16; col as unsigned8",
+        "overflow_semantics": "n/a",
+        "rounding_semantics": "n/a"
+      }
+    ],
+    "data_objects": [
+      {
+        "name": "load_cmd",
+        "role": "external load transfer fields",
+        "data_type": "s32",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "load_resident_state",
+          "accept_start"
+        ],
+        "external": true
+      },
+      {
+        "name": "start_cmd",
+        "role": "external start request with tag",
+        "data_type": "u16",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "accept_start"
+        ],
+        "external": true
+      },
+      {
+        "name": "resident_x",
+        "role": "resident x vector storage",
+        "data_type": "s16",
+        "dimensions": [
+          "x_index"
+        ],
+        "producer": "load_resident_state",
+        "consumers": [
+          "csr_spmv_compute"
+        ],
+        "external": false
+      },
+      {
+        "name": "resident_row_ptr",
+        "role": "resident CSR row pointers",
+        "data_type": "u10",
+        "dimensions": [
+          "row_ptr_index"
+        ],
+        "producer": "load_resident_state",
+        "consumers": [
+          "csr_spmv_compute"
+        ],
+        "external": false
+      },
+      {
+        "name": "resident_nz",
+        "role": "resident CSR nonzero records",
+        "data_type": "nz_record24",
+        "dimensions": [
+          "nz_index"
+        ],
+        "producer": "load_resident_state",
+        "consumers": [
+          "csr_spmv_compute"
+        ],
+        "external": false
+      },
+      {
+        "name": "active_job_tag",
+        "role": "snapshotted tag for active job",
+        "data_type": "u16",
+        "dimensions": [],
+        "producer": "accept_start",
+        "consumers": [
+          "csr_spmv_compute",
+          "emit_row_results"
+        ],
+        "external": false
+      },
+      {
+        "name": "job_active",
+        "role": "busy-state job token",
+        "data_type": "u8",
+        "dimensions": [],
+        "producer": "accept_start",
+        "consumers": [
+          "csr_spmv_compute",
+          "emit_row_results"
+        ],
+        "external": false
+      },
+      {
+        "name": "row_results_buffer",
+        "role": "per-row accumulated results",
+        "data_type": "s48",
+        "dimensions": [
+          "row_index"
+        ],
+        "producer": "csr_spmv_compute",
+        "consumers": [
+          "emit_row_results"
+        ],
+        "external": false
+      },
+      {
+        "name": "out_stream",
+        "role": "external output row/result/tag",
+        "data_type": "s48",
+        "dimensions": [],
+        "producer": "emit_row_results",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "row_index",
+        "semantic": "row index domain, legal 0 <= row < ROWS (default ROWS=32 gives exclusive max 32)",
+        "minimum": 0,
+        "maximum": 32,
+        "runtime_configurable": false,
+        "bound_parameter": "ROWS",
+        "range_kind": "index"
+      },
+      {
+        "name": "x_index",
+        "semantic": "x vector element index domain, legal 0 <= col < COLS (default COLS=256 gives exclusive max 256)",
+        "minimum": 0,
+        "maximum": 256,
+        "runtime_configurable": false,
+        "bound_parameter": "COLS",
+        "range_kind": "index"
+      },
+      {
+        "name": "nz_index",
+        "semantic": "nonzero storage index domain, legal 0 <= k < NZ_CAPACITY (default NZ_CAPACITY=512 gives exclusive max 512)",
+        "minimum": 0,
+        "maximum": 512,
+        "runtime_configurable": false,
+        "bound_parameter": "NZ_CAPACITY",
+        "range_kind": "index"
+      },
+      {
+        "name": "row_ptr_index",
+        "semantic": "row_ptr entry index domain, legal 0 <= i < ROW_PTR_COUNT where ROW_PTR_COUNT=ROWS+1 (default exclusive max 33)",
+        "minimum": 0,
+        "maximum": 33,
+        "runtime_configurable": false,
+        "bound_parameter": "ROW_PTR_COUNT",
+        "range_kind": "index"
+      },
+      {
+        "name": "nnz_count",
+        "semantic": "runtime NNZ count value encoded by row_ptr[ROWS], legal 0..NZ_CAPACITY inclusive",
+        "minimum": 0,
+        "maximum": 512,
+        "runtime_configurable": true,
+        "bound_parameter": "NZ_CAPACITY"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "ROWS",
+        "default_value": "32",
+        "legality_constraint": "integer, ROWS==32 for this fixed build",
+        "description": "Number of emitted output rows and matrix rows."
+      },
+      {
+        "name": "COLS",
+        "default_value": "256",
+        "legality_constraint": "integer, COLS==256 for this fixed build",
+        "description": "Vector length and matrix columns."
+      },
+      {
+        "name": "NZ_CAPACITY",
+        "default_value": "512",
+        "legality_constraint": "integer, NZ_CAPACITY==512 for this fixed build",
+        "description": "Resident nonzero record capacity."
+      },
+      {
+        "name": "ROW_PTR_COUNT",
+        "default_value": "33",
+        "legality_constraint": "ROW_PTR_COUNT == ROWS + 1",
+        "description": "Number of row_ptr entries."
+      },
+      {
+        "name": "LANES",
+        "default_value": "4",
+        "legality_constraint": "integer, LANES>=4",
+        "description": "Physical signed16 product lanes per issue group."
+      },
+      {
+        "name": "ACC_W",
+        "default_value": "48",
+        "legality_constraint": "integer, ACC_W==48",
+        "description": "Accumulator/output width."
+      }
+    ],
+    "compute": {
+      "organization": "Single-FSM scheduler with one 4-lane gather-multiply-reduce pipeline feeding per-row accumulators and an output serializer.",
+      "dataflow": "Phase A compute all rows into row_results_buffer, then Phase B stream 32 results.",
+      "parallelism": "4 parallel signed16 multipliers per cycle with lane mask for row-tail groups.",
+      "scheduling": "Row-major traversal; for each row issue ceil((row_ptr[r+1]-row_ptr[r])/LANES) groups. Compute admission II=1 when active."
+    },
+    "storage": [
+      {
+        "name": "x_rf_repl4",
+        "stored_objects": [
+          "resident_x"
+        ],
+        "capacity_expression": "4 * COLS * 16 bits",
+        "capacity_at_default_parameters": 16384,
+        "access_pattern": "single write port during load; 4 independent read ports during compute via 4 replicas",
+        "port_requirements": "1W + 4R effective",
+        "implementation_hint": "distributed RAM or replicated small BRAM",
+        "reuse_semantics": "persists across jobs until overwritten by load",
+        "lifetime": "global resident"
+      },
+      {
+        "name": "row_ptr_rf",
+        "stored_objects": [
+          "resident_row_ptr"
+        ],
+        "capacity_expression": "ROW_PTR_COUNT * 10 bits",
+        "capacity_at_default_parameters": 330,
+        "access_pattern": "writes in load phase, reads row_ptr[r] and row_ptr[r+1] during scheduling",
+        "port_requirements": "1W, at least 2R or read caching",
+        "implementation_hint": "register array",
+        "reuse_semantics": "persists across jobs until overwritten",
+        "lifetime": "global resident"
+      },
+      {
+        "name": "nz_bank0_3",
+        "stored_objects": [
+          "resident_nz"
+        ],
+        "capacity_expression": "NZ_CAPACITY * 24 bits across 4 interleaved banks",
+        "capacity_at_default_parameters": 12288,
+        "access_pattern": "load writes one record; compute reads 4 consecutive nz addresses/cycle (one per bank)",
+        "port_requirements": "per bank 1W (load) and 1R (compute), no concurrent load/compute by contract",
+        "implementation_hint": "4 simple dual-port RAM banks",
+        "reuse_semantics": "persists across jobs until overwritten",
+        "lifetime": "global resident"
+      },
+      {
+        "name": "row_accum_buffer",
+        "stored_objects": [
+          "row_results_buffer"
+        ],
+        "capacity_expression": "ROWS * ACC_W bits",
+        "capacity_at_default_parameters": 1536,
+        "access_pattern": "compute updates one row accumulator per issued group result; emit reads sequential rows",
+        "port_requirements": "1R/1W sufficient due phase separation",
+        "implementation_hint": "register file",
+        "reuse_semantics": "cleared/reinitialized at each accepted start",
+        "lifetime": "per job"
+      }
+    ],
+    "pipeline": [
+      {
+        "stage": "S0_issue",
+        "responsibility": "Row scheduler issues up to 4 nz indices in current row, lane-valid mask, and row metadata.",
+        "registered": true,
+        "valid_behavior": "Advances each cycle while compute phase active and group remains to issue.",
+        "stall_behavior": "No external stall path in compute phase; internal issue halts only when all groups complete or reset."
+      },
+      {
+        "stage": "S1_gather_mul_reduce",
+        "responsibility": "cp_csr_gather_sum performs registered nz read, x read, 4 lane multiplies, lane reduction to group sum.",
+        "registered": true,
+        "valid_behavior": "Produces out_valid for each issued group after fixed internal latency.",
+        "stall_behavior": "Not backpressured; caller guarantees sink space (row accumulator path always available)."
+      },
+      {
+        "stage": "S2_row_accumulate",
+        "responsibility": "Add group sum to selected row accumulator; detect last group of row.",
+        "registered": true,
+        "valid_behavior": "On valid group, accumulator update occurs exactly once.",
+        "stall_behavior": "No drop/duplication; halted by reset only."
+      },
+      {
+        "stage": "S3_output_stream",
+        "responsibility": "After compute complete, serialize rows 0..31 to out_* ready/valid.",
+        "registered": true,
+        "valid_behavior": "out_valid asserted when pending row exists.",
+        "stall_behavior": "If out_ready=0, hold out_valid/out_row/out_value/out_job_tag stable until transfer."
+      }
+    ],
+    "control": {
+      "strategy": "Single central FSM (IDLE, COMPUTE, EMIT) with deterministic counters.",
+      "state_progression": "IDLE accepts loads and optionally one start (load has priority when both possible); accepted start clears accumulators and enters COMPUTE; after last group reduced enters EMIT; after row31 output transfer accepted returns IDLE.",
+      "counters": [
+        "row_ctr[0..ROWS-1]",
+        "row_start_ptr",
+        "row_end_ptr",
+        "nz_issue_ptr",
+        "emit_row_ctr[0..ROWS-1]"
+      ],
+      "error_behavior": "No public error port. Illegal load_kind/address combinations are not accepted (load_ready=0). start while busy is not accepted (start_ready=0). No internal state mutation on non-accepted transfers.",
+      "error_recovery": "Source must present a legal transfer for acceptance; DUT remains operable without reset. Reset always aborts and returns IDLE with protocol state reinitialized."
+    },
+    "reset": {
+      "style": "synchronous",
+      "polarity": "active_high",
+      "required_state": "On rst=1: FSM->IDLE, busy=0, out_valid=0, start_ready/load_ready recomputed by IDLE rules, counters/pointers/valid flags cleared. Pending compute/output aborted. Resident memories unspecified until reloaded."
+    },
+    "latency_model": "Bounded liveness (not fixed exact): with out_ready continuously 1 and no rst during job, cycles from accepted start to acceptance of row31 output <= 512 for any legal CSR with NNZ<=512. Additional delay equals count of cycles where out_valid&& !out_ready during EMIT plus any reset abort/restart interval.",
+    "architectural_invariants": [
+      "Exactly one active job at a time; no overlap or queueing.",
+      "Loads accepted only in IDLE.",
+      "If load and start are both transferable in same IDLE cycle, load is accepted and start is deferred.",
+      "For each accepted legal start, exactly 32 outputs are eventually produced in row order unless reset aborts.",
+      "busy is 1 from cycle after accepted start until row31 transfer acceptance, then deasserts.",
+      "No output transfer occurs while rst=1.",
+      "CSR schedule is runtime-observable via row_ptr and nz contents; no dense substitution."
+    ],
+    "open_assumptions": [
+      "Host provides legal CSR structural constraints (row_ptr monotonic, row_ptr[0]=0, row_ptr[32]=NNZ<=512, nz column indexes <256).",
+      "No explicit completion/error port is added because public interface is fixed by request.",
+      "cp_csr_gather_sum is used as internal fixed-rate gather/multiply/reduce block per provided feedback.",
+      "Overflow behavior is two's-complement wrap at 48 bits because saturation was not requested."
+    ]
+  },
+  "interface_contract": {
+    "protocol": "mixed_ready_valid_plus_status",
+    "clock": "clk",
+    "reset": "rst",
+    "channels": [
+      {
+        "name": "load_ch",
+        "direction": "input",
+        "protocol_profile": "ready_valid",
+        "purpose": "Resident memory programming while idle",
+        "data_objects": [
+          "load_cmd"
+        ],
+        "metadata": [
+          "load_kind",
+          "load_addr"
+        ],
+        "framing": "One transfer programs exactly one element/record.",
+        "ordering": "Accepted load transfers are applied in acceptance order.",
+        "backpressure": "DUT drives load_ready; transfer only on load_valid&&load_ready&&!rst."
+      },
+      {
+        "name": "start_ch",
+        "direction": "input",
+        "protocol_profile": "ready_valid",
+        "purpose": "Start one non-overlapping job and snapshot job tag",
+        "data_objects": [
+          "start_cmd"
+        ],
+        "metadata": [
+          "job_tag"
+        ],
+        "framing": "Single-beat command.",
+        "ordering": "At most one accepted start between IDLE entries; no queueing.",
+        "backpressure": "DUT drives start_ready; transfer only on start_valid&&start_ready&&!rst."
+      },
+      {
+        "name": "out_ch",
+        "direction": "output",
+        "protocol_profile": "ready_valid",
+        "purpose": "Row result stream",
+        "data_objects": [
+          "out_stream"
+        ],
+        "metadata": [
+          "out_row",
+          "out_job_tag"
+        ],
+        "framing": "Exactly 32 transfers per completed job, rows 0..31.",
+        "ordering": "Strict ascending row order within each job.",
+        "backpressure": "Sink drives out_ready; DUT holds valid/payload stable while stalled."
+      }
+    ],
+    "signals": [
+      {
+        "name": "clk",
+        "role": "clock",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Rising-edge synchronous clock.",
+        "reset_value": "0"
+      },
+      {
+        "name": "rst",
+        "role": "reset",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Synchronous active-high reset; when 1, suppresses all channel transfers and aborts in-flight work.",
+        "reset_value": "1"
+      },
+      {
+        "name": "load_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "load_ch",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Load command valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "load_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "load_ch",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "High only in IDLE and when current load_kind/address is legal and transferable.",
+        "reset_value": "0"
+      },
+      {
+        "name": "load_kind",
+        "role": "metadata",
+        "semantic_class": "command",
+        "channel": "load_ch",
+        "direction": "input",
+        "width": "2",
+        "signed": false,
+        "semantic": "00:x write, 01:row_ptr write, 10:nz write, 11:illegal/not accepted.",
+        "reset_value": "0"
+      },
+      {
+        "name": "load_addr",
+        "role": "metadata",
+        "semantic_class": "address",
+        "channel": "load_ch",
+        "direction": "input",
+        "width": "9",
+        "signed": false,
+        "semantic": "Address interpreted by load_kind (x 0..255, row_ptr 0..32, nz 0..511).",
+        "reset_value": "0"
+      },
+      {
+        "name": "load_data",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "load_ch",
+        "direction": "input",
+        "width": "32",
+        "signed": false,
+        "semantic": "Packed write payload; unused high bits ignored per kind definition.",
+        "reset_value": "0"
+      },
+      {
+        "name": "start_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "start_ch",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Start request valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "start_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "start_ch",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "High only in IDLE when no load transfer is accepted that cycle.",
+        "reset_value": "0"
+      },
+      {
+        "name": "job_tag",
+        "role": "metadata",
+        "semantic_class": "identifier",
+        "channel": "start_ch",
+        "direction": "input",
+        "width": "16",
+        "signed": false,
+        "semantic": "Tag copied to all outputs for accepted job.",
+        "reset_value": "0"
+      },
+      {
+        "name": "busy",
+        "role": "busy",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "1 while an accepted job is active; deasserts only after row31 output transfer.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "out_ch",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Output transfer valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "out_ch",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Output consumer ready.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_row",
+        "role": "metadata",
+        "semantic_class": "address",
+        "channel": "out_ch",
+        "direction": "output",
+        "width": "5",
+        "signed": false,
+        "semantic": "Row index for out_value, 0..31 in order.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_value",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "out_ch",
+        "direction": "output",
+        "width": "48",
+        "signed": true,
+        "semantic": "Signed INT48 row result.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_job_tag",
+        "role": "metadata",
+        "semantic_class": "identifier",
+        "channel": "out_ch",
+        "direction": "output",
+        "width": "16",
+        "signed": false,
+        "semantic": "Snapshotted job_tag for result association.",
+        "reset_value": "0"
+      }
+    ],
+    "global_handshake_rules": {
+      "transfer_condition": "For all ready_valid channels: transfer occurs iff valid && ready && !rst.",
+      "stall_behavior": "Producer holds valid and channel payload/metadata stable while valid=1 and transfer not accepted; reset may abort pending beat and allows valid withdrawal."
+    }
+  },
+  "module_manifest": {
+    "top": "compute_top",
+    "modules": [
+      {
+        "name": "compute_top",
+        "responsibility": "Public interface adapter, control FSM, resident memories, scheduler, accumulator and output serializer.",
+        "dependencies": [
+          "cp_csr_gather_sum"
+        ],
+        "parameters": [
+          "ROWS",
+          "COLS",
+          "NZ_CAPACITY",
+          "ROW_PTR_COUNT",
+          "LANES",
+          "ACC_W"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clock"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "synchronous active-high reset"
+          },
+          {
+            "name": "load_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "load channel valid"
+          },
+          {
+            "name": "load_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "load channel ready"
+          },
+          {
+            "name": "load_kind",
+            "direction": "input",
+            "width": "2",
+            "signed": false,
+            "semantics": "load command kind"
+          },
+          {
+            "name": "load_addr",
+            "direction": "input",
+            "width": "9",
+            "signed": false,
+            "semantics": "load address"
+          },
+          {
+            "name": "load_data",
+            "direction": "input",
+            "width": "32",
+            "signed": false,
+            "semantics": "load payload"
+          },
+          {
+            "name": "start_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "start valid"
+          },
+          {
+            "name": "start_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "start ready"
+          },
+          {
+            "name": "job_tag",
+            "direction": "input",
+            "width": "16",
+            "signed": false,
+            "semantics": "start tag"
+          },
+          {
+            "name": "busy",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "job active level"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "output valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "output ready"
+          },
+          {
+            "name": "out_row",
+            "direction": "output",
+            "width": "5",
+            "signed": false,
+            "semantics": "result row index"
+          },
+          {
+            "name": "out_value",
+            "direction": "output",
+            "width": "48",
+            "signed": true,
+            "semantics": "result value"
+          },
+          {
+            "name": "out_job_tag",
+            "direction": "output",
+            "width": "16",
+            "signed": false,
+            "semantics": "result tag"
+          }
+        ]
+      },
+      {
+        "name": "cp_csr_gather_sum",
+        "responsibility": "Internal 4-lane nz gather, x gather, signed products and group reduction pipeline.",
+        "dependencies": [],
+        "parameters": [
+          "LANES",
+          "NZ_ADDR_W",
+          "COL_W",
+          "DATA_W",
+          "ACC_W",
+          "META_W"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "issue valid"
+          },
+          {
+            "name": "in_lane_valid",
+            "direction": "input",
+            "width": "LANES",
+            "signed": false,
+            "semantics": "per-lane mask"
+          },
+          {
+            "name": "in_nz_addr",
+            "direction": "input",
+            "width": "LANES*NZ_ADDR_W",
+            "signed": false,
+            "semantics": "issued nz addresses"
+          },
+          {
+            "name": "in_meta",
+            "direction": "input",
+            "width": "META_W",
+            "signed": false,
+            "semantics": "row metadata bits {row_idx,first,last}"
+          },
+          {
+            "name": "nz_addr",
+            "direction": "output",
+            "width": "LANES*NZ_ADDR_W",
+            "signed": false,
+            "semantics": "nz memory read addresses"
+          },
+          {
+            "name": "nz_col",
+            "direction": "input",
+            "width": "LANES*COL_W",
+            "signed": false,
+            "semantics": "nz columns from memory"
+          },
+          {
+            "name": "nz_value",
+            "direction": "input",
+            "width": "LANES*DATA_W",
+            "signed": false,
+            "semantics": "nz signed values from memory"
+          },
+          {
+            "name": "x_addr",
+            "direction": "output",
+            "width": "LANES*COL_W",
+            "signed": false,
+            "semantics": "x memory read addresses"
+          },
+          {
+            "name": "x_value",
+            "direction": "input",
+            "width": "LANES*DATA_W",
+            "signed": false,
+            "semantics": "x signed values from memory"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "group sum valid"
+          },
+          {
+            "name": "out_meta",
+            "direction": "output",
+            "width": "META_W",
+            "signed": false,
+            "semantics": "aligned row metadata"
+          },
+          {
+            "name": "out_sum",
+            "direction": "output",
+            "width": "ACC_W",
+            "signed": true,
+            "semantics": "signed reduced group sum"
+          }
+        ]
+      }
+    ]
+  },
+  "acceptance_criteria": {
+    "functional": [
+      "Given legal loaded contents and accepted start, DUT emits exactly 32 output transfers with out_row ascending 0..31 and out_job_tag equal to accepted job_tag.",
+      "For each row r, out_value equals signed INT48 sum over k=row_ptr[r]..row_ptr[r+1]-1 of (signed16(nz[k].value)*signed16(x[nz[k].column])) with two's-complement wrap at 48 bits.",
+      "Empty rows emit zero; repeated column indexes within/across rows are accumulated normally.",
+      "load transfers are accepted only when idle; simultaneous transferable load and start in IDLE accepts load and not start.",
+      "busy asserts for active job and deasserts only after row31 transfer acceptance.",
+      "With out_ready held high and no reset during job, completion (row31 accepted) occurs within 512 clocks from accepted start for any legal NNZ<=512 CSR."
+    ],
+    "verification": [
+      "Functional verification status for this architecture contract is NOT_RUN per STATIC_ONLY profile.",
+      "Run lint and elaboration on generated RTL; both must pass without non-synthesizable constructs forbidden by project constraints.",
+      "Define directed tests for load kind/address legality gating, start gating while busy, reset-abort behavior, row ordering, tag propagation, and empty/skewed-row CSR patterns.",
+      "Define randomized regression with >=100 randomized legal transactions including input bubbles and output backpressure; integer-exact oracle comparison required.",
+      "Include reset tests and backpressure tests; ensure no out_valid during rst and no stale pre-reset outputs after reset release."
+    ],
+    "rtl": [
+      "SystemVerilog synthesizable-only RTL; no real/shortreal/delay/force-release/classes.",
+      "Single clock domain (clk) and synchronous active-high reset (rst).",
+      "Top module name is compute_top and public ports exactly match specified list plus clk/rst."
+    ],
+    "fpga_handoff": [
+      "Vivado OOC target xcu280-fsvh2892-2L-e using deterministic tool reports only.",
+      "Apply constraints: 300 MHz period 3.333333333333 ns, 0.10 ns uncertainty, 0.25 ns I/O delays.",
+      "Resource ceilings must be checked against reports: LUT<=200000, FF<=400000, DSP<=256, BRAM36<=512.",
+      "Collect baseline implementation result and at most one evidence-backed RTL optimization result at unchanged constraints, per experiment contract."
+    ]
+  }
+}

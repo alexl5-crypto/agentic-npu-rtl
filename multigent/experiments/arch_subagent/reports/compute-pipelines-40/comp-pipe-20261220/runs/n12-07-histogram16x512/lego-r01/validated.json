@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "metrics": {
+    "wns_ns": 0.601,
+    "whs_ns": 0.007,
+    "critical_path_delay_ns": 2.552,
+    "lut": 4277.0,
+    "ff": 3179.0,
+    "dsp": 0.0,
+    "bram_tiles": 0.0,
+    "estimated_power_w": 3.298,
+    "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+    "area_basis": "FPGA resource counts, not silicon area",
+    "vivado_version": "2023.2",
+    "clock_count": 1,
+    "critical_drc_count": 0,
+    "fmax_mhz": null,
+    "fmax_note": "Not measured; no frequency sweep performed"
+  },
+  "area_ok": true,
+  "finished": "2026-12-20T21:02:25-06:00"
+}

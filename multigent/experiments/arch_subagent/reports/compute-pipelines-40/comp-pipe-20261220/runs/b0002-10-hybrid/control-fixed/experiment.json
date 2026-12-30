@@ -1,0 +1,21 @@
+{
+  "case": "b0002-10-hybrid",
+  "arm": "control-fixed",
+  "testbench": "tb_p4_hybrid",
+  "components": [],
+  "author": "Local Codex minimal no-block control",
+  "placement": "automatic",
+  "scope": "No-block inspector replay with only GEMV address and reset validity repairs. Identical full-size functional diagnostic and U280 250 MHz implementation recipe.",
+  "expected_dsp": 4096,
+  "compute_cycles": [
+    184,
+    184,
+    136
+  ],
+  "read_latency_cycles": {
+    "gemm": 12,
+    "gemv": 8,
+    "gemv_pair": 9
+  },
+  "source": "reports/hybrid-physical-followup-20261209/evidence.zip"
+}

@@ -1,8 +1,10 @@
 # Rulesets and observed outcomes
 
-Updated December 12, 2026. This index links the implemented inspector, historical generation guidance, ordinary optimization examples and flow repairs to the designs evaluated. WNS is setup slack in nanoseconds; larger is better. Routing-conflict counts compare illegal implementations. Read each result together with its measurement scope and verification record. [All numerical pairs](reports/archive-20261207/pairs.csv) · [30-design analysis](reports/archive-20261207/failure-analysis.md) · [Latest twelve-design review](reports/novel-batch-review-20261212/README.md)
+Updated December 14, 2026. This index links the implemented inspector, historical generation guidance, ordinary optimization examples and flow repairs to the designs evaluated. WNS is setup slack in nanoseconds. Larger is better. Routing-conflict counts compare illegal implementations. Read each result together with its measurement scope and verification record. [All numerical pairs](reports/archive-20261207/pairs.csv) · [30-design analysis](reports/archive-20261207/failure-analysis.md) · [Latest twelve-design review](reports/novel-batch-review-20261212/README.md)
 
 ## Accumulator-readout inspector
+
+All seven original routing failures now have a legal routed descendant. Three routed after the first inspector-guided rewrite. The other four needed native Debugger feedback or case-specific follow-up. Only batch‑1 stereo met setup timing, after ordinary PPA optimization. [December 14 seven-design results and decision](reports/patchup-evaluation-20261214/README.md)
 
 The frozen Python detector identifies a large accumulator collection feeding a response register through unregistered selection and asks the existing RTL generator to pipeline local selections. It was used in seven archived replays. Added readout latency was permitted and functional simulation was unrun. Its automatic hook in the shared graph remains pending. [Rule and fixtures](rules/accumulator-readout/README.md)
 
@@ -26,7 +28,7 @@ The [December 9 FFN/hybrid analysis](reports/ffn-hybrid-failure-20261209/README.
 
 ## Generation guidance and fixed-source experiments
 
-These results evaluate prompt guidance or investigator-authored RTL changes. The C02/C04/C05 guidance bundles combine registered reductions, payload/valid separation and guarded reset cleanup. Their outcome does not isolate the benefit of any individual component. [Guidance text](rules/historical-guidance/)
+These results evaluate prompt guidance or investigator-authored RTL changes. The C02/C04/C05 guidance bundles combine registered reductions, payload/valid separation and guarded reset cleanup. Their outcome does not isolate the benefit of any individual component. [Guidance text](rules/historical-guidance)
 
 | Ruleset / intervention | Design or pair | Control / parent → guided / edited WNS | Observed outcome |
 |---|---|---:|---|
@@ -41,7 +43,7 @@ These results evaluate prompt guidance or investigator-authored RTL changes. The
 | Write-control cofactoring | [LSTM512](data/pairs/fixed-lstm512-cofactor.json) | -2.628 → -2.019 | Gained 0.609 ns and still missed timing. |
 | Local write-command stage | [Same LSTM512 parent](data/pairs/fixed-lstm512-command.json) | -2.628 → -2.130 | Gained 0.498 ns and still missed timing. |
 
-C02, C04 and C05 are upfront generation comparisons. H06 forks a shared baseline. The fixed-source rows have their own investigator/native-remeasurement provenance, recorded in the linked pair. The two LSTM512 edits share one parent. They count as two interventions on one design. C03 supplies a synthesis failure rather than a measured timing loss. [Comparison records](data/pairs/)
+C02, C04 and C05 are upfront generation comparisons. H06 forks a shared baseline. The fixed-source rows have their own investigator/native-remeasurement provenance, recorded in the linked pair. The two LSTM512 edits share one parent. They count as two interventions on one design. C03 supplies a synthesis failure rather than a measured timing loss. [Comparison records](data/pairs)
 
 ## Further timing-rule candidates from the original 30
 
@@ -78,7 +80,7 @@ These outcomes concern successful admission to later flow stages. The latest exp
 
 ## Historical R67 recipes
 
-The [18 historical rule cards](rules/historical-catalogue/) describe one R67 evolution lineage. Each card records its original success metric and limitations. Cross-design transfer coverage is given by the comparison tables above.
+The [18 historical rule cards](rules/historical-catalogue) describe one R67 evolution lineage. Each card records its original success metric and limitations. Cross-design transfer coverage is given by the comparison tables above.
 
 | Stage and recipe | Original evidence / limitation |
 |---|---|

@@ -1,0 +1,5 @@
+PASS two_tower checked_rows=512 loaded_words=8320 compute_cycles_max=40
+- /home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_two_tower.sv:193: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 203ns; walltime 0.562 s; speed 361.591 ns/s
+- Verilator: cpu 0.562 s on 1 threads; allocated 7 MB

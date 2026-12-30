@@ -1,0 +1,9 @@
+{
+  "case": "b0001-01-qkv",
+  "expected": [
+    "cp_indexed_readout",
+    "cp_systolic_skew"
+  ],
+  "timing_evidence": "250 MHz. Each PE accumulator has a broad combinational index mux into a central result register. Keep local banks and all concurrent engines. Directed checks also caught missing operand skew.",
+  "feedback": "Keep the alternative latencies within the public boundary. The prior directed test independently showed missing lane skew, so input skew and result collection are both needed. Preserve operand banks and loader. Remove unrelated components from this measured intervention."
+}

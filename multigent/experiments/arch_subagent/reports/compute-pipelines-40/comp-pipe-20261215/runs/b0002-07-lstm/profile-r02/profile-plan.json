@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "module": "cp_operand_broadcast",
+      "boundary": "Inside each GEMV engine, between the shared vector-word buffer read output and the 64 row product inputs. Replicate this boundary per engine and split rows into 8 physical groups (8 rows/group) to collapse the measured high-fanout net.",
+      "admission": "Accept exactly one 256-bit vector word per cycle per engine from the existing vector buffer path; register once at broadcast ingress, then drive 8 grouped outputs in the next cycle. No change to public loader/readout protocols. Keep existing loader and staged result readout unchanged.",
+      "parameter_bindings": "WORD_W=256 (INT16 x LANES=16), GROUPS=8"
+    }
+  ],
+  "handoff": "Measured critical boundary is the shared GEMV vector-BRAM-to-first-product distribution (reported ~960 sinks). Crossing payload is the vector operand word (16 lanes x INT16 = 256 bits) plus existing step metadata (valid and step/end marker) that must remain cycle-aligned with the broadcasted word. Smallest fix: insert cp_operand_broadcast per GEMV engine at that boundary, placed physically near row groups. Preserve four concurrent engines. To keep original compute duration, move the existing identity/register stage from the old shared path into this new per-engine boundary so externally observed compute bound stays unchanged; internal retiming becomes localized. Net schedule effect: internal data path retimed at +1 local stage, but no public throughput reduction (still 1 vector word/cycle/engine) and no interface width change.",
+  "selected": [
+    "cp_operand_broadcast"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

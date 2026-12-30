@@ -1,0 +1,5 @@
+PASS dot64 checked 941 results, flushed 16
+- /home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_dot64.sv:113: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 18us; walltime 0.003 s; speed 6.148 ms/s
+- Verilator: cpu 0.003 s on 1 threads; allocated 6 MB

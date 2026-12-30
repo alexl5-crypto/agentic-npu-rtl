@@ -1,0 +1,35 @@
+functional:
+- 'For each accepted start command and each selected engine, for all rows r: result
+  equals sum over k=0..K_DEPTH-1 of signed(weight[e][r][k])*signed(hidden[e][k]) accumulated
+  in signed 48-bit two''s-complement with no extra terms or omissions.'
+- Exactly one done pulse is emitted per selected engine per accepted start, and busy
+  deasserts on the same cycle as done pulse.
+- Result readout returns sign-extended 48-bit row accumulator for requested engine,row
+  with one response per accepted request and preserved request order.
+- No engine accepts loads while busy; no start command is accepted if any selected
+  engine is busy.
+verification:
+- 'STATIC_ONLY trajectory: functional simulation/regression status is NOT_RUN by policy
+  for this dataset; do not claim functional PASS.'
+- Run deterministic lint and elaboration cleanly on synthesizable SystemVerilog only
+  (no forbidden constructs).
+- Include reset tests proving rst clears control/valid/busy/done/response state and
+  invalidates prior results while leaving operand RAM contents unspecified/unreset.
+- If ready/valid backpressure is exercised on result_resp channel, prove payload stability
+  under stall and no duplication/loss.
+- Randomized transaction plan (>=100 transactions) is defined for later independent
+  verification but not executed in STATIC_ONLY run.
+rtl:
+- All modules synthesizable in SystemVerilog with explicit widths, no unresolved parameters,
+  no zero-width vectors.
+- Operand memories implemented as per-bank/per-row generate-scoped arrays with synchronous
+  read/write behavior and no bulk reset.
+- 'DSP usage intent: one DSP48E2-equivalent multiply per INT16 product lane; reduction
+  trees and row-sum additions mapped to LUT/carry logic (USE_DSP=no intent).'
+fpga_handoff:
+- Vivado target part fixed to xcu280-fsvh2892-2L-e with single clock constraint 3.636363636
+  ns.
+- PPA/utilization/timing/power claims are accepted only from deterministic Vivado
+  reports produced after verified RTL; no analytic estimates treated as measured results.
+- At most baseline plus one additional PPA optimization iteration is allowed; failed
+  repair iterations do not count as optimization iteration.

@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/experiments/arch_subagent/data/evidence/inspector-b0001-04-stereo.zip",
+  "control_attempt": "synthesis/av2-r1-p0-v0-attempt5",
+  "historical_wns_ns": [
+    -1.563,
+    0.022
+  ],
+  "first_unaided_wns_ns": null,
+  "treatment_manifest_sha256": "42d9ec0e28c2627d22aa3e8d03b5affb26eb06d7172555d983c7e7bd4c4ee25e"
+}

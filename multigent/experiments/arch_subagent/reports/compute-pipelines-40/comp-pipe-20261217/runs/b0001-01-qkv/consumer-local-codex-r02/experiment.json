@@ -1,0 +1,18 @@
+{
+  "case": "b0001-01-qkv",
+  "arm": "consumer-local-codex-r02",
+  "author": "Codex local",
+  "placement": "automatic",
+  "comparison_arm": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/consumer-local-codex-r01",
+  "testbench": "tb_qkv",
+  "components": [
+    "cp_systolic_skew",
+    "cp_indexed_readout",
+    "cp_credit_sink"
+  ],
+  "changes": [
+    "shared per-engine step",
+    "local clear",
+    "unconditional low coordinate bits"
+  ]
+}

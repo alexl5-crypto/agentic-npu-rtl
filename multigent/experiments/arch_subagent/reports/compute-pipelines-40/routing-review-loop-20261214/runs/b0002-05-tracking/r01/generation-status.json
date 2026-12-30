@@ -1,0 +1,14 @@
+{
+  "status": "RTL_GENERATED",
+  "changed_modules": [
+    "gemm_engine",
+    "result_read_mux"
+  ],
+  "rtl_sha256": {
+    "gemm_engine.sv": "1929000869647682036953ac17963231c93a809832fc20afa587e06df61c2978",
+    "gemm_pe.sv": "a2e285218aa7bb277e8cf0cd39b8d503629fa9c299378e26c107e438e03cff11",
+    "result_read_mux.sv": "60f14bf5c13889a0fba83f0873be299de5499d006b7ff8bd02a304b4042f119f",
+    "tracking_covariance_top.sv": "1684b9d722228f91d3fbfb570fe2b6d45f31a84a3fb4bd1f0b4a6577a9716137"
+  },
+  "at": "2026-12-14T08:37:17.712758+00:00"
+}

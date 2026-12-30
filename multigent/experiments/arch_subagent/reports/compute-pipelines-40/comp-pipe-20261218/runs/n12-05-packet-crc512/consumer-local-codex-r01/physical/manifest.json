@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.3333333333333335,
+    "xdc": "constraints.xdc",
+    "dataset_scope": "novel-metadata-recovery-20261210",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "ppa_requirements": {
+      "lut": {
+        "max": 160000
+      },
+      "ff": {
+        "max": 250000
+      },
+      "dsp": {
+        "max": 32
+      },
+      "bram_tiles": {
+        "max": 64
+      }
+    },
+    "optimization_request": "Collect baseline plus one justified RTL optimization at the fixed clock/constraints. Preserve public latency bounds, throughput and exact behavior. A passing baseline should still receive its one optimization opportunity. No extra repair/third implementation; preserve failures as null PPA with diagnostics.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
+    "run.tcl": "0cd1c71af2704ed976d706fdeaf6c7ec26a52440db6b1d06b757227771d47b96",
+    "rtl/compute_top.sv": "b08d07a1d372041f5214cee1d2d366b265ca5410741db1d031a8d37569a3bbb0",
+    "rtl/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "rtl/cp_p3_crc512.sv": "be56356061ceb268e7be4789fd1e257369a3299ec8ee1e07f463753c67b60637"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p3_crc.sv",
+    "testbench_sha256": "4a701478282ed426782f6e4ca7ae3de772bd5b8d2e771c5458ebe8593b02c4ae",
+    "rtl": {
+      "compute_top.sv": "b08d07a1d372041f5214cee1d2d366b265ca5410741db1d031a8d37569a3bbb0",
+      "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "cp_p3_crc512.sv": "be56356061ceb268e7be4789fd1e257369a3299ec8ee1e07f463753c67b60637"
+    }
+  }
+}

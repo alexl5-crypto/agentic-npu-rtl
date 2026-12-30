@@ -1,0 +1,5 @@
+PASS affine completed=9 replies=576 aborts=2 stalls=378 longest_ready_job=201
+- /home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p2_affine8x8.sv:142: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 211ns; walltime 0.023 s; speed 8.993 us/s
+- Verilator: cpu 0.023 s on 1 threads; allocated 7 MB

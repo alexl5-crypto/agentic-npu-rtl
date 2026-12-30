@@ -1,0 +1,85 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Thu Dec 17 17:23:16 2026
+| Host         : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 64 -timing -file pre_route_high_fanout.rpt
+| Design       : b0001_01_qkv_top
+| Device       : xcu280
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++---------------------------------------------+--------+-------------+-----------------+-----------------+
+| Net Name                                    | Fanout | Driver Type | Worst Slack(ns) | Worst Delay(ns) |
++---------------------------------------------+--------+-------------+-----------------+-----------------+
+| rst                                         |  97720 | PORT        |             inf |           0.000 |
+| u_readout/u_response/local_read_row[0]      |   9216 | LUT2        |           0.137 |           2.269 |
+| u_readout/u_response/local_read_row_0[0]    |   9216 | LUT2        |           0.209 |           2.394 |
+| u_readout/u_response/local_read_row_2[0]    |   9216 | LUT2        |           0.088 |           1.582 |
+| u_readout/u_response/local_read_col[0]      |   1024 | LUT2        |           0.509 |           1.168 |
+| u_readout/u_response/local_read_col[1]      |   1024 | LUT2        |           0.418 |           1.234 |
+| u_readout/u_response/local_read_col_1[0]    |   1024 | LUT2        |           0.288 |           1.254 |
+| u_readout/u_response/local_read_col_1[1]    |   1024 | LUT2        |           0.258 |           1.281 |
+| u_readout/u_response/local_read_col_3[0]    |   1024 | LUT2        |           0.428 |           0.569 |
+| u_readout/u_response/local_read_col_3[1]    |   1024 | LUT2        |           0.355 |           0.741 |
+| u_readout/u_response/read_req_payload[0]_0  |   1024 | LUT2        |           0.971 |           0.686 |
+| u_readout/u_response/read_req_payload[0]_1  |   1024 | LUT2        |           0.356 |           1.706 |
+| u_readout/u_response/read_req_payload[0]_10 |   1024 | LUT2        |           0.213 |           1.328 |
+| u_readout/u_response/read_req_payload[0]_11 |   1024 | LUT2        |           0.614 |           1.246 |
+| u_readout/u_response/read_req_payload[0]_12 |   1024 | LUT2        |           0.749 |           1.033 |
+| u_readout/u_response/read_req_payload[0]_13 |   1024 | LUT2        |           0.577 |           1.069 |
+| u_readout/u_response/read_req_payload[0]_14 |   1024 | LUT2        |           0.234 |           0.944 |
+| u_readout/u_response/read_req_payload[0]_15 |   1024 | LUT2        |           0.518 |           1.354 |
+| u_readout/u_response/read_req_payload[0]_16 |   1024 | LUT2        |           0.436 |           1.286 |
+| u_readout/u_response/read_req_payload[0]_17 |   1024 | LUT2        |           0.573 |           1.321 |
+| u_readout/u_response/read_req_payload[0]_18 |   1024 | LUT2        |           0.256 |           1.672 |
+| u_readout/u_response/read_req_payload[0]_19 |   1024 | LUT2        |           0.515 |           1.411 |
+| u_readout/u_response/read_req_payload[0]_2  |   1024 | LUT2        |           0.791 |           1.072 |
+| u_readout/u_response/read_req_payload[0]_20 |   1024 | LUT2        |           0.253 |           1.447 |
+| u_readout/u_response/read_req_payload[0]_21 |   1024 | LUT2        |           0.097 |           1.443 |
+| u_readout/u_response/read_req_payload[0]_22 |   1024 | LUT2        |           0.832 |           0.737 |
+| u_readout/u_response/read_req_payload[0]_23 |   1024 | LUT2        |           0.289 |           1.473 |
+| u_readout/u_response/read_req_payload[0]_24 |   1024 | LUT2        |           0.718 |           1.550 |
+| u_readout/u_response/read_req_payload[0]_25 |   1024 | LUT2        |           1.448 |           0.769 |
+| u_readout/u_response/read_req_payload[0]_26 |   1024 | LUT2        |           1.186 |           1.008 |
+| u_readout/u_response/read_req_payload[0]_27 |   1024 | LUT2        |           1.392 |           1.030 |
+| u_readout/u_response/read_req_payload[0]_28 |   1024 | LUT2        |           0.309 |           2.031 |
+| u_readout/u_response/read_req_payload[0]_29 |   1024 | LUT2        |           0.351 |           0.959 |
+| u_readout/u_response/read_req_payload[0]_3  |   1024 | LUT2        |           0.449 |           1.245 |
+| u_readout/u_response/read_req_payload[0]_30 |   1024 | LUT2        |           0.142 |           0.833 |
+| u_readout/u_response/read_req_payload[0]_31 |   1024 | LUT2        |           0.462 |           0.773 |
+| u_readout/u_response/read_req_payload[0]_32 |   1024 | LUT2        |           0.405 |           0.689 |
+| u_readout/u_response/read_req_payload[0]_33 |   1024 | LUT2        |           0.368 |           0.425 |
+| u_readout/u_response/read_req_payload[0]_34 |   1024 | LUT2        |           0.365 |           1.315 |
+| u_readout/u_response/read_req_payload[0]_35 |   1024 | LUT2        |           0.498 |           0.542 |
+| u_readout/u_response/read_req_payload[0]_36 |   1024 | LUT2        |           0.211 |           0.419 |
+| u_readout/u_response/read_req_payload[0]_37 |   1024 | LUT2        |           0.383 |           1.524 |
+| u_readout/u_response/read_req_payload[0]_38 |   1024 | LUT2        |           0.608 |           1.249 |
+| u_readout/u_response/read_req_payload[0]_39 |   1024 | LUT2        |           0.480 |           1.394 |
+| u_readout/u_response/read_req_payload[0]_4  |   1024 | LUT2        |           0.283 |           1.028 |
+| u_readout/u_response/read_req_payload[0]_40 |   1024 | LUT2        |           0.341 |           0.966 |
+| u_readout/u_response/read_req_payload[0]_41 |   1024 | LUT2        |           0.843 |           1.104 |
+| u_readout/u_response/read_req_payload[0]_42 |   1024 | LUT2        |           0.617 |           0.630 |
+| u_readout/u_response/read_req_payload[0]_43 |   1024 | LUT2        |           0.630 |           0.700 |
+| u_readout/u_response/read_req_payload[0]_44 |   1024 | LUT2        |           0.407 |           0.704 |
+| u_readout/u_response/read_req_payload[0]_45 |   1024 | LUT2        |           0.356 |           0.455 |
+| u_readout/u_response/read_req_payload[0]_46 |   1024 | LUT2        |           0.346 |           1.493 |
+| u_readout/u_response/read_req_payload[0]_47 |   1024 | LUT2        |           0.741 |           1.115 |
+| u_readout/u_response/read_req_payload[0]_48 |   1024 | LUT2        |           0.799 |           0.946 |
+| u_readout/u_response/read_req_payload[0]_49 |   1024 | LUT2        |           0.693 |           0.442 |
+| u_readout/u_response/read_req_payload[0]_5  |   1024 | LUT2        |           0.111 |           1.189 |
+| u_readout/u_response/read_req_payload[0]_6  |   1024 | LUT2        |           0.266 |           1.047 |
+| u_readout/u_response/read_req_payload[0]_7  |   1024 | LUT2        |           0.381 |           0.922 |
+| u_readout/u_response/read_req_payload[0]_8  |   1024 | LUT2        |           0.210 |           0.570 |
+| u_readout/u_response/read_req_payload[0]_9  |   1024 | LUT2        |           0.213 |           0.615 |
+| u_readout/u_response/read_req_payload[1]_0  |   1024 | LUT2        |           1.222 |           0.717 |
+| u_readout/u_response/read_req_payload[1]_1  |   1024 | LUT2        |           0.292 |           1.738 |
+| u_readout/u_response/read_req_payload[1]_10 |   1024 | LUT2        |           0.191 |           1.342 |
+| u_readout/u_response/read_req_payload[1]_11 |   1024 | LUT2        |           0.630 |           1.256 |
++---------------------------------------------+--------+-------------+-----------------+-----------------+
+
+

@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/inspector-b0002-04-stereo.zip",
+  "control_attempt": "synthesis/av2-r1-p0-v0-attempt5",
+  "historical_wns_ns": [
+    -1.813,
+    -1.225
+  ],
+  "first_unaided_wns_ns": null,
+  "treatment_manifest_sha256": "87f4c5b8e8ee759417e6e04b71d40ca1ee54eacdc9cd291011fac9bc0fa170cf"
+}

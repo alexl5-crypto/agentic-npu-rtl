@@ -1,0 +1,5 @@
+PASS tracking K=96 4608 lanes, 4625 replies, 313 stall cycles, 196 compute clocks, read latency 12, overlap, reset, sticky errors
+- /home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_tracking2.sv:179: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 667ns; walltime 7.063 s; speed 94.411 ns/s
+- Verilator: cpu 7.063 s on 1 threads; allocated 8 MB

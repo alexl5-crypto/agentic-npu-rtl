@@ -1,0 +1,251 @@
+{
+  "rule": "stripe-reply",
+  "previous": "cp_credit_sink",
+  "adapter": "cp_p3_trellis.sv",
+  "component": "cp_striped_credit_sink",
+  "components": [
+    {
+      "module": "cp_credit_sink",
+      "path": "comp_pipe/cp_credit_sink.sv",
+      "description": "Reserve one slot per accepted fixed-output transaction. A result commits exactly once and in reservation order without a ready input. Return credit on output transfer. Worst-case in-flight and queued results fit in DEPTH.",
+      "parameters": {
+        "DATA_W": "32",
+        "DEPTH": "16"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve valid"
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve ready"
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result valid"
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "result data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": [],
+      "sha256": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "dependency_bindings": []
+    },
+    {
+      "module": "cp_striped_credit_sink",
+      "path": "comp_pipe/cp_striped_credit_sink.sv",
+      "description": "Same atomic ordered reservation contract as cp_credit_sink. Partition wide records into local queues. One event stream for all stripes. Keep total credits at least the in-flight count required by the throughput.",
+      "parameters": {
+        "DATA_W": "1622",
+        "DEPTH": "8",
+        "STRIPE_W": "128"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve valid"
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve ready"
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result valid"
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "result data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": [
+        "cp_credit_sink"
+      ],
+      "sha256": "cffc90452e5bdfec8b145430dc5043aa97ad4ea3971d08c9569d8544436e11b4",
+      "dependency_bindings": [
+        {
+          "child": "cp_credit_sink",
+          "instance": "fifo",
+          "parameter_overrides": ".DATA_W(W),.DEPTH(DEPTH)"
+        }
+      ]
+    }
+  ],
+  "catalog_sha256": "7ea719761be6a65b97c898355d2c095f50827aa0db78b7c661550d2ed9ca5106",
+  "paths": [
+    {
+      "source": "core/replies/wr_ptr_reg[2]/C",
+      "destination": "core/replies/tail_reg_0_7_336_349/RAMA/WADR2",
+      "fanout": 1857,
+      "total_ns": 2.4,
+      "route_ns": 2.321
+    },
+    {
+      "source": "core/replies/wr_ptr_reg[2]/C",
+      "destination": "core/replies/tail_reg_0_7_336_349/RAMA_D1/WADR2",
+      "fanout": 1857,
+      "total_ns": 2.4,
+      "route_ns": 2.321
+    },
+    {
+      "source": "core/replies/wr_ptr_reg[2]/C",
+      "destination": "core/replies/tail_reg_0_7_336_349/RAMB/WADR2",
+      "fanout": 1857,
+      "total_ns": 2.4,
+      "route_ns": 2.321
+    },
+    {
+      "source": "core/replies/wr_ptr_reg[2]/C",
+      "destination": "core/replies/tail_reg_0_7_336_349/RAMB_D1/WADR2",
+      "fanout": 1857,
+      "total_ns": 2.4,
+      "route_ns": 2.321
+    },
+    {
+      "source": "core/replies/wr_ptr_reg[2]/C",
+      "destination": "core/replies/tail_reg_0_7_336_349/RAMC/WADR2",
+      "fanout": 1857,
+      "total_ns": 2.4,
+      "route_ns": 2.321
+    },
+    {
+      "source": "core/replies/wr_ptr_reg[2]/C",
+      "destination": "core/replies/tail_reg_0_7_336_349/RAMC_D1/WADR2",
+      "fanout": 1857,
+      "total_ns": 2.4,
+      "route_ns": 2.321
+    },
+    {
+      "source": "core/replies/wr_ptr_reg[2]/C",
+      "destination": "core/replies/tail_reg_0_7_336_349/RAMD/WADR2",
+      "fanout": 1857,
+      "total_ns": 2.4,
+      "route_ns": 2.321
+    },
+    {
+      "source": "core/replies/wr_ptr_reg[2]/C",
+      "destination": "core/replies/tail_reg_0_7_336_349/RAMD_D1/WADR2",
+      "fanout": 1857,
+      "total_ns": 2.4,
+      "route_ns": 2.321
+    },
+    {
+      "source": "core/replies/wr_ptr_reg[2]/C",
+      "destination": "core/replies/tail_reg_0_7_336_349/RAME/WADR2",
+      "fanout": 1857,
+      "total_ns": 2.4,
+      "route_ns": 2.321
+    },
+    {
+      "source": "core/replies/wr_ptr_reg[2]/C",
+      "destination": "core/replies/tail_reg_0_7_336_349/RAME_D1/WADR2",
+      "fanout": 1857,
+      "total_ns": 2.4,
+      "route_ns": 2.321
+    }
+  ],
+  "parent": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-08-trellis-acs64/consumer-local-codex-r01",
+  "parent_manifest": "5057d7dbc56f736c1e24e984b3dece4343250ec4b511336b4b2ee85aa28ad99a",
+  "parent_wns_ns": 0.223,
+  "target_to_beat_ns": 0.234,
+  "rule_sha256": "c8f222aadb21115e5b54238696f85327a2b77f60d030921aa6d8da6d87b48c8c"
+}

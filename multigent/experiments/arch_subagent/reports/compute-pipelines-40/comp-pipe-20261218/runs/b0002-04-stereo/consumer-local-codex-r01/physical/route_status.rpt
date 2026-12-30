@@ -1,0 +1,57 @@
+Design Route Status
+                                               :      # nets :
+   ------------------------------------------- : ----------- :
+   # of logical nets.......................... :     7341136 :
+       # of nets not needing routing.......... :     6767834 :
+           # of internally routed nets........ :     5787582 :
+           # of nets with no loads............ :      979636 :
+           # of implicitly routed ports....... :         616 :
+       # of routable nets..................... :      573302 :
+           # of fully routed nets............. :      439804 :
+       # of nets with routing errors.......... :      133501 :
+           # of nets with resource conflicts.. :      133501 :
+           # of nets with antennas/islands.... :           6 :
+   ------------------------------------------- : ----------- :
+
+
+Nets with Routing Errors: (only the first 10 nets are listed)
+  GLOBAL_LOGIC0
+    Conflicting Routing Nodes -- only the first 10 are listed, use -show_all to get the full list:
+      INT_X100Y106/INT_NODE_IMUX_18_INT_OUT1
+      INT_X100Y155/INT_NODE_SDQ_56_INT_OUT0
+      INT_X100Y185/INT_NODE_SDQ_83_INT_OUT0
+      INT_X100Y231/INT_INT_SDQ_60_INT_OUT1
+      INT_X100Y254/BYPASS_E6
+      INT_X100Y283/BYPASS_E8
+      INT_X100Y296/INT_NODE_IMUX_23_INT_OUT1
+      INT_X100Y352/INT_NODE_SDQ_56_INT_OUT0
+      INT_X100Y369/INT_NODE_SDQ_56_INT_OUT0
+      INT_X100Y379/INT_NODE_SDQ_56_INT_OUT0
+  g_eng[0].u_engine/Q_replN_repN
+    Conflicting Routing Nodes: INT_X74Y186/NN12_BEG4
+  g_eng[0].u_engine/a_data__0[14]
+    Conflicting Routing Nodes: INT_X21Y56/INT_INT_SDQ_63_INT_OUT1
+  g_eng[0].u_engine/a_data__0[6]
+    Conflicting Routing Nodes: INT_X21Y56/INT_INT_SDQ_63_INT_OUT1
+  g_eng[0].u_engine/a_row[12].memory_reg_bram_0_ENBWREN_cooolgate_en_sig_116
+    Conflicting Routing Nodes: INT_X56Y61/INT_INT_SDQ_75_INT_OUT0
+  g_eng[0].u_engine/b_data[5]
+    Conflicting Routing Nodes: INT_X35Y71/INT_INT_SDQ_5_INT_OUT0
+  g_eng[0].u_engine/g_eng[0].write_here
+    Conflicting Routing Nodes:
+      INT_X21Y111/BYPASS_E5 (SLICE_X33Y111/B_I)
+      INT_X21Y176/INT_NODE_IMUX_17_INT_OUT0
+      INT_X21Y176/INT_NODE_SDQ_26_INT_OUT0
+      INT_X23Y174/EE12_BEG4
+      INT_X29Y174/EE12_BEG4
+      INT_X35Y71/INT_INT_SDQ_5_INT_OUT0
+      INT_X56Y106/WW4_W_BEG3
+      INT_X56Y66/INT_NODE_IMUX_3_INT_OUT0
+      INT_X58Y116/INT_NODE_IMUX_7_INT_OUT0
+  g_eng[0].u_engine/g_lane[13].g_delayed.delay_data_reg[0]_77[10]
+    Conflicting Routing Nodes: INT_X56Y66/INT_NODE_IMUX_6_INT_OUT1
+  g_eng[0].u_engine/g_lane[13].g_delayed.delay_data_reg[0]_77[2]
+    Conflicting Routing Nodes: INT_X56Y66/INT_NODE_IMUX_6_INT_OUT1
+  g_eng[0].u_engine/g_lane[14].g_delayed.delay_data_reg[0]_40[12]
+    Conflicting Routing Nodes: INT_X33Y109/WW4_W_BEG2
+

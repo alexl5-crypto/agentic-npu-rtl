@@ -1,0 +1,13 @@
+{
+  "case": "h06-dot128-500mhz",
+  "arm": "lego-r01",
+  "components": [
+    "cp_p4_dot_core",
+    "cp_credit_sink"
+  ],
+  "testbench": "tb_p4_dot128",
+  "placement": "automatic",
+  "scope": "U280 OOC, independent full-size top-level simulation",
+  "author": "Local Codex",
+  "latency": 15
+}

@@ -1,0 +1,11 @@
+{
+  "provider": "vivado",
+  "status": "TIMEOUT",
+  "metrics": null,
+  "manifest_sha256": "a6a76f27fee17ce26a7533ca30ce5de1fbcf1ba3e692f489ca4f5d8eb4abb0f4",
+  "bundle": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/b0001-01-qkv/same-rtl-auto-place/physical",
+  "return_code": null,
+  "reports": {},
+  "warnings": [],
+  "error": "Vivado wall-clock budget exhausted"
+}

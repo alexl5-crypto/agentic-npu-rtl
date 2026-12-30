@@ -1,0 +1,42 @@
+functional:
+- For every accepted input beat, exactly one output beat is eventually produced unless
+  reset aborts before output presentation.
+- out_count equals popcount(in_keep) for each corresponding beat.
+- Output lanes [0,out_count-1] equal kept input lanes in ascending original lane index
+  order.
+- Output lanes [out_count,31] are all zero for every output beat.
+- out_tag exactly equals corresponding input tag.
+- keep=0 produces one output beat with out_count=0 and out_data all zero.
+- 'No cross-input compaction: each output beat depends only on its corresponding accepted
+  input beat.'
+- With out_ready held high and rst low, each accepted input beat is presented on output
+  (out_valid=1) within 24 cycles.
+verification:
+- Functional verification status must be recorded as NOT_RUN per collection profile.
+- Define checkers/properties for ready/valid transfer rule valid&&ready&&!rst, stall
+  stability, one-to-one beat accounting, and FIFO ordering.
+- 'Include reset tests: reset during idle, during input stall, during output stall;
+  verify abort and no stale post-reset outputs.'
+- Include backpressure tests with finite random out_ready stalls and input bubbles;
+  verify no duplication/loss/reordering.
+- 'Include directed masks: all-zero, all-one, single-hot for each lane index, alternating
+  patterns, and random masks.'
+- Include randomized regression of at least 100 legal transactions with random payload
+  duplicates and random tags.
+- Illegal-protocol behavior is only checked as assumption violations (no in-band error
+  interface defined).
+rtl:
+- Generated RTL must be synthesizable SystemVerilog and avoid forbidden constructs
+  (real/shortreal/delay/force-release/classes).
+- Top module name is compute_top with exactly the declared public ports and widths.
+- No false-path or multicycle-path functional dependency assumptions are required
+  by architecture.
+fpga_handoff:
+- 'Synthesis target contract: Vivado OOC for xcu280-fsvh2892-2L-e, one clock domain,
+  synchronous active-high reset.'
+- 'Timing constraint basis: 400 MHz clock period 2.5 ns with 0.10 ns uncertainty and
+  0.25 ns I/O delays.'
+- 'Resource ceilings to be checked against deterministic tool reports: LUT<=200000,
+  FF<=300000, DSP<=64, BRAM36<=64.'
+- Tool-result claims (timing/resource) are valid only from deterministic authoritative
+  reports; no estimation accepted.

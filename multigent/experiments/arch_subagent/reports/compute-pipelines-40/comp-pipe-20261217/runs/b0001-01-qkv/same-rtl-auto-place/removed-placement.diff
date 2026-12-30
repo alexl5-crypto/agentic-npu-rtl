@@ -1,0 +1,14 @@
+--- pinned/run.tcl
++++ automatic/run.tcl
+@@ -22,11 +22,8 @@
+ set npu_synth_dsp_count [string map {, ""} $npu_dsp_raw]
+ if {$npu_synth_dsp_count < 3687} {error "NPU_DATAPATH_INTEGRITY: synthesized DSP count $npu_synth_dsp_count below required minimum 3687; repair real datapath observability/control"}
+ opt_design
+-source engine-slrs.tcl
+-qkv_constrain_engine_placement
+ place_design
+ phys_opt_design
+-qkv_check_engine_placement
+ report_timing_summary -report_unconstrained -file pre_route_timing_summary.rpt
+ report_timing -max_paths 10 -path_type full_clock_expanded -file pre_route_critical_paths.rpt
+ report_utilization -file pre_route_utilization.rpt

@@ -1,0 +1,68 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec 16 11:54:54 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -from {g_eng[1].u_engine/busy_reg/C g_eng[1].u_engine/busy_reg_lopt_replica/C g_eng[1].u_engine/busy_reg_replica/C g_eng[1].u_engine/busy_reg_replica_1/C g_eng[1].u_engine/busy_reg_replica_2/C g_eng[1].u_engine/busy_reg_replica_3/C g_eng[1].u_engine/busy_reg_replica_4/C g_eng[1].u_engine/busy_reg_replica_5/C g_eng[1].u_engine/busy_reg_replica_6/C g_eng[1].u_engine/busy_reg_replica_7/C g_eng[1].u_engine/busy_reg_replica_8/C g_eng[1].u_engine/busy_reg_replica_9/C} -to [get_pins -quiet -hierarchical -regexp {^g_eng\[1\]\.u_engine/g_pe_row\[19\]\.g_pe_col\[24\]\.u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP$}] -delay_type max -max_paths 1 -path_type full_clock_expanded -file same_pe_rstp.rpt
+| Design            : b0001_01_qkv_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.546ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica_1/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[19].g_pe_col[24].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        3.226ns  (logic 0.226ns (7.005%)  route 3.000ns (92.995%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=113668, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X154Y342       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica_1/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X154Y342       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica_1/Q
+                         net (fo=231, routed)         0.496     0.602    g_eng[1].u_engine/g_pe_row[11].g_pe_col[22].u_pe/busy_reg_0_repN_1_alias
+    SLICE_X144Y355       LUT3 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.150     0.752 r  g_eng[1].u_engine/g_pe_row[11].g_pe_col[22].u_pe/acc_out_reg_i_1__42/O
+                         net (fo=1376, routed)        2.504     3.256    g_eng[1].u_engine/g_pe_row[19].g_pe_col[24].u_pe/acc_out_reg/RSTP
+    DSP48E2_X10Y165      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[19].g_pe_col[24].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=113668, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[19].g_pe_col[24].u_pe/acc_out_reg/CLK
+    DSP48E2_X10Y165      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[19].g_pe_col[24].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X10Y165      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[19].g_pe_col[24].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -3.256    
+  -------------------------------------------------------------------
+                         slack                                  0.546    
+
+
+
+

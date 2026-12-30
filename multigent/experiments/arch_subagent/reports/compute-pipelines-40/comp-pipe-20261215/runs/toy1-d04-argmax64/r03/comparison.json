@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/toy1-d04-argmax64.zip",
+  "control_attempt": "synthesis/av2-r0-p0-v0-attempt6",
+  "historical_wns_ns": [
+    1.181,
+    0.924
+  ],
+  "first_unaided_wns_ns": 1.181,
+  "treatment_manifest_sha256": "3ce1758f1a2fd6377e5a462eb03841f02a4c05aaac73ec9c1e2001fa2ec4be8a"
+}

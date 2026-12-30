@@ -1,0 +1,85 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Wed Dec 16 14:10:40 2026
+| Host         : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 64 -timing -file pre_route_high_fanout.rpt
+| Design       : b0001_06_gru_top
+| Device       : xcu280
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++-------------------------------------------------------------+--------+-------------+-----------------+-----------------+
+| Net Name                                                    | Fanout | Driver Type | Worst Slack(ns) | Worst Delay(ns) |
++-------------------------------------------------------------+--------+-------------+-----------------+-----------------+
+| g_engine[0].u_engine/row_accum[15][0]_i_1__0_n_0            |   4608 | LUT4        |          -0.136 |           1.651 |
+| g_engine[2].u_engine/row_accum[15][0]_i_1_n_0               |   4608 | LUT4        |          -0.137 |           1.652 |
+| read_req_payload[0]                                         |   3457 | PORT        |             inf |           0.000 |
+| read_req_payload[1]                                         |   3457 | PORT        |             inf |           0.000 |
+| g_engine[1].u_engine/row_accum[15][0]_i_1__1_n_0            |   3352 | BUFGCE      |           0.337 |           1.590 |
+| read_req_payload[2]                                         |   1729 | PORT        |             inf |           0.000 |
+| g_engine[1].u_engine/u_vector_feed/CEP                      |   1632 | LUT2        |           0.379 |           2.873 |
+| g_engine[0].u_engine/u_vector_feed/CEP                      |   1608 | BUFGCE      |           0.634 |           1.702 |
+| g_engine[2].u_engine/u_vector_feed/CEP                      |   1453 | BUFGCE      |           0.349 |           1.698 |
+| g_engine[1].u_engine/row_accum[15][0]_i_1__1_n_0_bufg_place |   1257 | LUT4        |           0.337 |           0.910 |
+| g_engine[1].u_engine/engine_busy[1]                         |    489 | FDRE        |          -0.112 |           2.734 |
+| g_engine[1].u_engine/issue_cnt_reg[5]                       |    385 | FDRE        |           0.028 |           2.766 |
+| g_engine[2].u_engine/issue_cnt_reg[5]                       |    385 | FDRE        |           0.397 |           2.577 |
+| rst                                                         |    385 | PORT        |             inf |           0.000 |
+| g_engine[2].u_engine/engine_busy[2]                         |    380 | FDRE        |          -0.128 |           0.700 |
+| g_engine[0].u_engine/g_row[0].u_dot/vpipe_reg_n_0_[0]       |    265 | FDRE        |           3.101 |           0.604 |
+| g_engine[0].u_engine/g_row[10].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.960 |           0.743 |
+| g_engine[0].u_engine/g_row[11].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.050 |           0.656 |
+| g_engine[0].u_engine/g_row[12].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.909 |           0.794 |
+| g_engine[0].u_engine/g_row[13].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.873 |           0.827 |
+| g_engine[0].u_engine/g_row[14].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.839 |           0.862 |
+| g_engine[0].u_engine/g_row[15].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.935 |           0.770 |
+| g_engine[0].u_engine/g_row[16].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.912 |           0.795 |
+| g_engine[0].u_engine/g_row[17].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.130 |           0.573 |
+| g_engine[0].u_engine/g_row[18].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.084 |           0.620 |
+| g_engine[0].u_engine/g_row[19].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.986 |           0.722 |
+| g_engine[0].u_engine/g_row[1].u_dot/vpipe_reg_n_0_[0]       |    265 | FDRE        |           3.138 |           0.567 |
+| g_engine[0].u_engine/g_row[20].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.119 |           0.586 |
+| g_engine[0].u_engine/g_row[21].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.904 |           0.801 |
+| g_engine[0].u_engine/g_row[22].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.892 |           0.815 |
+| g_engine[0].u_engine/g_row[23].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.885 |           0.820 |
+| g_engine[0].u_engine/g_row[24].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.069 |           0.638 |
+| g_engine[0].u_engine/g_row[25].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.153 |           0.554 |
+| g_engine[0].u_engine/g_row[26].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.807 |           0.894 |
+| g_engine[0].u_engine/g_row[27].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.233 |           0.474 |
+| g_engine[0].u_engine/g_row[28].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.088 |           0.619 |
+| g_engine[0].u_engine/g_row[29].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.061 |           0.646 |
+| g_engine[0].u_engine/g_row[2].u_dot/vpipe_reg_n_0_[0]       |    265 | FDRE        |           3.108 |           0.600 |
+| g_engine[0].u_engine/g_row[30].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.967 |           0.737 |
+| g_engine[0].u_engine/g_row[31].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.852 |           0.849 |
+| g_engine[0].u_engine/g_row[32].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.073 |           0.632 |
+| g_engine[0].u_engine/g_row[33].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.011 |           0.692 |
+| g_engine[0].u_engine/g_row[34].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.103 |           0.598 |
+| g_engine[0].u_engine/g_row[35].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.001 |           0.705 |
+| g_engine[0].u_engine/g_row[36].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.159 |           0.545 |
+| g_engine[0].u_engine/g_row[37].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.874 |           0.828 |
+| g_engine[0].u_engine/g_row[38].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.026 |           0.675 |
+| g_engine[0].u_engine/g_row[39].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.065 |           0.638 |
+| g_engine[0].u_engine/g_row[3].u_dot/vpipe_reg_n_0_[0]       |    265 | FDRE        |           3.112 |           0.595 |
+| g_engine[0].u_engine/g_row[40].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.079 |           0.628 |
+| g_engine[0].u_engine/g_row[41].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.092 |           0.613 |
+| g_engine[0].u_engine/g_row[42].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.122 |           0.583 |
+| g_engine[0].u_engine/g_row[43].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.220 |           0.487 |
+| g_engine[0].u_engine/g_row[44].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.116 |           0.585 |
+| g_engine[0].u_engine/g_row[45].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.989 |           0.715 |
+| g_engine[0].u_engine/g_row[46].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.184 |           0.523 |
+| g_engine[0].u_engine/g_row[47].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.075 |           0.629 |
+| g_engine[0].u_engine/g_row[48].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.925 |           0.782 |
+| g_engine[0].u_engine/g_row[49].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.022 |           0.685 |
+| g_engine[0].u_engine/g_row[4].u_dot/vpipe_reg_n_0_[0]       |    265 | FDRE        |           3.184 |           0.520 |
+| g_engine[0].u_engine/g_row[50].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.073 |           0.631 |
+| g_engine[0].u_engine/g_row[51].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           3.070 |           0.636 |
+| g_engine[0].u_engine/g_row[52].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.825 |           0.881 |
+| g_engine[0].u_engine/g_row[53].u_dot/vpipe_reg_n_0_[0]      |    265 | FDRE        |           2.813 |           0.891 |
++-------------------------------------------------------------+--------+-------------+-----------------+-----------------+
+
+

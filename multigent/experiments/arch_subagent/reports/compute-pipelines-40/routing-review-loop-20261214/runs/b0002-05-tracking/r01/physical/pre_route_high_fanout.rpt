@@ -1,0 +1,71 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Mon Dec 14 04:57:03 2026
+| Host         : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 50 -file pre_route_high_fanout.rpt
+| Design       : tracking_covariance_top
+| Device       : xcu280
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++----------------------------------------------------------------------------------+--------+-------------+
+| Net Name                                                                         | Fanout | Driver Type |
++----------------------------------------------------------------------------------+--------+-------------+
+| rst                                                                              |  99854 | PORT        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[3].G_COL[1].u_pe/RSTP                |   2287 | BUFGCE      |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[3].G_COL[1].u_pe/RSTP                |   2053 | BUFGCE      |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[32].G_COL[13].u_pe/rd_col_q_reg[3]   |    345 | LUT6        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[2].G_COL[30].u_pe/rd_col_q_reg[4]_1  |    308 | LUT6        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[47].G_COL[16].u_pe/p_0_in147_in      |    284 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[15].G_COL[32].u_pe/rd_row_q_reg[3]   |    275 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[6].G_COL[38].u_pe/rd_col_q_reg[4]    |    275 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[26].G_COL[45].u_pe/rd_col_q_reg[3]   |    273 | LUT6        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[39].G_COL[0].u_pe/rd_col_q_reg[4]    |    271 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd_col_q[0]                                |    254 | FDRE        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd_col_q[1]                                |    254 | FDRE        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/rd_col_q[2]                                |    254 | FDRE        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd_col_q[0]                                |    254 | FDRE        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd_col_q[1]                                |    254 | FDRE        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/rd_col_q[2]                                |    254 | FDRE        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[3].G_COL[1].u_pe/RSTP_bufg_place     |    252 | LUT2        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[7].G_COL[36].u_pe/rd_row_q_reg[4]    |    251 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[43].G_COL[20].u_pe/p_0_in127_in      |    241 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[31].G_COL[10].u_pe/rd_row_q_reg[4]   |    238 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[27].G_COL[44].u_pe/p_1_in1028_in     |    236 | LUT6        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[11].G_COL[40].u_pe/rd_col_q_reg[3]   |    236 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[3].G_COL[44].u_pe/rd_col_q_reg[3]_0  |    232 | LUT6        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[27].G_COL[32].u_pe/rd_col_q_reg[4]   |    232 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[27].G_COL[8].u_pe/rd_col_q_reg[3]_0  |    231 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[11].G_COL[40].u_pe/rd_col_q_reg[3]   |    228 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[47].G_COL[24].u_pe/p_0_in107_in      |    225 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[3].G_COL[40].u_pe/rd_col_q_reg[3]_0  |    224 | LUT6        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[27].G_COL[28].u_pe/rd_col_q_reg[4]   |    223 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[2].G_COL[30].u_pe/rd_col_q_reg[4]    |    221 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[23].G_COL[4].u_pe/rd_col_q_reg[4]_0  |    219 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[23].G_COL[0].u_pe/p_1_in1224_in      |    216 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[47].G_COL[12].u_pe/p_1_in            |    213 | LUT6        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[31].G_COL[44].u_pe/p_1_in832_in      |    212 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[28].G_COL[11].u_pe/rd_col_q_reg[3]   |    208 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[11].G_COL[8].u_pe/p_1_in1812_in      |    207 | LUT6        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW_r_30_rep__0_n_0                      |    204 | FDRE        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[6].G_COL[38].u_pe/rd_col_q_reg[4]_0  |    203 | LUT6        |
+| G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[30].G_COL[13].u_pe/rd_col_q_reg[3]_1 |    195 | LUT6        |
+| load_addr[5]                                                                     |    195 | PORT        |
+| load_addr[6]                                                                     |    195 | PORT        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW_r_29_n_0                             |    193 | FDRE        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[26].G_COL[45].u_pe/rd_col_q_reg[3]_0 |    192 | LUT6        |
+| load_addr[0]                                                                     |    192 | PORT        |
+| load_addr[1]                                                                     |    192 | PORT        |
+| load_addr[2]                                                                     |    192 | PORT        |
+| load_addr[3]                                                                     |    192 | PORT        |
+| load_addr[4]                                                                     |    192 | PORT        |
+| load_group_idx                                                                   |    192 | PORT        |
+| G_TOP_ENG[1].G_ENG_SLR1.u_gemm_engine/G_ROW[31].G_COL[12].u_pe/rd_col_q_reg[3]   |    187 | LUT6        |
++----------------------------------------------------------------------------------+--------+-------------+
+
+

@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "module": "cp_operand_broadcast",
+      "boundary": "Critical boundary is each GEMV engine\u2019s vector-word read stage -> 96 row-product consumers (measured BRAM-to-product net crossing SLRs, 1,440 sinks total). Insert at this boundary, per engine feed stage, before row product lanes.",
+      "admission": "Keep current loader/readout topology and compute schedule. Broadcast stage is 1-cycle registered distribution; sustain 1 vector word/cycle/engine (II=1) with no arithmetic change. Use kernel groups of 8 adjacent rows to cap fanout; 96 rows => 12 groups per engine. No extra replay protocol; existing per-engine vector-word sequencing remains.",
+      "parameter_bindings": "Instantiate 3x (one per engine): WORD_W=256 (16 lanes x INT16), GROUPS=12. Pack and forward existing per-word metadata (k index/valid/last/sum-clear context) alongside data without truncation."
+    }
+  ],
+  "handoff": "Smallest change: add only cp_operand_broadcast at vector distribution. Keep all three engines, existing reduction/arithmetic, loader and indexed readout intact. Required correctness repair (address-bound check) is a local comparator fix in existing loader path, not a new component. Latency impact: +1 cycle on vector ingress-to-product path; steady-state throughput target unchanged.",
+  "selected": [
+    "cp_operand_broadcast"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

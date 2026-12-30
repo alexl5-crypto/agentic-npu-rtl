@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "b0001_04_stereo_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 4.0,
+    "dataset_scope": "ACCUMULATOR_READOUT_PATCHUP_ROUTING_ONLY",
+    "recover_routing_timeouts": true,
+    "rtl_integrity_requirements": {
+      "minimum_dsp": 3584,
+      "modeled_dsp": 4480
+    },
+    "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "run.tcl": "747240078bbfe8dfa4a01c0aa034ff34f6a918cd93735e4980342b93a72d506b",
+    "rtl/cp_p3_stereo_engine.sv": "9a55994c2f4e819a3eb3454f0801ffa0ee0ef989ab6b49bf5f711bf0492a5263",
+    "rtl/b0001_04_stereo_top.sv": "22d4b613090a6efa4cbd078518835c733ae463254b27bdf0ca61da9f1e1b3e54",
+    "rtl/cp_p3_stereo_pe.sv": "d0cc2267c70544a78bb147cceebe3a9666c529bca370ea216e82760da9aae2aa",
+    "rtl/cp_p3_stereo_readout.sv": "afc139cb79f2cc36b0214874f2ded69fb9c3c5805633a242ae9761a81e219ea5",
+    "rtl/cp_systolic_skew.sv": "d608e5529c1c675d0a8ede3fddce41f2db3020209a2b9c89c88414c88cb0dd99"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p3_stereo1.sv",
+    "testbench_sha256": "5ca3ae3dd8f85fa4547200352f95cbc00849b10540e52dcd747833d545c0a981",
+    "rtl": {
+      "b0001_04_stereo_top.sv": "22d4b613090a6efa4cbd078518835c733ae463254b27bdf0ca61da9f1e1b3e54",
+      "cp_p3_stereo_engine.sv": "9a55994c2f4e819a3eb3454f0801ffa0ee0ef989ab6b49bf5f711bf0492a5263",
+      "cp_p3_stereo_pe.sv": "d0cc2267c70544a78bb147cceebe3a9666c529bca370ea216e82760da9aae2aa",
+      "cp_p3_stereo_readout.sv": "afc139cb79f2cc36b0214874f2ded69fb9c3c5805633a242ae9761a81e219ea5",
+      "cp_systolic_skew.sv": "d608e5529c1c675d0a8ede3fddce41f2db3020209a2b9c89c88414c88cb0dd99"
+    }
+  }
+}

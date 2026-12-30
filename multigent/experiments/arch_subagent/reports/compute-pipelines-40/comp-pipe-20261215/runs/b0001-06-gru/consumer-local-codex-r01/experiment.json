@@ -1,0 +1,10 @@
+{
+  "case": "b0001-06-gru",
+  "arm": "consumer-local adapter optimization",
+  "author": "Codex local",
+  "comparison_arm": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-06-gru/fixed-source",
+  "parent_wns_ns": -1.178,
+  "parent_manifest_sha256": "dc07bce223933996d7926339b4d35f289e56d128f164754c07c87aa32e648181",
+  "guide_sha256": "69282b1eb2b1a6c73ef80a7f07142296aadd17642bd43ec40cc26fd2d4bcba93",
+  "rule_sha256": "73cfd296820399a06093afd27bcecd7d55bb416a5ad57605f6cbfdf14cf21c5a"
+}

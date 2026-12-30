@@ -1,0 +1,5 @@
+PASS GEMV M=48 K=192 jobs=20 rows=960 aborts=2 stalled_cycles=500 ready_max=86 bound=104
+- /home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p2_h04_gemv.sv:180: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 40ns; walltime 0.021 s; speed 1.944 us/s
+- Verilator: cpu 0.021 s on 1 threads; allocated 7 MB

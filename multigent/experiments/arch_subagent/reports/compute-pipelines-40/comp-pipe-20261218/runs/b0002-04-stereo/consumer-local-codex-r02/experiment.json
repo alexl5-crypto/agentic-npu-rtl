@@ -1,0 +1,22 @@
+{
+  "case": "b0002-04-stereo",
+  "arm": "consumer-local-codex-r02",
+  "components": [
+    "cp_p3_stereo_engine",
+    "cp_p3_stereo_readout",
+    "cp_systolic_skew",
+    "cp_p3_stereo_pe"
+  ],
+  "testbench": "tb_p3_stereo2",
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "Independent full-size top-level simulation, archived physical target and constraints",
+  "comparison_arm": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0002-04-stereo/consumer-local-codex-r01",
+  "parent_manifest_sha256": "87f4c5b8e8ee759417e6e04b71d40ca1ee54eacdc9cd291011fac9bc0fa170cf",
+  "parent_dsp": 8960,
+  "expected_dsp": 4480,
+  "pe_reference": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/b0001-01-qkv/consumer-local-codex-r02/physical/rtl/systolic_int16_pe.sv",
+  "pe_reference_sha256": "0e04713c4079105d8efeecec7005fc20dede2be30f582b04492bc4f025c4420e",
+  "mechanism": "Use the mapped QKV PE with signed direct DSP feedback and no forced intermediate product register.",
+  "guide_sha256": "f517367349f2c3d55365aa382a771bb06b46bf8fff29c854e9a23bb4049271d7"
+}

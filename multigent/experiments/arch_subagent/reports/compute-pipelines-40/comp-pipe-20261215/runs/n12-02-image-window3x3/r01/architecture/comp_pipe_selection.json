@@ -1,0 +1,204 @@
+{
+  "catalog_sha256": "ced156b8926664f6ede8b9b9964c184842c14a642e2ada15b52ed27c82179d24",
+  "components": [
+    {
+      "module": "cp_credit_sink",
+      "path": "comp_pipe/cp_credit_sink.sv",
+      "description": "Reserve one slot per accepted fixed-output transaction. A result commits exactly once and in reservation order without a ready input. Return credit on output transfer. Worst-case in-flight and queued results fit in DEPTH.",
+      "parameters": {
+        "DATA_W": "32",
+        "DEPTH": "16"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve valid"
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve ready"
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result valid"
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "result data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": [],
+      "sha256": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d"
+    },
+    {
+      "module": "cp_window_sum3x3",
+      "path": "comp_pipe/cp_window_sum3x3.sv",
+      "description": "Row-major 3x3 unsigned window sum with dual line banks, interior result credit, frame tag/coordinates, restart after final transfer. Supports full pixel-per-clock admission with a ready sink.",
+      "parameters": {
+        "WIDTH": "32",
+        "HEIGHT": "32",
+        "PIXEL_W": "8",
+        "TAG_W": "16",
+        "FIFO_DEPTH": "16"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "start_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start valid"
+        },
+        {
+          "name": "start_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "start ready"
+        },
+        {
+          "name": "frame_tag",
+          "direction": "input",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "frame tag"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "busy"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_pixel",
+          "direction": "input",
+          "width": "PIXEL_W",
+          "signed": false,
+          "semantics": "in pixel"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "SUM_W",
+          "signed": false,
+          "semantics": "out sum"
+        },
+        {
+          "name": "out_row",
+          "direction": "output",
+          "width": "ROW_W",
+          "signed": false,
+          "semantics": "out row"
+        },
+        {
+          "name": "out_col",
+          "direction": "output",
+          "width": "COL_W",
+          "signed": false,
+          "semantics": "out col"
+        },
+        {
+          "name": "out_frame_tag",
+          "direction": "output",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "out frame tag"
+        }
+      ],
+      "requires": [
+        "cp_credit_sink"
+      ],
+      "sha256": "b77265f41dd82b5aeed97dc61ac114a8a0324e43722ef79620110c437d940f33"
+    }
+  ]
+}

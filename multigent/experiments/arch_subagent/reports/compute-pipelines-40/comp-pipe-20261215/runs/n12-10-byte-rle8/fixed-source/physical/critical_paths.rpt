@@ -1,0 +1,606 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Tue Dec 15 22:12:20 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file critical_paths.rpt
+| Design            : compute_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.758ns  (required time - arrival time)
+  Source:                 encoder/local_runs/output_queue/tail_count_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            encoder/local_runs/output_queue/tail_count_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        1.980ns  (logic 0.447ns (22.581%)  route 1.533ns (77.419%))
+  Logic Levels:           4  (LUT4=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1906, unset)         0.030     0.030    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y94         FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  encoder/local_runs/output_queue/tail_count_reg[5]/Q
+                         net (fo=2, routed)           0.291     0.401    encoder/local_runs/output_queue/tail_count_reg[5]
+    SLICE_X41Y94         LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.090     0.491 f  encoder/local_runs/output_queue/wr_ptr[4]_i_3/O
+                         net (fo=121, routed)         0.450     0.941    encoder/local_runs/output_queue/direct_result0__0
+    SLICE_X49Y80         LUT4 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.066     1.007 r  encoder/local_runs/output_queue/wr_ptr[4]_i_1/O
+                         net (fo=187, routed)         0.587     1.594    encoder/local_runs/output_queue/wr_ptr[4]_i_1_n_0
+    SLICE_X41Y94         LUT5 (Prop_C5LUT_SLICEM_I2_O)
+                                                      0.099     1.693 r  encoder/local_runs/output_queue/tail_count[5]_i_3/O
+                         net (fo=1, routed)           0.182     1.875    encoder/local_runs/output_queue/tail_count[5]_i_3_n_0
+    SLICE_X41Y94         LUT4 (Prop_A5LUT_SLICEM_I0_O)
+                                                      0.112     1.987 r  encoder/local_runs/output_queue/tail_count[5]_i_2/O
+                         net (fo=1, routed)           0.023     2.010    encoder/local_runs/output_queue/tail_count__0[5]
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1906, unset)         0.021     2.878    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X41Y94         FDRE (Setup_AFF2_SLICEM_C_D)
+                                                      0.025     2.768    encoder/local_runs/output_queue/tail_count_reg[5]
+  -------------------------------------------------------------------
+                         required time                          2.768    
+                         arrival time                          -2.010    
+  -------------------------------------------------------------------
+                         slack                                  0.758    
+
+Slack (MET) :             0.764ns  (required time - arrival time)
+  Source:                 encoder/local_runs/output_queue/tail_count_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            encoder/local_runs/output_queue/tail_count_reg[0]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        1.888ns  (logic 0.289ns (15.309%)  route 1.599ns (84.691%))
+  Logic Levels:           3  (LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1906, unset)         0.030     0.030    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y94         FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  encoder/local_runs/output_queue/tail_count_reg[5]/Q
+                         net (fo=2, routed)           0.291     0.401    encoder/local_runs/output_queue/tail_count_reg[5]
+    SLICE_X41Y94         LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.090     0.491 f  encoder/local_runs/output_queue/wr_ptr[4]_i_3/O
+                         net (fo=121, routed)         0.450     0.941    encoder/local_runs/output_queue/direct_result0__0
+    SLICE_X49Y80         LUT4 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.066     1.007 r  encoder/local_runs/output_queue/wr_ptr[4]_i_1/O
+                         net (fo=187, routed)         0.632     1.638    encoder/local_runs/output_queue/wr_ptr[4]_i_1_n_0
+    SLICE_X42Y94         LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.053     1.691 r  encoder/local_runs/output_queue/tail_count[5]_i_1/O
+                         net (fo=6, routed)           0.226     1.918    encoder/local_runs/output_queue/tail_count[5]_i_1_n_0
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1906, unset)         0.021     2.878    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[0]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X41Y94         FDRE (Setup_HFF2_SLICEM_C_CE)
+                                                     -0.061     2.682    encoder/local_runs/output_queue/tail_count_reg[0]
+  -------------------------------------------------------------------
+                         required time                          2.682    
+                         arrival time                          -1.918    
+  -------------------------------------------------------------------
+                         slack                                  0.764    
+
+Slack (MET) :             0.766ns  (required time - arrival time)
+  Source:                 encoder/local_runs/output_queue/tail_count_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            encoder/local_runs/output_queue/tail_count_reg[1]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        1.886ns  (logic 0.289ns (15.325%)  route 1.597ns (84.675%))
+  Logic Levels:           3  (LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1906, unset)         0.030     0.030    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y94         FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  encoder/local_runs/output_queue/tail_count_reg[5]/Q
+                         net (fo=2, routed)           0.291     0.401    encoder/local_runs/output_queue/tail_count_reg[5]
+    SLICE_X41Y94         LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.090     0.491 f  encoder/local_runs/output_queue/wr_ptr[4]_i_3/O
+                         net (fo=121, routed)         0.450     0.941    encoder/local_runs/output_queue/direct_result0__0
+    SLICE_X49Y80         LUT4 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.066     1.007 r  encoder/local_runs/output_queue/wr_ptr[4]_i_1/O
+                         net (fo=187, routed)         0.632     1.638    encoder/local_runs/output_queue/wr_ptr[4]_i_1_n_0
+    SLICE_X42Y94         LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.053     1.691 r  encoder/local_runs/output_queue/tail_count[5]_i_1/O
+                         net (fo=6, routed)           0.224     1.916    encoder/local_runs/output_queue/tail_count[5]_i_1_n_0
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1906, unset)         0.021     2.878    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[1]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X41Y94         FDRE (Setup_DFF_SLICEM_C_CE)
+                                                     -0.061     2.682    encoder/local_runs/output_queue/tail_count_reg[1]
+  -------------------------------------------------------------------
+                         required time                          2.682    
+                         arrival time                          -1.916    
+  -------------------------------------------------------------------
+                         slack                                  0.766    
+
+Slack (MET) :             0.766ns  (required time - arrival time)
+  Source:                 encoder/local_runs/output_queue/tail_count_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            encoder/local_runs/output_queue/tail_count_reg[3]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        1.886ns  (logic 0.289ns (15.325%)  route 1.597ns (84.675%))
+  Logic Levels:           3  (LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1906, unset)         0.030     0.030    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y94         FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  encoder/local_runs/output_queue/tail_count_reg[5]/Q
+                         net (fo=2, routed)           0.291     0.401    encoder/local_runs/output_queue/tail_count_reg[5]
+    SLICE_X41Y94         LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.090     0.491 f  encoder/local_runs/output_queue/wr_ptr[4]_i_3/O
+                         net (fo=121, routed)         0.450     0.941    encoder/local_runs/output_queue/direct_result0__0
+    SLICE_X49Y80         LUT4 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.066     1.007 r  encoder/local_runs/output_queue/wr_ptr[4]_i_1/O
+                         net (fo=187, routed)         0.632     1.638    encoder/local_runs/output_queue/wr_ptr[4]_i_1_n_0
+    SLICE_X42Y94         LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.053     1.691 r  encoder/local_runs/output_queue/tail_count[5]_i_1/O
+                         net (fo=6, routed)           0.224     1.916    encoder/local_runs/output_queue/tail_count[5]_i_1_n_0
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1906, unset)         0.021     2.878    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[3]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X41Y94         FDRE (Setup_EFF_SLICEM_C_CE)
+                                                     -0.061     2.682    encoder/local_runs/output_queue/tail_count_reg[3]
+  -------------------------------------------------------------------
+                         required time                          2.682    
+                         arrival time                          -1.916    
+  -------------------------------------------------------------------
+                         slack                                  0.766    
+
+Slack (MET) :             0.766ns  (required time - arrival time)
+  Source:                 encoder/local_runs/output_queue/tail_count_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            encoder/local_runs/output_queue/tail_count_reg[4]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        1.886ns  (logic 0.289ns (15.325%)  route 1.597ns (84.675%))
+  Logic Levels:           3  (LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1906, unset)         0.030     0.030    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y94         FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  encoder/local_runs/output_queue/tail_count_reg[5]/Q
+                         net (fo=2, routed)           0.291     0.401    encoder/local_runs/output_queue/tail_count_reg[5]
+    SLICE_X41Y94         LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.090     0.491 f  encoder/local_runs/output_queue/wr_ptr[4]_i_3/O
+                         net (fo=121, routed)         0.450     0.941    encoder/local_runs/output_queue/direct_result0__0
+    SLICE_X49Y80         LUT4 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.066     1.007 r  encoder/local_runs/output_queue/wr_ptr[4]_i_1/O
+                         net (fo=187, routed)         0.632     1.638    encoder/local_runs/output_queue/wr_ptr[4]_i_1_n_0
+    SLICE_X42Y94         LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.053     1.691 r  encoder/local_runs/output_queue/tail_count[5]_i_1/O
+                         net (fo=6, routed)           0.224     1.916    encoder/local_runs/output_queue/tail_count[5]_i_1_n_0
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1906, unset)         0.021     2.878    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[4]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X41Y94         FDRE (Setup_BFF_SLICEM_C_CE)
+                                                     -0.061     2.682    encoder/local_runs/output_queue/tail_count_reg[4]
+  -------------------------------------------------------------------
+                         required time                          2.682    
+                         arrival time                          -1.916    
+  -------------------------------------------------------------------
+                         slack                                  0.766    
+
+Slack (MET) :             0.767ns  (required time - arrival time)
+  Source:                 encoder/local_runs/output_queue/tail_count_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            encoder/local_runs/output_queue/tail_count_reg[2]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        1.886ns  (logic 0.289ns (15.325%)  route 1.597ns (84.675%))
+  Logic Levels:           3  (LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1906, unset)         0.030     0.030    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y94         FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  encoder/local_runs/output_queue/tail_count_reg[5]/Q
+                         net (fo=2, routed)           0.291     0.401    encoder/local_runs/output_queue/tail_count_reg[5]
+    SLICE_X41Y94         LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.090     0.491 f  encoder/local_runs/output_queue/wr_ptr[4]_i_3/O
+                         net (fo=121, routed)         0.450     0.941    encoder/local_runs/output_queue/direct_result0__0
+    SLICE_X49Y80         LUT4 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.066     1.007 r  encoder/local_runs/output_queue/wr_ptr[4]_i_1/O
+                         net (fo=187, routed)         0.632     1.638    encoder/local_runs/output_queue/wr_ptr[4]_i_1_n_0
+    SLICE_X42Y94         LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.053     1.691 r  encoder/local_runs/output_queue/tail_count[5]_i_1/O
+                         net (fo=6, routed)           0.224     1.916    encoder/local_runs/output_queue/tail_count[5]_i_1_n_0
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1906, unset)         0.021     2.878    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[2]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X41Y94         FDRE (Setup_DFF2_SLICEM_C_CE)
+                                                     -0.060     2.683    encoder/local_runs/output_queue/tail_count_reg[2]
+  -------------------------------------------------------------------
+                         required time                          2.683    
+                         arrival time                          -1.916    
+  -------------------------------------------------------------------
+                         slack                                  0.767    
+
+Slack (MET) :             0.767ns  (required time - arrival time)
+  Source:                 encoder/local_runs/output_queue/tail_count_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            encoder/local_runs/output_queue/tail_count_reg[5]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        1.886ns  (logic 0.289ns (15.325%)  route 1.597ns (84.675%))
+  Logic Levels:           3  (LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1906, unset)         0.030     0.030    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y94         FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  encoder/local_runs/output_queue/tail_count_reg[5]/Q
+                         net (fo=2, routed)           0.291     0.401    encoder/local_runs/output_queue/tail_count_reg[5]
+    SLICE_X41Y94         LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.090     0.491 f  encoder/local_runs/output_queue/wr_ptr[4]_i_3/O
+                         net (fo=121, routed)         0.450     0.941    encoder/local_runs/output_queue/direct_result0__0
+    SLICE_X49Y80         LUT4 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.066     1.007 r  encoder/local_runs/output_queue/wr_ptr[4]_i_1/O
+                         net (fo=187, routed)         0.632     1.638    encoder/local_runs/output_queue/wr_ptr[4]_i_1_n_0
+    SLICE_X42Y94         LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.053     1.691 r  encoder/local_runs/output_queue/tail_count[5]_i_1/O
+                         net (fo=6, routed)           0.224     1.916    encoder/local_runs/output_queue/tail_count[5]_i_1_n_0
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1906, unset)         0.021     2.878    encoder/local_runs/output_queue/clk
+    SLICE_X41Y94         FDRE                                         r  encoder/local_runs/output_queue/tail_count_reg[5]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X41Y94         FDRE (Setup_AFF2_SLICEM_C_CE)
+                                                     -0.060     2.683    encoder/local_runs/output_queue/tail_count_reg[5]
+  -------------------------------------------------------------------
+                         required time                          2.683    
+                         arrival time                          -1.916    
+  -------------------------------------------------------------------
+                         slack                                  0.767    
+
+Slack (MET) :             0.774ns  (required time - arrival time)
+  Source:                 encoder/local_runs/output_queue/head_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            encoder/merged_pair_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        1.962ns  (logic 0.773ns (39.392%)  route 1.189ns (60.608%))
+  Logic Levels:           6  (LUT4=2 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.877 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1906, unset)         0.030     0.030    encoder/local_runs/output_queue/clk
+    SLICE_X46Y91         FDRE                                         r  encoder/local_runs/output_queue/head_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y91         FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.078     0.108 r  encoder/local_runs/output_queue/head_reg[8]/Q
+                         net (fo=3, routed)           0.300     0.408    encoder/local_runs/output_queue/D[8]
+    SLICE_X42Y89         LUT6 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.152     0.560 f  encoder/local_runs/output_queue/carry_len[0]_i_6/O
+                         net (fo=6, routed)           0.107     0.666    encoder/local_runs/output_queue/carry_len[0]_i_6_n_0
+    SLICE_X43Y89         LUT4 (Prop_H5LUT_SLICEL_I2_O)
+                                                      0.133     0.799 f  encoder/local_runs/output_queue/carry_len[0]_i_2/O
+                         net (fo=16, routed)          0.171     0.970    encoder/local_runs/output_queue/carry_len[0]_i_2_n_0
+    SLICE_X43Y90         LUT5 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.089     1.059 f  encoder/local_runs/output_queue/carry_len[7]_i_4/O
+                         net (fo=3, routed)           0.158     1.217    encoder/local_runs/output_queue/carry_len[7]_i_4_n_0
+    SLICE_X43Y87         LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     1.316 f  encoder/local_runs/output_queue/carry_len[7]_i_3/O
+                         net (fo=3, routed)           0.058     1.375    encoder/local_runs/output_queue/carry_len[7]_i_3_n_0
+    SLICE_X43Y87         LUT6 (Prop_C6LUT_SLICEL_I3_O)
+                                                      0.123     1.498 r  encoder/local_runs/output_queue/leading_pair[3]_i_1/O
+                         net (fo=9, routed)           0.173     1.670    encoder/local_runs/output_queue/carry_len_reg[7]
+    SLICE_X43Y91         LUT4 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.099     1.769 r  encoder/local_runs/output_queue/merged_pair[0]_i_1/O
+                         net (fo=1, routed)           0.223     1.992    encoder/remainder[0]
+    SLICE_X43Y91         FDRE                                         r  encoder/merged_pair_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1906, unset)         0.020     2.877    encoder/clk
+    SLICE_X43Y91         FDRE                                         r  encoder/merged_pair_reg[0]/C
+                         clock pessimism              0.000     2.877    
+                         clock uncertainty           -0.135     2.742    
+    SLICE_X43Y91         FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.025     2.767    encoder/merged_pair_reg[0]
+  -------------------------------------------------------------------
+                         required time                          2.767    
+                         arrival time                          -1.992    
+  -------------------------------------------------------------------
+                         slack                                  0.774    
+
+Slack (MET) :             0.776ns  (required time - arrival time)
+  Source:                 encoder/result_queue/head_reg[144]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            encoder/result_queue/head_reg[29]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        1.875ns  (logic 0.503ns (26.824%)  route 1.372ns (73.176%))
+  Logic Levels:           4  (LUT4=2 LUT6=2)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1906, unset)         0.030     0.030    encoder/result_queue/clk
+    SLICE_X44Y83         FDRE                                         r  encoder/result_queue/head_reg[144]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X44Y83         FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.079     0.109 f  encoder/result_queue/head_reg[144]/Q
+                         net (fo=5, routed)           0.192     0.301    encoder/result_queue/queue_count[0]
+    SLICE_X44Y83         LUT4 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.150     0.451 f  encoder/result_queue/out_last_INST_0_i_1/O
+                         net (fo=4, routed)           0.155     0.606    encoder/result_queue/needs_split__2
+    SLICE_X45Y83         LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.123     0.729 r  encoder/result_queue/head[164]_i_3/O
+                         net (fo=7, routed)           0.220     0.949    encoder/result_queue/head_available
+    SLICE_X48Y87         LUT6 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.100     1.049 r  encoder/result_queue/rd_ptr_rep[3]_i_1/O
+                         net (fo=148, routed)         0.263     1.312    encoder/result_queue/rd_ptr_rep[3]_i_1_n_0
+    SLICE_X48Y84         LUT4 (Prop_D6LUT_SLICEM_I3_O)
+                                                      0.051     1.363 r  encoder/result_queue/head[164]_i_1/O
+                         net (fo=137, routed)         0.542     1.905    encoder/result_queue/head_valid0
+    SLICE_X42Y90         FDRE                                         r  encoder/result_queue/head_reg[29]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1906, unset)         0.021     2.878    encoder/result_queue/clk
+    SLICE_X42Y90         FDRE                                         r  encoder/result_queue/head_reg[29]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X42Y90         FDRE (Setup_DFF_SLICEM_C_CE)
+                                                     -0.061     2.682    encoder/result_queue/head_reg[29]
+  -------------------------------------------------------------------
+                         required time                          2.682    
+                         arrival time                          -1.905    
+  -------------------------------------------------------------------
+                         slack                                  0.776    
+
+Slack (MET) :             0.781ns  (required time - arrival time)
+  Source:                 encoder/result_queue/head_reg[144]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            encoder/result_queue/head_reg[28]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        1.870ns  (logic 0.503ns (26.895%)  route 1.367ns (73.105%))
+  Logic Levels:           4  (LUT4=2 LUT6=2)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.877 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1906, unset)         0.030     0.030    encoder/result_queue/clk
+    SLICE_X44Y83         FDRE                                         r  encoder/result_queue/head_reg[144]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X44Y83         FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.079     0.109 f  encoder/result_queue/head_reg[144]/Q
+                         net (fo=5, routed)           0.192     0.301    encoder/result_queue/queue_count[0]
+    SLICE_X44Y83         LUT4 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.150     0.451 f  encoder/result_queue/out_last_INST_0_i_1/O
+                         net (fo=4, routed)           0.155     0.606    encoder/result_queue/needs_split__2
+    SLICE_X45Y83         LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.123     0.729 r  encoder/result_queue/head[164]_i_3/O
+                         net (fo=7, routed)           0.220     0.949    encoder/result_queue/head_available
+    SLICE_X48Y87         LUT6 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.100     1.049 r  encoder/result_queue/rd_ptr_rep[3]_i_1/O
+                         net (fo=148, routed)         0.263     1.312    encoder/result_queue/rd_ptr_rep[3]_i_1_n_0
+    SLICE_X48Y84         LUT4 (Prop_D6LUT_SLICEM_I3_O)
+                                                      0.051     1.363 r  encoder/result_queue/head[164]_i_1/O
+                         net (fo=137, routed)         0.537     1.900    encoder/result_queue/head_valid0
+    SLICE_X43Y90         FDRE                                         r  encoder/result_queue/head_reg[28]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1906, unset)         0.020     2.877    encoder/result_queue/clk
+    SLICE_X43Y90         FDRE                                         r  encoder/result_queue/head_reg[28]/C
+                         clock pessimism              0.000     2.877    
+                         clock uncertainty           -0.135     2.742    
+    SLICE_X43Y90         FDRE (Setup_CFF_SLICEL_C_CE)
+                                                     -0.060     2.682    encoder/result_queue/head_reg[28]
+  -------------------------------------------------------------------
+                         required time                          2.682    
+                         arrival time                          -1.900    
+  -------------------------------------------------------------------
+                         slack                                  0.781    
+
+
+
+

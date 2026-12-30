@@ -1,0 +1,8 @@
+{
+  "status": "READY",
+  "selected": [
+    "cp_indexed_readout",
+    "cp_systolic_skew"
+  ],
+  "repair": "Recovered exact saved response; operation links and status channels"
+}

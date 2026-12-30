@@ -1,0 +1,5 @@
+PASS LSTM concurrent=4 rows=64 lanes=16 K=512 checked=769 not_done=4 load_beats=16482 starts=16 stall_cycles=819 max_compute=40 bound=40
+- /home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p2_b1_lstm.sv:227: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 93ns; walltime 0.617 s; speed 151.044 ns/s
+- Verilator: cpu 0.617 s on 1 threads; allocated 8 MB

@@ -1,0 +1,30 @@
+{
+  "role": "later inspector replay",
+  "reference_ns": -0.195,
+  "selected": {
+    "omitted_reports": [],
+    "archive": "reports/accum-readout-refinement-20261208/b0002-05-tracking.zip",
+    "archive_sha256": "b720d74aaff8d4152bce57240ad5d4702f81757094cbd8033d17477eb805f876",
+    "prefix": "r1/physical/",
+    "status": "TIMING_FAILED",
+    "wns": -0.195,
+    "whs": 0.027,
+    "part": "xcu280-fsvh2892-2L-e",
+    "period": 4.444444444444445
+  },
+  "history": [
+    {
+      "omitted_reports": [],
+      "archive": "reports/accum-readout-refinement-20261208/b0002-05-tracking.zip",
+      "archive_sha256": "b720d74aaff8d4152bce57240ad5d4702f81757094cbd8033d17477eb805f876",
+      "prefix": "r1/physical/",
+      "status": "TIMING_FAILED",
+      "wns": -0.195,
+      "whs": 0.027,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 4.444444444444445
+    }
+  ],
+  "top": "tracking_covariance_top",
+  "request_sha256": "7b601ad0d42862381aec1d18616cadfc24f152c8d1b08db19d7f5f363d0cc773"
+}

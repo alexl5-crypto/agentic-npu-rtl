@@ -1,0 +1,32 @@
+functional:
+- For every accepted input beat, exactly one output beat is produced unless reset
+  aborts before emission.
+- out_count equals popcount(in_keep) for the corresponding accepted beat.
+- Output lane sequence preserves ascending original lane order for all kept lanes.
+- All output lanes with index >= out_count are exactly zero.
+- out_tag exactly matches corresponding in_tag.
+- keep=0 still produces one output beat with out_count=0 and all out_data lanes zero.
+- No output beat may combine fields from different accepted input beats.
+verification:
+- 'Functional simulation status for this architect contract run: NOT_RUN (STATIC_ONLY
+  profile).'
+- Lint and elaboration must pass for synthesizable SystemVerilog RTL with no forbidden
+  constructs.
+- When executed by downstream verification flow, include reset, backpressure, >=100
+  randomized transactions, and stall-stability checks per project policy.
+rtl:
+- Top module name is compute_top with exactly the requested public ports plus clk/rst.
+- Handshake rule implemented as transfer=valid&&ready&&!rst on both channels.
+- 'Output stall behavior: out_valid and out_data/out_count/out_tag remain stable while
+  !out_ready.'
+- 'Sustained throughput requirement: with out_ready held high and continuous in_valid,
+  design accepts and emits one beat per cycle for arbitrary legal masks.'
+- 'Latency bound requirement: with out_ready held high and no reset interruption,
+  each accepted input beat returns within 24 clocks.'
+fpga_handoff:
+- Use Vivado deterministic reports only for implementation metrics; no estimated/fabricated
+  metrics allowed.
+- Target device/clock constraints must match user request (xcu280-fsvh2892-2L-e, 400MHz,
+  stated uncertainty and I/O delays).
+- 'Ceilings must be checked against deterministic tool report: LUT<=200000, FF<=300000,
+  DSP<=64, BRAM36<=64.'

@@ -1,0 +1,10 @@
+CSR pattern=0 nnz=0 stalls=0 finish=65
+CSR pattern=1 nnz=512 stalls=0 finish=198
+CSR pattern=2 nnz=512 stalls=0 finish=167
+CSR pattern=3 nnz=487 stalls=1 finish=260
+CSR pattern=2 nnz=512 stalls=1 finish=261
+PASS CSR: 160 ordered results with signed products, collisions, zero rows, stalls and reset
+- /home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_csr_spmv.sv:146: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 74us; walltime 0.004 s; speed 16.685 ms/s
+- Verilator: cpu 0.004 s on 1 threads; allocated 6 MB

@@ -1,0 +1,278 @@
+protocol: Multiple independent ready/valid channels plus standalone status signals
+clock: clk
+reset: rst
+channels:
+- name: load_cmd
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Operand memory loading
+  data_objects:
+  - activation_tile
+  - weight_q_tile
+  - weight_k_tile
+  - weight_v_tile
+  metadata:
+  - load_engine_sel
+  - load_operand_sel
+  - load_bank_sel
+  - load_group_idx
+  - load_addr
+  framing: Each transfer is one independent write beat; no multi-beat frame marker
+  ordering: Accepted writes are observed in channel acceptance order per target memory
+  backpressure: DUT deasserts load_ready when target engine busy or internal loader
+    path occupied
+- name: start_cmd
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Start selected engines
+  data_objects:
+  - start_command
+  metadata: []
+  framing: Single-beat command
+  ordering: Commands execute in acceptance order; no queue while blocked
+  backpressure: start_ready low when any selected engine not idle or start path occupied
+- name: read_req
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Indexed scalar result request
+  data_objects:
+  - read_request
+  metadata: []
+  framing: Single-beat request
+  ordering: Responses preserve accepted request order
+  backpressure: read_req_ready low when response slot unavailable
+- name: read_rsp
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Indexed scalar result response
+  data_objects:
+  - read_response
+  metadata:
+  - read_rsp_error
+  framing: One response beat per accepted request
+  ordering: In-order with read_req acceptance
+  backpressure: Source holds read_rsp_valid and payload stable until read_rsp_ready
+- name: engine_status
+  direction: output
+  protocol_profile: custom
+  purpose: Per-engine status pins sampled independently of result transfers.
+  data_objects:
+  - eng_busy_vec
+  - eng_done_vec
+  metadata: []
+  framing: Status flags remain separate from command and result transactions.
+  ordering: Each bit always identifies the same engine.
+  backpressure: Status pins have no ready handshake.
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Primary synchronous clock
+  reset_value: '0'
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset; suppresses transfers on all channels
+  reset_value: '1'
+- name: load_valid
+  role: valid
+  semantic_class: null
+  channel: load_cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Load command valid
+  reset_value: '0'
+- name: load_ready
+  role: ready
+  semantic_class: null
+  channel: load_cmd
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Load command ready
+  reset_value: '0'
+- name: load_data
+  role: payload
+  semantic_class: data
+  channel: load_cmd
+  direction: input
+  width: P_LOAD_DATA_W
+  signed: false
+  semantic: 512-bit operand write data; GEMM uses up to 32 lanes at common k/group
+  reset_value: '0'
+- name: load_engine_sel
+  role: metadata
+  semantic_class: identifier
+  channel: load_cmd
+  direction: input
+  width: '2'
+  signed: false
+  semantic: Target engine id
+  reset_value: '0'
+- name: load_operand_sel
+  role: metadata
+  semantic_class: opcode
+  channel: load_cmd
+  direction: input
+  width: '2'
+  signed: false
+  semantic: 00=A(shared activation), 01=Wq, 10=Wk, 11=Wv
+  reset_value: '0'
+- name: load_bank_sel
+  role: metadata
+  semantic_class: address
+  channel: load_cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Operand bank select
+  reset_value: '0'
+- name: load_group_idx
+  role: metadata
+  semantic_class: address
+  channel: load_cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Lane group selector within 512-bit beat
+  reset_value: '0'
+- name: load_addr
+  role: metadata
+  semantic_class: address
+  channel: load_cmd
+  direction: input
+  width: '11'
+  signed: false
+  semantic: Word address inside selected bank
+  reset_value: '0'
+- name: start_valid
+  role: valid
+  semantic_class: null
+  channel: start_cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Start command valid
+  reset_value: '0'
+- name: start_ready
+  role: ready
+  semantic_class: null
+  channel: start_cmd
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Start command ready
+  reset_value: '0'
+- name: start_payload
+  role: payload
+  semantic_class: command
+  channel: start_cmd
+  direction: input
+  width: '8'
+  signed: false
+  semantic: Start mask/control fields
+  reset_value: '0'
+- name: read_req_valid
+  role: valid
+  semantic_class: null
+  channel: read_req
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Read request valid
+  reset_value: '0'
+- name: read_req_ready
+  role: ready
+  semantic_class: null
+  channel: read_req
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Read request ready
+  reset_value: '0'
+- name: read_req_payload
+  role: payload
+  semantic_class: address
+  channel: read_req
+  direction: input
+  width: '13'
+  signed: false
+  semantic: '{engine,row,col} selector'
+  reset_value: '0'
+- name: read_rsp_valid
+  role: valid
+  semantic_class: null
+  channel: read_rsp
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Read response valid
+  reset_value: '0'
+- name: read_rsp_ready
+  role: ready
+  semantic_class: null
+  channel: read_rsp
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Read response ready
+  reset_value: '0'
+- name: read_rsp_payload
+  role: payload
+  semantic_class: data
+  channel: read_rsp
+  direction: output
+  width: P_RESULT_W
+  signed: false
+  semantic: Sign-extended 48-bit result word
+  reset_value: '0'
+- name: read_rsp_error
+  role: metadata
+  semantic_class: response_code
+  channel: read_rsp
+  direction: output
+  width: '1'
+  signed: false
+  semantic: 1 indicates request error class
+  reset_value: '0'
+- name: eng_busy
+  role: busy
+  semantic_class: null
+  channel: null
+  direction: output
+  width: P_ENGINES
+  signed: false
+  semantic: Per-engine busy level
+  reset_value: '0'
+- name: eng_done
+  role: completion
+  semantic_class: null
+  channel: null
+  direction: output
+  width: P_ENGINES
+  signed: false
+  semantic: Per-engine one-cycle completion pulse
+  reset_value: '0'
+- name: error_sticky
+  role: error
+  semantic_class: null
+  channel: null
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Sticky protocol/legality error; reset clears
+  reset_value: '0'
+global_handshake_rules:
+  transfer_condition: A transfer occurs on rising edge when rst==0 and valid&&ready
+    are both 1.
+  stall_behavior: While valid==1 and ready==0, payload and metadata remain stable;
+    if rst asserts, pending beat is aborted and may be withdrawn.

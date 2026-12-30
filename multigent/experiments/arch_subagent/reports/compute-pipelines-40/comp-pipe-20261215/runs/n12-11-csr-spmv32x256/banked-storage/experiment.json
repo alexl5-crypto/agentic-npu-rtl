@@ -1,0 +1,11 @@
+{
+  "case": "n12-11-csr-spmv32x256",
+  "arm": "native-r02 storage-only follow-up",
+  "parent": "../r02",
+  "testbench": "tb_csr_spmv",
+  "components": [
+    "cp_csr_gather_sum"
+  ],
+  "comparison_note": "Retain native port declarations, one job controller, four-lane gather instance, row pointers and results. Replace only vector and nonzero operand storage.",
+  "parent_manifest_sha256": "235a3a7d8275dc664ab7b7ea13a54abf3d18fc9edc390e10338b95c49f83862c"
+}

@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/reports/novel-metadata-recovery-20261210/meta-r1-n12-06-ternary-classifier128.zip",
+  "control_attempt": "synthesis/av1-r0-p0-v0-attempt5",
+  "historical_wns_ns": [
+    -1.914,
+    -1.105
+  ],
+  "first_unaided_wns_ns": -1.914,
+  "treatment_manifest_sha256": "55f50e6378bb45ae7f730e707393c73084d5d78d6f4036f84f230c743c7eb688"
+}

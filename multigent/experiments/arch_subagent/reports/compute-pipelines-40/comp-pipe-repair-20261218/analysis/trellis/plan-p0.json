@@ -1,0 +1,24 @@
+{
+  "action": "OPTIMIZE",
+  "summary": "Routed timing passes but margin is very small (WNS 0.067 ns) and worst paths are route-dominated through ACS datapath/select logic and high-fanout control nets (e.g., start_fire fanout ~1554). Use the single allowed optimization to reduce routing pressure without changing behavior.",
+  "evidence_manifest_sha256": "19ab078c9e6da72770d2b8b34c93bd29e1b97ef6c07e241d0c2e47137abd204a",
+  "affected_modules": [
+    "compute_top"
+  ],
+  "protected_modules": [],
+  "recommended_change": "Refactor compute_top ACS combinational generation into explicitly lane-local logic (per-state unpacked wires for prev metrics, branch adds with explicit saturate-by-carry, compare, and selected metric) and duplicate high-fanout step/control enables into small local replicas per state-group (e.g., 4 banks of 16 states) so synthesis can place/replicate control near each bank. Keep the same single-cycle step acceptance/production behavior, recurrence, tie rule, and output timing contract.",
+  "do_not_change": [
+    "architecture/*",
+    "specs/*",
+    "tests/*",
+    "reference/*",
+    "verification/*",
+    "constraints.xdc",
+    "public ports/widths/protocol",
+    "step ordering/latency/throughput semantics"
+  ],
+  "preserve_contract": true,
+  "regression_required": "STATIC_ONLY",
+  "target_period_ns": null,
+  "source_candidate_iteration": null
+}

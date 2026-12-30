@@ -1,0 +1,64 @@
+#-----------------------------------------------------------
+# Vivado v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Fri Dec 18 15:57:23 2026
+# Process ID: 45
+# Current directory: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-repair-20261218/analysis/trellis
+# Command line: vivado -mode batch -notrace -source query.tcl -log query.log -journal query.jou
+# Log file: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-repair-20261218/analysis/trellis/query.log
+# Journal file: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-repair-20261218/analysis/trellis/query.jou
+# Running On: HACC-SB1, OS: Linux, CPU Frequency: 1200.000 MHz, CPU Physical cores: 16, Host memory: 269036 MB
+#-----------------------------------------------------------
+source query.tcl -notrace
+Command: open_checkpoint /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-08-trellis-acs64/consumer-local-codex-r01/physical/implemented.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1292.656 ; gain = 0.000 ; free physical = 177702 ; free virtual = 247891
+INFO: [Device 21-403] Loading part xcu280-fsvh2892-2L-e
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2673.117 ; gain = 0.000 ; free physical = 174969 ; free virtual = 245160
+INFO: [Netlist 29-17] Analyzing 756 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2790.406 ; gain = 3.000 ; free physical = 174750 ; free virtual = 244940
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3220.984 ; gain = 0.000 ; free physical = 174333 ; free virtual = 244524
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3220.984 ; gain = 0.000 ; free physical = 174324 ; free virtual = 244514
+Read PlaceDB: Time (s): cpu = 00:00:00.4 ; elapsed = 00:00:00.41 . Memory (MB): peak = 3221.984 ; gain = 1.000 ; free physical = 174304 ; free virtual = 244495
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3221.984 ; gain = 0.000 ; free physical = 174304 ; free virtual = 244495
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.2 ; elapsed = 00:00:00.21 . Memory (MB): peak = 3225.984 ; gain = 4.000 ; free physical = 174295 ; free virtual = 244486
+Read Physdb Files: Time (s): cpu = 00:00:00.65 ; elapsed = 00:00:00.67 . Memory (MB): peak = 3225.984 ; gain = 5.000 ; free physical = 174294 ; free virtual = 244485
+Restored from archive | CPU: 0.710000 secs | Memory: 15.673492 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.69 ; elapsed = 00:00:00.71 . Memory (MB): peak = 3225.984 ; gain = 5.000 ; free physical = 174294 ; free virtual = 244485
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3506.172 ; gain = 0.000 ; free physical = 173863 ; free virtual = 244053
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 116 instances were transformed.
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 116 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2023.2 (64-bit) build 4029153
+open_checkpoint: Time (s): cpu = 00:00:29 ; elapsed = 00:00:30 . Memory (MB): peak = 3506.207 ; gain = 2213.551 ; free physical = 173854 ; free virtual = 244045
+FAMILY recurrence 0.225 core/state[28].state_q_reg[676]/C core/state[56].state_q_reg[1364]/D
+FAMILY decisions 0.438 core/state[20].state_q_reg[483]/C core/state[41].decision_q_reg[41]/D
+FAMILY cost_metric 0.409 core/costs_reg[896]/C core/state[56].state_q_reg[1364]/D
+FAMILY cost_decision 0.711 core/costs_reg[896]/C core/state[56].decision_q_reg[56]/D
+FAMILY input_control 0.363 core/active_reg/C core/state[0].state_q_reg[16]/D
+FAMILY response_write 0.223 core/replies/wr_ptr_reg[2]/C core/replies/tail_reg_0_7_336_349/RAMA/WADR2
+FAMILY response_read 0.268 core/replies/rd_ptr_reg[0]/C core/replies/head_reg[698]/D
+FAMILY data_to_head 1.501 core/state[5].state_q_reg[133]/C core/replies/head_reg[133]/D
+FAMILY data_to_tail 1.324 core/state[10].state_q_reg[244]/C core/replies/tail_reg_0_7_238_251/RAMD/I
+FAMILY fifo_control 0.268 core/replies/rd_ptr_reg[0]/C core/replies/head_reg[698]/D
+FAMILY out_ready 0.320 out_ready core/replies/tail_reg_0_7_28_41/RAMA/WE
+FAMILY input_to_reg 0.295 rst core/replies/tail_reg_0_7_28_41/RAMA/WE
+FAMILY out_data 1.887 core/replies/outstanding_reg[3]/C in_ready
+ENDPOINTS 2482
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 15:58:07 2026...

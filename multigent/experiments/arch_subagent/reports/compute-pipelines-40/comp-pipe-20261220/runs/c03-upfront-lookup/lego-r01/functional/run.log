@@ -1,0 +1,5 @@
+PASS feature table writes=      16389 replies=      34008 stalled=       1385 dropped=         16 peak=         16 latency=7
+- /home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_feature_lookup.sv:88: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 519ns; walltime 0.093 s; speed 5.587 us/s
+- Verilator: cpu 0.093 s on 1 threads; allocated 7 MB

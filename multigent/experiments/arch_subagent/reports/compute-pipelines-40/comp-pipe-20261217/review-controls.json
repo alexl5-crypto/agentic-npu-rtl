@@ -1,0 +1,146 @@
+{
+  "toy1-d02-groups8x16": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/toy1-d02-groups8x16.zip",
+    "attempt": "synthesis/av1-r0-p0-v0-attempt5",
+    "original": {
+      "wns_ns": -8.877,
+      "whs_ns": 0.022,
+      "lut": 456.0,
+      "ff": 2744.0,
+      "dsp": 128.0,
+      "bram_tiles": 0.0
+    }
+  },
+  "toy1-d05-dot64-500mhz": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/toy1-d05-dot64-500mhz.zip",
+    "attempt": "synthesis/av1-r0-p0-v0-attempt4",
+    "original": {
+      "wns_ns": -43.624,
+      "whs_ns": 0.026,
+      "lut": 6.0,
+      "ff": 472.0,
+      "dsp": 64.0,
+      "bram_tiles": 0.0
+    }
+  },
+  "toy1-h05-argmax96": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/toy1-h05-argmax96.zip",
+    "attempt": "synthesis/av1-r0-p0-v0-attempt4",
+    "original": {
+      "wns_ns": 1.086,
+      "whs_ns": 0.012,
+      "lut": 3265.0,
+      "ff": 1861.0,
+      "dsp": 0.0,
+      "bram_tiles": 0.0
+    }
+  },
+  "toy1-d03-gemv32x128": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/toy1-d03-gemv32x128.zip",
+    "attempt": "synthesis/av1-r0-p0-v0-attempt4",
+    "original": {
+      "wns_ns": -5.073,
+      "whs_ns": 0.002,
+      "lut": 18635.0,
+      "ff": 65937.0,
+      "dsp": 256.0,
+      "bram_tiles": 0.0
+    }
+  },
+  "toy1-h04-gemv48x192": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/toy1-h04-gemv48x192.zip",
+    "attempt": "synthesis/av1-r0-p0-v0-attempt5",
+    "original": {
+      "wns_ns": -3.362,
+      "whs_ns": 0.002,
+      "lut": 57827.0,
+      "ff": 150649.0,
+      "dsp": 384.0,
+      "bram_tiles": 0.0
+    }
+  },
+  "n12-06-ternary-classifier128": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/reports/novel-metadata-recovery-20261210/meta-r1-n12-06-ternary-classifier128.zip",
+    "attempt": "synthesis/av1-r0-p0-v0-attempt5",
+    "original": {
+      "wns_ns": -1.914,
+      "whs_ns": 0.014,
+      "lut": 7909.0,
+      "ff": 18686.0,
+      "dsp": 0.0,
+      "bram_tiles": 0.0
+    }
+  },
+  "n12-12-affine-gemm8x8": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/reports/novel-metadata-recovery-20261210/meta-r1-n12-12-affine-gemm8x8.zip",
+    "attempt": "synthesis/av2-r0-p0-v0-attempt7",
+    "original": {
+      "wns_ns": -3.577,
+      "whs_ns": 0.033,
+      "lut": 22961.0,
+      "ff": 20145.0,
+      "dsp": 0.0,
+      "bram_tiles": 0.0
+    }
+  },
+  "b0001-07-lstm": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0001-07-lstm.zip",
+    "attempt": "synthesis/av3-r0-p0-v0-attempt9",
+    "original": {
+      "wns_ns": -2.374,
+      "whs_ns": 0.05,
+      "lut": 169082.0,
+      "ff": 22675.0,
+      "dsp": 4096.0,
+      "bram_tiles": 16.0
+    }
+  },
+  "b0002-06-gru": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0002-06-gru.zip",
+    "attempt": "synthesis/av1-r0-p0-v0-attempt5",
+    "original": {
+      "wns_ns": -6.652,
+      "whs_ns": 0.022,
+      "lut": 18575.0,
+      "ff": 14229.0,
+      "dsp": 4608.0,
+      "bram_tiles": 1164.0
+    }
+  },
+  "b0002-09-two-tower": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0002-09-two-tower.zip",
+    "attempt": "synthesis/av2-r0-p0-v0-attempt6",
+    "original": {
+      "wns_ns": -11.098,
+      "whs_ns": 0.047,
+      "lut": 107088.0,
+      "ff": 34047.0,
+      "dsp": 4096.0,
+      "bram_tiles": 8.0
+    }
+  },
+  "b0001-01-qkv": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0001-01-qkv.zip",
+    "attempt": "synthesis/av2-r1-p0-v0-attempt10",
+    "original": {
+      "wns_ns": -0.523,
+      "whs_ns": 0.028,
+      "lut": 69708.0,
+      "ff": 75877.0,
+      "dsp": 4608.0,
+      "bram_tiles": 120.0
+    }
+  },
+  "b0001-02-attention": {
+    "zipfile": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0001-02-attention.zip",
+    "attempt": "synthesis/av4-r0-p0-v0-attempt10",
+    "original": {
+      "wns_ns": -0.986,
+      "whs_ns": 0.027,
+      "lut": 106471.0,
+      "ff": 133554.0,
+      "dsp": 4096.0,
+      "bram_tiles": 128.0
+    }
+  }
+}

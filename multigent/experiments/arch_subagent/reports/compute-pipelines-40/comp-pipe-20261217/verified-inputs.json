@@ -1,0 +1,273 @@
+{
+  "placement": "automatic",
+  "jobs": [
+    {
+      "case": "b0001-01-qkv",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "34c6abf1ef82caaa6d43ce950df33144a5610b65e2d19884ab5de99603761cdd",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 4.0,
+      "rtl_sha256": {
+        "b0001_01_qkv_top.sv": "15030064c2fe382ca6cbb15799ccf6c600c2cb2b20c705e70e8f14a8c2effc15",
+        "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+        "cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+        "cp_systolic_skew.sv": "d608e5529c1c675d0a8ede3fddce41f2db3020209a2b9c89c88414c88cb0dd99",
+        "qkv_gemm_engine.sv": "ccf2be2d275304c0a5f9db615d7f17b267ef650cc8fd71fab0cd51102bacb5d4",
+        "readout_arbiter.sv": "083891126d07d69d06e98ede06f09597a1bd901a6cf35bbad29838b9fbf9946b",
+        "systolic_int16_pe.sv": "0e04713c4079105d8efeecec7005fc20dede2be30f582b04492bc4f025c4420e"
+      },
+      "control_sha256": "16e6aa842d605b78efa8f3854791b5072d42cf401c3b93ad1916c6080b6bdf6e",
+      "archived_wns_ns": [
+        -0.523,
+        -0.49
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/b0001-01-qkv/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "b0001-01-qkv",
+      "arm": "same-rtl-auto-place",
+      "manifest_sha256": "a6a76f27fee17ce26a7533ca30ce5de1fbcf1ba3e692f489ca4f5d8eb4abb0f4",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 4.0,
+      "rtl_sha256": {
+        "b0001_01_qkv_top.sv": "15030064c2fe382ca6cbb15799ccf6c600c2cb2b20c705e70e8f14a8c2effc15",
+        "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+        "cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+        "cp_systolic_skew.sv": "d608e5529c1c675d0a8ede3fddce41f2db3020209a2b9c89c88414c88cb0dd99",
+        "qkv_gemm_engine.sv": "5ccd2902e440b2d57f1cb2e5d2c0c1e80a7bed3847e92095a401b3ec33263804",
+        "readout_arbiter.sv": "083891126d07d69d06e98ede06f09597a1bd901a6cf35bbad29838b9fbf9946b",
+        "systolic_int16_pe.sv": "0e04713c4079105d8efeecec7005fc20dede2be30f582b04492bc4f025c4420e"
+      },
+      "control_sha256": "16e6aa842d605b78efa8f3854791b5072d42cf401c3b93ad1916c6080b6bdf6e",
+      "archived_wns_ns": [
+        -0.523,
+        -0.49
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/b0001-01-qkv/same-rtl-auto-place/physical"
+    },
+    {
+      "case": "b0001-02-attention",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "3bd748d854b9b85df26faef2e43b5e7b7ffc558bd06082cb6fe906ddc7543319",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 3.3333333333333335,
+      "rtl_sha256": {
+        "attention_score_engine.sv": "f2b6dab65881157b680113dbcd39e46330c9e130f94afb5203b87135a3a8a062",
+        "b0001_02_attention_top.sv": "96b8c8238f5ee76a245a252d147df4b01f722ef838d34577212955fae6fa0efb",
+        "cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+        "cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+        "cp_load_dispatch.sv": "2204eee0a149f0c890382a0a17033150779d8cfc67376d743cbb658a27fce8a8",
+        "systolic_pe_int16_int48.sv": "f297697dfd5f29f1299efb4c4b02469b35562c80dd70556c322a323d195d3fa8"
+      },
+      "control_sha256": "44f272d73397d325cae2eeb5b4e45f4283ede1ca9e27f033e24c5f07f1c4d2be",
+      "archived_wns_ns": [
+        -0.986,
+        -0.505
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/b0001-02-attention/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "b0001-07-lstm",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "b10fcb3d6a3df54c5ab77c4d5e6b1991d2d9896386cb405c32603a00a984cb85",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 3.6363636363636362,
+      "rtl_sha256": {
+        "b0001_07_lstm_top.sv": "1bc21f3ddd9937073b91cde6f2c180b415f673e34b2484a3e946c1ceeaa04955",
+        "cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+        "cp_p2_lstm_engine.sv": "15e1affae9d06dacfe27e6ff82453e3f7d1e28fcf5559283bd196546d7390d7e"
+      },
+      "control_sha256": "43b02166df3adbb41bd5181cf70d9273aa93cca16318d8c246ef062420332349",
+      "archived_wns_ns": [
+        -2.374,
+        -1.638
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/b0001-07-lstm/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "b0002-06-gru",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "368853b427f3e2c3ecc5cb5b18ca80af0314ebb935ba4db2a2a7a643b00008e8",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 4.0,
+      "rtl_sha256": {
+        "b0002_06_gru_top.sv": "cf4e7d782b8995d00f2b9811e8882b43a64a0905c5bf6fe2d129c4a8e3b7d89d",
+        "cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+        "cp_p2_gru_dot16.sv": "a271e26e4fe3312bcbba04463edd64c9a657e8e2e242f711d3fbf7e1f1035293",
+        "gru_gemv_engine.sv": "873b06d2bbd6337536ba340a37c8a32fb92b748438831ee009f8f8b985137492",
+        "gru_loader_ctrl.sv": "05af47405d33adcb0a42c819124d8e59a168540e8ac9511aacaeeed4ab24365b"
+      },
+      "control_sha256": "af80cb82ae28bb802153da7ee68a51e4350a045fdc2d5697e73af03fdcd2bc9a",
+      "archived_wns_ns": [
+        -6.652,
+        -1.611
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/b0002-06-gru/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "b0002-09-two-tower",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "2f43934b65ce5042aa5516290cfa2af51cbc04cb9a06bf6c0216355aa9e6c1ab",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 4.444444444444445,
+      "rtl_sha256": {
+        "cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+        "cp_p2_row_dot16.sv": "4e17f4990b663764a3918495d768eac402e7bb19699a7eb46f1e824d16f06504",
+        "gemv_engine.sv": "86bb6c132f96cb1b070d2a10dac84cad59cbf79eea167edf8c82d2d2d2949df4",
+        "two_tower_top.sv": "33ce3a987a08288af7c9cabd89d2098c0f2ad103efc4ef0994213c478f2c94cb"
+      },
+      "control_sha256": "f58aa6d1c87b8ada2248862115810b010f054bbe9e188731c85ab93fa24e8aed",
+      "archived_wns_ns": [
+        -11.098,
+        -2.731
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/b0002-09-two-tower/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "n12-06-ternary-classifier128",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "55f50e6378bb45ae7f730e707393c73084d5d78d6f4036f84f230c743c7eb688",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 2.857142857142857,
+      "rtl_sha256": {
+        "compute_top.sv": "a8b5ab2540b3a427dadcd7d91dcd02ed2f193b3c89baba6021d9d553e9cdabba",
+        "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+        "cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+        "cp_p2_first_match_tree.sv": "84b9f045109f24fc0bae15ac058217f5c02cbf93fb0a6bceba5b4f1a44605a86"
+      },
+      "control_sha256": "2b90666d443bcbb0c8859ad7e8dfc26ccf46129981d78ab4d50890c17a39e3e3",
+      "archived_wns_ns": [
+        -1.914,
+        -1.105
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-06-ternary-classifier128/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "n12-12-affine-gemm8x8",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "d062af528a1986bd3991a37a828e311d9ffc9e10f0ee3bc800b1057499636cb1",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 2.857142857142857,
+      "rtl_sha256": {
+        "compute_top.sv": "fe80059c4dba5e0533e1003677a288e46a104e94dce441f4f0c248b64840e2da",
+        "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+        "cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+        "cp_p2_outer_product.sv": "7cd02cd77457298a76b3f7df2394dfc7ad19b33d2bcbb9e7beb9365824b275c8"
+      },
+      "control_sha256": "039bf3ca792e3c0a7ea20546c40af2ccf5422d06089a8207ee0b52ba448504ce",
+      "archived_wns_ns": [
+        -3.577,
+        -2.509
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "toy1-d02-groups8x16",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "49c6e535bb1251419dd5ec9e9d90a5faf9d25867576fc116cccea43b1b08153a",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 3.3333333333333335,
+      "rtl_sha256": {
+        "compute_top.sv": "0b636fe9898bf79a6001923fa7ab046510d912cc3da59ebd7e082078d4888513",
+        "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+        "cp_p2_dot_tree.sv": "7dcf2bb5cfc7ee0cdeddb10e1fb3950c2eb7ef4685b700b7a05ec82576bbf430"
+      },
+      "control_sha256": "e43ee00ee9623321ffe07c0c43ce2e0741e4082d19a35d83651b374cf430bdb6",
+      "archived_wns_ns": [
+        -8.877,
+        0.627
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/toy1-d02-groups8x16/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "toy1-d03-gemv32x128",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "744711bcd0b589890dbe47c710621516574c221fb4c41843caf9a37682ac264f",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 3.3333333333333335,
+      "rtl_sha256": {
+        "compute_top.sv": "8df0ad4f87a206962c0bf1f82daefb165d87a0821ec1f872a1bda7aca4a570f8",
+        "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+        "cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+        "cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+        "cp_p2_gemv.sv": "f80998513bcf225a2f567e569b304c373969f9aeb36d828f4f2769713efadcd8"
+      },
+      "control_sha256": "a84f0e464f06a9a76edf17c75714ed35cb6c898a46503846471538dcd2fafa98",
+      "archived_wns_ns": [
+        -5.073,
+        null
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/toy1-d03-gemv32x128/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "toy1-d05-dot64-500mhz",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "e8ec707414dcc28809a60f86b8536307d05a4953e46d28c79d6a4855e21f20b9",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 2.0,
+      "rtl_sha256": {
+        "compute_top.sv": "c60cb94f8511f1c327cf465a9ae828013c20a1745d87b2297759207d9e8586ca",
+        "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+        "cp_p2_dot_tree.sv": "7dcf2bb5cfc7ee0cdeddb10e1fb3950c2eb7ef4685b700b7a05ec82576bbf430"
+      },
+      "control_sha256": "331881c432684a8c4b3517699f6ee849047ebf8cbc3644b38376c4d3b314b58b",
+      "archived_wns_ns": [
+        -43.624,
+        0.13
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/toy1-d05-dot64-500mhz/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "toy1-h04-gemv48x192",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "b4ecd93de1cf2d2cb90074a62b49ec7dcb98e91a6f3016c92eccde6b63fb5f61",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 3.3333333333333335,
+      "rtl_sha256": {
+        "compute_top.sv": "2b2c7c8408643bbcb07ab5431706b7b6a204fb271a75261dba6f530f217cb9eb",
+        "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+        "cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+        "cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+        "cp_p2_gemv.sv": "f80998513bcf225a2f567e569b304c373969f9aeb36d828f4f2769713efadcd8"
+      },
+      "control_sha256": "fe86126eb24213abcf6cf4034322b54eac27481a11130d1796bd570d91d27125",
+      "archived_wns_ns": [
+        -3.362,
+        null
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/toy1-h04-gemv48x192/consumer-local-codex-r02/physical"
+    },
+    {
+      "case": "toy1-h05-argmax96",
+      "arm": "consumer-local-codex-r02",
+      "manifest_sha256": "5fe0f86e5f6fee8c07261a1042d2e641d1942cc4e47aa780a085a4323dbabed8",
+      "target": "xcu280-fsvh2892-2L-e",
+      "period_ns": 3.3333333333333335,
+      "rtl_sha256": {
+        "compute_top.sv": "e1e7cf23f8faf24488ae47777b9c67501fe545e04e8e1f28360b8fba06554140",
+        "cp_argmax_tree.sv": "24193cbcf852230e32aea2989c33adb8e93f9d332601ddeda678cf091be823f5",
+        "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+        "cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba"
+      },
+      "control_sha256": "2622a65b5fb16ef70d1ef3c48a36759117d8627cdd77517c2804728e14c8b035",
+      "archived_wns_ns": [
+        1.086,
+        1.395
+      ],
+      "verification_status": "PASS",
+      "physical_path": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/toy1-h05-argmax96/consumer-local-codex-r02/physical"
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "top": "b0001_03_gated_ffn_top",
+  "modules": [
+    {
+      "name": "b0001_03_gated_ffn_top",
+      "responsibility": "Top-level command decode, dual-engine instantiation, start/busy/done control, read-response mux/queue, and external interface.",
+      "dependencies": [
+        "gemm_engine",
+        "result_selector"
+      ],
+      "parameters": [
+        "ENGINE_COUNT",
+        "GEMM_ROWS",
+        "GEMM_COLS",
+        "GEMM_K",
+        "OPERAND_BANKS",
+        "LOAD_DATA_W",
+        "ACC_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous active-high reset."
+        },
+        {
+          "name": "cmd_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Command valid."
+        },
+        {
+          "name": "cmd_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Command ready."
+        },
+        {
+          "name": "cmd_data",
+          "direction": "input",
+          "width": "LOAD_DATA_W",
+          "signed": false,
+          "semantics": "512-bit data payload for load commands."
+        },
+        {
+          "name": "cmd_opcode",
+          "direction": "input",
+          "width": "2",
+          "signed": false,
+          "semantics": "Command opcode."
+        },
+        {
+          "name": "cmd_engine",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Target engine for load/read."
+        },
+        {
+          "name": "cmd_operand",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Operand selector A/B for load."
+        },
+        {
+          "name": "cmd_bank",
+          "direction": "input",
+          "width": "((OPERAND_BANKS<=1)?1:$clog2(OPERAND_BANKS))",
+          "signed": false,
+          "semantics": "Operand bank selector."
+        },
+        {
+          "name": "cmd_group",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Lane group selector."
+        },
+        {
+          "name": "cmd_addr",
+          "direction": "input",
+          "width": "$clog2(GEMM_K)",
+          "signed": false,
+          "semantics": "K address for load."
+        },
+        {
+          "name": "cmd_row",
+          "direction": "input",
+          "width": "$clog2(GEMM_ROWS)",
+          "signed": false,
+          "semantics": "Row select for read."
+        },
+        {
+          "name": "cmd_col",
+          "direction": "input",
+          "width": "$clog2(GEMM_COLS)",
+          "signed": false,
+          "semantics": "Column select for read."
+        },
+        {
+          "name": "cmd_start_mask",
+          "direction": "input",
+          "width": "ENGINE_COUNT",
+          "signed": false,
+          "semantics": "Concurrent start mask."
+        },
+        {
+          "name": "cmd_clear_mask",
+          "direction": "input",
+          "width": "ENGINE_COUNT",
+          "signed": false,
+          "semantics": "Per-engine accumulator clear mask on start."
+        },
+        {
+          "name": "rsp_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Read response valid."
+        },
+        {
+          "name": "rsp_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Read response ready."
+        },
+        {
+          "name": "rsp_data",
+          "direction": "output",
+          "width": "64",
+          "signed": false,
+          "semantics": "Read response payload."
+        },
+        {
+          "name": "busy_mask",
+          "direction": "output",
+          "width": "ENGINE_COUNT",
+          "signed": false,
+          "semantics": "Per-engine busy flags."
+        },
+        {
+          "name": "done_pulse_mask",
+          "direction": "output",
+          "width": "ENGINE_COUNT",
+          "signed": false,
+          "semantics": "Per-engine completion pulse flags."
+        },
+        {
+          "name": "error_flag",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Sticky error flag."
+        },
+        {
+          "name": "cmd_start_bank_a_mask",
+          "direction": "input",
+          "width": "ENGINE_COUNT",
+          "signed": false,
+          "semantics": "Per-engine A-bank select bits consumed by start command (bit i for engine i)."
+        },
+        {
+          "name": "cmd_start_bank_b_mask",
+          "direction": "input",
+          "width": "ENGINE_COUNT",
+          "signed": false,
+          "semantics": "Per-engine B-bank select bits consumed by start command (bit i for engine i)."
+        }
+      ]
+    },
+    {
+      "name": "gemm_engine",
+      "responsibility": "One fixed-size 32x64xK systolic GEMM engine with per-row/per-column operand banks, PE array MAC state, and addressed scalar accumulator readout.",
+      "dependencies": [
+        "gemm_pe"
+      ],
+      "parameters": [
+        "GEMM_ROWS",
+        "GEMM_COLS",
+        "GEMM_K",
+        "OPERAND_BANKS",
+        "ACC_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous reset for control/valid only."
+        },
+        {
+          "name": "load_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Load strobe; legal only when idle."
+        },
+        {
+          "name": "load_operand",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "0=A banks,1=B banks."
+        },
+        {
+          "name": "load_bank",
+          "direction": "input",
+          "width": "((OPERAND_BANKS<=1)?1:$clog2(OPERAND_BANKS))",
+          "signed": false,
+          "semantics": "Operand bank index."
+        },
+        {
+          "name": "load_group",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Lane group index."
+        },
+        {
+          "name": "load_addr",
+          "direction": "input",
+          "width": "$clog2(GEMM_K)",
+          "signed": false,
+          "semantics": "K-axis address."
+        },
+        {
+          "name": "load_data",
+          "direction": "input",
+          "width": "512",
+          "signed": false,
+          "semantics": "Lane-packed INT16 values."
+        },
+        {
+          "name": "start",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Start compute if idle."
+        },
+        {
+          "name": "clear_sum",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clear accumulators/valid at start."
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Engine busy flag."
+        },
+        {
+          "name": "done_pulse",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "One-cycle completion pulse."
+        },
+        {
+          "name": "read_req",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Scalar read request for addressed accumulator."
+        },
+        {
+          "name": "read_row",
+          "direction": "input",
+          "width": "$clog2(GEMM_ROWS)",
+          "signed": false,
+          "semantics": "Read row index."
+        },
+        {
+          "name": "read_col",
+          "direction": "input",
+          "width": "$clog2(GEMM_COLS)",
+          "signed": false,
+          "semantics": "Read column index."
+        },
+        {
+          "name": "read_data_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Read data valid (fixed 2-cycle latency from accepted read_req)."
+        },
+        {
+          "name": "read_data",
+          "direction": "output",
+          "width": "ACC_W",
+          "signed": true,
+          "semantics": "Selected accumulator value."
+        },
+        {
+          "name": "start_bank_a",
+          "direction": "input",
+          "width": "((OPERAND_BANKS<=1)?1:$clog2(OPERAND_BANKS))",
+          "signed": false,
+          "semantics": "A-bank index latched on accepted start and used for all compute reads in the run."
+        },
+        {
+          "name": "start_bank_b",
+          "direction": "input",
+          "width": "((OPERAND_BANKS<=1)?1:$clog2(OPERAND_BANKS))",
+          "signed": false,
+          "semantics": "B-bank index latched on accepted start and used for all compute reads in the run."
+        }
+      ]
+    },
+    {
+      "name": "gemm_pe",
+      "responsibility": "Single PE multiply-accumulate with nearest-neighbor forwarding registers.",
+      "dependencies": [],
+      "parameters": [
+        "ACC_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Reset for valid/control."
+        },
+        {
+          "name": "a_in",
+          "direction": "input",
+          "width": "16",
+          "signed": true,
+          "semantics": "Signed activation input."
+        },
+        {
+          "name": "b_in",
+          "direction": "input",
+          "width": "16",
+          "signed": true,
+          "semantics": "Signed weight input."
+        },
+        {
+          "name": "a_out",
+          "direction": "output",
+          "width": "16",
+          "signed": true,
+          "semantics": "Forwarded activation to neighbor."
+        },
+        {
+          "name": "b_out",
+          "direction": "output",
+          "width": "16",
+          "signed": true,
+          "semantics": "Forwarded weight to neighbor."
+        },
+        {
+          "name": "mac_en",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Enable accumulate this cycle."
+        },
+        {
+          "name": "clear_sum",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clear local accumulator."
+        },
+        {
+          "name": "sum_out",
+          "direction": "output",
+          "width": "ACC_W",
+          "signed": true,
+          "semantics": "Current accumulator state."
+        }
+      ]
+    },
+    {
+      "name": "result_selector",
+      "responsibility": "Hierarchical registered selector tree to read one addressed PE accumulator from one engine without multiwrite RAM.",
+      "dependencies": [],
+      "parameters": [
+        "GEMM_ROWS",
+        "GEMM_COLS",
+        "ACC_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Reset for valid pipeline."
+        },
+        {
+          "name": "req_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Read request valid."
+        },
+        {
+          "name": "req_row",
+          "direction": "input",
+          "width": "$clog2(GEMM_ROWS)",
+          "signed": false,
+          "semantics": "Row index."
+        },
+        {
+          "name": "req_col",
+          "direction": "input",
+          "width": "$clog2(GEMM_COLS)",
+          "signed": false,
+          "semantics": "Column index."
+        },
+        {
+          "name": "acc_matrix_flat",
+          "direction": "input",
+          "width": "GEMM_ROWS*GEMM_COLS*ACC_W",
+          "signed": true,
+          "semantics": "Flattened accumulator array input."
+        },
+        {
+          "name": "rsp_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Selected value valid after fixed 2-cycle latency."
+        },
+        {
+          "name": "rsp_data",
+          "direction": "output",
+          "width": "ACC_W",
+          "signed": true,
+          "semantics": "Selected accumulator value."
+        }
+      ]
+    }
+  ]
+}

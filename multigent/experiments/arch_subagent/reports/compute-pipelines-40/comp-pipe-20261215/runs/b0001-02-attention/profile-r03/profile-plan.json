@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "module": "cp_load_dispatch",
+      "boundary": "Measured critical boundary is top-level load command acceptance (busy/load arbiter side) to per-engine local BRAM write-enable/address/data fanout. Crossing payload is one atomic load command: 20 control bits + 512 data bits (total CMD_W=532). Control metadata includes destination engine select plus operand/bank-or-group/address/write qualifiers already packed by the existing loader format.",
+      "admission": "Use cp_load_dispatch\u2019s per-destination registered-ready queues (DESTS=4) as the only added admission/buffering at this boundary. This removes the long busy/load-accept to distant BRAM-WE path while preserving in-destination ordering. Keep existing external rule: starts must be issued only after all owed writes for that engine are accepted/retired.",
+      "parameter_bindings": "CMD_W=532, DESTS=4, DEST_W=2"
+    }
+  ],
+  "handoff": "Smallest change: replace prior explicit per-engine boundary stage with one cp_load_dispatch wrapper at the load-to-engine boundary; keep existing systolic skew/result-readout/drain logic unchanged. No second application-facing component is required. Latency/schedule impact: +1 registered queueing boundary from global load acceptance to local write issue (and possible extra wait only when a selected destination queue is full); no change to arithmetic widths, compute topology, or concurrent 4-engine execution.",
+  "selected": [
+    "cp_load_dispatch"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

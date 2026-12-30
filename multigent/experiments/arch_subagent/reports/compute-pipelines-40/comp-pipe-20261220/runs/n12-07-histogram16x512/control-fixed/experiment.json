@@ -1,0 +1,10 @@
+{
+  "case": "n12-07-histogram16x512",
+  "arm": "control-fixed",
+  "components": [],
+  "testbench": "tb_p4_histogram",
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "Independent full-size arithmetic, collision, job/reset and handshake simulation at the archived OOC target",
+  "lineage": "synthesis/av1-r0-p1-v0-attempt10/"
+}

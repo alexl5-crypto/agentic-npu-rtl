@@ -1,0 +1,457 @@
+design:
+  name: b0001_01_qkv
+  version: '1.0'
+  description: Three concurrent fixed-shape INT16->INT48 matrix projections (Q/K/V)
+    with shared activation loading and scalar indexed readout.
+operations:
+- name: q_projection_matmul
+  kind: matrix_multiply
+  coverage_family: matrix_multiply
+  coverage_family_source: catalog
+  features:
+  - dimensions
+  - operand_values
+  - accumulation
+  - post_processing
+  feature_extensions:
+  - configuration_snapshot
+  - multi_job_ordering
+  - result_layout_order
+  semantics: For engine 0, compute Oq[m,n] = S0[m,n] + sum_{k=0..P_K-1}(A[m,k]*Wq[k,n]);
+    A and Wq are signed INT16, product is exact signed INT32, accumulation is signed
+    INT48 wrap-free for legal bounds.
+  inputs:
+  - activation_tile
+  - weight_q_tile
+  - start_command
+  outputs:
+  - output_q_tile
+  - eng_done_vec
+  - eng_busy_vec
+- name: k_projection_matmul
+  kind: matrix_multiply
+  coverage_family: matrix_multiply
+  coverage_family_source: catalog
+  features:
+  - dimensions
+  - operand_values
+  - accumulation
+  - post_processing
+  feature_extensions:
+  - configuration_snapshot
+  - multi_job_ordering
+  - result_layout_order
+  semantics: For engine 1, compute Ok[m,n] = S1[m,n] + sum_{k=0..P_K-1}(A[m,k]*Wk[k,n])
+    with same numeric policy as Q.
+  inputs:
+  - activation_tile
+  - weight_k_tile
+  - start_command
+  outputs:
+  - output_k_tile
+- name: v_projection_matmul
+  kind: matrix_multiply
+  coverage_family: matrix_multiply
+  coverage_family_source: catalog
+  features:
+  - dimensions
+  - operand_values
+  - accumulation
+  - post_processing
+  feature_extensions:
+  - configuration_snapshot
+  - multi_job_ordering
+  - result_layout_order
+  semantics: For engine 2, compute Ov[m,n] = S2[m,n] + sum_{k=0..P_K-1}(A[m,k]*Wv[k,n])
+    with same numeric policy as Q.
+  inputs:
+  - activation_tile
+  - weight_v_tile
+  - start_command
+  outputs:
+  - output_v_tile
+- name: scalar_result_readout
+  kind: readout
+  coverage_family: novel_scalar_indexed_readout
+  coverage_family_source: novel
+  features:
+  - indexed_result_select
+  - one_response_per_accepted_request
+  - done_or_idle_visibility
+  feature_extensions: []
+  semantics: 'Each accepted read request selects one engine and one (row,col) accumulator/result
+    register and returns one 64-bit response: sign-extended 48-bit sum in bits [47:0],
+    bits [63:48] equal sign bit replication; read_rsp_error indicates illegal index/engine
+    or engine not done/idle.'
+  inputs:
+  - read_request
+  - output_q_tile
+  - output_k_tile
+  - output_v_tile
+  outputs:
+  - read_response
+data_types:
+- name: sint16
+  role: runtime operands A/W
+  width_bits: 16
+  signed: true
+  representation: two_complement
+  conversion_semantics: Loaded lane values interpreted as signed 16-bit
+  overflow_semantics: N/A at storage
+  rounding_semantics: exact
+- name: sint32
+  role: product
+  width_bits: 32
+  signed: true
+  representation: two_complement
+  conversion_semantics: Exact multiply result of two sint16
+  overflow_semantics: No overflow for 16x16 multiply into 32
+  rounding_semantics: exact
+- name: sint48
+  role: accumulator/result internal
+  width_bits: 48
+  signed: true
+  representation: two_complement
+  conversion_semantics: Sum initialized from per-job clear (zero)
+  overflow_semantics: Mathematical range guaranteed for legal P_K<=2048 and INT16
+    operands in this contract default envelope
+  rounding_semantics: exact
+- name: uint512
+  role: load payload bus
+  width_bits: 512
+  signed: false
+  representation: bitvector
+  conversion_semantics: Bit slices decoded by operand type/group
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: uint64
+  role: read response payload
+  width_bits: 64
+  signed: false
+  representation: bitvector
+  conversion_semantics: Contains sign-extended sint48
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: start_cmd_t
+  role: start payload
+  width_bits: 8
+  signed: false
+  representation: bitvector
+  conversion_semantics: bit[2:0]=engine_start_mask, bit[5:3]=bank_select_per_engine(1
+    bank uses 0), bit6=sum_clear, bit7 reserved 0
+  overflow_semantics: Illegal reserved encodings flagged
+  rounding_semantics: N/A
+- name: read_req_t
+  role: read request payload
+  width_bits: 13
+  signed: false
+  representation: bitvector
+  conversion_semantics: bits[12:11]=engine_id, bits[10:6]=row_idx, bits[5:0]=col_idx
+  overflow_semantics: Illegal indices flagged
+  rounding_semantics: N/A
+data_objects:
+- name: activation_tile
+  role: shared A operand tile for all engines
+  data_type: sint16
+  dimensions:
+  - m_idx
+  - k_idx
+  - bank_idx
+  producer: external
+  consumers:
+  - q_projection_matmul
+  - k_projection_matmul
+  - v_projection_matmul
+  external: true
+- name: weight_q_tile
+  role: Q weight tile
+  data_type: sint16
+  dimensions:
+  - k_idx
+  - n_idx
+  - bank_idx
+  producer: external
+  consumers:
+  - q_projection_matmul
+  external: true
+- name: weight_k_tile
+  role: K weight tile
+  data_type: sint16
+  dimensions:
+  - k_idx
+  - n_idx
+  - bank_idx
+  producer: external
+  consumers:
+  - k_projection_matmul
+  external: true
+- name: weight_v_tile
+  role: V weight tile
+  data_type: sint16
+  dimensions:
+  - k_idx
+  - n_idx
+  - bank_idx
+  producer: external
+  consumers:
+  - v_projection_matmul
+  external: true
+- name: start_command
+  role: job start and bank/select control
+  data_type: start_cmd_t
+  dimensions: []
+  producer: external
+  consumers:
+  - q_projection_matmul
+  - k_projection_matmul
+  - v_projection_matmul
+  external: true
+- name: output_q_tile
+  role: Q projection result registers
+  data_type: sint48
+  dimensions:
+  - m_idx
+  - n_idx
+  producer: q_projection_matmul
+  consumers:
+  - scalar_result_readout
+  external: false
+- name: output_k_tile
+  role: K projection result registers
+  data_type: sint48
+  dimensions:
+  - m_idx
+  - n_idx
+  producer: k_projection_matmul
+  consumers:
+  - scalar_result_readout
+  external: false
+- name: output_v_tile
+  role: V projection result registers
+  data_type: sint48
+  dimensions:
+  - m_idx
+  - n_idx
+  producer: v_projection_matmul
+  consumers:
+  - scalar_result_readout
+  external: false
+- name: read_request
+  role: scalar indexed result read command
+  data_type: read_req_t
+  dimensions: []
+  producer: external
+  consumers:
+  - scalar_result_readout
+  external: true
+- name: read_response
+  role: scalar result response
+  data_type: uint64
+  dimensions: []
+  producer: scalar_result_readout
+  consumers:
+  - external
+  external: true
+- name: eng_busy_vec
+  role: per-engine busy state
+  data_type: start_cmd_t
+  dimensions:
+  - engine_idx
+  producer: q_projection_matmul
+  consumers:
+  - external
+  external: true
+- name: eng_done_vec
+  role: per-engine completion pulse
+  data_type: start_cmd_t
+  dimensions:
+  - engine_idx
+  producer: q_projection_matmul
+  consumers:
+  - external
+  external: true
+dimensions:
+- name: m_idx
+  semantic: row index, legal 0<=m<P_M
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: P_M
+  range_kind: index
+- name: n_idx
+  semantic: column index, legal 0<=n<P_N
+  minimum: 0
+  maximum: 48
+  runtime_configurable: false
+  bound_parameter: P_N
+  range_kind: index
+- name: k_idx
+  semantic: reduction index, legal 0<=k<P_K
+  minimum: 0
+  maximum: 64
+  runtime_configurable: false
+  bound_parameter: P_K
+  range_kind: index
+- name: engine_idx
+  semantic: engine index, legal 0<=e<P_ENGINES
+  minimum: 0
+  maximum: 3
+  runtime_configurable: false
+  bound_parameter: P_ENGINES
+  range_kind: index
+- name: bank_idx
+  semantic: operand bank index, legal 0<=b<P_OPERAND_BANKS
+  minimum: 0
+  maximum: 1
+  runtime_configurable: false
+  bound_parameter: P_OPERAND_BANKS
+  range_kind: index
+parameters:
+- name: P_ENGINES
+  default_value: '3'
+  legality_constraint: integer >=1; fixed to 3 for this archived build
+  description: Number of physical projection engines
+- name: P_M
+  default_value: '32'
+  legality_constraint: integer >=1
+  description: Rows per projection tile
+- name: P_N
+  default_value: '48'
+  legality_constraint: integer >=1
+  description: Columns per projection tile
+- name: P_K
+  default_value: '64'
+  legality_constraint: 1 <= P_K <= 2048
+  description: Reduction depth
+- name: P_OPERAND_BANKS
+  default_value: '1'
+  legality_constraint: integer >=1
+  description: A/B bank count per engine; if >1 start selects bank
+- name: P_LOAD_DATA_W
+  default_value: '512'
+  legality_constraint: must equal 512 in this contract
+  description: Loader data width
+- name: P_RESULT_W
+  default_value: '64'
+  legality_constraint: must be >=49; default 64
+  description: Read response width
+compute:
+  organization: 3 parallel fixed-size systolic GEMM engines (32x48 each) with shared
+    activation ingress and per-engine weight/result state
+  dataflow: nearest-neighbor systolic forwarding with per-lane ingress skew and k-step
+    outer-product accumulation
+  parallelism: All engines may run concurrently; within each engine 32x48 MAC lanes
+    are physical
+  scheduling: Load phase while target engine idle, then start selected idle engines;
+    compute runs until k counter completion plus fill/drain, then done pulse and idle
+    readout
+storage:
+- name: gemm_a_banks
+  stored_objects:
+  - activation_tile
+  capacity_expression: P_ENGINES*P_OPERAND_BANKS*P_M*P_K*16 bits
+  capacity_at_default_parameters: 196608
+  access_pattern: write via loader by row-group and k address; read one A value per
+    PE row per k step
+  port_requirements: per-bank 1R/1W synchronous BRAM process, no same-cycle write/read
+    same address assumption
+  implementation_hint: RAM_STYLE=block, declared per row bank generate scope
+  reuse_semantics: Loaded once per job then reused across N wavefront progression
+  lifetime: persists across reset; validity controlled by software discipline
+- name: gemm_b_banks
+  stored_objects:
+  - weight_q_tile
+  - weight_k_tile
+  - weight_v_tile
+  capacity_expression: P_ENGINES*P_OPERAND_BANKS*P_N*P_K*16 bits
+  capacity_at_default_parameters: 147456
+  access_pattern: write via loader by column-group and k address; read one B value
+    per PE column per k step
+  port_requirements: per-bank 1R/1W synchronous BRAM process
+  implementation_hint: RAM_STYLE=block, per column bank generate scope
+  reuse_semantics: distinct per engine/operand, reused until overwritten
+  lifetime: persists across reset; validity controlled by software discipline
+- name: result_accumulators
+  stored_objects:
+  - output_q_tile
+  - output_k_tile
+  - output_v_tile
+  capacity_expression: P_ENGINES*P_M*P_N*48 bits in distributed registers/DSP P state
+  capacity_at_default_parameters: 221184
+  access_pattern: updated each active compute cycle; scalar indexed read post-compute
+  port_requirements: write by local PE only; read by hierarchical registered selector
+  implementation_hint: bank-local registers or DSP P feedback, no monolithic multiport
+    RAM
+  reuse_semantics: held until next sum_clear/start overwrite
+  lifetime: invalidated by reset and by new job with sum_clear
+pipeline:
+- stage: load_decode
+  responsibility: Decode load fields, route to engine/operand/bank/group/address,
+    gate by engine idle
+  registered: true
+  valid_behavior: Accept when load_valid&&load_ready
+  stall_behavior: When target not legal/ready, load_ready=0 and payload must remain
+    stable
+- stage: ingress_skew
+  responsibility: Apply per-lane fixed skew (lane i delay i cycles) for systolic alignment
+  registered: true
+  valid_behavior: Valid wavefront advances each cycle during active compute
+  stall_behavior: No backpressure inside compute; disabled when engine not active
+- stage: mac_accumulate
+  responsibility: INT16xINT16 multiply and INT48 accumulate using DSP P feedback
+  registered: true
+  valid_behavior: For each k in [0,P_K-1], update each PE accumulator once
+  stall_behavior: Not stallable; runs until done once started
+- stage: done_drain
+  responsibility: Drain final systolic wavefront and assert done pulse
+  registered: true
+  valid_behavior: done pulses 1 cycle then busy deasserts
+  stall_behavior: Independent of read_rsp_ready
+- stage: readout_select
+  responsibility: Accept read request only when response slot available; hierarchical
+    registered indexed select via cp_indexed_readout
+  registered: true
+  valid_behavior: One accepted request yields one ordered response
+  stall_behavior: If read_rsp_ready low and response pending, read_req_ready low
+control:
+  strategy: Central top FSM for load/start/read arbitration plus per-engine local
+    FSM (IDLE,RUN,DRAIN,DONE_PULSE)
+  state_progression: IDLE->RUN on accepted start bit for idle engine; RUN increments
+    k_ctr until P_K terms issued; DRAIN counts fixed wavefront flush; DONE_PULSE one
+    cycle then IDLE
+  counters:
+  - per-engine k_ctr width $clog2(P_K+1) to represent sentinel P_K
+  - per-engine drain_ctr width $clog2(P_M+P_N+4)
+  - read response pending flag
+  error_behavior: error_sticky set on illegal accepted command class (start selecting
+    busy engine, load targeting busy engine, read request for non-done engine or out-of-range
+    index). Illegal command is not executed.
+  error_recovery: Only synchronous reset clears error_sticky and control state; no
+    in-band clear command exists
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: 'On rst=1: control FSMs to IDLE, busy=0, done=0, handshake valids=0,
+    pending read response cleared, error_sticky=0, result-valid metadata invalid.
+    Operand memories are not cleared.'
+latency_model: 'Variable bounded. For each started engine with no internal stalls:
+  done occurs within B_compute = P_K + (P_M-1) + (P_N-1) + Lmac cycles after start
+  acceptance, where Lmac is fixed implementation pipeline depth >=1. Read response
+  latency after read request acceptance is bounded by B_read<=4 cycles when engine
+  done/idle; additional delay equals downstream read_rsp backpressure cycles.'
+architectural_invariants:
+- At most one accepted start command per cycle; selected idle engines in mask start
+  on same edge.
+- Each engine consumes exactly P_K reduction steps per output element per job.
+- No load write is accepted for an engine while that engine busy=1.
+- One accepted read request produces exactly one response beat in acceptance order.
+- 'Transfer rule: a channel transfer occurs iff ready&&valid on rising clk and rst=0;
+  payload/metadata stable while valid=1 and ready=0.'
+open_assumptions:
+- start_payload bit mapping is contract-defined here because user supplied width but
+  not field map.
+- P_OPERAND_BANKS default is 1, so load_bank_sel and bank select bits are currently
+  required to be 0; support for >1 preserved parametrically.
+- Result readout is intended for bring-up/control bandwidth, not bulk DMA.
+- Illegal encoding handling is limited to detectable range/busy checks; exhaustive
+  malformed-class taxonomy intentionally out of scope per request.

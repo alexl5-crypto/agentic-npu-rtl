@@ -1,0 +1,806 @@
+{
+  "status": "READY",
+  "conflicts": [],
+  "architecture_contract": {
+    "design": {
+      "name": "n12_04_compact32",
+      "version": "1.0",
+      "description": "32-lane stable sparse packet compactor, one input beat to one output beat, fixed 1024-bit payload + keep mask + tag."
+    },
+    "operations": [
+      {
+        "name": "compact_packet",
+        "kind": "stable_sparse_compaction",
+        "coverage_family": "stable_sparse_compaction",
+        "coverage_family_source": "novel",
+        "features": [
+          "stable_lane_order",
+          "mask_guided_compaction",
+          "per_beat_popcount",
+          "empty_mask_emits_output",
+          "zero_fill_unused_lanes",
+          "tag_passthrough",
+          "strict_one_to_one_input_output"
+        ],
+        "feature_extensions": [
+          "ii1_with_ready_sink",
+          "bounded_latency_under_ready_sink",
+          "stall_stable_ready_valid",
+          "reset_aborts_inflight"
+        ],
+        "semantics": "For each accepted input beat, let S be lane indices i in [0,LANES) where in_keep[i]=1, in ascending i. out_count=|S|. For j in [0,out_count), out_data lane j equals in_data lane S[j]. For j in [out_count,LANES), out_data lane j is zero. out_tag equals in_tag. Exactly one output beat is produced per accepted input beat, including out_count=0.",
+        "inputs": [
+          "in_data_words",
+          "in_keep_mask",
+          "in_tag_value"
+        ],
+        "outputs": [
+          "out_data_words",
+          "out_count_value",
+          "out_tag_value"
+        ]
+      }
+    ],
+    "data_types": [
+      {
+        "name": "lane_u32",
+        "role": "opaque_lane_payload",
+        "width_bits": 32,
+        "signed": false,
+        "representation": "logic_vector",
+        "conversion_semantics": "bit-preserving copy only",
+        "overflow_semantics": "not_applicable",
+        "rounding_semantics": "not_applicable"
+      },
+      {
+        "name": "packet_data_u1024",
+        "role": "packed_32_lane_payload",
+        "width_bits": 1024,
+        "signed": false,
+        "representation": "logic_vector",
+        "conversion_semantics": "32 contiguous 32-bit lanes, lane i at bits [32*i +: 32]",
+        "overflow_semantics": "not_applicable",
+        "rounding_semantics": "not_applicable"
+      },
+      {
+        "name": "keep_mask_u32",
+        "role": "lane_valid_mask",
+        "width_bits": 32,
+        "signed": false,
+        "representation": "logic_vector",
+        "conversion_semantics": "bit i corresponds to lane i",
+        "overflow_semantics": "not_applicable",
+        "rounding_semantics": "not_applicable"
+      },
+      {
+        "name": "tag_u16",
+        "role": "transaction_tag",
+        "width_bits": 16,
+        "signed": false,
+        "representation": "logic_vector",
+        "conversion_semantics": "bit-preserving pass-through",
+        "overflow_semantics": "not_applicable",
+        "rounding_semantics": "not_applicable"
+      },
+      {
+        "name": "count_u6",
+        "role": "nonzero_lane_count",
+        "width_bits": 6,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "exact popcount result in [0,32]",
+        "overflow_semantics": "not_applicable (range fits)",
+        "rounding_semantics": "not_applicable"
+      }
+    ],
+    "data_objects": [
+      {
+        "name": "in_data_words",
+        "role": "input_packet_lanes",
+        "data_type": "packet_data_u1024",
+        "dimensions": [
+          "lane_index"
+        ],
+        "producer": "external",
+        "consumers": [
+          "compact_packet"
+        ],
+        "external": true
+      },
+      {
+        "name": "in_keep_mask",
+        "role": "input_keep_bits",
+        "data_type": "keep_mask_u32",
+        "dimensions": [
+          "lane_index"
+        ],
+        "producer": "external",
+        "consumers": [
+          "compact_packet"
+        ],
+        "external": true
+      },
+      {
+        "name": "in_tag_value",
+        "role": "input_packet_tag",
+        "data_type": "tag_u16",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "compact_packet"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_data_words",
+        "role": "output_compacted_lanes",
+        "data_type": "packet_data_u1024",
+        "dimensions": [
+          "lane_index"
+        ],
+        "producer": "compact_packet",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_count_value",
+        "role": "output_compacted_count",
+        "data_type": "count_u6",
+        "dimensions": [],
+        "producer": "compact_packet",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_tag_value",
+        "role": "output_packet_tag",
+        "data_type": "tag_u16",
+        "dimensions": [],
+        "producer": "compact_packet",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "lane_index",
+        "semantic": "Zero-based lane index domain for packed payload lanes: 0 <= i < LANES; default LANES=32 gives exclusive maximum 32.",
+        "minimum": 0,
+        "maximum": 32,
+        "runtime_configurable": false,
+        "bound_parameter": "LANES",
+        "range_kind": "index"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "LANES",
+        "default_value": "32",
+        "legality_constraint": "must equal 32 for this fixed public port contract",
+        "description": "Number of logical lanes in each packet beat."
+      },
+      {
+        "name": "LANE_W",
+        "default_value": "32",
+        "legality_constraint": "must equal 32 for this fixed public port contract",
+        "description": "Bit-width of each lane payload."
+      },
+      {
+        "name": "TAG_W",
+        "default_value": "16",
+        "legality_constraint": "must equal 16 for this fixed public port contract",
+        "description": "Tag width."
+      },
+      {
+        "name": "COUNT_W",
+        "default_value": "$clog2(LANES+1)",
+        "legality_constraint": "must be >=1 and equals 6 when LANES=32",
+        "description": "Output popcount width."
+      },
+      {
+        "name": "FIFO_DEPTH",
+        "default_value": "32",
+        "legality_constraint": "integer >= 1",
+        "description": "Internal result buffering depth in cp_compact_tree instance."
+      },
+      {
+        "name": "MAX_LATENCY_CYCLES",
+        "default_value": "24",
+        "legality_constraint": "integer >= 1",
+        "description": "Public bound from accepted input beat to corresponding out_valid assertion when out_ready is continuously high and rst remains low."
+      }
+    ],
+    "compute": {
+      "organization": "Single streaming compaction pipeline using catalog cp_compact_tree.",
+      "dataflow": "In-order one-to-one beat mapping; no cross-beat merging.",
+      "parallelism": "32-lane parallel compaction network, pipelined for II=1.",
+      "scheduling": "Ready/valid elastic schedule; accept and produce one beat per cycle under sustained ready conditions."
+    },
+    "storage": [
+      {
+        "name": "compaction_pipeline_registers",
+        "stored_objects": [
+          "in_data_words",
+          "in_keep_mask",
+          "in_tag_value"
+        ],
+        "capacity_expression": "pipeline_depth_beats (fixed by cp_compact_tree internal registered tree levels)",
+        "capacity_at_default_parameters": 1,
+        "access_pattern": "one beat written on acceptance, advanced each cycle when downstream internal stage ready",
+        "port_requirements": "registered stage-to-stage links",
+        "implementation_hint": "flip-flop/register arrays inside cp_compact_tree",
+        "reuse_semantics": "no data reuse across beats",
+        "lifetime": "acceptance to internal result formation"
+      },
+      {
+        "name": "result_fifo",
+        "stored_objects": [
+          "out_data_words",
+          "out_count_value",
+          "out_tag_value"
+        ],
+        "capacity_expression": "FIFO_DEPTH beats",
+        "capacity_at_default_parameters": 32,
+        "access_pattern": "enqueue formed result beat, dequeue on out_valid&&out_ready&&!rst",
+        "port_requirements": "1 enqueue + 1 dequeue per cycle",
+        "implementation_hint": "credit-backed FIFO in cp_compact_tree/cp_credit_sink",
+        "reuse_semantics": "in-order buffering only",
+        "lifetime": "result formation until external transfer"
+      }
+    ],
+    "pipeline": [
+      {
+        "stage": "S0_accept",
+        "responsibility": "Sample input beat when in_valid&&in_ready&&!rst and reserve output ordering slot.",
+        "registered": true,
+        "valid_behavior": "Accepts exactly one atomic packet beat per transfer.",
+        "stall_behavior": "If downstream cannot admit, in_ready deasserts; input source must hold valid/payload stable while stalled."
+      },
+      {
+        "stage": "S1_compact",
+        "responsibility": "Compute stable compaction mapping and popcount; zero-fill unused lanes; align tag.",
+        "registered": true,
+        "valid_behavior": "Deterministic transform per accepted beat; no dependence on other beats.",
+        "stall_behavior": "Internal valid/data held until next stage ready."
+      },
+      {
+        "stage": "S2_emit",
+        "responsibility": "Present output beat on ready/valid channel in input acceptance order.",
+        "registered": true,
+        "valid_behavior": "Asserts out_valid when a result beat is available.",
+        "stall_behavior": "When out_valid && !out_ready, out_valid and all output fields remain stable; dequeue only on transfer."
+      }
+    ],
+    "control": {
+      "strategy": "Distributed ready/valid with FIFO occupancy-based backpressure; no command FSM.",
+      "state_progression": "Beat lifecycle: accepted -> compacted -> queued -> transferred.",
+      "counters": [
+        "result_fifo_occupancy",
+        "inflight_beat_count (implicit via reservations minus transfers)"
+      ],
+      "error_behavior": "No dedicated error output. Protocol violations by environment (e.g., payload instability while stalled) are out-of-contract; functional guarantees apply only to legal ready/valid behavior.",
+      "error_recovery": "Synchronous rst=1 aborts all in-flight/queued work, forces out_valid=0, clears occupancy; legal operation resumes after rst returns low."
+    },
+    "reset": {
+      "style": "synchronous",
+      "polarity": "active_high",
+      "required_state": "On rst=1: out_valid=0, internal valid bits/occupancy cleared, no transfer occurs, pending stalled beats are aborted and may be withdrawn."
+    },
+    "latency_model": "Bounded-variable latency. Reference acceptance event is an input transfer (in_valid&&in_ready&&!rst). Completion event is first cycle corresponding output beat is presented with out_valid=1 (and transfers immediately when out_ready=1). With out_ready held high and rst low, completion occurs within MAX_LATENCY_CYCLES (=24). Additional downstream stall cycles add one-for-one delay to transfer completion; ordering remains FIFO by acceptance order.",
+    "architectural_invariants": [
+      "Exactly one output beat is generated for every accepted input beat, including keep=0.",
+      "out_count equals popcount(in_keep) in range [0,LANES].",
+      "Output compacted lanes preserve ascending original lane index order.",
+      "All output lanes j>=out_count are zero.",
+      "out_tag equals input tag of the same accepted beat.",
+      "No cross-input compaction or data mixing across beats.",
+      "No output transfer may occur while rst=1."
+    ],
+    "open_assumptions": [
+      "Catalog module cp_compact_tree is selected because its documented semantics match stable compaction, keep=0 output, and II=1 streaming behavior.",
+      "No extra public status/error/busy/completion ports are added because user fixed public ports.",
+      "This fixed build keeps LANES/LANE_W/TAG_W at requested constants; parameter declarations are retained for architectural clarity only."
+    ]
+  },
+  "interface_contract": {
+    "protocol": "ready_valid",
+    "clock": "clk",
+    "reset": "rst",
+    "channels": [
+      {
+        "name": "in_packet",
+        "direction": "input",
+        "protocol_profile": "ready_valid",
+        "purpose": "Atomic input packet beat carrying payload lanes, keep mask, and tag.",
+        "data_objects": [
+          "in_data_words",
+          "in_keep_mask",
+          "in_tag_value"
+        ],
+        "metadata": [
+          "in_keep lane mask",
+          "in_tag transaction tag"
+        ],
+        "framing": "Single-beat transaction; one transfer contains full 1024-bit payload + 32-bit keep + 16-bit tag.",
+        "ordering": "Accepted in_packet transfers define global processing order.",
+        "backpressure": "DUT drives in_ready; source may hold valid until accepted."
+      },
+      {
+        "name": "out_packet",
+        "direction": "output",
+        "protocol_profile": "ready_valid",
+        "purpose": "Atomic output packet beat carrying compacted payload, count, and tag.",
+        "data_objects": [
+          "out_data_words",
+          "out_count_value",
+          "out_tag_value"
+        ],
+        "metadata": [
+          "out_count compacted lane count",
+          "out_tag passthrough tag"
+        ],
+        "framing": "Single-beat transaction; one transfer contains full 1024-bit output + 6-bit count + 16-bit tag.",
+        "ordering": "Output order exactly matches accepted input order (FIFO).",
+        "backpressure": "Sink drives out_ready; DUT holds out_valid and payload stable while stalled."
+      }
+    ],
+    "signals": [
+      {
+        "name": "clk",
+        "role": "clock",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Primary synchronous clock.",
+        "reset_value": "0"
+      },
+      {
+        "name": "rst",
+        "role": "reset",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Synchronous active-high reset. When 1, transfers are suppressed, out_valid=0, in-flight work aborted.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "in_packet",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Input beat valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "in_packet",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "DUT ready to accept input beat.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_data",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "in_packet",
+        "direction": "input",
+        "width": "1024",
+        "signed": false,
+        "semantic": "Packed 32 lanes, lane i at bits [32*i +: 32].",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_keep",
+        "role": "keep",
+        "semantic_class": "byte_enable",
+        "channel": "in_packet",
+        "direction": "input",
+        "width": "32",
+        "signed": false,
+        "semantic": "Lane-activity mask; bit i selects input lane i.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_tag",
+        "role": "metadata",
+        "semantic_class": "identifier",
+        "channel": "in_packet",
+        "direction": "input",
+        "width": "16",
+        "signed": false,
+        "semantic": "Opaque per-beat tag to pass through with corresponding output.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "out_packet",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Output beat valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "out_packet",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Sink ready for output beat.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_data",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "out_packet",
+        "direction": "output",
+        "width": "1024",
+        "signed": false,
+        "semantic": "Compacted packed lanes; lanes >= out_count are zero.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_count",
+        "role": "metadata",
+        "semantic_class": "length",
+        "channel": "out_packet",
+        "direction": "output",
+        "width": "6",
+        "signed": false,
+        "semantic": "Popcount(in_keep) for corresponding accepted input beat.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_tag",
+        "role": "metadata",
+        "semantic_class": "identifier",
+        "channel": "out_packet",
+        "direction": "output",
+        "width": "16",
+        "signed": false,
+        "semantic": "Tag from corresponding accepted input beat.",
+        "reset_value": "0"
+      }
+    ],
+    "global_handshake_rules": {
+      "transfer_condition": "A channel transfer occurs iff valid && ready && !rst for that channel in that cycle.",
+      "stall_behavior": "While valid=1 and ready=0 on a channel, payload/metadata/keep for that channel remain stable until transfer or rst=1. If rst asserts during stall, pending beat is aborted and may be withdrawn."
+    }
+  },
+  "module_manifest": {
+    "top": "compute_top",
+    "modules": [
+      {
+        "name": "compute_top",
+        "responsibility": "Top-level adapter exposing only requested public ports and instantiating cp_compact_tree with fixed physical widths and FIFO depth.",
+        "dependencies": [
+          "cp_compact_tree"
+        ],
+        "parameters": [
+          "LANES",
+          "LANE_W",
+          "TAG_W",
+          "COUNT_W",
+          "FIFO_DEPTH"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "Clock input."
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "Synchronous active-high reset input."
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "Input channel valid."
+          },
+          {
+            "name": "in_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "Input channel ready."
+          },
+          {
+            "name": "in_data",
+            "direction": "input",
+            "width": "1024",
+            "signed": false,
+            "semantics": "Input packed lane payload."
+          },
+          {
+            "name": "in_keep",
+            "direction": "input",
+            "width": "32",
+            "signed": false,
+            "semantics": "Input lane keep mask."
+          },
+          {
+            "name": "in_tag",
+            "direction": "input",
+            "width": "16",
+            "signed": false,
+            "semantics": "Input tag."
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "Output channel valid."
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "Output channel ready."
+          },
+          {
+            "name": "out_data",
+            "direction": "output",
+            "width": "1024",
+            "signed": false,
+            "semantics": "Output compacted packed lane payload."
+          },
+          {
+            "name": "out_count",
+            "direction": "output",
+            "width": "6",
+            "signed": false,
+            "semantics": "Output compacted lane count."
+          },
+          {
+            "name": "out_tag",
+            "direction": "output",
+            "width": "16",
+            "signed": false,
+            "semantics": "Output tag."
+          }
+        ]
+      },
+      {
+        "name": "cp_compact_tree",
+        "responsibility": "Catalog stable keep-mask compaction pipeline; one output beat per input beat including keep=0; zero-fill unused lanes; maintains order with credit-backed output buffering.",
+        "dependencies": [
+          "cp_credit_sink"
+        ],
+        "parameters": [
+          "LANES",
+          "LANE_W",
+          "TAG_W",
+          "COUNT_W",
+          "FIFO_DEPTH"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "in valid"
+          },
+          {
+            "name": "in_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "in ready"
+          },
+          {
+            "name": "in_data",
+            "direction": "input",
+            "width": "LANES*LANE_W",
+            "signed": false,
+            "semantics": "in data"
+          },
+          {
+            "name": "in_keep",
+            "direction": "input",
+            "width": "LANES",
+            "signed": false,
+            "semantics": "in keep"
+          },
+          {
+            "name": "in_tag",
+            "direction": "input",
+            "width": "TAG_W",
+            "signed": false,
+            "semantics": "in tag"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "out ready"
+          },
+          {
+            "name": "out_data",
+            "direction": "output",
+            "width": "LANES*LANE_W",
+            "signed": false,
+            "semantics": "out data"
+          },
+          {
+            "name": "out_count",
+            "direction": "output",
+            "width": "COUNT_W",
+            "signed": false,
+            "semantics": "out count"
+          },
+          {
+            "name": "out_tag",
+            "direction": "output",
+            "width": "TAG_W",
+            "signed": false,
+            "semantics": "out tag"
+          }
+        ]
+      },
+      {
+        "name": "cp_credit_sink",
+        "responsibility": "Catalog credit reservation FIFO used transitively by cp_compact_tree to preserve one-result-per-reservation order under backpressure.",
+        "dependencies": [],
+        "parameters": [
+          "DATA_W",
+          "DEPTH"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "reserve_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "reserve valid"
+          },
+          {
+            "name": "reserve_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "reserve ready"
+          },
+          {
+            "name": "result_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "result valid"
+          },
+          {
+            "name": "result_data",
+            "direction": "input",
+            "width": "DATA_W",
+            "signed": false,
+            "semantics": "result data"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "out ready"
+          },
+          {
+            "name": "out_data",
+            "direction": "output",
+            "width": "DATA_W",
+            "signed": false,
+            "semantics": "out data"
+          }
+        ]
+      }
+    ]
+  },
+  "acceptance_criteria": {
+    "functional": [
+      "For every accepted input beat, exactly one output beat is eventually produced unless reset aborts before output presentation.",
+      "out_count equals popcount(in_keep) for each corresponding beat.",
+      "Output lanes [0,out_count-1] equal kept input lanes in ascending original lane index order.",
+      "Output lanes [out_count,31] are all zero for every output beat.",
+      "out_tag exactly equals corresponding input tag.",
+      "keep=0 produces one output beat with out_count=0 and out_data all zero.",
+      "No cross-input compaction: each output beat depends only on its corresponding accepted input beat.",
+      "With out_ready held high and rst low, each accepted input beat is presented on output (out_valid=1) within 24 cycles."
+    ],
+    "verification": [
+      "Functional verification status must be recorded as NOT_RUN per collection profile.",
+      "Define checkers/properties for ready/valid transfer rule valid&&ready&&!rst, stall stability, one-to-one beat accounting, and FIFO ordering.",
+      "Include reset tests: reset during idle, during input stall, during output stall; verify abort and no stale post-reset outputs.",
+      "Include backpressure tests with finite random out_ready stalls and input bubbles; verify no duplication/loss/reordering.",
+      "Include directed masks: all-zero, all-one, single-hot for each lane index, alternating patterns, and random masks.",
+      "Include randomized regression of at least 100 legal transactions with random payload duplicates and random tags.",
+      "Illegal-protocol behavior is only checked as assumption violations (no in-band error interface defined)."
+    ],
+    "rtl": [
+      "Generated RTL must be synthesizable SystemVerilog and avoid forbidden constructs (real/shortreal/delay/force-release/classes).",
+      "Top module name is compute_top with exactly the declared public ports and widths.",
+      "No false-path or multicycle-path functional dependency assumptions are required by architecture."
+    ],
+    "fpga_handoff": [
+      "Synthesis target contract: Vivado OOC for xcu280-fsvh2892-2L-e, one clock domain, synchronous active-high reset.",
+      "Timing constraint basis: 400 MHz clock period 2.5 ns with 0.10 ns uncertainty and 0.25 ns I/O delays.",
+      "Resource ceilings to be checked against deterministic tool reports: LUT<=200000, FF<=300000, DSP<=64, BRAM36<=64.",
+      "Tool-result claims (timing/resource) are valid only from deterministic authoritative reports; no estimation accepted."
+    ]
+  }
+}

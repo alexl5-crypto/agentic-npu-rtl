@@ -1,0 +1,59 @@
+{
+  "status": "RTL_GENERATED",
+  "task_type": "INITIAL_GENERATION",
+  "summary": "Implemented frozen top module compute_top with IDLE/COMPUTE/EMIT FSM, legal load gating, start/load priority handling, 4-lane CSR issue path into selected cp_csr_gather_sum, 48-bit row accumulation, and ordered backpressure-safe 32-row output stream.",
+  "contract_checks": [
+    {
+      "requirement": "Top module and public interface exactly match manifest",
+      "satisfied": true,
+      "evidence": "Implemented module compute_top with exact listed ports, directions, and widths including signed out_value[47:0]."
+    },
+    {
+      "requirement": "Load acceptance only in IDLE with legality gating; kind3/illegal not accepted",
+      "satisfied": true,
+      "evidence": "load_ready asserted only when state==IDLE, !rst, and decoded legal kind/address; writes occur only on load_fire."
+    },
+    {
+      "requirement": "Load priority over simultaneous start in IDLE",
+      "satisfied": true,
+      "evidence": "start_ready is deasserted when load_valid&&load_ready in IDLE, so simultaneous transferable load blocks start acceptance."
+    },
+    {
+      "requirement": "Single active job, busy semantics, no overlap",
+      "satisfied": true,
+      "evidence": "FSM allows start only from IDLE; busy is state!=IDLE; returns IDLE only after final row output handshake."
+    },
+    {
+      "requirement": "CSR compute uses runtime row_ptr/nz/x with at least 4 physical lanes and signed 16x16->48 accumulation",
+      "satisfied": true,
+      "evidence": "compute_top issues 4-lane nz groups to cp_csr_gather_sum; accumulates cp_out_sum into 48-bit row_results_buffer by row index metadata."
+    },
+    {
+      "requirement": "Emit exactly 32 outputs in ascending row order with stall holding",
+      "satisfied": true,
+      "evidence": "EMIT phase streams rows 0..31 via emit_row_ctr; out_* registers only advance on out_fire, otherwise hold stable."
+    },
+    {
+      "requirement": "Reset behavior",
+      "satisfied": true,
+      "evidence": "Synchronous active-high reset forces IDLE, busy=0 via state, out_valid=0, clears control/protocol state and aborts in-flight work; resident memories not cleared."
+    },
+    {
+      "requirement": "Selected immutable comp_pipe usage",
+      "satisfied": true,
+      "evidence": "Instantiated cp_csr_gather_sum with required catalog port names/parameter bindings; no comp_pipe source emitted."
+    }
+  ],
+  "changed_modules": [
+    "compute_top"
+  ],
+  "architecture_conflict": null,
+  "blocked_reason": "",
+  "architecture_changed": false,
+  "interface_changed": false,
+  "latency_changed": false,
+  "known_risks": [
+    "Assumes cp_csr_gather_sum propagates in_meta alignment with out_valid as specified by selected component contract."
+  ],
+  "regression_required": "FULL"
+}

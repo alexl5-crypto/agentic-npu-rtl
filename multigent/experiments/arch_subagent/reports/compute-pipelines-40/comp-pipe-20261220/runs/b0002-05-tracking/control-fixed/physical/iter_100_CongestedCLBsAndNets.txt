@@ -1,0 +1,8 @@
+List of CLB Tiles
+CLEM_X47Y365
+CLEL_R_X47Y365
+
+List of Congested Nets
+G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[9].G_COL[26].u_pe/acc_r_reg/P[38]
+G_TOP_ENG[0].G_ENG_SLR0.u_gemm_engine/G_ROW[9].G_COL[27].u_pe/acc_r_reg/P[38]
+

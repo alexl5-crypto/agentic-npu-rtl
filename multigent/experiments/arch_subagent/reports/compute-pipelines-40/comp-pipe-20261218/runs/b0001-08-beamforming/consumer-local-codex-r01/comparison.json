@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0001-08-beamforming.zip",
+  "control_attempt": "synthesis/av2-r1-p0-v0-attempt13",
+  "historical_wns_ns": [
+    -1.425,
+    -0.814
+  ],
+  "first_unaided_wns_ns": -1.425,
+  "treatment_manifest_sha256": "55d65450a18cd8b4fd9dfa596a7dd184d1a55b51de323fd253cf28d5d25df485"
+}

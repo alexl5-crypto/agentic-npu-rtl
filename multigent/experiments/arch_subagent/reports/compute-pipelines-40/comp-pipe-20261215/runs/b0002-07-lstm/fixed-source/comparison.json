@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0002-07-lstm.zip",
+  "control_attempt": "synthesis/av2-r0-p0-v0-attempt8",
+  "historical_wns_ns": [
+    -1.096,
+    -0.835
+  ],
+  "first_unaided_wns_ns": -1.096,
+  "treatment_manifest_sha256": "b7baf7f8c4f7a9b24bb6b89cde8f37b9f12432a0b49c270da02e5d244beb3e4b"
+}

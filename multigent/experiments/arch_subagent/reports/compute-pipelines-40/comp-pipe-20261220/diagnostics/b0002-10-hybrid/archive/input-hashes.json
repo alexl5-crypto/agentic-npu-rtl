@@ -1,0 +1,21 @@
+{
+  "archived_manifest_sha256": "f8830b5775e1a4b462faea460e97fc757ae09ab9054011a0b7a3731094755c4c",
+  "archived_rtl": {
+    "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+    "gemm_engine.sv": "428e37156c4fa01f633c85396111409f3defba79f34b11d4f8a9d65f17ab8c51",
+    "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+    "gemv_engine.sv": "d96651b8277b8882ac1b9700a002463cd282ba1bd59fbe7103da1a278535a3ed",
+    "gemv_operand_bank.sv": "651a248e9821d75f5566c16cdfc9f18daa5bee989cdebf440137858d01a5a237",
+    "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+  },
+  "candidate_rtl": {
+    "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+    "gemm_engine.sv": "428e37156c4fa01f633c85396111409f3defba79f34b11d4f8a9d65f17ab8c51",
+    "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+    "gemv_engine.sv": "d96651b8277b8882ac1b9700a002463cd282ba1bd59fbe7103da1a278535a3ed",
+    "gemv_operand_bank.sv": "651a248e9821d75f5566c16cdfc9f18daa5bee989cdebf440137858d01a5a237",
+    "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+  },
+  "testbench": "/home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_hybrid.sv",
+  "testbench_sha256": "bff4f5deb57afd92320fb8df6340232a082bd39450f29eb9b7f2f6fce39409a1"
+}

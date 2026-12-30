@@ -1,0 +1,462 @@
+design:
+  name: b0002_05_tracking_covariance_products
+  version: '1.0'
+  description: Two concurrent fixed-size INT16 GEMM engines (48x48x96) for tracking
+    covariance/Gram panel products with scalar result readout.
+operations:
+- name: load_operand_word
+  kind: data_movement
+  coverage_family: stream_operand_load
+  coverage_family_source: novel
+  features:
+  - ready_valid_ingress
+  - separate_control_fields
+  - fixed_512b_payload
+  feature_extensions: []
+  semantics: On each load channel transfer (ready&&valid), write up to 32 INT16 lanes
+    from load_data[16*i +:16] to selected engine operand banks at common k address.
+    operand_sel=0 targets A row banks, operand_sel=1 targets B column banks. group_idx
+    selects rows/cols [0..31] or [32..47]; out-of-range lanes in final group are ignored.
+    Legal only when target engine busy=0.
+  inputs:
+  - load_ctrl
+  - load_data_word
+  outputs:
+  - operand_a_banks
+  - operand_b_banks
+- name: start_selected_engines
+  kind: control
+  coverage_family: masked_engine_start
+  coverage_family_source: novel
+  features:
+  - concurrent_start_mask
+  - per_engine_bank_select
+  - accumulator_clear
+  feature_extensions: []
+  semantics: A start transfer launches all engines with start_mask bit=1 and busy=0
+    in the same cycle. Each selected engine latches A/B bank select and clear_accum;
+    if clear_accum=1 all PE accumulators in that engine reset to 0 before compute
+    wavefront advances.
+  inputs:
+  - start_command
+  outputs:
+  - engine_busy_flags
+- name: compute_fixed_panel_products
+  kind: integer_matrix_multiply
+  coverage_family: integer_matrix_multiply
+  coverage_family_source: catalog
+  features:
+  - signed_int16_operands
+  - signed_int32_product
+  - signed_int48_accumulate
+  - nearest_neighbor_systolic_forwarding
+  feature_extensions:
+  - dual_concurrent_engines
+  - fixed_tile_48x48x96
+  semantics: For each selected engine, compute C[r,c]=sum_{k=0..PE_K-1}(A[r,k]*B[k,c])
+    with signed arithmetic. Multiplication is exact INT32, accumulation exact INT48
+    wrap-prohibited by legal K bound. Dataflow is output-stationary systolic with
+    nearest-neighbor forwarding and registered valid propagation. Engines run independently
+    and concurrently.
+  inputs:
+  - operand_a_banks
+  - operand_b_banks
+  - engine_busy_flags
+  outputs:
+  - pe_accumulator_state
+  - engine_done_flags
+- name: read_result_scalar
+  kind: data_movement
+  coverage_family: indexed_result_read
+  coverage_family_source: novel
+  features:
+  - ready_valid_request_response
+  - hierarchical_registered_selector
+  - sign_extended_48_to_64
+  feature_extensions: []
+  semantics: After an engine is done/idle, each result request selects one [engine,row,col]
+    accumulator. Response payload[47:0]=accumulator value, payload[63:48]=sign extension;
+    one response per accepted request in-order.
+  inputs:
+  - result_read_command
+  - pe_accumulator_state
+  - engine_done_flags
+  outputs:
+  - result_read_data
+data_types:
+- name: sint16
+  role: runtime_operand_element
+  width_bits: 16
+  signed: true
+  representation: two_complement
+  conversion_semantics: Ingress bits interpreted directly as signed 16-bit.
+  overflow_semantics: N/A for storage.
+  rounding_semantics: exact
+- name: sint32
+  role: multiplier_product
+  width_bits: 32
+  signed: true
+  representation: two_complement
+  conversion_semantics: Exact product of two sint16 values.
+  overflow_semantics: No overflow for 16x16 product.
+  rounding_semantics: exact
+- name: sint48
+  role: accumulator
+  width_bits: 48
+  signed: true
+  representation: two_complement
+  conversion_semantics: sint32 product sign-extended to 48 before add.
+  overflow_semantics: Must not overflow for legal K and operand limits; behavior otherwise
+    undefined for out-of-spec stimulus.
+  rounding_semantics: exact
+- name: uint512
+  role: loader_payload
+  width_bits: 512
+  signed: false
+  representation: bit_vector
+  conversion_semantics: Packed as 32 contiguous 16-bit lanes in little-lane order.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: uint64
+  role: result_payload
+  width_bits: 64
+  signed: false
+  representation: bit_vector
+  conversion_semantics: Contains one sign-extended 48-bit accumulator.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: load_ctrl_t
+  role: load_control_fields
+  width_bits: 16
+  signed: false
+  representation: packed_fields
+  conversion_semantics: engine_id,operand_sel,group_idx,bank_sel,addr interpreted
+    per interface semantics.
+  overflow_semantics: Illegal field values rejected.
+  rounding_semantics: N/A
+- name: start_cmd_t
+  role: start_control_fields
+  width_bits: 8
+  signed: false
+  representation: packed_fields
+  conversion_semantics: mask,bank selects,clear flag.
+  overflow_semantics: Illegal selection bits ignored for unselected engines.
+  rounding_semantics: N/A
+- name: result_req_t
+  role: result_index_fields
+  width_bits: 16
+  signed: false
+  representation: packed_fields
+  conversion_semantics: engine,row,col index decode.
+  overflow_semantics: Out-of-range index returns error response.
+  rounding_semantics: N/A
+- name: uint1
+  role: single_bit_status_flag
+  width_bits: 1
+  signed: false
+  representation: bit
+  conversion_semantics: Direct 1-bit logical state.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+data_objects:
+- name: load_ctrl
+  role: external load control transfer metadata
+  data_type: load_ctrl_t
+  dimensions: []
+  producer: external
+  consumers:
+  - load_operand_word
+  external: true
+- name: load_data_word
+  role: external 512-bit load payload
+  data_type: uint512
+  dimensions: []
+  producer: external
+  consumers:
+  - load_operand_word
+  external: true
+- name: start_command
+  role: external start descriptor
+  data_type: start_cmd_t
+  dimensions: []
+  producer: external
+  consumers:
+  - start_selected_engines
+  external: true
+- name: result_read_command
+  role: external indexed result request
+  data_type: result_req_t
+  dimensions: []
+  producer: external
+  consumers:
+  - read_result_scalar
+  external: true
+- name: result_read_data
+  role: external scalar result response
+  data_type: uint64
+  dimensions: []
+  producer: read_result_scalar
+  consumers:
+  - external
+  external: true
+- name: operand_a_banks
+  role: engine-local A operand storage
+  data_type: sint16
+  dimensions:
+  - engine
+  - row
+  - k_index
+  - operand_bank
+  producer: load_operand_word
+  consumers:
+  - compute_fixed_panel_products
+  external: false
+- name: operand_b_banks
+  role: engine-local B operand storage
+  data_type: sint16
+  dimensions:
+  - engine
+  - col
+  - k_index
+  - operand_bank
+  producer: load_operand_word
+  consumers:
+  - compute_fixed_panel_products
+  external: false
+- name: engine_busy_flags
+  role: per-engine busy state
+  data_type: uint1
+  dimensions:
+  - engine
+  producer: start_selected_engines
+  consumers:
+  - compute_fixed_panel_products
+  external: false
+- name: engine_done_flags
+  role: per-engine completion state
+  data_type: uint1
+  dimensions:
+  - engine
+  producer: compute_fixed_panel_products
+  consumers:
+  - read_result_scalar
+  external: false
+- name: pe_accumulator_state
+  role: per-engine matrix of accumulated sums
+  data_type: sint48
+  dimensions:
+  - engine
+  - row
+  - col
+  producer: compute_fixed_panel_products
+  consumers:
+  - read_result_scalar
+  external: false
+dimensions:
+- name: engine
+  semantic: Engine extent count bounded by NUM_ENGINES; default extent is 2. Legal
+    engine index values used by decode are 0..NUM_ENGINES-1.
+  minimum: 1
+  maximum: 2
+  runtime_configurable: false
+  bound_parameter: NUM_ENGINES
+- name: row
+  semantic: Row extent count bounded by PE_ROWS; default extent is 48. Legal row index
+    values used by decode are 0..PE_ROWS-1.
+  minimum: 1
+  maximum: 48
+  runtime_configurable: false
+  bound_parameter: PE_ROWS
+- name: col
+  semantic: Column extent count bounded by PE_COLS; default extent is 48. Legal column
+    index values used by decode are 0..PE_COLS-1.
+  minimum: 1
+  maximum: 48
+  runtime_configurable: false
+  bound_parameter: PE_COLS
+- name: k_index
+  semantic: Reduction extent count bounded by PE_K; default extent is 96 and legality
+    is constrained by PE_K <= MAX_K_SUPPORTED. Legal k index values used by decode/addressing
+    are 0..PE_K-1.
+  minimum: 1
+  maximum: 96
+  runtime_configurable: false
+  bound_parameter: PE_K
+- name: operand_bank
+  semantic: Operand-bank extent count bounded by OPERAND_BUFFERS; default extent is
+    1. Legal bank index values used by decode are 0..OPERAND_BUFFERS-1 (default legal
+    index only 0).
+  minimum: 1
+  maximum: 1
+  runtime_configurable: false
+  bound_parameter: OPERAND_BUFFERS
+parameters:
+- name: NUM_ENGINES
+  default_value: '2'
+  legality_constraint: integer >=1
+  description: Number of physically instantiated concurrent GEMM engines.
+- name: PE_ROWS
+  default_value: '48'
+  legality_constraint: integer >=1
+  description: Rows per GEMM engine.
+- name: PE_COLS
+  default_value: '48'
+  legality_constraint: integer >=1
+  description: Columns per GEMM engine.
+- name: PE_K
+  default_value: '96'
+  legality_constraint: 1 <= PE_K <= MAX_K_SUPPORTED
+  description: Reduction length for each invocation.
+- name: MAX_K_SUPPORTED
+  default_value: '2048'
+  legality_constraint: integer >= PE_K
+  description: Accumulator-safety and address-width design bound.
+- name: OPERAND_BUFFERS
+  default_value: '1'
+  legality_constraint: value in {1,2}
+  description: Number of operand banks per row/column; start selects bank when value=2.
+- name: LANES_PER_LOAD_BEAT
+  default_value: '32'
+  legality_constraint: integer == 32
+  description: INT16 lanes carried per 512-bit load payload.
+- name: LOAD_DATA_W
+  default_value: '512'
+  legality_constraint: integer == 512
+  description: Loader payload width.
+- name: RESULT_DATA_W
+  default_value: '64'
+  legality_constraint: integer == 64
+  description: Result response payload width.
+- name: ACC_W
+  default_value: '48'
+  legality_constraint: integer == 48
+  description: Accumulator width.
+- name: MAC_PIPE_STAGES
+  default_value: '2'
+  legality_constraint: integer >=1
+  description: Local MAC pipeline depth used in conservative completion bound.
+compute:
+  organization: Two identical GEMM engines instantiated in parallel, each as a 48x48
+    systolic PE array.
+  dataflow: Nearest-neighbor forwarding for A along rows and B along columns; output-stationary
+    accumulators.
+  parallelism: 2 engines x 48x48 PE multipliers active per k-step; both engines start
+    concurrently via mask.
+  scheduling: Phase 1 load while engine idle; Phase 2 start; Phase 3 fixed-length
+    compute/drain; Phase 4 scalar indexed readout while done/idle.
+storage:
+- name: a_operand_memories
+  stored_objects:
+  - operand_a_banks
+  capacity_expression: NUM_ENGINES*OPERAND_BUFFERS*PE_ROWS*PE_K*16 bits
+  capacity_at_default_parameters: 147456
+  access_pattern: Write by load channel when engine idle; read one value per row bank
+    per cycle during compute.
+  port_requirements: Per bank single-port synchronous BRAM process is sufficient because
+    load and compute are mutually exclusive.
+  implementation_hint: 'Generate scope: per engine, per bank, per row independent
+    RAM_STYLE=block array depth PE_K.'
+  reuse_semantics: Loaded once per invocation; reused across PE_COLS products through
+    systolic forwarding.
+  lifetime: From successful load until overwritten by later legal load.
+- name: b_operand_memories
+  stored_objects:
+  - operand_b_banks
+  capacity_expression: NUM_ENGINES*OPERAND_BUFFERS*PE_COLS*PE_K*16 bits
+  capacity_at_default_parameters: 147456
+  access_pattern: Write by load channel when engine idle; read one value per column
+    bank per cycle during compute.
+  port_requirements: Per bank single-port synchronous BRAM process, mutually exclusive
+    with writes.
+  implementation_hint: 'Generate scope: per engine, per bank, per column independent
+    RAM_STYLE=block array depth PE_K.'
+  reuse_semantics: Loaded once per invocation; reused across PE_ROWS products through
+    systolic forwarding.
+  lifetime: From successful load until overwritten by later legal load.
+- name: pe_accumulator_registers
+  stored_objects:
+  - pe_accumulator_state
+  capacity_expression: NUM_ENGINES*PE_ROWS*PE_COLS*ACC_W bits
+  capacity_at_default_parameters: 221184
+  access_pattern: Updated each valid MAC step; read through hierarchical selector
+    for scalar response.
+  port_requirements: One write/update path per PE, read via time-multiplexed registered
+    mux tree.
+  implementation_hint: Per-PE DSP P register or local register bank; no monolithic
+    multiwrite RAM.
+  reuse_semantics: Retains completed sums after done for host scalar reads.
+  lifetime: Cleared on selected start when clear_accum=1 or reset invalidation of
+    valid flags.
+- name: control_state_registers
+  stored_objects:
+  - engine_busy_flags
+  - engine_done_flags
+  capacity_expression: NUM_ENGINES*2 bits + counters
+  capacity_at_default_parameters: 64
+  access_pattern: FSM updates per cycle; read by status outputs and gating.
+  port_requirements: Register reads/writes only.
+  implementation_hint: Per-engine FSM and k/drain counters.
+  reuse_semantics: Defines legal load/start/read windows.
+  lifetime: Reset to idle/invalid.
+pipeline:
+- stage: ingress_accept
+  responsibility: Capture load/start/result request handshakes and decode fields.
+  registered: true
+  valid_behavior: Transfer occurs only on ready&&valid.
+  stall_behavior: Payload and metadata held stable while valid=1 and ready=0.
+- stage: operand_write
+  responsibility: Execute operand bank writes for accepted load transfers.
+  registered: true
+  valid_behavior: One accepted transfer writes up to 32 banks at common address.
+  stall_behavior: No partial writes; write only on accepted transfer.
+- stage: compute_wavefront
+  responsibility: Advance systolic MAC wavefront, counters, and done detection.
+  registered: true
+  valid_behavior: When busy=1 and no internal hold, k/drain counters increment and
+    accumulators update on valid wavefront.
+  stall_behavior: No external backpressure path into compute core; once started, compute
+    runs to completion.
+- stage: result_select
+  responsibility: Decode engine/row/col request and register selected accumulator.
+  registered: true
+  valid_behavior: Accepted request while engine done/idle produces one pending response.
+  stall_behavior: If response channel stalled, pending response data remains stable.
+- stage: result_response
+  responsibility: Drive ready/valid output response.
+  registered: true
+  valid_behavior: One response per accepted request, in order.
+  stall_behavior: valid remains asserted with stable payload until ready.
+control:
+  strategy: Per-engine independent FSM plus shared command arbiter.
+  state_progression: IDLE -> RUN -> DONE_HOLD; DONE_HOLD persists until next selected
+    start or reset. load accepted only in IDLE/DONE_HOLD with busy=0.
+  counters:
+  - per_engine_k_counter range 0..PE_K
+  - per_engine_drain_counter range 0..(PE_ROWS+PE_COLS+MAC_PIPE_STAGES)
+  - result_pending_flag
+  error_behavior: Illegal load-while-busy or out-of-range result index sets sticky
+    error flag and leaves engine state unchanged.
+  error_recovery: Synchronous reset clears sticky error and control state.
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: busy=0, done=0, request/response valids=0, error=0; operand memories
+    unreset and treated invalid until explicitly loaded for a job.
+latency_model: 'No-stall conservative completion bound per started engine: cycles_to_done
+  <= PE_K + PE_ROWS + PE_COLS + MAC_PIPE_STAGES + 2, counted from start transfer acceptance
+  edge as cycle 0 to done assertion edge. Result read response latency: 2 cycles from
+  accepted request to valid assertion when response channel unstalled; additional
+  cycles equal downstream result_rsp_ready stalls.'
+architectural_invariants:
+- Exactly NUM_ENGINES GEMM engines are physically instantiated and concurrently startable.
+- Each engine contains PE_ROWS*PE_COLS INT16 multipliers mapped one product per DSP48E2.
+- Accumulator arithmetic is signed INT48 without saturation/quantization/activation.
+- All operand banks are explicit per-row/per-column memories inside generate scopes;
+  no global aggregated mega-array.
+- No bulk reset of operand memories.
+- Result ordering for scalar reads is by requested explicit indices; no implicit scan
+  order state.
+open_assumptions:
+- Host provides only legal command encodings for normal operation path.
+- All operands required for a started engine invocation are loaded before start acceptance.
+- No AXI/DMA shell is included; interface is direct ready/valid plus sideband status.

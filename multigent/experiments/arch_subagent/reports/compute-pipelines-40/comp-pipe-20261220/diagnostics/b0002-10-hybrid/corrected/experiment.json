@@ -1,0 +1,7 @@
+{
+  "case": "b0002-10-hybrid",
+  "arm": "corrected-control-functional-only",
+  "testbench": "tb_p4_hybrid",
+  "source": "hybrid-physical-followup-20261209",
+  "scope": "Simulation-only intervention advancing the read address at the same time as step_count"
+}

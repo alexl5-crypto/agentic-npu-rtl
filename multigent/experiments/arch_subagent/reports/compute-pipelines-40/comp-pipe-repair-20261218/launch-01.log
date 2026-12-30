@@ -1,0 +1,8 @@
+2026-12-18 15:59:35.678897 n12-08-trellis-acs64 Selected cp_striped_credit_sink
+2026-12-18 15:59:35.697137 b0001-04-stereo Selected cp_wave_stereo_engine
+2026-12-18 15:59:43.012826 n12-08-trellis-acs64 PASS trellis jobs=23 responses=1518 aborted=2 max_ready_latency=3
+2026-12-18 15:59:43.027779 n12-08-trellis-acs64 Launching Vivado
+2026-12-18 16:00:43.286613 b0001-04-stereo PASS stereo K=64 4480 lanes, 4491 replies, 280 stall cycles, 163 compute clocks, overlap, reset and accumulation
+2026-12-18 16:00:43.307299 b0001-04-stereo Launching Vivado
+2026-12-18 16:05:18.496764 n12-08-trellis-acs64 True {'wns_ns': 0.307, 'whs_ns': 0.013, 'critical_path_delay_ns': 2.431, 'lut': 8108.0, 'ff': 4431.0, 'dsp': 0.0, 'bram_tiles': 0.0, 'estimated_power_w': 3.535, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 17:16:25.679627 b0001-04-stereo True {'wns_ns': 0.046, 'whs_ns': 0.011, 'critical_path_delay_ns': 3.932, 'lut': 78682.0, 'ff': 147990.0, 'dsp': 4480.0, 'bram_tiles': 96.0, 'estimated_power_w': 19.547, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}

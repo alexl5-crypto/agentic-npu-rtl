@@ -1,0 +1,10 @@
+{
+  "arm": "registered-load",
+  "worker": "multigent.comp_pipe.bench implement",
+  "tool_session": 47182,
+  "eda_slots": 4,
+  "parent_wns_ns": -1.178,
+  "archived_legal_replay_wns_ns": -1.292,
+  "archived_unaided_wns_ns": null,
+  "source_bound_manifest_sha256": "78a2d26924dc96c4c3ed1bbdc7fd294c8d2c092bb90588d85aab682b8bed2c5f"
+}

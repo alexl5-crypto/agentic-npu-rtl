@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "rtl": {
+    "attention_score_engine.sv": "f2b6dab65881157b680113dbcd39e46330c9e130f94afb5203b87135a3a8a062",
+    "b0001_02_attention_top.sv": "96b8c8238f5ee76a245a252d147df4b01f722ef838d34577212955fae6fa0efb",
+    "cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+    "cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+    "cp_load_dispatch.sv": "2204eee0a149f0c890382a0a17033150779d8cfc67376d743cbb658a27fce8a8",
+    "systolic_pe_int16_int48.sv": "f297697dfd5f29f1299efb4c4b02469b35562c80dd70556c322a323d195d3fa8"
+  },
+  "evidence_sha256": {
+    "functional/run.log": "4f1cdb4d766bf4c7957be89cea689f617d7810de06e9f35b23666bc6b8a31bdc",
+    "tb_attention_staged_readout/functional/run.log": "cca8da99a855e2d515c74d58efd7a151998c25910136892bc96e223254a163af",
+    "local-control-check/run.opxqC5/run-1.log": "ca675fe368188f384c59b8d4259fa6493f0c0c6c2c6a514b7bdd5870f2461313",
+    "local-control-check/run.opxqC5/run-3.log": "d48415c507ee547a28b81c33338b8d52ce1d4aca946ea1d8dc3c2c473c5bed00",
+    "local-control-check/run.opxqC5/sources.sha256": "d73312ff47c36ae39ba12162387ce40ce9fd513ec12479791617ff41ba95f903",
+    "tb_attention_staged_readout/verification.json": "c2710e744dd477e33e95cbae2b94ee02c910b3ac7c870f3ace1775c0500f7e6c",
+    "verification.json": "31f0c1c5751463df144981fcb4c5c1558813dc3631eca035b8e3220cb363fc67",
+    "source-check.json": "759957530db6ea8064a037025ce2b0fa8e98c8f216032c775d64066d73af22ef",
+    "run-local-control-check.sh": "5acd449fe80e422ac49eb9954ed42def573efdd990d5625efb312eea467b3fa3",
+    "tb_attention_local_control.sv": "f38cf06617be85c38d6be9968d71adce1b6c6217fd144b9a3eed5e76bd85f94f"
+  }
+}

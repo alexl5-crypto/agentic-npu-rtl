@@ -1,0 +1,1 @@
+{"case": "b0001-02-attention", "expected": ["cp_load_dispatch"], "timing_evidence": "300 MHz. Worst path is busy/load acceptance to distant BRAM write enables. The common loader supplies control and data as an atomic pair before independent starts."}

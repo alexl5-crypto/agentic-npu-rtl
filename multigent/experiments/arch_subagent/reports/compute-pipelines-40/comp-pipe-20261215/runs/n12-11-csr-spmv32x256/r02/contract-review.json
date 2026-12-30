@@ -1,0 +1,14 @@
+{
+  "status": "APPROVED",
+  "summary": "Contract is internally consistent with the user request and comp_pipe catalog constraints. Index/count semantics are correctly separated (exclusive index ranges, inclusive NNZ count), public port lists match exactly, load/start arbitration and reset/handshake rules are unambiguous, and cp_csr_gather_sum interface usage matches the catalog.",
+  "findings": [],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "c6d35b6923075347c8903b3c55cbc83d6e123abac768e34091783c029c3cabe9",
+    "architect_result.json": "fc0edd68a37c64b1aaa5b7c5f724053c740e263d236f5da62c1cc2fa73d9d9e1",
+    "architecture_contract.yaml": "15530c1b447eafaeac7bfd409bb278e752d9b0b14731c5e5a7e369cabc36b8e1",
+    "comp_pipe/cp_csr_gather_sum.sv": "31eac8c85c3d590ac7ecccc02480daf30188421ef1a556b45244d4ba7ebb6bb0",
+    "comp_pipe_selection.json": "bb8f5be31b401a9529e2d7fcb12ac086405847ab18e690d8983c1dc8dee9c719",
+    "interface_contract.yaml": "9d9c2b98449cb7e5bf4732aa62774c84aaecf6256902afb771bed766d8fcc3ae",
+    "module_manifest.json": "4466434588791b88f62c1efe268501bb6d2d1486b45886d98d036f39a8b90ed4"
+  }
+}

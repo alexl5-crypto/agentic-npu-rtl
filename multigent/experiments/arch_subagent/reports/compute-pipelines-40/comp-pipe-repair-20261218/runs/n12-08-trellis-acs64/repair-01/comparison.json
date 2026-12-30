@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/experiments/arch_subagent/reports/novel-discovery-20261210/n12-08-trellis-acs64.zip",
+  "control_attempt": "synthesis/av1-r0-p0-v0-attempt5",
+  "historical_wns_ns": [
+    0.067,
+    0.234
+  ],
+  "first_unaided_wns_ns": 0.067,
+  "treatment_manifest_sha256": "942e114f877e4d3d3d30e4e027f31c55c02c09de065b8e23593c82c8ef986297"
+}

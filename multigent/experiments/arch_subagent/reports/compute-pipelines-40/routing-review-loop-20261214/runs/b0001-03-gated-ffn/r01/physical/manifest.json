@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "b0001_03_gated_ffn_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.6363636363636362,
+    "dataset_scope": "MANUALLY_REFINED_ACCUMULATOR_READOUT",
+    "recover_routing_timeouts": true,
+    "rtl_integrity_requirements": {
+      "minimum_dsp": 4096,
+      "modeled_dsp": 4096
+    },
+    "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+    "collect_one_optimization": false,
+    "allow_accumulator_readout_latency_change": true,
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+    "rtl/gemm_engine.sv": "9478d3d0c4aa386bc04cd2aa5d04f46a7098e59feae049ce282aee0bb4f5ed0c",
+    "rtl/gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+    "rtl/result_selector.sv": "f9e83d5a78616928975aebc23d161b98980a67c4b139106937f8acf608c9b7c3",
+    "run.tcl": "c0347402354ad67533382a27e80405f2ac68cd5b621a6edd1808cd9194cb7509"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "b0001_03_gated_ffn_top",
+        "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/b0001_03_gated_ffn_top.sv",
+        "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/gemm_engine.sv",
+        "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/gemm_pe.sv",
+        "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/result_selector.sv"
+      ],
+      "sources": [
+        "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/b0001_03_gated_ffn_top.sv",
+        "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/gemm_engine.sv",
+        "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/gemm_pe.sv",
+        "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/result_selector.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.179 MB sources in 5 modules, into 13.631 MB in 34 C++ files needing 0.000 MB\n- Verilator: Walltime 8.942 s (elab=0.332, cvt=8.170, bld=0.000); cpu 8.942 s on 1 threads; allocated 357.148 MB\n",
+      "stderr": "%Warning-WIDTHCONCAT: /home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/gemm_engine.sv:173:28: Replication of more that --replication-limit 8192 is suspect: 98304\n                                                                                                                                                         : ... note: In instance 'b0001_03_gated_ffn_top.GEN_ENG[1].u_engine'\n  173 |         read_matrix_flat = '0;\n      |                            ^~\n                      ... For warning description see https://verilator.org/warn/WIDTHCONCAT?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHCONCAT */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/b0001_03_gated_ffn_top.sv:71:38: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'cmd_addr' generates 6 bits.\n                                                                                                                                                                   : ... note: In instance 'b0001_03_gated_ffn_top'\n   71 |                            (cmd_addr < GEMM_K);\n      |                                      ^\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/b0001_03_gated_ffn_top.sv:76:37: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'cmd_row' generates 5 bits.\n                                                                                                                                                                   : ... note: In instance 'b0001_03_gated_ffn_top'\n   76 |         read_meta_legal  = (cmd_row < GEMM_ROWS) && (cmd_col < GEMM_COLS);\n      |                                     ^\n%Warning-WIDTHEXPAND: /home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl/b0001_03_gated_ffn_top.sv:76:62: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'cmd_col' generates 6 bits.\n                                                                                                                                                                   : ... note: In instance 'b0001_03_gated_ffn_top'\n   76 |         read_meta_legal  = (cmd_row < GEMM_ROWS) && (cmd_col < GEMM_COLS);\n      |                                                              ^\n",
+      "error_diagnostics": [],
+      "top_module": "b0001_03_gated_ffn_top"
+    },
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN"
+      }
+    },
+    "independent_review": {
+      "decision": "APPROVE",
+      "reviewer": "Independent Codex source review",
+      "rtl_sha256": {
+        "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+        "gemm_engine.sv": "9478d3d0c4aa386bc04cd2aa5d04f46a7098e59feae049ce282aee0bb4f5ed0c",
+        "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+        "result_selector.sv": "f9e83d5a78616928975aebc23d161b98980a67c4b139106937f8acf608c9b7c3"
+      },
+      "notes": "APPROVE. Only the temporary read_row_reg payload moves to unconditional capture. Top, PE, selector, and non-readout engine logic are unchanged. The earliest subsequent clearing start leaves the pre-clear snapshot stable at both relevant sample edges. Exact-source 4x8 K4 Verilator miter passed 33 responses, with immediate read-to-clear-start, both engines, response holds and reset cancellation. See checks/r01/readout-check.json. Full-size arithmetic verification remains unrun.\n",
+      "at": "2026-12-14T08:39:09.444338+00:00"
+    },
+    "focused_readout_check": null
+  },
+  "diagnostic_additions": {
+    "scope": "Read-only pre-route reports and checkpoint; implementation commands unchanged",
+    "original_adapter_tcl_sha256": "ce2499d0832ce8446f849206d198a29648f7a32258ea217158ec38d999586cb2"
+  }
+}

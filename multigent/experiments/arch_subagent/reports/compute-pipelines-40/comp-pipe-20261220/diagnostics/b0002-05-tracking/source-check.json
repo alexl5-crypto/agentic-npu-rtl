@@ -1,0 +1,24 @@
+{
+  "origin": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261220/controls/b0002-05-tracking",
+  "archive": {
+    "omitted_reports": [],
+    "archive": "reports/accum-readout-refinement-20261208/b0002-05-tracking.zip",
+    "archive_sha256": "b720d74aaff8d4152bce57240ad5d4702f81757094cbd8033d17477eb805f876",
+    "prefix": "r1/physical/",
+    "status": "TIMING_FAILED",
+    "wns": -0.195,
+    "whs": 0.027,
+    "part": "xcu280-fsvh2892-2L-e",
+    "period": 4.444444444444445
+  },
+  "manifest_sha256": "d1c6f9aaf382f0488a76a6437aa9b43cfb1e3c71d8b6faa7923d27519e689894",
+  "rtl_sha256": {
+    "gemm_engine.sv": "1929000869647682036953ac17963231c93a809832fc20afa587e06df61c2978",
+    "gemm_pe.sv": "a2e285218aa7bb277e8cf0cd39b8d503629fa9c299378e26c107e438e03cff11",
+    "result_read_mux.sv": "60f14bf5c13889a0fba83f0873be299de5499d006b7ff8bd02a304b4042f119f",
+    "tracking_covariance_top.sv": "1684b9d722228f91d3fbfb570fe2b6d45f31a84a3fb4bd1f0b4a6577a9716137"
+  },
+  "testbench": "/home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_tracking2.sv",
+  "testbench_sha256": "b9bd091472ba2b9c16215064168d25a672c61e16a5becdc8426547a119fea332",
+  "same_bench_as": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261220/runs/b0002-05-tracking/lego-r01"
+}

@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/reports/novel-metadata-recovery-20261210/meta-r1-n12-12-affine-gemm8x8.zip",
+  "control_attempt": "synthesis/av2-r0-p0-v0-attempt7",
+  "historical_wns_ns": [
+    -3.577,
+    -2.509
+  ],
+  "first_unaided_wns_ns": -3.577,
+  "treatment_manifest_sha256": "d062af528a1986bd3991a37a828e311d9ffc9e10f0ee3bc800b1057499636cb1"
+}

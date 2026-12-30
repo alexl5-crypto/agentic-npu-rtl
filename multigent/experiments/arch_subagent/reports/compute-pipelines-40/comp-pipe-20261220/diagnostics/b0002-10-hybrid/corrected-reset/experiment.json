@@ -1,0 +1,7 @@
+{
+  "case": "b0002-10-hybrid",
+  "arm": "address-and-reset-diagnostic",
+  "testbench": "tb_p4_hybrid",
+  "source": "hybrid-physical-followup-20261209",
+  "scope": "Advance the GEMV read address with step_count and clear pending reduction valid bits on synchronous reset"
+}

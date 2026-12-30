@@ -1,0 +1,10 @@
+regs 4431 core/accepted_reg[0] core/accepted_reg[1] core/accepted_reg[2] core/accepted_reg[3] core/accepted_reg[4]
+states 1536 core/state[0].state_q_reg[0] core/state[0].state_q_reg[10] core/state[0].state_q_reg[11] core/state[0].state_q_reg[12] core/state[0].state_q_reg[13]
+decisions 64 core/state[0].decision_q_reg[0] core/state[10].decision_q_reg[10] core/state[11].decision_q_reg[11] core/state[12].decision_q_reg[12] core/state[13].decision_q_reg[13]
+costs 1024 core/costs_reg[0] core/costs_reg[1000] core/costs_reg[1001] core/costs_reg[1002] core/costs_reg[1003]
+inputctl 38 core/accepted_reg[0] core/accepted_reg[1] core/accepted_reg[2] core/accepted_reg[3] core/accepted_reg[4]
+tail 2016 core/replies/shard[0].fifo/tail_reg_0_7_0_13 core/replies/shard[0].fifo/tail_reg_0_7_112_125 core/replies/shard[0].fifo/tail_reg_0_7_126_127 core/replies/shard[0].fifo/tail_reg_0_7_126_127__0 core/replies/shard[0].fifo/tail_reg_0_7_14_27
+fifoctl 147 core/replies/shard[0].fifo/head_valid_reg core/replies/shard[0].fifo/outstanding_reg[0] core/replies/shard[0].fifo/outstanding_reg[1] core/replies/shard[0].fifo/outstanding_reg[2] core/replies/shard[0].fifo/outstanding_reg[3]
+wr 39 core/replies/shard[0].fifo/wr_ptr_reg[0] core/replies/shard[0].fifo/wr_ptr_reg[1] core/replies/shard[0].fifo/wr_ptr_reg[2] core/replies/shard[10].fifo/wr_ptr_reg[0] core/replies/shard[10].fifo/wr_ptr_reg[1]
+rd 39 core/replies/shard[0].fifo/rd_ptr_reg[0] core/replies/shard[0].fifo/rd_ptr_reg[1] core/replies/shard[0].fifo/rd_ptr_reg[2] core/replies/shard[10].fifo/rd_ptr_reg[0] core/replies/shard[10].fifo/rd_ptr_reg[1]
+head 1622 core/replies/shard[0].fifo/head_reg[0] core/replies/shard[0].fifo/head_reg[100] core/replies/shard[0].fifo/head_reg[101] core/replies/shard[0].fifo/head_reg[102] core/replies/shard[0].fifo/head_reg[103]

@@ -1,0 +1,181 @@
+{
+  "created_at": "2026-12-14T08:34:58.844558+00:00",
+  "model": "gpt-5.3-codex",
+  "cases": {
+    "b0001-03-gated-ffn": {
+      "parent": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r2-p0-v0-attempt10/rtl",
+      "routed_reference": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r2-p0-v0-attempt10",
+      "parent_sha256": {
+        "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+        "gemm_engine.sv": "f869a0a3f5e0e895e19e01a29cc587f3782d0d963c9be1bedc18d4e6e8a8c0c1",
+        "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+        "result_selector.sv": "f9e83d5a78616928975aebc23d161b98980a67c4b139106937f8acf608c9b7c3"
+      },
+      "reference_sha256": {
+        "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+        "gemm_engine.sv": "f869a0a3f5e0e895e19e01a29cc587f3782d0d963c9be1bedc18d4e6e8a8c0c1",
+        "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+        "result_selector.sv": "f9e83d5a78616928975aebc23d161b98980a67c4b139106937f8acf608c9b7c3"
+      },
+      "architecture_sha256": {
+        "acceptance_criteria.yaml": "67bebfcf77cbfd6fc5ecda37a0326fea423d8e2b516ba09ea5084cf262f4e1a1",
+        "architect_result.json": "93de14e1f5effdb7e5fcd9dd452e7d3a60bd390b1fa9d6e23fa35e8c31337d17",
+        "architecture_contract.yaml": "2fffb3c2d7dd4df3fce8a088b86fe7ffadcdac03436705d49844075590019ba8",
+        "interface_contract.yaml": "b28c5ddfa1a408de47ca43d3528264e127ba10057cf23ff33243ba156a4660e4",
+        "module_manifest.json": "72909c4e233ab22ae7ef603e987f2462d663ee2ed8b9a36ca98559fff9b3f079",
+        "revision_patch-b0001-03-gated-ffn-arch-v2-r1.json": "bff4ba0e74a553985b49fd3ee7ac883ef143b933aef2ebc710f0b5d7bd0c67c0"
+      },
+      "hint_sha256": "3c5cc16752cc11675e52bbcfbf0092192720b46494621ff8958bba39eb0eb5ff",
+      "config": {
+        "part": "xcu280-fsvh2892-2L-e",
+        "clock_port": "clk",
+        "period_ns": 3.6363636363636362,
+        "dataset_scope": "ROUTING_REVIEW_LOOP_20261214",
+        "recover_routing_timeouts": true,
+        "rtl_integrity_requirements": {
+          "minimum_dsp": 4096,
+          "modeled_dsp": 4096
+        },
+        "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+        "collect_one_optimization": false,
+        "allow_accumulator_readout_latency_change": true,
+        "max_threads": 8
+      }
+    },
+    "b0001-05-tracking": {
+      "parent": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/inputs/original-rtl",
+      "routed_reference": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2",
+      "parent_sha256": {
+        "b0001_05_tracking_top.sv": "509715d8a3510067d2aff8bc556e20ccdf48e789825fe3a914342095b877f4b1",
+        "gemm_engine.sv": "47c4c2e416c7b24619c20908a77b0d692fbe21c63e6108a228a5f8161f70fddb",
+        "systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2"
+      },
+      "reference_sha256": {
+        "b0001_05_tracking_top.sv": "509715d8a3510067d2aff8bc556e20ccdf48e789825fe3a914342095b877f4b1",
+        "gemm_engine.sv": "3e593c10d75ef8ffd26124bb0c21226cd5bbc2e3d2230fd4059174f5f942353b",
+        "systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2"
+      },
+      "architecture_sha256": {
+        "acceptance_criteria.yaml": "c275d2c27885f98d84cc2742768093fa0f2e1be3dfa275758265a6a5c1a9facb",
+        "architect_result.json": "391b302592cfa5449ff30f8be82f24d6e0820491ba1d07b0a512a7b20f3d2471",
+        "architecture_contract.yaml": "72f453dd2dbe158842c335598a2f26155702ada1027fdda75c5328a5f162302a",
+        "interface_contract.yaml": "dac7bcf9e964fc0ec843efaec3e6fe441b8fe122ddec2c0c304838197b89787a",
+        "module_manifest.json": "fdd960cd0c1e4e3e6893ca821afb60c13b7911ee7bfaa00f17eb73b5cae662e8",
+        "revision_patch-b0001-05-tracking-arch-v2-r1.json": "24acb379334b27d4b903530c4b187075f93ab9e861fb63a7bf515b8d40cc01ef"
+      },
+      "hint_sha256": "6261a6b95775f7ec10bdb7a66ea03c9366a6cce35770fdb54f6bad003cd9b469",
+      "config": {
+        "part": "xcu280-fsvh2892-2L-e",
+        "clock_port": "clk",
+        "period_ns": 4.444444444444445,
+        "dataset_scope": "ROUTING_REVIEW_LOOP_20261214",
+        "recover_routing_timeouts": true,
+        "rtl_integrity_requirements": {
+          "minimum_dsp": 4608,
+          "modeled_dsp": 4608
+        },
+        "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+        "collect_one_optimization": false,
+        "allow_accumulator_readout_latency_change": true,
+        "max_threads": 8
+      }
+    },
+    "b0002-05-tracking": {
+      "parent": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0002-05-tracking/inputs/original-rtl",
+      "routed_reference": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0002-05-tracking/r1",
+      "parent_sha256": {
+        "gemm_engine.sv": "aa9485878f4b1ba51c23ca889c17b927229f432038e6094d3b08aaf56962b3da",
+        "gemm_pe.sv": "a2e285218aa7bb277e8cf0cd39b8d503629fa9c299378e26c107e438e03cff11",
+        "result_read_mux.sv": "1ccba99896089a8e7eae73c1181702bd2ef119d4382e3e89a6baacb7b39595fd",
+        "tracking_covariance_top.sv": "1684b9d722228f91d3fbfb570fe2b6d45f31a84a3fb4bd1f0b4a6577a9716137"
+      },
+      "reference_sha256": {
+        "gemm_engine.sv": "1929000869647682036953ac17963231c93a809832fc20afa587e06df61c2978",
+        "gemm_pe.sv": "a2e285218aa7bb277e8cf0cd39b8d503629fa9c299378e26c107e438e03cff11",
+        "result_read_mux.sv": "60f14bf5c13889a0fba83f0873be299de5499d006b7ff8bd02a304b4042f119f",
+        "tracking_covariance_top.sv": "1684b9d722228f91d3fbfb570fe2b6d45f31a84a3fb4bd1f0b4a6577a9716137"
+      },
+      "architecture_sha256": {
+        "acceptance_criteria.yaml": "b55c4eb590f04317208f6f25b7e55546cc441166d0494cc5ca2a386ef7041251",
+        "architect_result.json": "fb60c20104c911a5a1aade502c3e7557abca4017e1fd84d842bb47412a6a3315",
+        "architecture_contract.yaml": "d81c4d2caf35021e279bb2a742b1f846528fdc97b49b2f9cfd9db56e1302417a",
+        "interface_contract.yaml": "bd1b5fdcf6c5c85dba2597543fd6fe0449baebd46342cdba7b59b5f69ee8a2b0",
+        "module_manifest.json": "57b663760d968b0f0d9a264d6051a208c83c8fb91b60c502d7771de8e0e7ad9d",
+        "rejected_contract_v1_r0.json": "7502477bab620ee6e690ff585b9d1d2e1d302cf01d98736d7cef752ba90ca8c1",
+        "rejected_contract_v1_r1.json": "c6906a9f11ed09e0873a4f65dcc72ae8d268a1014979b95297cb11d31f8e66e0",
+        "rejected_contract_v1_r2.json": "3ebfb5b3d7947044a4a31b68dcef8515659344e8429ed2a74ef7056e66cf7248",
+        "rejected_contract_v2_r4.json": "df53569ed95f4b6548aeb0f196444149bfd64c7d7dd5948887b8d53a7182d7b6",
+        "revision_patch-b0002-05-tracking-arch-v1-r1.json": "ef72d908ca8db5c020b60ef3aa673d7fcdf76a7d0e5b8723fafe688b2c9db140",
+        "revision_patch-b0002-05-tracking-arch-v1-r2.json": "215d2c38b44afd0dde2c29d4ed71b98f5213c0726cbea99ee653c1ede5c9a6b3",
+        "revision_patch-b0002-05-tracking-arch-v1-r3.json": "dde0035ef3689f63a338623ce83ca31ceb96e6037e4d9a14d356207435ed4ec1",
+        "revision_patch-b0002-05-tracking-arch-v2-r4.json": "9233fecaa5a5a713e7c257ed12136526c815ac927592be5581f46a04a1c35e3e",
+        "revision_patch-b0002-05-tracking-arch-v2-r5.json": "8f84adb74a13b6466aff168b861d1b9f344009922485a6e732958e40f82ccb2c"
+      },
+      "hint_sha256": "1ddf14f5304784f7f55e306a54ede7b802090329e46d01244e63817f9302754f",
+      "config": {
+        "part": "xcu280-fsvh2892-2L-e",
+        "clock_port": "clk",
+        "period_ns": 4.444444444444445,
+        "dataset_scope": "ROUTING_REVIEW_LOOP_20261214",
+        "recover_routing_timeouts": true,
+        "rtl_integrity_requirements": {
+          "minimum_dsp": 4608,
+          "modeled_dsp": 4608
+        },
+        "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+        "collect_one_optimization": false,
+        "allow_accumulator_readout_latency_change": true,
+        "max_threads": 8
+      }
+    },
+    "b0002-10-hybrid": {
+      "parent": "/mnt/storage/alex/ppa-guidance-study-20261201/hybrid-physical-followup-20261209/runs/b0002-10-hybrid/inputs/parent-rtl",
+      "routed_reference": "/mnt/storage/alex/ppa-guidance-study-20261201/hybrid-physical-followup-20261209/runs/b0002-10-hybrid/r1",
+      "parent_sha256": {
+        "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+        "gemm_engine.sv": "e5ea28bc412479027bd4886c5b97382a014a54cab5d17f500330e1b702ea746d",
+        "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+        "gemv_engine.sv": "e3ef205715107c156515b0df10c01ae13c4ef209f59e37134252079898b61eac",
+        "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+      },
+      "reference_sha256": {
+        "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+        "gemm_engine.sv": "428e37156c4fa01f633c85396111409f3defba79f34b11d4f8a9d65f17ab8c51",
+        "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+        "gemv_engine.sv": "d96651b8277b8882ac1b9700a002463cd282ba1bd59fbe7103da1a278535a3ed",
+        "gemv_operand_bank.sv": "651a248e9821d75f5566c16cdfc9f18daa5bee989cdebf440137858d01a5a237",
+        "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+      },
+      "architecture_sha256": {
+        "acceptance_criteria.yaml": "f44978c9ed5768c0ffd517b09b99f232be27a12a83afa5aa9f5660220bc1505c",
+        "architect_result.json": "9b689b79520444891cb2b872c897edc4e6e709666d5ad93f8e2e760d3c8f9398",
+        "architecture_contract.yaml": "a167c69c3009a903f2ee5c324013ca11c6412ea5ca19a0e0c6374defbff2127e",
+        "interface_contract.yaml": "3e0cc329304e3d11d11f2fb8f380aab8451a4e7fbfe37995b45b1ba88803ce85",
+        "module_manifest.json": "4dcaf0db082df3218f090471f5c5e7e61eae3cbfb2d2331d389208fb118a8057",
+        "rejected_contract_v1_r0.json": "d0d99914a3347d9a14e8783946d392bd5efa7c05a4a434537b8a9a370e65f323",
+        "revision_patch-b0002-10-hybrid-arch-v1-r1.json": "31e377141e8dcedb3a00f7b2b14343fba48261706fba3c70c0efe671a7503ac7",
+        "revision_patch-b0002-10-hybrid-arch-v2-r2.json": "4d2b3bc035e8c2bd74f911c748b63414ce321679623a8053b6644a50267c24c5"
+      },
+      "hint_sha256": "a4be6a8b1e010c41e926a37384eae45c4bd047f337ce71cc98a49b343ce7228c",
+      "config": {
+        "part": "xcu280-fsvh2892-2L-e",
+        "clock_port": "clk",
+        "period_ns": 4.0,
+        "dataset_scope": "ROUTING_REVIEW_LOOP_20261214",
+        "recover_routing_timeouts": true,
+        "rtl_integrity_requirements": {
+          "minimum_dsp": 4096,
+          "modeled_dsp": 4096
+        },
+        "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+        "collect_one_optimization": false,
+        "allow_accumulator_readout_latency_change": true,
+        "max_threads": 8
+      }
+    }
+  },
+  "spend_limit_usd": 10,
+  "vivado_slots": 2,
+  "runtime": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runtime",
+  "scope": "Route recovery with source review, lint, and retained attempts"
+}

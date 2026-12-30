@@ -1,0 +1,20 @@
+{
+  "case": "toy1-d03-gemv32x128",
+  "arm": "consumer-local-codex-r02",
+  "author": "Codex local",
+  "testbench": "tb_p2_d03_gemv",
+  "components": [
+    "cp_p2_gemv",
+    "cp_operand_broadcast",
+    "cp_credit_sink",
+    "cp_indexed_readout"
+  ],
+  "dimensions": {
+    "rows": 32,
+    "k": 128,
+    "lanes": 8,
+    "group_rows": 4
+  },
+  "placement": "automatic",
+  "source_baseline": "synthesis/av1-r0-p0-v0-attempt4/rtl/compute_top.sv"
+}

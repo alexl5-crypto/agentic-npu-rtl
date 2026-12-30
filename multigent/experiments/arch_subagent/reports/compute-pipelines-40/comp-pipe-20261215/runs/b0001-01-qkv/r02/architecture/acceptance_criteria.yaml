@@ -1,0 +1,32 @@
+functional:
+- For each engine, accepted legal start computes exact matrix multiply with INT16
+  inputs and INT48 accumulation over k=0..P_K-1 exactly once each.
+- If start mask selects multiple idle engines, they begin same cycle and progress
+  independently; no cross-engine state mixing.
+- Loads accepted while engine idle are visible to next started job on that engine;
+  loads to busy engine are rejected and set error_sticky.
+- Each accepted read request yields exactly one read response; response order equals
+  request acceptance order.
+- Read response payload equals sign-extended selected 48-bit accumulator/result; read_rsp_error
+  flags illegal read classes.
+- Reset aborts in-flight handshakes and compute, clears busy/done/valid/error_sticky,
+  invalidates prior results, and does not clear operand memories.
+verification:
+- 'STATIC_ONLY profile: functional simulation/regression status is NOT_RUN by authorized
+  scope; do not claim functional PASS.'
+- Lint/elaboration must pass for synthesizable SystemVerilog only constructs.
+- If/when dynamic verification is later enabled, include reset tests, backpressure
+  tests on all ready/valid channels, completion behavior tests, and >=100 randomized
+  legal transactions.
+rtl:
+- Top ports and widths exactly match archived harness declaration.
+- All operand banks are declared inside per-bank/per-row/per-column generate scopes
+  with local synchronous BRAM processes; no monolithic multi-hundred-port result RAM.
+- Counter widths represent sentinel termination values (k counter can represent P_K).
+- 'No forbidden constructs: real/shortreal/delays/force-release/classes.'
+fpga_handoff:
+- Vivado part must be xcu280-fsvh2892-2L-e with fixed 4.0 ns clock constraint.
+- Report utilization/timing/power only from deterministic Vivado reports; no estimated
+  metrics accepted.
+- One baseline plus at most one extra optimization iteration for PPA is allowed; timing
+  failure may be reported as valid outcome.

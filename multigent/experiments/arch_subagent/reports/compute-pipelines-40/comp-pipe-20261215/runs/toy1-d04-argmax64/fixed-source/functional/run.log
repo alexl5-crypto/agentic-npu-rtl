@@ -1,0 +1,5 @@
+PASS public argmax64, 728 checked results
+- /home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_argmax64.sv:135: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 14us; walltime 0.002 s; speed 7.321 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 6 MB

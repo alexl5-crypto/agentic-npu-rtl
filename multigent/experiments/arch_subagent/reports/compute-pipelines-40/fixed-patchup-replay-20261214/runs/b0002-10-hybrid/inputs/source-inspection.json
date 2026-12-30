@@ -1,0 +1,76 @@
+{
+  "rule": "BOUNDED_ACCUMULATOR_READOUT_CAPTURE",
+  "status": "REVIEW_REQUIRED",
+  "model_calls": 0,
+  "minimum_words": 33,
+  "issues": [],
+  "registered_partition_candidates": [],
+  "affected_modules": [
+    "gemm_engine",
+    "gemv_engine"
+  ],
+  "protected_modules": [
+    "b0002_10_hybrid_top",
+    "gemm_pe",
+    "gemv_reduce8"
+  ],
+  "hint": "Bound each first readout register to at most 32 raw accumulator words. Keep selection local across both data and control, and stage later merges. Verify sharded select fanout and RAM mapping after synthesis. A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+  "accumulator_roots_examined": [
+    {
+      "module": "gemm_engine",
+      "signal": "pe_accum",
+      "words": 1536
+    },
+    {
+      "module": "gemm_pe",
+      "signal": "accum_out",
+      "words": 1
+    },
+    {
+      "module": "gemv_engine",
+      "signal": "accum",
+      "words": 128
+    }
+  ],
+  "rtl_sha256": {
+    "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+    "gemm_engine.sv": "e5ea28bc412479027bd4886c5b97382a014a54cab5d17f500330e1b702ea746d",
+    "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+    "gemv_engine.sv": "e3ef205715107c156515b0df10c01ae13c4ef209f59e37134252079898b61eac",
+    "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+  },
+  "limitations": "Source heuristic for default parameters and braced constant loops. Unknown generated mux shapes require independent review. No result proves physical locality, timing, routability, or functional correctness.",
+  "max_words_per_capture": 32,
+  "review_required": [
+    {
+      "module": "gemm_engine",
+      "file": "gemm_engine.sv",
+      "line": 302,
+      "destination": "col_stage_data[0][tr][tc]",
+      "assignment": "col_stage_data[0][tr][tc] <= sel;",
+      "accumulator_sources": [
+        {
+          "module": "gemm_engine",
+          "signal": "pe_accum",
+          "words": 1536
+        }
+      ],
+      "reason": "Capture is not an element-aligned registered bank"
+    },
+    {
+      "module": "gemv_engine",
+      "file": "gemv_engine.sv",
+      "line": 205,
+      "destination": "leaf_stage_data[g]",
+      "assignment": "leaf_stage_data[g] <= sel;",
+      "accumulator_sources": [
+        {
+          "module": "gemv_engine",
+          "signal": "accum",
+          "words": 128
+        }
+      ],
+      "reason": "Capture is not an element-aligned registered bank"
+    }
+  ]
+}

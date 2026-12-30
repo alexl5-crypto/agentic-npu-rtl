@@ -1,0 +1,51 @@
+Start from engine-slrs/physical/rtl. Edit only b0001_01_qkv_top.sv,
+qkv_gemm_engine.sv and readout_arbiter.sv. Preserve public top ports and
+parameters, g_eng[e].u_engine hierarchy, PE implementation, operand RAM and
+skew, run length, library block bytes, one-read-per-clock admission, and all
+three 32x48 arrays. Use the parent engine-slrs floorplan, clock and Tcl.
+
+1. Move read qualification to the addressed engine. Central request valid
+   dispatch may depend on public request acceptance, reset and engine ID.
+   It must be independent of any generated busy or error status. An engine
+   checks its own busy and the full-width row and column bounds against the
+   public request on the actual acceptance edge. For a legal read, the local
+   4x4 readout captures the pre-edge accumulator contents on that edge.
+   Never sample a later busy value or capture a later accumulator value when
+   a start/clear or completion can occur between them. Feed each readout's
+   coordinate bits from its own selected/admitted request, so the shared
+   selector state does not collapse into one cross-engine index tree.
+2. Preserve one ordered response per accepted public request regardless of
+   legality. Keep the 16-slot response-credit reserve on public admission.
+   An invalid engine produces an ordered zero/error centrally. An invalid
+   coordinate or busy selected engine produces an ordered zero/error from
+   that engine's acceptance-time check. Align valid, error and engine tag
+   with the corresponding staged readout. Valid and payload hold under stall.
+   Keep reset flush and ensure legal requests continue to issue every cycle
+   while credits remain. Read errors must latch the visible sticky error at
+   the same acceptance edge, hold until reset, and drive no other engine's
+   request qualification. Use a local registered sticky event plus one-way
+   observation at the top, with accepted invalid-engine error handled there.
+3. Distribute the run enable and clear to bounded PE groups. Use per-group
+   next-cycle active/clear registers computed from the exact existing start
+   and terminal-wave transitions so each group's PEs see the original busy
+   and clear cycle, including first and last active cycles and reset. Sinks
+   should be local row groups or tiles, with at most 128 PEs per driver.
+   Preserve local ownership through mapping with a narrowly scoped safeguard
+   where needed for equivalent registers, rather than a global dont-touch.
+   Keep acceptance status and engine counters authoritative at the engine.
+
+The routed parent has three long shared request/status arcs, five engine-1
+busy-to-RSTP arcs, and two cross-engine row selector arcs in its top ten.
+The measured RSTP net has 1,339 sinks and a 4.759 ns wire hop. The request
+path crosses SLR2 to SLR0 and back. Target these paths with actual registered
+local consumers, not a renamed one-bit shared wire or a global stall.
+
+Acceptance: run tb_qkv over the full public tile and the independent
+tb_qkv_read_locality gate beside this guide. Both must pass on the exact
+candidate sources. Inspect the dispatch, local legality, selector adapters,
+per-group launch/clear and ordered response logic against parent RTL. Record
+RTL hashes, positive functional evidence and the matched-floorplan result.
+Verify 1,536 compute DSPs and 80 RAMB18s in each SLR, legal route and the
+intended small local reset/enable drivers after placement. Compare WNS/TNS
+and those targeted path families with the engine-slrs parent. Report any
+violation of the preserved behavior or physical scope before launch.

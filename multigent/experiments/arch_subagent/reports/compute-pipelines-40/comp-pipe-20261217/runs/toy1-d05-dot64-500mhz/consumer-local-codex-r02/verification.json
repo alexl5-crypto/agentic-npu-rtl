@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "Independent top-level arithmetic and transport simulation",
+  "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p2_dot64_500.sv",
+  "testbench_sha256": "c305ed1cd329512571d33b03c7627bf5abcf5589231aa3a3f6c97a898c35d6ec",
+  "rtl": {
+    "compute_top.sv": "c60cb94f8511f1c327cf465a9ae828013c20a1745d87b2297759207d9e8586ca",
+    "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "cp_p2_dot_tree.sv": "7dcf2bb5cfc7ee0cdeddb10e1fb3950c2eb7ef4685b700b7a05ec82576bbf430"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.857142857142857,
+    "xdc": "constraints.xdc",
+    "dataset_scope": "novel-discovery-20261210",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "ppa_requirements": {
+      "lut": {
+        "max": 200000
+      },
+      "ff": {
+        "max": 400000
+      },
+      "dsp": {
+        "max": 128
+      },
+      "bram_tiles": {
+        "max": 128
+      }
+    },
+    "optimization_request": "Collect baseline plus one justified RTL optimization at the fixed clock/constraints. Preserve public latency bounds, throughput and exact behavior. A passing baseline should still receive its one optimization opportunity. No extra repair/third implementation; preserve failures as null PPA with diagnostics.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+    "run.tcl": "3af19d44355b428a04d7c17cf2808f18ad8a31b45ad98b4772929074a83af60e",
+    "rtl/compute_top.sv": "e570035e859a2f1d16d0be3e8cdfd4ba0448c36b5d6cc306791fc1b603d5d50d",
+    "rtl/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "rtl/cp_p3_trellis.sv": "ee2f824d031493534acabb437ae77d929ec6e47e3b38c31979d2932fef137c14",
+    "rtl/cp_striped_credit_sink.sv": "cffc90452e5bdfec8b145430dc5043aa97ad4ea3971d08c9569d8544436e11b4"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/tests/tb_p3_trellis.sv",
+    "testbench_sha256": "b86a516878ac8a84576621e23c9cd2a2394ed98b3e3fef90e4e9d16416e0fc37",
+    "rtl": {
+      "compute_top.sv": "e570035e859a2f1d16d0be3e8cdfd4ba0448c36b5d6cc306791fc1b603d5d50d",
+      "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "cp_p3_trellis.sv": "ee2f824d031493534acabb437ae77d929ec6e47e3b38c31979d2932fef137c14",
+      "cp_striped_credit_sink.sv": "cffc90452e5bdfec8b145430dc5043aa97ad4ea3971d08c9569d8544436e11b4"
+    }
+  }
+}

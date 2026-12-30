@@ -1,0 +1,9 @@
+{
+  "case": "b0001-01-qkv",
+  "arm": "same RTL, automatic placement",
+  "author": "Codex local",
+  "comparison_arm": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/consumer-local-codex-r01",
+  "unchanged_verified_rtl": true,
+  "placement": "Vivado automatic",
+  "source_manifest_sha256": "88c13a028c4e6dbe42bb09b46e747d5b257c337b84d5e81acedb29247cff09df"
+}

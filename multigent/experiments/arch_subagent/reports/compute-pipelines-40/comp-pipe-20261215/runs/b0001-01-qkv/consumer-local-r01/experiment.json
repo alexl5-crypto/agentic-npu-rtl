@@ -1,0 +1,10 @@
+{
+  "case": "b0001-01-qkv",
+  "arm": "GPT-5.3 consumer-local adapter optimization",
+  "model": "gpt-5.3-codex",
+  "comparison_arm": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/engine-slrs",
+  "parent_wns_ns": -1.677,
+  "parent_manifest_sha256": "d1baa4b224699a1e3b2cd37ca457857a83d1bea4981dd0436a58a954ff48e05f",
+  "guide_sha256": "24c65665e71f100943c6966fb680cd8d59e73a08cc4775583c0e3a5273040d73",
+  "rule_sha256": "73cfd296820399a06093afd27bcecd7d55bb416a5ad57605f6cbfdf14cf21c5a"
+}

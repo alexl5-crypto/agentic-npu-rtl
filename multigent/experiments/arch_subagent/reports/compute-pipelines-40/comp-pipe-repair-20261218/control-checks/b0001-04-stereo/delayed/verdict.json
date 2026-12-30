@@ -1,0 +1,95 @@
+{
+  "improved": true,
+  "target_ns": 0.022,
+  "resource_checks": true,
+  "metrics": {
+    "wns_ns": 0.037,
+    "whs_ns": 0.027,
+    "critical_path_delay_ns": 3.777,
+    "lut": 120305.0,
+    "ff": 147734.0,
+    "dsp": 4480.0,
+    "bram_tiles": 96.0,
+    "estimated_power_w": 11.769,
+    "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+    "area_basis": "FPGA resource counts, not silicon area",
+    "vivado_version": "2023.2",
+    "clock_count": 1,
+    "critical_drc_count": 0,
+    "fmax_mhz": null,
+    "fmax_note": "Not measured; no frequency sweep performed"
+  },
+  "delta_ns": 0.015,
+  "sample": [
+    {
+      "source": "GEN_ENGINE[1].u_engine/clear_pending_q_reg/C",
+      "destination": "GEN_ENGINE[1].u_engine/GEN_PE_ROW[2].GEN_PE_COL[1].u_pe/acc_reg_reg/DSP_ALU_INST/OPMODE[4]",
+      "fanout": 1536,
+      "total_ns": 3.777,
+      "route_ns": 3.698
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/clear_pending_q_reg/C",
+      "destination": "GEN_ENGINE[1].u_engine/GEN_PE_ROW[6].GEN_PE_COL[0].u_pe/acc_reg_reg/DSP_ALU_INST/OPMODE[4]",
+      "fanout": 1536,
+      "total_ns": 3.76,
+      "route_ns": 3.681
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/clear_pending_q_reg/C",
+      "destination": "GEN_ENGINE[1].u_engine/GEN_PE_ROW[31].GEN_PE_COL[39].u_pe/acc_reg_reg/DSP_ALU_INST/OPMODE[4]",
+      "fanout": 1536,
+      "total_ns": 3.754,
+      "route_ns": 3.675
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/clear_pending_q_reg/C",
+      "destination": "GEN_ENGINE[1].u_engine/GEN_PE_ROW[34].GEN_PE_COL[46].u_pe/acc_reg_reg/DSP_ALU_INST/OPMODE[4]",
+      "fanout": 1536,
+      "total_ns": 3.746,
+      "route_ns": 3.667
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/clear_pending_q_reg/C",
+      "destination": "GEN_ENGINE[1].u_engine/GEN_PE_ROW[38].GEN_PE_COL[2].u_pe/acc_reg_reg/DSP_ALU_INST/OPMODE[4]",
+      "fanout": 1536,
+      "total_ns": 3.74,
+      "route_ns": 3.661
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/FSM_sequential_state_q_reg[0]/C",
+      "destination": "GEN_ENGINE[0].u_engine/GEN_PE_ROW[30].GEN_PE_COL[50].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CEP",
+      "fanout": 820,
+      "total_ns": 3.686,
+      "route_ns": 3.557
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/FSM_sequential_state_q_reg[0]/C",
+      "destination": "GEN_ENGINE[0].u_engine/GEN_PE_ROW[31].GEN_PE_COL[46].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CEP",
+      "fanout": 820,
+      "total_ns": 3.686,
+      "route_ns": 3.557
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/clear_pending_q_reg_replica_6/C",
+      "destination": "GEN_ENGINE[0].u_engine/GEN_PE_ROW[17].GEN_PE_COL[30].u_pe/acc_reg_reg/DSP_ALU_INST/OPMODE[4]",
+      "fanout": 168,
+      "total_ns": 3.736,
+      "route_ns": 3.66
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/clear_pending_q_reg/C",
+      "destination": "GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[19].u_pe/acc_reg_reg/DSP_ALU_INST/OPMODE[4]",
+      "fanout": 1536,
+      "total_ns": 3.735,
+      "route_ns": 3.656
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/clear_pending_q_reg/C",
+      "destination": "GEN_ENGINE[1].u_engine/GEN_PE_ROW[27].GEN_PE_COL[37].u_pe/acc_reg_reg/DSP_ALU_INST/OPMODE[4]",
+      "fanout": 1536,
+      "total_ns": 3.734,
+      "route_ns": 3.655
+    }
+  ]
+}

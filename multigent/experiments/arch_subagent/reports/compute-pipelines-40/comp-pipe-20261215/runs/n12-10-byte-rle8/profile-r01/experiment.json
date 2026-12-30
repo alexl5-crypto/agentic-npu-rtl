@@ -1,0 +1,1 @@
+{"case": "n12-10-byte-rle8", "expected": ["cp_byte_rle"], "timing_evidence": "350 MHz. Worst path runs from byte count or carried run through byte transitions, a serial simulation loop, combinational pair packing and FIFO write. The old design fails partial finals."}

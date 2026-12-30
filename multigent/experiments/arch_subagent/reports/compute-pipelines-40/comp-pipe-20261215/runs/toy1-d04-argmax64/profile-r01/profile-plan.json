@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "module": "cp_argmax_tree",
+      "boundary": "Measured critical boundary is the registered argmax winner/tag/index output into the credit-backed output queue control (global CE fanout from final-winner/FIFO-count domain). Keep this as a hard register boundary to contain the 1,160-load enable tree.",
+      "admission": "Use credit-isolated admission (USE_CREDITS=1) with OUT_FIFO_DEPTH=16 so input ready is decoupled from downstream ready, sustaining II=1 when sink is ready and tolerating finite stalls without loss/duplication. Accept only on in_valid&&in_ready&&!rst; retire only on out_valid&&out_ready&&!rst; reset flushes all reservations/results.",
+      "parameter_bindings": "LANES=64; ELEM_BITS=16; TAG_BITS=16; INDEX_BITS=6 (internally, tie-low index); OUT_FIFO_DEPTH=16; USE_CREDITS=1. Top-level mapping: values_flat[1023:0] (64x signed INT16 lanes, lane i = [16*i +:16]), in_tag[15:0], out_max signed[15:0], out_index[7:0] with zero-extend of internal 6-bit index, out_tag[15:0]. Numerical behavior: exact signed compare across all 64 lanes, smallest index on ties, no truncation/approximation."
+    }
+  ],
+  "handoff": "Integration consequence: comparator levels are already registered, so throughput target (1 accepted input and 1 output per cycle after fill with ready sink) is preserved by credit buffering; latency remains implementation-defined but contract-bounded to <=16 rising edges per accepted input under ready sink. Do not add lane reduction, width changes, or alternate arithmetic paths.",
+  "selected": [
+    "cp_argmax_tree"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

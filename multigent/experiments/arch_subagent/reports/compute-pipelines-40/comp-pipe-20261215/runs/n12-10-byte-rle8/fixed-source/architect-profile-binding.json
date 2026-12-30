@@ -1,0 +1,20 @@
+{
+  "model": "gpt-5.3-codex",
+  "profile_plan": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/n12-10-byte-rle8/profile-r01/profile-plan.json",
+  "profile_sha256": "e9b642de2e642d6da2ad6c4e464e2352dbcbb43dd0096e600f6504eaa51fb0a9",
+  "selected": [
+    "cp_byte_rle"
+  ],
+  "immutable_library_closure": [
+    "cp_byte_rle",
+    "cp_compact_tree",
+    "cp_credit_sink"
+  ],
+  "assembly": "Fixed-source adapter bound to the Architect-selected component profile",
+  "rtl": {
+    "compute_top.sv": "c96473fd1a7190e40e3c874849dc8f67d970443f74b40c94b0920bb408129012",
+    "cp_byte_rle.sv": "cfb2d3c6e1867952799dc3d7988e79c9ec86b4d195b7af44ad5e19ec42fe39d2",
+    "cp_compact_tree.sv": "e54a37db7f26be44fbf044c6cd70f8ded91f13f607d18a319b5ef580bd69e704",
+    "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d"
+  }
+}

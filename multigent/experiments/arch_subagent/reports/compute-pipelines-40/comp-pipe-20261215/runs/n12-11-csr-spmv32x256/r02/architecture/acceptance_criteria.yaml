@@ -1,0 +1,38 @@
+functional:
+- Given legal loaded contents and accepted start, DUT emits exactly 32 output transfers
+  with out_row ascending 0..31 and out_job_tag equal to accepted job_tag.
+- For each row r, out_value equals signed INT48 sum over k=row_ptr[r]..row_ptr[r+1]-1
+  of (signed16(nz[k].value)*signed16(x[nz[k].column])) with two's-complement wrap
+  at 48 bits.
+- Empty rows emit zero; repeated column indexes within/across rows are accumulated
+  normally.
+- load transfers are accepted only when idle; simultaneous transferable load and start
+  in IDLE accepts load and not start.
+- busy asserts for active job and deasserts only after row31 transfer acceptance.
+- With out_ready held high and no reset during job, completion (row31 accepted) occurs
+  within 512 clocks from accepted start for any legal NNZ<=512 CSR.
+verification:
+- Functional verification status for this architecture contract is NOT_RUN per STATIC_ONLY
+  profile.
+- Run lint and elaboration on generated RTL; both must pass without non-synthesizable
+  constructs forbidden by project constraints.
+- Define directed tests for load kind/address legality gating, start gating while
+  busy, reset-abort behavior, row ordering, tag propagation, and empty/skewed-row
+  CSR patterns.
+- Define randomized regression with >=100 randomized legal transactions including
+  input bubbles and output backpressure; integer-exact oracle comparison required.
+- Include reset tests and backpressure tests; ensure no out_valid during rst and no
+  stale pre-reset outputs after reset release.
+rtl:
+- SystemVerilog synthesizable-only RTL; no real/shortreal/delay/force-release/classes.
+- Single clock domain (clk) and synchronous active-high reset (rst).
+- Top module name is compute_top and public ports exactly match specified list plus
+  clk/rst.
+fpga_handoff:
+- Vivado OOC target xcu280-fsvh2892-2L-e using deterministic tool reports only.
+- 'Apply constraints: 300 MHz period 3.333333333333 ns, 0.10 ns uncertainty, 0.25
+  ns I/O delays.'
+- 'Resource ceilings must be checked against reports: LUT<=200000, FF<=400000, DSP<=256,
+  BRAM36<=512.'
+- Collect baseline implementation result and at most one evidence-backed RTL optimization
+  result at unchanged constraints, per experiment contract.

@@ -1,0 +1,282 @@
+{
+  "top": "compute_top",
+  "modules": [
+    {
+      "name": "compute_top",
+      "responsibility": "Top-level adapter exposing only requested public ports and instantiating cp_compact_tree with fixed physical widths and FIFO depth.",
+      "dependencies": [
+        "cp_compact_tree"
+      ],
+      "parameters": [
+        "LANES",
+        "LANE_W",
+        "TAG_W",
+        "COUNT_W",
+        "FIFO_DEPTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock input."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous active-high reset input."
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input channel valid."
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input channel ready."
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "1024",
+          "signed": false,
+          "semantics": "Input packed lane payload."
+        },
+        {
+          "name": "in_keep",
+          "direction": "input",
+          "width": "32",
+          "signed": false,
+          "semantics": "Input lane keep mask."
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "16",
+          "signed": false,
+          "semantics": "Input tag."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output channel valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output channel ready."
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "1024",
+          "signed": false,
+          "semantics": "Output compacted packed lane payload."
+        },
+        {
+          "name": "out_count",
+          "direction": "output",
+          "width": "6",
+          "signed": false,
+          "semantics": "Output compacted lane count."
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "16",
+          "signed": false,
+          "semantics": "Output tag."
+        }
+      ]
+    },
+    {
+      "name": "cp_compact_tree",
+      "responsibility": "Catalog stable keep-mask compaction pipeline; one output beat per input beat including keep=0; zero-fill unused lanes; maintains order with credit-backed output buffering.",
+      "dependencies": [
+        "cp_credit_sink"
+      ],
+      "parameters": [
+        "LANES",
+        "LANE_W",
+        "TAG_W",
+        "COUNT_W",
+        "FIFO_DEPTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "LANES*LANE_W",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "in_keep",
+          "direction": "input",
+          "width": "LANES",
+          "signed": false,
+          "semantics": "in keep"
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "in tag"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "LANES*LANE_W",
+          "signed": false,
+          "semantics": "out data"
+        },
+        {
+          "name": "out_count",
+          "direction": "output",
+          "width": "COUNT_W",
+          "signed": false,
+          "semantics": "out count"
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "out tag"
+        }
+      ]
+    },
+    {
+      "name": "cp_credit_sink",
+      "responsibility": "Catalog credit reservation FIFO used transitively by cp_compact_tree to preserve one-result-per-reservation order under backpressure.",
+      "dependencies": [],
+      "parameters": [
+        "DATA_W",
+        "DEPTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve valid"
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve ready"
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result valid"
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "result data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ]
+    }
+  ]
+}

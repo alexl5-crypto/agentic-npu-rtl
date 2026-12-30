@@ -1,0 +1,5 @@
+{
+  "case": "c04-upfront-pipeline",
+  "arm": "no-block-simulation",
+  "testbench": "tb_p4_fixed80_reference"
+}

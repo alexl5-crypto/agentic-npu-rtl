@@ -1,0 +1,28 @@
+{
+  "stage": "verilator_lint",
+  "status": "PASS",
+  "failure_class": null,
+  "return_code": 0,
+  "command": [
+    "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+    "--lint-only",
+    "--sv",
+    "-Wno-fatal",
+    "--top-module",
+    "b0001_03_gated_ffn_top",
+    "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/b0001_03_gated_ffn_top.sv",
+    "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/gemm_engine.sv",
+    "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/gemm_pe.sv",
+    "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/result_selector.sv"
+  ],
+  "sources": [
+    "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/b0001_03_gated_ffn_top.sv",
+    "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/gemm_engine.sv",
+    "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/gemm_pe.sv",
+    "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/result_selector.sv"
+  ],
+  "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.180 MB sources in 5 modules, into 13.631 MB in 34 C++ files needing 0.000 MB\n- Verilator: Walltime 9.271 s (elab=0.340, cvt=8.474, bld=0.000); cpu 9.270 s on 1 threads; allocated 357.250 MB\n",
+  "stderr": "%Warning-WIDTHCONCAT: /home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/gemm_engine.sv:173:28: Replication of more that --replication-limit 8192 is suspect: 98304\n                                                                                                                                                          : ... note: In instance 'b0001_03_gated_ffn_top.GEN_ENG[1].u_engine'\n  173 |         read_matrix_flat = '0;\n      |                            ^~\n                      ... For warning description see https://verilator.org/warn/WIDTHCONCAT?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHCONCAT */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/b0001_03_gated_ffn_top.sv:71:38: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'cmd_addr' generates 6 bits.\n                                                                                                                                                                    : ... note: In instance 'b0001_03_gated_ffn_top'\n   71 |                            (cmd_addr < GEMM_K);\n      |                                      ^\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/b0001_03_gated_ffn_top.sv:76:37: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'cmd_row' generates 5 bits.\n                                                                                                                                                                    : ... note: In instance 'b0001_03_gated_ffn_top'\n   76 |         read_meta_legal  = (cmd_row < GEMM_ROWS) && (cmd_col < GEMM_COLS);\n      |                                     ^\n%Warning-WIDTHEXPAND: /home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/rtl/b0001_03_gated_ffn_top.sv:76:62: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'cmd_col' generates 6 bits.\n                                                                                                                                                                    : ... note: In instance 'b0001_03_gated_ffn_top'\n   76 |         read_meta_legal  = (cmd_row < GEMM_ROWS) && (cmd_col < GEMM_COLS);\n      |                                                              ^\n",
+  "error_diagnostics": [],
+  "top_module": "b0001_03_gated_ffn_top"
+}

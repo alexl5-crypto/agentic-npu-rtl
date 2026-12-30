@@ -1,0 +1,7 @@
+{
+    "case":"b0002-10-hybrid",
+    "arm":"archived-control-functional-only",
+    "testbench":"tb_p4_hybrid",
+    "source":"hybrid-physical-followup-20261209",
+    "scope":"Independent arithmetic and transport regression on the same full-size no-block sources as the −2.044 ns route"
+}

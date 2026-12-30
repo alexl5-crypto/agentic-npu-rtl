@@ -1,0 +1,27 @@
+--- archive/stereo_gemm_engine.sv	1980-01-01 00:00:00.000000000 -0600
++++ delayed/stereo_gemm_engine.sv	2026-12-18 15:58:15.538380151 -0600
+@@ -116,6 +116,8 @@
+   assign read_k_addr = k_issue_q[K_ADDR_W-1:0];
+ 
+   assign pe_valid = busy;
++  logic read_data_valid;
++  always_ff @(posedge clk) read_data_valid <= !rst && issue_read;
+ 
+   always_ff @(posedge clk) begin
+     if (rst) begin
+@@ -202,13 +204,13 @@
+       end
+     end else begin
+       for (int rr = 0; rr < GEMM_ROWS; rr++) begin
+-        a_skew[rr][0] <= issue_read ? a_row_rd[rr] : '0;
++        a_skew[rr][0] <= read_data_valid ? a_row_rd[rr] : '0;
+         for (int dd = 1; dd < GEMM_ROWS; dd++) begin
+           a_skew[rr][dd] <= a_skew[rr][dd-1];
+         end
+       end
+       for (int cc = 0; cc < GEMM_COLS; cc++) begin
+-        b_skew[cc][0] <= issue_read ? b_col_rd[cc] : '0;
++        b_skew[cc][0] <= read_data_valid ? b_col_rd[cc] : '0;
+         for (int dd = 1; dd < GEMM_COLS; dd++) begin
+           b_skew[cc][dd] <= b_skew[cc][dd-1];
+         end

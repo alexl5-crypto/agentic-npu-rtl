@@ -1,0 +1,141 @@
+protocol: 'Two independent ready_valid channels: input row channel and output result
+  channel.'
+clock: clk
+reset: rst
+channels:
+- name: in_row
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Accept one 64xINT16 row and its tag per transfer.
+  data_objects:
+  - input_row_values
+  - input_row_tag
+  metadata:
+  - in_tag carries transaction tag
+  framing: Single-beat frame; one transfer contains all 64 lanes and one tag.
+  ordering: Accepted in transfer order.
+  backpressure: Consumer-driven via in_ready; source may present valid across bubbles
+    and must hold stable while stalled.
+- name: out_result
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Emit one argmax result tuple per accepted row.
+  data_objects:
+  - output_row_max
+  - output_row_index
+  - output_row_tag
+  metadata:
+  - out_tag carries original tag
+  framing: Single-beat frame; one transfer contains max, index, and tag.
+  ordering: Strict FIFO order matching input acceptance order.
+  backpressure: Sink-driven via out_ready; DUT holds valid and all fields stable while
+    stalled.
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Rising-edge clock for all synchronous state.
+  reset_value: '0'
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset; when high, flushes all work and suppresses
+    transfers.
+  reset_value: '0'
+- name: in_valid
+  role: valid
+  semantic_class: null
+  channel: in_row
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Input row valid.
+  reset_value: '0'
+- name: in_ready
+  role: ready
+  semantic_class: null
+  channel: in_row
+  direction: output
+  width: '1'
+  signed: false
+  semantic: DUT ready to accept input row.
+  reset_value: '0'
+- name: values_flat
+  role: payload
+  semantic_class: data
+  channel: in_row
+  direction: input
+  width: LANES*ELEM_BITS
+  signed: false
+  semantic: 'Packed lanes; lane i is values_flat[16*i +: 16] interpreted signed two''s
+    complement.'
+  reset_value: '0'
+- name: in_tag
+  role: metadata
+  semantic_class: identifier
+  channel: in_row
+  direction: input
+  width: TAG_BITS
+  signed: false
+  semantic: Opaque tag associated with input row.
+  reset_value: '0'
+- name: out_valid
+  role: valid
+  semantic_class: null
+  channel: out_result
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Output result valid.
+  reset_value: '0'
+- name: out_ready
+  role: ready
+  semantic_class: null
+  channel: out_result
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Sink ready to retire output result.
+  reset_value: '0'
+- name: out_max
+  role: payload
+  semantic_class: data
+  channel: out_result
+  direction: output
+  width: ELEM_BITS
+  signed: true
+  semantic: Exact signed maximum over 64 lanes.
+  reset_value: '0'
+- name: out_index
+  role: payload
+  semantic_class: data
+  channel: out_result
+  direction: output
+  width: OUT_INDEX_BITS
+  signed: false
+  semantic: Smallest winning lane index (0..63), zero-extended to 8 bits.
+  reset_value: '0'
+- name: out_tag
+  role: metadata
+  semantic_class: identifier
+  channel: out_result
+  direction: output
+  width: TAG_BITS
+  signed: false
+  semantic: Tag from corresponding accepted input row.
+  reset_value: '0'
+global_handshake_rules:
+  transfer_condition: For both channels, a transfer occurs only on a rising edge with
+    valid==1 && ready==1 && rst==0.
+  stall_behavior: When valid==1 && ready==0 && rst==0, payload/metadata/last-equivalent
+    fields for that channel must remain stable. If rst is asserted, pending stalled
+    beats are aborted by flush and may be withdrawn; no transfer is counted on reset
+    cycles.

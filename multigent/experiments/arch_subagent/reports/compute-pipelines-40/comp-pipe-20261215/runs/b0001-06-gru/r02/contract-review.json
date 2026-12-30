@@ -1,0 +1,30 @@
+{
+  "status": "REVISION_REQUIRED",
+  "summary": "Contract has cross-artifact inconsistencies that can yield non-equivalent implementations (comp_pipe binding mismatch, engine parameterization gap, and status object width ambiguity).",
+  "findings": [
+    {
+      "contract_path": "frozen_architecture.architecture_contract.pipeline[1].responsibility ; frozen_architecture.architecture_contract.control.open_assumptions[4] ; frozen_architecture.comp_pipe_selection.components[0].parameters.GROUPS",
+      "issue": "Architecture requires cp_operand_broadcast fanout to 12 groups per engine, but selected comp_pipe binding lists GROUPS=8. This leaves the effective interface/capacity ambiguous for implementers.",
+      "requested_change": "Make GROUPS binding consistent across artifacts: either bind cp_operand_broadcast GROUPS=12 in comp_pipe_selection (or explicit parent-instance binding), or revise architecture text to GROUPS=8 and specify any required adapter/fanout stages to preserve workload rate/ordering/reset/backpressure behavior."
+    },
+    {
+      "contract_path": "frozen_architecture.architecture_contract.module_manifest.modules[name=gru_gemv_engine].parameters ; ...ports[name=load_data].width",
+      "issue": "gru_gemv_engine uses LOAD_DATA_W in a port width but LOAD_DATA_W is not declared in that module\u2019s parameter list, so module interface is under-specified.",
+      "requested_change": "Add LOAD_DATA_W to gru_gemv_engine parameter list (consistent with top/global parameters), or replace the port width with a fully fixed literal and update all related references consistently."
+    },
+    {
+      "contract_path": "frozen_architecture.architecture_contract.data_objects[name=busy_level] ; ...data_objects[name=done_pulse] ; ...interface_contract.signals[name=busy|done]",
+      "issue": "busy_level/done_pulse are typed as u7 while also dimensioned by engine_idx, but interface signals busy/done are ENGINES-wide bit vectors. This creates conflicting width interpretation for status objects.",
+      "requested_change": "Normalize status object typing to unambiguous 1-bit-per-engine semantics (e.g., data_type u1 with engine_idx dimension, or a single undimensioned vector type sized to ENGINES) and keep interface, operations, and consumers aligned."
+    }
+  ],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "f3492ef756a0543c5e686cdfa11bdcb22b0f779a6ed870f1b18ac6c712ee7e19",
+    "architect_result.json": "b2c8c7ccf5fe9b3c75c355e5549c8f98c19062fdbbc18f850a13cecac63a6062",
+    "architecture_contract.yaml": "07b207acef60c28643f0300909694bca21721d17e6df84091597a7a7ad5f4ba6",
+    "comp_pipe/cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+    "comp_pipe_selection.json": "7a23c25f4d84ff416f4314e5bd8c4f9a2c1774912a027995c2d4d967c6775f0f",
+    "interface_contract.yaml": "80b321506afeb6e4e6353c29f6f29061d23d3efae105b3267e0cecefc898ce6d",
+    "module_manifest.json": "e7a5b9848a98341e399cc4494ecc5d77f50297b56f49973c79ecb69dfae57d6d"
+  }
+}

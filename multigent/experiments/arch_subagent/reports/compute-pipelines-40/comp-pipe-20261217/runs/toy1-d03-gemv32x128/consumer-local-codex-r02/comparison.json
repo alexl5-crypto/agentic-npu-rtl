@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/toy1-d03-gemv32x128.zip",
+  "control_attempt": "synthesis/av1-r0-p0-v0-attempt4",
+  "historical_wns_ns": [
+    -5.073,
+    null
+  ],
+  "first_unaided_wns_ns": -5.073,
+  "treatment_manifest_sha256": "744711bcd0b589890dbe47c710621516574c221fb4c41843caf9a37682ac264f"
+}

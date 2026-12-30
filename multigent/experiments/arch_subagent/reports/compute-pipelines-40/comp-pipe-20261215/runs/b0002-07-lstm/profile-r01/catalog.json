@@ -1,0 +1,946 @@
+{
+  "components": [
+    {
+      "module": "cp_argmax_tree",
+      "source": "catalog-rtl/cp_argmax_tree.sv",
+      "description": "Signed argmax with low-index ties and tag passthrough. Balanced registered compare levels. USE_CREDITS=1 isolates ready at admission, 0 uses elastic levels. FIFO depth must cover latency for sustained II=1.",
+      "parameters": {
+        "LANES": "64",
+        "ELEM_BITS": "16",
+        "TAG_BITS": "16",
+        "INDEX_BITS": "(LANES > 1 ? $clog2(LANES) : 1)",
+        "OUT_FIFO_DEPTH": "16",
+        "USE_CREDITS": "1'b1"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "values_flat",
+          "direction": "input",
+          "width": "LANES*ELEM_BITS",
+          "signed": false,
+          "semantics": "values flat"
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "TAG_BITS",
+          "signed": false,
+          "semantics": "in tag"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_max",
+          "direction": "output",
+          "width": "ELEM_BITS",
+          "signed": true,
+          "semantics": "out max"
+        },
+        {
+          "name": "out_index",
+          "direction": "output",
+          "width": "INDEX_BITS",
+          "signed": false,
+          "semantics": "out index"
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "TAG_BITS",
+          "signed": false,
+          "semantics": "out tag"
+        }
+      ],
+      "requires": [
+        "cp_credit_sink",
+        "cp_elastic_stage"
+      ]
+    },
+    {
+      "module": "cp_byte_rle",
+      "source": "catalog-rtl/cp_byte_rle.sv",
+      "description": "Canonical byte RLE, 1..LANES bytes per input, run lengths 1..MAX_RUN_LENGTH, full-beat II=1 with ready sink. Reserve one private queue token per input; carry the trailing run and split rare final tokens across two ordered output beats.",
+      "parameters": {
+        "LANES": "8",
+        "TAG_W": "16",
+        "MAX_RUN_LENGTH": "255",
+        "FIFO_DEPTH": "16"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "LANES*8",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "in_count",
+          "direction": "input",
+          "width": "COUNT_W",
+          "signed": false,
+          "semantics": "in count"
+        },
+        {
+          "name": "in_last",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in last"
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "in tag"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_pairs",
+          "direction": "output",
+          "width": "LANES*16",
+          "signed": false,
+          "semantics": "out pairs"
+        },
+        {
+          "name": "out_count",
+          "direction": "output",
+          "width": "COUNT_W",
+          "signed": false,
+          "semantics": "out count"
+        },
+        {
+          "name": "out_last",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out last"
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "out tag"
+        }
+      ],
+      "requires": [
+        "cp_compact_tree",
+        "cp_credit_sink"
+      ]
+    },
+    {
+      "module": "cp_compact_tree",
+      "source": "catalog-rtl/cp_compact_tree.sv",
+      "description": "Stable keep-mask pack into one fixed-width beat and count, zero unused lanes, rotate/merge ranks across registered levels. Exactly one output per input including keep=0. Set FIFO depth for II=1 and latency for the original public bound.",
+      "parameters": {
+        "LANES": "32",
+        "LANE_W": "32",
+        "TAG_W": "16",
+        "COUNT_W": "$clog2(LANES + 1)",
+        "FIFO_DEPTH": "32"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "LANES*LANE_W",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "in_keep",
+          "direction": "input",
+          "width": "LANES",
+          "signed": false,
+          "semantics": "in keep"
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "in tag"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "LANES*LANE_W",
+          "signed": false,
+          "semantics": "out data"
+        },
+        {
+          "name": "out_count",
+          "direction": "output",
+          "width": "COUNT_W",
+          "signed": false,
+          "semantics": "out count"
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "out tag"
+        }
+      ],
+      "requires": [
+        "cp_credit_sink"
+      ]
+    },
+    {
+      "module": "cp_credit_sink",
+      "source": "catalog-rtl/cp_credit_sink.sv",
+      "description": "Reserve one slot per accepted fixed-output transaction. A result commits exactly once and in reservation order without a ready input. Return credit on output transfer. Worst-case in-flight and queued results fit in DEPTH.",
+      "parameters": {
+        "DATA_W": "32",
+        "DEPTH": "16"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve valid"
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve ready"
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result valid"
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "result data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": []
+    },
+    {
+      "module": "cp_csr_gather_sum",
+      "source": "catalog-rtl/cp_csr_gather_sum.sv",
+      "description": "Unstalled masked SRAM gather and signed reduction with one lane group per cycle. Register nonzero addresses, dependent vector addresses, operands, products and sums. Align row metadata and reserve output space in the caller. Memory responses are combinational from registered addresses.",
+      "parameters": {
+        "LANES": "4",
+        "NZ_ADDR_W": "9",
+        "COL_W": "8",
+        "DATA_W": "16",
+        "ACC_W": "48",
+        "META_W": "7"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_lane_valid",
+          "direction": "input",
+          "width": "LANES",
+          "signed": false,
+          "semantics": "in lane valid"
+        },
+        {
+          "name": "in_nz_addr",
+          "direction": "input",
+          "width": "LANES*NZ_ADDR_W",
+          "signed": false,
+          "semantics": "in nz addr"
+        },
+        {
+          "name": "in_meta",
+          "direction": "input",
+          "width": "META_W",
+          "signed": false,
+          "semantics": "in meta"
+        },
+        {
+          "name": "nz_addr",
+          "direction": "output",
+          "width": "LANES*NZ_ADDR_W",
+          "signed": false,
+          "semantics": "nz addr"
+        },
+        {
+          "name": "nz_col",
+          "direction": "input",
+          "width": "LANES*COL_W",
+          "signed": false,
+          "semantics": "nz col"
+        },
+        {
+          "name": "nz_value",
+          "direction": "input",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "nz value"
+        },
+        {
+          "name": "x_addr",
+          "direction": "output",
+          "width": "LANES*COL_W",
+          "signed": false,
+          "semantics": "x addr"
+        },
+        {
+          "name": "x_value",
+          "direction": "input",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "x value"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_meta",
+          "direction": "output",
+          "width": "META_W",
+          "signed": false,
+          "semantics": "out meta"
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "ACC_W",
+          "signed": true,
+          "semantics": "out sum"
+        }
+      ],
+      "requires": []
+    },
+    {
+      "module": "cp_elastic_stage",
+      "source": "catalog-rtl/cp_elastic_stage.sv",
+      "description": "Two-slot ready/valid register boundary. Ready depends only on registered occupancy. One beat per clock when continuously drained.",
+      "parameters": {
+        "DATA_W": "32"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": []
+    },
+    {
+      "module": "cp_indexed_readout",
+      "source": "catalog-rtl/cp_indexed_readout.sv",
+      "description": "Sample one addressed word from live row-major accumulators at the issue edge. Power-of-two small tiles and registered bounded merges. II=1 with pre-reserved response space. Valid aligns with the selected word. Legal indexes only at this interface.",
+      "parameters": {
+        "ROWS": "32",
+        "COLS": "48",
+        "WORD_W": "48",
+        "TILE_ROWS": "4",
+        "TILE_COLS": "4",
+        "ROW_W": "(ROWS > 1 ? $clog2(ROWS) : 1)",
+        "COL_W": "(COLS > 1 ? $clog2(COLS) : 1)"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_row",
+          "direction": "input",
+          "width": "ROW_W",
+          "signed": false,
+          "semantics": "in row"
+        },
+        {
+          "name": "in_col",
+          "direction": "input",
+          "width": "COL_W",
+          "signed": false,
+          "semantics": "in col"
+        },
+        {
+          "name": "in_words",
+          "direction": "input",
+          "width": "ROWS*COLS*WORD_W",
+          "signed": false,
+          "semantics": "in words"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_word",
+          "direction": "output",
+          "width": "WORD_W",
+          "signed": false,
+          "semantics": "out word"
+        }
+      ],
+      "requires": []
+    },
+    {
+      "module": "cp_load_dispatch",
+      "source": "catalog-rtl/cp_load_dispatch.sv",
+      "description": "One independent registered-ready queue per destination for opaque address/data/write commands. Ordered within each destination. Outer driver must gate commands by engine legality and order compute start behind all owed writes.",
+      "parameters": {
+        "CMD_W": "544",
+        "DESTS": "4",
+        "DEST_W": "(DESTS > 1) ? $clog2(DESTS) : 1"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_dest",
+          "direction": "input",
+          "width": "DEST_W",
+          "signed": false,
+          "semantics": "in dest"
+        },
+        {
+          "name": "in_cmd",
+          "direction": "input",
+          "width": "CMD_W",
+          "signed": false,
+          "semantics": "in cmd"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "DESTS",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "DESTS",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_cmd",
+          "direction": "output",
+          "width": "DESTS*CMD_W",
+          "signed": false,
+          "semantics": "out cmd"
+        }
+      ],
+      "requires": [
+        "cp_elastic_stage"
+      ]
+    },
+    {
+      "module": "cp_operand_broadcast",
+      "source": "catalog-rtl/cp_operand_broadcast.sv",
+      "description": "One-cycle registered vector-operand distribution with distinct physical groups. Pack data without truncation; align the other operands, local updates and last/valid metadata. Place groups near their consumers and audit mapped fanout.",
+      "parameters": {
+        "WORD_W": "256",
+        "GROUPS": "8"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_word",
+          "direction": "input",
+          "width": "WORD_W",
+          "signed": false,
+          "semantics": "in word"
+        },
+        {
+          "name": "group_valid",
+          "direction": "output",
+          "width": "GROUPS",
+          "signed": false,
+          "semantics": "group valid"
+        },
+        {
+          "name": "group_words",
+          "direction": "output",
+          "width": "GROUPS*WORD_W",
+          "signed": false,
+          "semantics": "group words"
+        }
+      ],
+      "requires": []
+    },
+    {
+      "module": "cp_systolic_skew",
+      "source": "catalog-rtl/cp_systolic_skew.sv",
+      "description": "Per-lane fixed skew for systolic array ingress, lane i delays i edges. Input bubbles shift zeros so fill and drain remain aligned.",
+      "parameters": {
+        "LANES": "32",
+        "DATA_W": "16"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": []
+    },
+    {
+      "module": "cp_window_sum3x3",
+      "source": "catalog-rtl/cp_window_sum3x3.sv",
+      "description": "Row-major 3x3 unsigned window sum with dual line banks, interior result credit, frame tag/coordinates, restart after final transfer. Supports full pixel-per-clock admission with a ready sink.",
+      "parameters": {
+        "WIDTH": "32",
+        "HEIGHT": "32",
+        "PIXEL_W": "8",
+        "TAG_W": "16",
+        "FIFO_DEPTH": "16"
+      },
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "start_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start valid"
+        },
+        {
+          "name": "start_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "start ready"
+        },
+        {
+          "name": "frame_tag",
+          "direction": "input",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "frame tag"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "busy"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_pixel",
+          "direction": "input",
+          "width": "PIXEL_W",
+          "signed": false,
+          "semantics": "in pixel"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "SUM_W",
+          "signed": false,
+          "semantics": "out sum"
+        },
+        {
+          "name": "out_row",
+          "direction": "output",
+          "width": "ROW_W",
+          "signed": false,
+          "semantics": "out row"
+        },
+        {
+          "name": "out_col",
+          "direction": "output",
+          "width": "COL_W",
+          "signed": false,
+          "semantics": "out col"
+        },
+        {
+          "name": "out_frame_tag",
+          "direction": "output",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "out frame tag"
+        }
+      ],
+      "requires": [
+        "cp_credit_sink"
+      ]
+    }
+  ]
+}

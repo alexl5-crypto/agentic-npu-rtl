@@ -1,0 +1,19 @@
+{
+  "case": "b0001-07-lstm",
+  "arm": "consumer-local-codex-r02",
+  "author": "Codex local",
+  "testbench": "tb_p2_b1_lstm",
+  "components": [
+    "cp_p2_lstm_engine",
+    "cp_operand_broadcast"
+  ],
+  "dimensions": {
+    "engines": 4,
+    "rows": 64,
+    "k": 512,
+    "lanes": 16,
+    "group_rows": 8
+  },
+  "placement": "automatic",
+  "source_baseline": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/controls/b0001-07-lstm"
+}

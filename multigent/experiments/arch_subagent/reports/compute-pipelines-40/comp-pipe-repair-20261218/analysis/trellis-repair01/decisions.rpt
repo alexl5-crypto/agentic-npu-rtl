@@ -1,0 +1,225 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Fri Dec 18 17:06:19 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -quiet -delay_type max -max_paths 3 -path_type full_clock_expanded -file decisions.rpt -from [filter [get_cells -hier -filter {REF_NAME =~ FD*}] {NAME =~ *state_q_reg*}] -to [filter [get_cells -hier -filter {REF_NAME =~ FD*}] {NAME =~ *decision_q_reg*}]
+| Design            : compute_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.524ns  (required time - arrival time)
+  Source:                 core/state[10].state_q_reg[243]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            core/state[20].decision_q_reg[20]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.214ns  (logic 0.867ns (39.164%)  route 1.347ns (60.836%))
+  Logic Levels:           7  (CARRY8=4 LUT2=1 LUT4=1 LUT5=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6306, unset)         0.030     0.030    core/clk
+    SLICE_X63Y44         FDRE                                         r  core/state[10].state_q_reg[243]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y44         FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.078     0.108 r  core/state[10].state_q_reg[243]/Q
+                         net (fo=6, routed)           0.700     0.808    core/state_q[243]
+    SLICE_X79Y29         LUT2 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.089     0.897 r  core/state[20].state_q[487]_i_17/O
+                         net (fo=1, routed)           0.009     0.906    core/state[20].state_q[487]_i_17_n_0
+    SLICE_X79Y29         CARRY8 (Prop_CARRY8_SLICEL_S[3]_CO[7])
+                                                      0.154     1.060 r  core/state[20].state_q_reg[487]_i_4/CO[7]
+                         net (fo=1, routed)           0.052     1.112    core/state[20].state_q_reg[487]_i_4_n_0
+    SLICE_X79Y30         CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.168 r  core/state[20].state_q_reg[495]_i_4/O[0]
+                         net (fo=3, routed)           0.267     1.435    core/state[20].acs/p_0_in__0[8]
+    SLICE_X79Y27         LUT4 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.123     1.558 r  core/state[20].decision_q[20]_i_32/O
+                         net (fo=1, routed)           0.007     1.565    core/state[20].decision_q[20]_i_32_n_0
+    SLICE_X79Y27         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     1.718 r  core/state[20].decision_q_reg[20]_i_7/CO[7]
+                         net (fo=1, routed)           0.026     1.744    core/state[20].decision_q_reg[20]_i_7_n_0
+    SLICE_X79Y28         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[4])
+                                                      0.092     1.836 r  core/state[20].decision_q_reg[20]_i_2/CO[4]
+                         net (fo=25, routed)          0.213     2.050    core/state[20].acs/raw_b
+    SLICE_X81Y26         LUT5 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.122     2.172 r  core/state[20].decision_q[20]_i_1/O
+                         net (fo=1, routed)           0.072     2.244    core/state[20].decision
+    SLICE_X81Y26         FDRE                                         r  core/state[20].decision_q_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=6306, unset)         0.021     2.878    core/clk
+    SLICE_X81Y26         FDRE                                         r  core/state[20].decision_q_reg[20]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X81Y26         FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     2.768    core/state[20].decision_q_reg[20]
+  -------------------------------------------------------------------
+                         required time                          2.768    
+                         arrival time                          -2.244    
+  -------------------------------------------------------------------
+                         slack                                  0.524    
+
+Slack (MET) :             0.567ns  (required time - arrival time)
+  Source:                 core/state[27].state_q_reg[650]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            core/state[55].decision_q_reg[55]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.170ns  (logic 0.834ns (38.431%)  route 1.336ns (61.569%))
+  Logic Levels:           7  (CARRY8=4 LUT2=1 LUT4=1 LUT5=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6306, unset)         0.030     0.030    core/clk
+    SLICE_X95Y47         FDRE                                         r  core/state[27].state_q_reg[650]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X95Y47         FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 r  core/state[27].state_q_reg[650]/Q
+                         net (fo=6, routed)           0.633     0.741    core/state_q[650]
+    SLICE_X89Y57         LUT2 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.050     0.791 r  core/state[55].state_q[1327]_i_18/O
+                         net (fo=1, routed)           0.010     0.801    core/state[55].state_q[1327]_i_18_n_0
+    SLICE_X89Y57         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     0.956 r  core/state[55].state_q_reg[1327]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     0.982    core/state[55].state_q_reg[1327]_i_4_n_0
+    SLICE_X89Y58         CARRY8 (Prop_CARRY8_SLICEL_CI_O[3])
+                                                      0.082     1.064 r  core/state[55].state_q_reg[1335]_i_4/O[3]
+                         net (fo=3, routed)           0.262     1.327    core/state[55].acs/p_0_in__0[11]
+    SLICE_X89Y61         LUT4 (Prop_F6LUT_SLICEL_I2_O)
+                                                      0.123     1.450 r  core/state[55].decision_q[55]_i_31/O
+                         net (fo=1, routed)           0.011     1.461    core/state[55].decision_q[55]_i_31_n_0
+    SLICE_X89Y61         CARRY8 (Prop_CARRY8_SLICEL_S[5]_CO[7])
+                                                      0.155     1.616 r  core/state[55].decision_q_reg[55]_i_7/CO[7]
+                         net (fo=1, routed)           0.026     1.642    core/state[55].decision_q_reg[55]_i_7_n_0
+    SLICE_X89Y62         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[4])
+                                                      0.092     1.734 r  core/state[55].decision_q_reg[55]_i_2/CO[4]
+                         net (fo=25, routed)          0.295     2.029    core/state[55].acs/raw_b
+    SLICE_X91Y61         LUT5 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.099     2.128 r  core/state[55].decision_q[55]_i_1/O
+                         net (fo=1, routed)           0.072     2.200    core/state[55].decision
+    SLICE_X91Y61         FDRE                                         r  core/state[55].decision_q_reg[55]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=6306, unset)         0.021     2.878    core/clk
+    SLICE_X91Y61         FDRE                                         r  core/state[55].decision_q_reg[55]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X91Y61         FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     2.768    core/state[55].decision_q_reg[55]
+  -------------------------------------------------------------------
+                         required time                          2.768    
+                         arrival time                          -2.200    
+  -------------------------------------------------------------------
+                         slack                                  0.567    
+
+Slack (MET) :             0.610ns  (required time - arrival time)
+  Source:                 core/state[41].state_q_reg[985]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            core/state[18].decision_q_reg[18]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.130ns  (logic 0.822ns (38.596%)  route 1.308ns (61.404%))
+  Logic Levels:           7  (CARRY8=4 LUT2=1 LUT4=1 LUT5=1)
+  Clock Path Skew:        -0.007ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.878 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6306, unset)         0.028     0.028    core/clk
+    SLICE_X79Y33         FDRE                                         r  core/state[41].state_q_reg[985]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X79Y33         FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  core/state[41].state_q_reg[985]/Q
+                         net (fo=6, routed)           0.648     0.755    core/state_q[985]
+    SLICE_X61Y41         LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.037     0.792 r  core/state[18].state_q[439]_i_11/O
+                         net (fo=1, routed)           0.016     0.808    core/state[18].state_q[439]_i_11_n_0
+    SLICE_X61Y41         CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.190     0.998 r  core/state[18].state_q_reg[439]_i_3/CO[7]
+                         net (fo=1, routed)           0.026     1.024    core/state[18].state_q_reg[439]_i_3_n_0
+    SLICE_X61Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     1.106 r  core/state[18].state_q_reg[447]_i_3/O[3]
+                         net (fo=4, routed)           0.312     1.417    core/state[18].state_q_reg[447]_i_3_n_12
+    SLICE_X59Y46         LUT4 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.148     1.565 r  core/state[18].decision_q[18]_i_31/O
+                         net (fo=1, routed)           0.011     1.576    core/state[18].decision_q[18]_i_31_n_0
+    SLICE_X59Y46         CARRY8 (Prop_CARRY8_SLICEL_S[5]_CO[7])
+                                                      0.155     1.731 r  core/state[18].decision_q_reg[18]_i_7/CO[7]
+                         net (fo=1, routed)           0.026     1.757    core/state[18].decision_q_reg[18]_i_7_n_0
+    SLICE_X59Y47         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[4])
+                                                      0.092     1.849 r  core/state[18].decision_q_reg[18]_i_2/CO[4]
+                         net (fo=25, routed)          0.211     2.061    core/state[18].acs/raw_b
+    SLICE_X60Y45         LUT5 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     2.100 r  core/state[18].decision_q[18]_i_1/O
+                         net (fo=1, routed)           0.058     2.158    core/state[18].decision
+    SLICE_X60Y45         FDRE                                         r  core/state[18].decision_q_reg[18]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=6306, unset)         0.021     2.878    core/clk
+    SLICE_X60Y45         FDRE                                         r  core/state[18].decision_q_reg[18]/C
+                         clock pessimism              0.000     2.878    
+                         clock uncertainty           -0.135     2.743    
+    SLICE_X60Y45         FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     2.768    core/state[18].decision_q_reg[18]
+  -------------------------------------------------------------------
+                         required time                          2.768    
+                         arrival time                          -2.158    
+  -------------------------------------------------------------------
+                         slack                                  0.610    
+
+
+
+

@@ -1,0 +1,39 @@
+{
+  "status": "RTL_GENERATED",
+  "task_type": "INITIAL_GENERATION",
+  "summary": "Implemented top-level adapter module compute_top and bound it to the frozen selected catalog module cp_window_sum3x3 with contract-aligned parameters and explicit ports.",
+  "contract_checks": [
+    {
+      "requirement": "Top module name and public port interface must match frozen manifest/interface contract.",
+      "satisfied": true,
+      "evidence": "Implemented module compute_top with exact declared public ports, widths, directions, and clk/rst."
+    },
+    {
+      "requirement": "Instantiate selected comp_pipe modules with declared bindings; do not regenerate immutable comp_pipe sources.",
+      "satisfied": true,
+      "evidence": "compute_top instantiates cp_window_sum3x3 via explicit named port map and parameter bindings; no comp_pipe/* sources emitted."
+    },
+    {
+      "requirement": "Preserve frozen parameterization including top-level parameters.",
+      "satisfied": true,
+      "evidence": "compute_top exposes WIDTH, HEIGHT, PIXEL_W, TAG_W, FIFO_DEPTH, PIXELS_PER_FRAME, OUTPUTS_PER_FRAME exactly as declared."
+    },
+    {
+      "requirement": "Synthesizable SystemVerilog only.",
+      "satisfied": true,
+      "evidence": "RTL uses synthesizable module/parameter/logic constructs only; no forbidden constructs used."
+    }
+  ],
+  "changed_modules": [
+    "compute_top"
+  ],
+  "architecture_conflict": null,
+  "blocked_reason": "",
+  "architecture_changed": false,
+  "interface_changed": false,
+  "latency_changed": false,
+  "known_risks": [
+    "PIXELS_PER_FRAME and OUTPUTS_PER_FRAME are top-level contract parameters not consumed by cp_window_sum3x3 ports; correctness relies on frozen child implementation consistency with contract values."
+  ],
+  "regression_required": "FULL"
+}

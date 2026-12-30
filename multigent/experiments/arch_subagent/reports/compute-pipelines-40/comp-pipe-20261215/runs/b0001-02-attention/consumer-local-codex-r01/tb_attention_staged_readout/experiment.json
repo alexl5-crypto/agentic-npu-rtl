@@ -1,0 +1,11 @@
+{
+  "case": "b0001-02-attention",
+  "arm": "consumer-local adapter optimization",
+  "author": "Codex local",
+  "comparison_arm": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-02-attention/staged-readout",
+  "parent_wns_ns": -1.269,
+  "parent_manifest_sha256": "83d930924ea19aa3cb9fb5ae0284efde02dd44cd0155de11da0f672617588830",
+  "guide_sha256": "cd6f47c260115965c50b07ad458ddaa75094de349e596c8c7994e425338f7088",
+  "rule_sha256": "73cfd296820399a06093afd27bcecd7d55bb416a5ad57605f6cbfdf14cf21c5a",
+  "testbench": "tb_attention_staged_readout"
+}

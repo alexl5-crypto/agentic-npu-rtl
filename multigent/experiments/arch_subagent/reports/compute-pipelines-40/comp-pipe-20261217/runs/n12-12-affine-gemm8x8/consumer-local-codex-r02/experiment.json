@@ -1,0 +1,17 @@
+{
+  "case": "n12-12-affine-gemm8x8",
+  "author": "Codex local",
+  "arm": "consumer-local-codex-r02",
+  "components": [
+    "cp_p2_outer_product",
+    "cp_indexed_readout",
+    "cp_credit_sink"
+  ],
+  "testbench": "tb_p2_affine8x8",
+  "archived_reference_wns_ns": [
+    -3.577,
+    -2.509
+  ],
+  "placement": "Archived timing recipe, no added physical constraints",
+  "scope": "Independent local follow-up with arithmetic and protocol simulation. Archived STATIC_ONLY evidence is unchanged."
+}

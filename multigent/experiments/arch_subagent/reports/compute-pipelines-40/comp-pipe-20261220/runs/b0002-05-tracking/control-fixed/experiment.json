@@ -1,0 +1,12 @@
+{
+  "case": "b0002-05-tracking",
+  "arm": "control-fixed",
+  "components": [],
+  "testbench": "tb_p4_tracking2",
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "No-block control corrected for common-k operand alignment and simultaneous result read and clear. Preserves the original U280 clock, dual 48x48 grids, K=96, 196 compute clocks and 12-cycle read latency.",
+  "expected_dsp": 4608,
+  "read_latency_cycles": 12,
+  "compute_cycles": 196
+}

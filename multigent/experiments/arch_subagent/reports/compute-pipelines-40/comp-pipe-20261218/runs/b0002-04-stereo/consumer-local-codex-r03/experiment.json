@@ -1,0 +1,27 @@
+{
+  "case": "b0002-04-stereo",
+  "arm": "consumer-local-codex-r03",
+  "components": [
+    "cp_p3_stereo_engine",
+    "cp_p3_stereo_spatial_readout",
+    "cp_indexed_readout",
+    "cp_systolic_skew",
+    "cp_p3_stereo_pe"
+  ],
+  "testbench": "tb_p3_stereo2_spatial",
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "Independent full-size top-level simulation, archived physical target and constraints",
+  "comparison_arm": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0002-04-stereo/consumer-local-codex-r02",
+  "parent_manifest_sha256": "6b1917685322e25f736326db54f93bba7df2ca775e6a15b4db5fa467f1e1a685",
+  "parent_dsp": 4480,
+  "expected_dsp": 4480,
+  "pe_reference": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/b0001-01-qkv/consumer-local-codex-r02/physical/rtl/systolic_int16_pe.sv",
+  "pe_reference_sha256": "0e04713c4079105d8efeecec7005fc20dede2be30f582b04492bc4f025c4420e",
+  "mechanism": "Replace linear radix-16 readout with a registered spatial 2x2 tree and a held response. The fused MAC and compute schedule are unchanged.",
+  "read_latency_cycles": 7,
+  "parent_read_latency_cycles": 3,
+  "original_testbench": "tb_p3_stereo2",
+  "original_testbench_sha256": "8e30b28d418873a5a624dd3e02a84327b30f5249b20cfc0d198ccf936bf5be3a",
+  "guide_sha256": "19201e6c55cae3e1ecc3f27e0e139240a7ee4aa6b334cc2acfcf24e8db590c14"
+}

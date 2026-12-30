@@ -1,0 +1,7 @@
+# Consumer-local controls and automatic placement
+
+Trace worst paths through the original RTL. Select matching compute pipelines or registered transport. Keep admission separate from local commits. Send operands and tags to local receivers, keep reductions pipelined and propagate valid alongside them. Preserve the public ports, arithmetic, legal startup and drain, ordered response and rate. Reserve output space on acceptance or use elastic boundaries. Use automatic placement without engine regions or site constraints. Match the archive clock and resource checks. Test the exact candidate against an independent arithmetic and protocol check before implementation.
+
+## Workload instructions
+
+At 300 MHz the old packet tag fed a four-LUT control path to the output CRC enable. Honor the legal packet contract directly. Do not let a redundant tag comparison gate the arithmetic. Derive the linear transform of 512 inputs and 32 state bits using the exact reflected recurrence. Reduce the data part in three registered XOR layers and carry just the state transform around one cycle. Re-seed the state on last and reserve one slot at last-beat acceptance, so a result never depends on late downstream permission. Require a continuous stream of one-beat packets with ready sink, all lengths up to 16, random stalls and both packet-interior and pending-output reset. Compare against a serial bit-at-a-time oracle.

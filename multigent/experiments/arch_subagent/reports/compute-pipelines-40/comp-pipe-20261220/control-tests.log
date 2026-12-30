@@ -1,0 +1,5 @@
+toy1-d01-dot64 PASS dot64 checked 925 results, flushed 9
+h06-dot128-500mhz PASS dot128 checked 841 results, flushed 8
+c02-upfront-bundle PASS 4 x 96 checked 988 bundles, 3952 scores, flushed 17, latency=10
+c04-upfront-pipeline PASS 2 x 80 checked 991 bundles, 1982 scores, flushed 14, latency=8
+c05-upfront-conv PASS 4 x 112 checked 990 bundles, 3960 scores, flushed 15, latency=9

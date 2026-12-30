@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.857142857142857,
+    "xdc": "constraints.xdc",
+    "dataset_scope": "novel-metadata-recovery-20261210",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "ppa_requirements": {
+      "lut": {
+        "max": 250000
+      },
+      "ff": {
+        "max": 400000
+      },
+      "dsp": {
+        "max": 64
+      },
+      "bram_tiles": {
+        "max": 64
+      }
+    },
+    "optimization_request": "Collect baseline plus one justified RTL optimization at the fixed clock/constraints. Preserve public latency bounds, throughput and exact behavior. A passing baseline should still receive its one optimization opportunity. No extra repair/third implementation; preserve failures as null PPA with diagnostics.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/compute_top.sv": "bb5751ba7024715234017c40dc3bb23ab79b3a82b5789bda66dedb24b1a1e7e6",
+    "run.tcl": "3b47c0a20a12820ed11b3c4a571d00ba5a544ca4b8c1266b63a67a77119fddaa",
+    "constraints.xdc": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "compute_top",
+    "architecture_version": 1,
+    "repair_iteration": 0,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "compute_top",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-03-stable-sort32/rtl/compute_top.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-03-stable-sort32/rtl/compute_top.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.046 MB sources in 2 modules, into 1.650 MB in 8 C++ files needing 0.000 MB\n- Verilator: Walltime 0.379 s (elab=0.006, cvt=0.326, bld=0.000); cpu 0.379 s on 1 threads; allocated 45.160 MB\n",
+      "stderr": "",
+      "error_diagnostics": [],
+      "top_module": "compute_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 600,
+      "regression_seconds": 600,
+      "vivado_seconds": 10800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

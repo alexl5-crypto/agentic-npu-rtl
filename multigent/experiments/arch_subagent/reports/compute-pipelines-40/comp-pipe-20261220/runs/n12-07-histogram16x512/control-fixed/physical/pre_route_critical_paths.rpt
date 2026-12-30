@@ -1,0 +1,750 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Sun Dec 20 20:49:17 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file pre_route_critical_paths.rpt
+| Design            : compute_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Physopt postPlace
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.239ns  (required time - arrival time)
+  Source:                 in_bins[131]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_histogram_core/hist_count_reg[127][31]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.755ns  (logic 0.846ns (30.708%)  route 1.909ns (69.292%))
+  Logic Levels:           9  (CARRY8=4 LUT2=1 LUT5=2 LUT6=2)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 r  in_bins[131] (IN)
+                         net (fo=227, unset)          0.000     0.250    u_histogram_core/in_bins[131]
+    SLICE_X60Y587        LUT2 (Prop_E5LUT_SLICEM_I0_O)
+                                                      0.139     0.389 f  u_histogram_core/hist_count[507][31]_i_30/O
+                         net (fo=28, estimated)       0.708     1.097    u_histogram_core/hist_count[507][31]_i_30_n_0
+    SLICE_X56Y546        LUT6 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.123     1.220 r  u_histogram_core/hist_count[127][0]_i_27/O
+                         net (fo=3, estimated)        0.131     1.351    u_histogram_core/p_12331_out
+    SLICE_X56Y546        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.152     1.503 r  u_histogram_core/hist_count[127][0]_i_18/O
+                         net (fo=3, estimated)        0.155     1.658    u_histogram_core/hist_count[127][0]_i_18_n_0
+    SLICE_X56Y542        LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.091     1.749 r  u_histogram_core/hist_count[127][0]_i_7/O
+                         net (fo=9, estimated)        0.468     2.217    u_histogram_core/hist_count[127][0]_i_7_n_0
+    SLICE_X54Y531        LUT5 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.089     2.306 r  u_histogram_core/hist_count[127][0]_i_9/O
+                         net (fo=1, estimated)        0.343     2.649    u_histogram_core/hist_count[127][0]_i_9_n_0
+    SLICE_X56Y529        CARRY8 (Prop_CARRY8_SLICEM_DI[3]_CO[7])
+                                                      0.106     2.755 r  u_histogram_core/hist_count_reg[127][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     2.781    u_histogram_core/hist_count_reg[127][0]_i_2_n_0
+    SLICE_X56Y530        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     2.796 r  u_histogram_core/hist_count_reg[127][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.822    u_histogram_core/hist_count_reg[127][8]_i_1_n_0
+    SLICE_X56Y531        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     2.837 r  u_histogram_core/hist_count_reg[127][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.863    u_histogram_core/hist_count_reg[127][16]_i_1_n_0
+    SLICE_X56Y532        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     2.979 r  u_histogram_core/hist_count_reg[127][24]_i_1/O[7]
+                         net (fo=1, routed)           0.026     3.005    u_histogram_core/hist_count_reg[127][24]_i_1_n_8
+    SLICE_X56Y532        FDRE                                         r  u_histogram_core/hist_count_reg[127][31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=16528, unset)        0.021     3.354    u_histogram_core/clk
+    SLICE_X56Y532        FDRE                                         r  u_histogram_core/hist_count_reg[127][31]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X56Y532        FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     3.244    u_histogram_core/hist_count_reg[127][31]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -3.005    
+  -------------------------------------------------------------------
+                         slack                                  0.239    
+
+Slack (MET) :             0.239ns  (required time - arrival time)
+  Source:                 u_output_streamer/bin_q_reg[2]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            out_count[18]
+                            (output port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Max at Slow Process Corner
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.681ns  (logic 0.434ns (16.188%)  route 2.247ns (83.812%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Output Delay:           0.250ns
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 3.333 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=16528, unset)        0.028     0.028    u_output_streamer/clk
+    SLICE_X90Y594        FDRE                                         r  u_output_streamer/bin_q_reg[2]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X90Y594        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_output_streamer/bin_q_reg[2]_rep__0/Q
+                         net (fo=65, estimated)       1.276     1.383    u_histogram_core/out_count[18]_INST_0_i_40_0
+    SLICE_X52Y542        MUXF7 (Prop_F7MUX_CD_SLICEM_S_O)
+                                                      0.070     1.453 r  u_histogram_core/out_count[18]_INST_0_i_69/O
+                         net (fo=1, routed)           0.000     1.453    u_histogram_core/out_count[18]_INST_0_i_69_n_0
+    SLICE_X52Y542        MUXF8 (Prop_F8MUX_BOT_SLICEM_I0_O)
+                                                      0.030     1.483 r  u_histogram_core/out_count[18]_INST_0_i_25/O
+                         net (fo=1, estimated)        0.674     2.157    u_histogram_core/out_count[18]_INST_0_i_25_n_0
+    SLICE_X76Y559        LUT6 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.098     2.255 r  u_histogram_core/out_count[18]_INST_0_i_8/O
+                         net (fo=1, routed)           0.021     2.276    u_histogram_core/out_count[18]_INST_0_i_8_n_0
+    SLICE_X76Y559        MUXF7 (Prop_F7MUX_CD_SLICEM_I1_O)
+                                                      0.068     2.344 r  u_histogram_core/out_count[18]_INST_0_i_2/O
+                         net (fo=1, estimated)        0.276     2.620    u_histogram_core/out_count[18]_INST_0_i_2_n_0
+    SLICE_X75Y562        LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.089     2.709 r  u_histogram_core/out_count[18]_INST_0/O
+                         net (fo=0)                   0.000     2.709    out_count[18]
+                                                                      r  out_count[18] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                         clock pessimism              0.000     3.333    
+                         clock uncertainty           -0.135     3.198    
+                         output delay                -0.250     2.948    
+  -------------------------------------------------------------------
+                         required time                          2.948    
+                         arrival time                          -2.709    
+  -------------------------------------------------------------------
+                         slack                                  0.239    
+
+Slack (MET) :             0.239ns  (required time - arrival time)
+  Source:                 in_bins[34]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_histogram_core/hist_count_reg[101][31]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.754ns  (logic 0.972ns (35.294%)  route 1.782ns (64.706%))
+  Logic Levels:           10  (CARRY8=4 LUT2=1 LUT3=1 LUT5=1 LUT6=3)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.020ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 f  in_bins[34] (IN)
+                         net (fo=243, unset)          0.000     0.250    u_histogram_core/in_bins[34]
+    SLICE_X76Y521        LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.090     0.340 f  u_histogram_core/hist_count[34][31]_i_49/O
+                         net (fo=14, estimated)       0.588     0.928    u_histogram_core/hist_count[34][31]_i_49_n_0
+    SLICE_X65Y555        LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     1.029 r  u_histogram_core/hist_count[101][0]_i_40/O
+                         net (fo=3, estimated)        0.372     1.401    u_histogram_core/p_13141_out
+    SLICE_X65Y536        LUT3 (Prop_C5LUT_SLICEM_I1_O)
+                                                      0.159     1.560 r  u_histogram_core/hist_count[101][0]_i_33/O
+                         net (fo=4, estimated)        0.232     1.792    u_histogram_core/hist_count[101][0]_i_33_n_0
+    SLICE_X65Y536        LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     1.893 r  u_histogram_core/hist_count[101][0]_i_21/O
+                         net (fo=3, estimated)        0.104     1.997    u_histogram_core/hist_count[101][0]_i_21_n_0
+    SLICE_X65Y535        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.099     2.096 r  u_histogram_core/hist_count[101][0]_i_5/O
+                         net (fo=7, estimated)        0.373     2.469    u_histogram_core/hist_count[101][0]_i_5_n_0
+    SLICE_X73Y532        LUT5 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.122     2.591 r  u_histogram_core/hist_count[101][0]_i_14/O
+                         net (fo=1, routed)           0.009     2.600    u_histogram_core/hist_count[101][0]_i_14_n_0
+    SLICE_X73Y532        CARRY8 (Prop_CARRY8_SLICEL_S[3]_CO[7])
+                                                      0.154     2.754 r  u_histogram_core/hist_count_reg[101][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     2.780    u_histogram_core/hist_count_reg[101][0]_i_2_n_0
+    SLICE_X73Y533        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.795 r  u_histogram_core/hist_count_reg[101][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.821    u_histogram_core/hist_count_reg[101][8]_i_1_n_0
+    SLICE_X73Y534        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.836 r  u_histogram_core/hist_count_reg[101][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.862    u_histogram_core/hist_count_reg[101][16]_i_1_n_0
+    SLICE_X73Y535        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.978 r  u_histogram_core/hist_count_reg[101][24]_i_1/O[7]
+                         net (fo=1, routed)           0.026     3.004    u_histogram_core/hist_count_reg[101][24]_i_1_n_8
+    SLICE_X73Y535        FDRE                                         r  u_histogram_core/hist_count_reg[101][31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=16528, unset)        0.020     3.353    u_histogram_core/clk
+    SLICE_X73Y535        FDRE                                         r  u_histogram_core/hist_count_reg[101][31]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X73Y535        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.025     3.243    u_histogram_core/hist_count_reg[101][31]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -3.004    
+  -------------------------------------------------------------------
+                         slack                                  0.239    
+
+Slack (MET) :             0.239ns  (required time - arrival time)
+  Source:                 in_bins[2]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_histogram_core/hist_count_reg[207][31]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.755ns  (logic 0.785ns (28.494%)  route 1.970ns (71.506%))
+  Logic Levels:           10  (CARRY8=4 LUT4=2 LUT5=1 LUT6=3)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 r  in_bins[2] (IN)
+                         net (fo=236, unset)          0.000     0.250    u_histogram_core/in_bins[2]
+    SLICE_X68Y568        LUT4 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.098     0.348 f  u_histogram_core/hist_count[191][31]_i_47/O
+                         net (fo=32, estimated)       0.655     1.003    u_histogram_core/hist_count[191][31]_i_47_n_0
+    SLICE_X91Y548        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     1.054 r  u_histogram_core/hist_count[207][31]_i_22/O
+                         net (fo=3, estimated)        0.100     1.154    u_histogram_core/p_9743_out
+    SLICE_X91Y548        LUT4 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.052     1.206 r  u_histogram_core/hist_count[207][31]_i_8/O
+                         net (fo=4, estimated)        0.356     1.562    u_histogram_core/hist_count[207][31]_i_8_n_0
+    SLICE_X93Y565        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.090     1.652 r  u_histogram_core/hist_count[207][31]_i_15/O
+                         net (fo=3, estimated)        0.393     2.045    u_histogram_core/hist_count[207][31]_i_15_n_0
+    SLICE_X96Y582        LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.099     2.144 r  u_histogram_core/hist_count[207][31]_i_5/O
+                         net (fo=4, estimated)        0.341     2.485    u_histogram_core/hist_count[207][31]_i_5_n_0
+    SLICE_X95Y593        LUT5 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.088     2.573 r  u_histogram_core/hist_count[207][7]_i_4/O
+                         net (fo=1, routed)           0.021     2.594    u_histogram_core/hist_count[207][7]_i_4_n_0
+    SLICE_X95Y593        CARRY8 (Prop_CARRY8_SLICEM_S[2]_CO[7])
+                                                      0.161     2.755 r  u_histogram_core/hist_count_reg[207][7]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.781    u_histogram_core/hist_count_reg[207][7]_i_1_n_0
+    SLICE_X95Y594        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     2.796 r  u_histogram_core/hist_count_reg[207][15]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.822    u_histogram_core/hist_count_reg[207][15]_i_1_n_0
+    SLICE_X95Y595        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     2.837 r  u_histogram_core/hist_count_reg[207][23]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.863    u_histogram_core/hist_count_reg[207][23]_i_1_n_0
+    SLICE_X95Y596        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     2.979 r  u_histogram_core/hist_count_reg[207][31]_i_2/O[7]
+                         net (fo=1, routed)           0.026     3.005    u_histogram_core/hist_count_reg[207][31]_i_2_n_8
+    SLICE_X95Y596        FDRE                                         r  u_histogram_core/hist_count_reg[207][31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=16528, unset)        0.021     3.354    u_histogram_core/clk
+    SLICE_X95Y596        FDRE                                         r  u_histogram_core/hist_count_reg[207][31]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X95Y596        FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     3.244    u_histogram_core/hist_count_reg[207][31]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -3.005    
+  -------------------------------------------------------------------
+                         slack                                  0.239    
+
+Slack (MET) :             0.240ns  (required time - arrival time)
+  Source:                 in_bins[2]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_histogram_core/hist_count_reg[479][31]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.753ns  (logic 0.803ns (29.168%)  route 1.950ns (70.832%))
+  Logic Levels:           11  (CARRY8=4 LUT3=1 LUT4=1 LUT5=1 LUT6=4)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.020ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 r  in_bins[2] (IN)
+                         net (fo=236, unset)          0.000     0.250    u_histogram_core/in_bins[2]
+    SLICE_X68Y568        LUT4 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.098     0.348 f  u_histogram_core/hist_count[191][31]_i_47/O
+                         net (fo=32, estimated)       0.505     0.853    u_histogram_core/hist_count[191][31]_i_47_n_0
+    SLICE_X53Y566        LUT6 (Prop_D6LUT_SLICEM_I4_O)
+                                                      0.051     0.904 r  u_histogram_core/hist_count[479][31]_i_35/O
+                         net (fo=3, estimated)        0.264     1.168    u_histogram_core/p_1039_out
+    SLICE_X51Y565        LUT3 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.090     1.258 r  u_histogram_core/hist_count[479][31]_i_20/O
+                         net (fo=1, estimated)        0.135     1.393    u_histogram_core/hist_count[479][31]_i_20_n_0
+    SLICE_X51Y565        LUT6 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.049     1.442 r  u_histogram_core/hist_count[479][31]_i_8/O
+                         net (fo=4, estimated)        0.439     1.881    u_histogram_core/hist_count[479][31]_i_8_n_0
+    SLICE_X49Y595        LUT6 (Prop_C6LUT_SLICEL_I3_O)
+                                                      0.035     1.916 r  u_histogram_core/hist_count[479][31]_i_15/O
+                         net (fo=3, estimated)        0.191     2.107    u_histogram_core/hist_count[479][31]_i_15_n_0
+    SLICE_X50Y597        LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.091     2.198 r  u_histogram_core/hist_count[479][31]_i_7/O
+                         net (fo=5, estimated)        0.305     2.503    u_histogram_core/hist_count[479][31]_i_7_n_0
+    SLICE_X54Y601        LUT6 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.090     2.593 r  u_histogram_core/hist_count[479][7]_i_2/O
+                         net (fo=1, routed)           0.007     2.600    u_histogram_core/hist_count[479][7]_i_2_n_0
+    SLICE_X54Y601        CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     2.753 r  u_histogram_core/hist_count_reg[479][7]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.779    u_histogram_core/hist_count_reg[479][7]_i_1_n_0
+    SLICE_X54Y602        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.794 r  u_histogram_core/hist_count_reg[479][15]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.820    u_histogram_core/hist_count_reg[479][15]_i_1_n_0
+    SLICE_X54Y603        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.835 r  u_histogram_core/hist_count_reg[479][23]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.861    u_histogram_core/hist_count_reg[479][23]_i_1_n_0
+    SLICE_X54Y604        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.977 r  u_histogram_core/hist_count_reg[479][31]_i_2/O[7]
+                         net (fo=1, routed)           0.026     3.003    u_histogram_core/hist_count_reg[479][31]_i_2_n_8
+    SLICE_X54Y604        FDRE                                         r  u_histogram_core/hist_count_reg[479][31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=16528, unset)        0.020     3.353    u_histogram_core/clk
+    SLICE_X54Y604        FDRE                                         r  u_histogram_core/hist_count_reg[479][31]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X54Y604        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.025     3.243    u_histogram_core/hist_count_reg[479][31]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -3.003    
+  -------------------------------------------------------------------
+                         slack                                  0.240    
+
+Slack (MET) :             0.240ns  (required time - arrival time)
+  Source:                 in_bins[64]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_histogram_core/hist_count_reg[73][31]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.753ns  (logic 0.700ns (25.427%)  route 2.053ns (74.573%))
+  Logic Levels:           10  (CARRY8=4 LUT2=1 LUT3=1 LUT6=4)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.020ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 f  in_bins[64] (IN)
+                         net (fo=236, unset)          0.000     0.250    u_histogram_core/in_bins[64]
+    SLICE_X85Y558        LUT2 (Prop_C5LUT_SLICEM_I1_O)
+                                                      0.111     0.361 f  u_histogram_core/hist_count[361][31]_i_75/O
+                         net (fo=14, estimated)       0.994     1.355    u_histogram_core/hist_count[361][31]_i_75_n_0
+    SLICE_X107Y521       LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.053     1.408 r  u_histogram_core/hist_count[73][31]_i_30/O
+                         net (fo=2, estimated)        0.088     1.496    u_histogram_core/p_14045_out
+    SLICE_X107Y521       LUT3 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.051     1.547 r  u_histogram_core/hist_count[73][31]_i_12/O
+                         net (fo=2, estimated)        0.417     1.964    u_histogram_core/hist_count[73][31]_i_12_n_0
+    SLICE_X99Y519        LUT6 (Prop_G6LUT_SLICEM_I5_O)
+                                                      0.037     2.001 r  u_histogram_core/hist_count[73][31]_i_15/O
+                         net (fo=3, estimated)        0.246     2.247    u_histogram_core/hist_count[73][31]_i_15_n_0
+    SLICE_X98Y516        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.098     2.345 r  u_histogram_core/hist_count[73][31]_i_5/O
+                         net (fo=4, estimated)        0.197     2.542    u_histogram_core/hist_count[73][31]_i_5_n_0
+    SLICE_X98Y512        LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.051     2.593 r  u_histogram_core/hist_count[73][7]_i_2/O
+                         net (fo=1, routed)           0.007     2.600    u_histogram_core/hist_count[73][7]_i_2_n_0
+    SLICE_X98Y512        CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     2.753 r  u_histogram_core/hist_count_reg[73][7]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.779    u_histogram_core/hist_count_reg[73][7]_i_1_n_0
+    SLICE_X98Y513        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.794 r  u_histogram_core/hist_count_reg[73][15]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.820    u_histogram_core/hist_count_reg[73][15]_i_1_n_0
+    SLICE_X98Y514        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.835 r  u_histogram_core/hist_count_reg[73][23]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.861    u_histogram_core/hist_count_reg[73][23]_i_1_n_0
+    SLICE_X98Y515        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.977 r  u_histogram_core/hist_count_reg[73][31]_i_2/O[7]
+                         net (fo=1, routed)           0.026     3.003    u_histogram_core/hist_count_reg[73][31]_i_2_n_8
+    SLICE_X98Y515        FDRE                                         r  u_histogram_core/hist_count_reg[73][31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=16528, unset)        0.020     3.353    u_histogram_core/clk
+    SLICE_X98Y515        FDRE                                         r  u_histogram_core/hist_count_reg[73][31]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X98Y515        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.025     3.243    u_histogram_core/hist_count_reg[73][31]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -3.003    
+  -------------------------------------------------------------------
+                         slack                                  0.240    
+
+Slack (MET) :             0.240ns  (required time - arrival time)
+  Source:                 in_bins[131]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_histogram_core/hist_count_reg[127][29]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.754ns  (logic 0.846ns (30.719%)  route 1.908ns (69.281%))
+  Logic Levels:           9  (CARRY8=4 LUT2=1 LUT5=2 LUT6=2)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 r  in_bins[131] (IN)
+                         net (fo=227, unset)          0.000     0.250    u_histogram_core/in_bins[131]
+    SLICE_X60Y587        LUT2 (Prop_E5LUT_SLICEM_I0_O)
+                                                      0.139     0.389 f  u_histogram_core/hist_count[507][31]_i_30/O
+                         net (fo=28, estimated)       0.708     1.097    u_histogram_core/hist_count[507][31]_i_30_n_0
+    SLICE_X56Y546        LUT6 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.123     1.220 r  u_histogram_core/hist_count[127][0]_i_27/O
+                         net (fo=3, estimated)        0.131     1.351    u_histogram_core/p_12331_out
+    SLICE_X56Y546        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.152     1.503 r  u_histogram_core/hist_count[127][0]_i_18/O
+                         net (fo=3, estimated)        0.155     1.658    u_histogram_core/hist_count[127][0]_i_18_n_0
+    SLICE_X56Y542        LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.091     1.749 r  u_histogram_core/hist_count[127][0]_i_7/O
+                         net (fo=9, estimated)        0.468     2.217    u_histogram_core/hist_count[127][0]_i_7_n_0
+    SLICE_X54Y531        LUT5 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.089     2.306 r  u_histogram_core/hist_count[127][0]_i_9/O
+                         net (fo=1, estimated)        0.343     2.649    u_histogram_core/hist_count[127][0]_i_9_n_0
+    SLICE_X56Y529        CARRY8 (Prop_CARRY8_SLICEM_DI[3]_CO[7])
+                                                      0.106     2.755 r  u_histogram_core/hist_count_reg[127][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     2.781    u_histogram_core/hist_count_reg[127][0]_i_2_n_0
+    SLICE_X56Y530        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     2.796 r  u_histogram_core/hist_count_reg[127][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.822    u_histogram_core/hist_count_reg[127][8]_i_1_n_0
+    SLICE_X56Y531        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     2.837 r  u_histogram_core/hist_count_reg[127][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.863    u_histogram_core/hist_count_reg[127][16]_i_1_n_0
+    SLICE_X56Y532        CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     2.979 r  u_histogram_core/hist_count_reg[127][24]_i_1/O[5]
+                         net (fo=1, routed)           0.025     3.004    u_histogram_core/hist_count_reg[127][24]_i_1_n_10
+    SLICE_X56Y532        FDRE                                         r  u_histogram_core/hist_count_reg[127][29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=16528, unset)        0.021     3.354    u_histogram_core/clk
+    SLICE_X56Y532        FDRE                                         r  u_histogram_core/hist_count_reg[127][29]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X56Y532        FDRE (Setup_FFF_SLICEM_C_D)
+                                                      0.025     3.244    u_histogram_core/hist_count_reg[127][29]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -3.004    
+  -------------------------------------------------------------------
+                         slack                                  0.240    
+
+Slack (MET) :             0.240ns  (required time - arrival time)
+  Source:                 in_bins[34]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_histogram_core/hist_count_reg[101][29]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.753ns  (logic 0.972ns (35.307%)  route 1.781ns (64.693%))
+  Logic Levels:           10  (CARRY8=4 LUT2=1 LUT3=1 LUT5=1 LUT6=3)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.020ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 f  in_bins[34] (IN)
+                         net (fo=243, unset)          0.000     0.250    u_histogram_core/in_bins[34]
+    SLICE_X76Y521        LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.090     0.340 f  u_histogram_core/hist_count[34][31]_i_49/O
+                         net (fo=14, estimated)       0.588     0.928    u_histogram_core/hist_count[34][31]_i_49_n_0
+    SLICE_X65Y555        LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     1.029 r  u_histogram_core/hist_count[101][0]_i_40/O
+                         net (fo=3, estimated)        0.372     1.401    u_histogram_core/p_13141_out
+    SLICE_X65Y536        LUT3 (Prop_C5LUT_SLICEM_I1_O)
+                                                      0.159     1.560 r  u_histogram_core/hist_count[101][0]_i_33/O
+                         net (fo=4, estimated)        0.232     1.792    u_histogram_core/hist_count[101][0]_i_33_n_0
+    SLICE_X65Y536        LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     1.893 r  u_histogram_core/hist_count[101][0]_i_21/O
+                         net (fo=3, estimated)        0.104     1.997    u_histogram_core/hist_count[101][0]_i_21_n_0
+    SLICE_X65Y535        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.099     2.096 r  u_histogram_core/hist_count[101][0]_i_5/O
+                         net (fo=7, estimated)        0.373     2.469    u_histogram_core/hist_count[101][0]_i_5_n_0
+    SLICE_X73Y532        LUT5 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.122     2.591 r  u_histogram_core/hist_count[101][0]_i_14/O
+                         net (fo=1, routed)           0.009     2.600    u_histogram_core/hist_count[101][0]_i_14_n_0
+    SLICE_X73Y532        CARRY8 (Prop_CARRY8_SLICEL_S[3]_CO[7])
+                                                      0.154     2.754 r  u_histogram_core/hist_count_reg[101][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     2.780    u_histogram_core/hist_count_reg[101][0]_i_2_n_0
+    SLICE_X73Y533        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.795 r  u_histogram_core/hist_count_reg[101][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.821    u_histogram_core/hist_count_reg[101][8]_i_1_n_0
+    SLICE_X73Y534        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.836 r  u_histogram_core/hist_count_reg[101][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.862    u_histogram_core/hist_count_reg[101][16]_i_1_n_0
+    SLICE_X73Y535        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     2.978 r  u_histogram_core/hist_count_reg[101][24]_i_1/O[5]
+                         net (fo=1, routed)           0.025     3.003    u_histogram_core/hist_count_reg[101][24]_i_1_n_10
+    SLICE_X73Y535        FDRE                                         r  u_histogram_core/hist_count_reg[101][29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=16528, unset)        0.020     3.353    u_histogram_core/clk
+    SLICE_X73Y535        FDRE                                         r  u_histogram_core/hist_count_reg[101][29]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X73Y535        FDRE (Setup_FFF_SLICEL_C_D)
+                                                      0.025     3.243    u_histogram_core/hist_count_reg[101][29]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -3.003    
+  -------------------------------------------------------------------
+                         slack                                  0.240    
+
+Slack (MET) :             0.240ns  (required time - arrival time)
+  Source:                 in_bins[2]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_histogram_core/hist_count_reg[207][29]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.754ns  (logic 0.785ns (28.504%)  route 1.969ns (71.496%))
+  Logic Levels:           10  (CARRY8=4 LUT4=2 LUT5=1 LUT6=3)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 r  in_bins[2] (IN)
+                         net (fo=236, unset)          0.000     0.250    u_histogram_core/in_bins[2]
+    SLICE_X68Y568        LUT4 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.098     0.348 f  u_histogram_core/hist_count[191][31]_i_47/O
+                         net (fo=32, estimated)       0.655     1.003    u_histogram_core/hist_count[191][31]_i_47_n_0
+    SLICE_X91Y548        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     1.054 r  u_histogram_core/hist_count[207][31]_i_22/O
+                         net (fo=3, estimated)        0.100     1.154    u_histogram_core/p_9743_out
+    SLICE_X91Y548        LUT4 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.052     1.206 r  u_histogram_core/hist_count[207][31]_i_8/O
+                         net (fo=4, estimated)        0.356     1.562    u_histogram_core/hist_count[207][31]_i_8_n_0
+    SLICE_X93Y565        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.090     1.652 r  u_histogram_core/hist_count[207][31]_i_15/O
+                         net (fo=3, estimated)        0.393     2.045    u_histogram_core/hist_count[207][31]_i_15_n_0
+    SLICE_X96Y582        LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.099     2.144 r  u_histogram_core/hist_count[207][31]_i_5/O
+                         net (fo=4, estimated)        0.341     2.485    u_histogram_core/hist_count[207][31]_i_5_n_0
+    SLICE_X95Y593        LUT5 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.088     2.573 r  u_histogram_core/hist_count[207][7]_i_4/O
+                         net (fo=1, routed)           0.021     2.594    u_histogram_core/hist_count[207][7]_i_4_n_0
+    SLICE_X95Y593        CARRY8 (Prop_CARRY8_SLICEM_S[2]_CO[7])
+                                                      0.161     2.755 r  u_histogram_core/hist_count_reg[207][7]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.781    u_histogram_core/hist_count_reg[207][7]_i_1_n_0
+    SLICE_X95Y594        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     2.796 r  u_histogram_core/hist_count_reg[207][15]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.822    u_histogram_core/hist_count_reg[207][15]_i_1_n_0
+    SLICE_X95Y595        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     2.837 r  u_histogram_core/hist_count_reg[207][23]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.863    u_histogram_core/hist_count_reg[207][23]_i_1_n_0
+    SLICE_X95Y596        CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     2.979 r  u_histogram_core/hist_count_reg[207][31]_i_2/O[5]
+                         net (fo=1, routed)           0.025     3.004    u_histogram_core/hist_count_reg[207][31]_i_2_n_10
+    SLICE_X95Y596        FDRE                                         r  u_histogram_core/hist_count_reg[207][29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=16528, unset)        0.021     3.354    u_histogram_core/clk
+    SLICE_X95Y596        FDRE                                         r  u_histogram_core/hist_count_reg[207][29]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X95Y596        FDRE (Setup_FFF_SLICEM_C_D)
+                                                      0.025     3.244    u_histogram_core/hist_count_reg[207][29]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -3.004    
+  -------------------------------------------------------------------
+                         slack                                  0.240    
+
+Slack (MET) :             0.241ns  (required time - arrival time)
+  Source:                 in_bins[96]
+                            (input port clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_histogram_core/hist_count_reg[34][31]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.752ns  (logic 0.716ns (26.017%)  route 2.036ns (73.983%))
+  Logic Levels:           10  (CARRY8=4 LUT2=1 LUT3=1 LUT5=2 LUT6=2)
+  Input Delay:            0.250ns
+  Clock Path Skew:        0.020ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                         input delay                  0.250     0.250    
+                                                      0.000     0.250 f  in_bins[96] (IN)
+                         net (fo=244, unset)          0.000     0.250    u_histogram_core/in_bins[96]
+    SLICE_X100Y588       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.302 f  u_histogram_core/hist_count[176][31]_i_57/O
+                         net (fo=10, estimated)       0.877     1.179    u_histogram_core/hist_count[176][31]_i_57_n_0
+    SLICE_X78Y546        LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.123     1.302 r  u_histogram_core/hist_count[34][31]_i_35/O
+                         net (fo=2, estimated)        0.274     1.576    u_histogram_core/p_15299_out
+    SLICE_X78Y536        LUT3 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.051     1.627 r  u_histogram_core/hist_count[34][31]_i_13/O
+                         net (fo=2, estimated)        0.249     1.876    u_histogram_core/hist_count[34][31]_i_13_n_0
+    SLICE_X78Y528        LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.051     1.927 r  u_histogram_core/hist_count[34][31]_i_15/O
+                         net (fo=3, estimated)        0.185     2.112    u_histogram_core/hist_count[34][31]_i_15_n_0
+    SLICE_X79Y527        LUT5 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     2.200 r  u_histogram_core/hist_count[34][31]_i_7/O
+                         net (fo=5, estimated)        0.337     2.537    u_histogram_core/hist_count[34][31]_i_7_n_0
+    SLICE_X79Y515        LUT5 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.050     2.587 r  u_histogram_core/hist_count[34][7]_i_4/O
+                         net (fo=1, routed)           0.010     2.597    u_histogram_core/hist_count[34][7]_i_4_n_0
+    SLICE_X79Y515        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     2.752 r  u_histogram_core/hist_count_reg[34][7]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.778    u_histogram_core/hist_count_reg[34][7]_i_1_n_0
+    SLICE_X79Y516        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.793 r  u_histogram_core/hist_count_reg[34][15]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.819    u_histogram_core/hist_count_reg[34][15]_i_1_n_0
+    SLICE_X79Y517        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.834 r  u_histogram_core/hist_count_reg[34][23]_i_1/CO[7]
+                         net (fo=1, estimated)        0.026     2.860    u_histogram_core/hist_count_reg[34][23]_i_1_n_0
+    SLICE_X79Y518        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.976 r  u_histogram_core/hist_count_reg[34][31]_i_2/O[7]
+                         net (fo=1, routed)           0.026     3.002    u_histogram_core/hist_count_reg[34][31]_i_2_n_8
+    SLICE_X79Y518        FDRE                                         r  u_histogram_core/hist_count_reg[34][31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=16528, unset)        0.020     3.353    u_histogram_core/clk
+    SLICE_X79Y518        FDRE                                         r  u_histogram_core/hist_count_reg[34][31]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X79Y518        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.025     3.243    u_histogram_core/hist_count_reg[34][31]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -3.002    
+  -------------------------------------------------------------------
+                         slack                                  0.241    
+
+
+
+

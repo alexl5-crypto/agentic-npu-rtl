@@ -1,0 +1,41 @@
+{
+  "role": "best archived no-block",
+  "reference_ns": 0.352,
+  "selected": {
+    "omitted_reports": [],
+    "archive": "data/evidence/c05-guided.zip",
+    "archive_sha256": "04f0470b3defdb80ad540f1fd94a95f0ab611a35c5ee5ef3b612655bba55ba41",
+    "prefix": "synthesis/",
+    "status": "PASS",
+    "wns": 0.352,
+    "whs": 0.013,
+    "part": "xcu280-fsvh2892-2L-e",
+    "period": 2.0
+  },
+  "history": [
+    {
+      "omitted_reports": [],
+      "archive": "data/evidence/c05-control.zip",
+      "archive_sha256": "98d5c4a23d09612997f5b5722a2bf7ee2786ee1bb417bf490467f053b5347fa3",
+      "prefix": "synthesis/",
+      "status": "TIMING_FAILED",
+      "wns": -4.872,
+      "whs": 0.036,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 2.0
+    },
+    {
+      "omitted_reports": [],
+      "archive": "data/evidence/c05-guided.zip",
+      "archive_sha256": "04f0470b3defdb80ad540f1fd94a95f0ab611a35c5ee5ef3b612655bba55ba41",
+      "prefix": "synthesis/",
+      "status": "PASS",
+      "wns": 0.352,
+      "whs": 0.013,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 2.0
+    }
+  ],
+  "top": "compute_top",
+  "request_sha256": "1ff97f774cf73edb94f88c88cb3c248effb1d5a6408d76bdedec90ac28049708"
+}

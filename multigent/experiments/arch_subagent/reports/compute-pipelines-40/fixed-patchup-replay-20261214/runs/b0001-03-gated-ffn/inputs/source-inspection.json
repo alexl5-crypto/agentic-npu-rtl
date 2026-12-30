@@ -1,0 +1,103 @@
+{
+  "rule": "BOUNDED_ACCUMULATOR_READOUT_CAPTURE",
+  "status": "TRIGGERED",
+  "model_calls": 0,
+  "minimum_words": 33,
+  "issues": [
+    {
+      "module": "result_selector",
+      "file": "result_selector.sv",
+      "line": 91,
+      "destination": "group_data_s1[gi]",
+      "assignment": "group_data_s1[gi] <= group_data_comb[gi];",
+      "accumulator_sources": [
+        {
+          "module": "gemm_engine",
+          "signal": "acc_flat",
+          "words": 2048
+        },
+        {
+          "module": "gemm_engine",
+          "signal": "pe_sum",
+          "words": 2048
+        },
+        {
+          "module": "result_selector",
+          "signal": "acc_matrix_flat",
+          "words": 2048
+        }
+      ],
+      "max_raw_words_per_sink": 512,
+      "registered_sinks": 4,
+      "reason": "Raw words per registered capture exceed configured bound"
+    }
+  ],
+  "registered_partition_candidates": [
+    {
+      "module": "result_selector",
+      "file": "result_selector.sv",
+      "line": 91,
+      "destination": "group_data_s1[gi]",
+      "assignment": "group_data_s1[gi] <= group_data_comb[gi];",
+      "accumulator_sources": [
+        {
+          "module": "gemm_engine",
+          "signal": "acc_flat",
+          "words": 2048
+        },
+        {
+          "module": "gemm_engine",
+          "signal": "pe_sum",
+          "words": 2048
+        },
+        {
+          "module": "result_selector",
+          "signal": "acc_matrix_flat",
+          "words": 2048
+        }
+      ],
+      "max_raw_words_per_sink": 512,
+      "registered_sinks": 4
+    }
+  ],
+  "affected_modules": [
+    "gemm_engine",
+    "result_selector"
+  ],
+  "protected_modules": [
+    "b0001_03_gated_ffn_top",
+    "gemm_pe"
+  ],
+  "hint": "Bound each first readout register to at most 32 raw accumulator words. Keep selection local across both data and control, and stage later merges. Verify sharded select fanout and RAM mapping after synthesis. A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+  "accumulator_roots_examined": [
+    {
+      "module": "gemm_engine",
+      "signal": "acc_flat",
+      "words": 2048
+    },
+    {
+      "module": "gemm_engine",
+      "signal": "pe_sum",
+      "words": 2048
+    },
+    {
+      "module": "gemm_pe",
+      "signal": "acc_q",
+      "words": 1
+    },
+    {
+      "module": "result_selector",
+      "signal": "acc_matrix_flat",
+      "words": 2048
+    }
+  ],
+  "rtl_sha256": {
+    "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+    "gemm_engine.sv": "8c41c1e70b38069dd145c3211fce5d5d03298c476fc4bb804cbfc036a0e256c5",
+    "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+    "result_selector.sv": "fa120a217cad1a397d8487f7c5890ead3f42bdd92c7ecce9707820c91dd9b208"
+  },
+  "limitations": "Source heuristic for default parameters and braced constant loops. Unknown generated mux shapes require independent review. No result proves physical locality, timing, routability, or functional correctness.",
+  "max_words_per_capture": 32,
+  "review_required": []
+}

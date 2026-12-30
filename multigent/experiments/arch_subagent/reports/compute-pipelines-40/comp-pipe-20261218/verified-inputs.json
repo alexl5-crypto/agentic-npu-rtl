@@ -1,0 +1,131 @@
+{
+  "checked": "2026-12-18 10:20:26 CST",
+  "inputs": [
+    {
+      "case": "toy1-h01-dot96",
+      "revision": "r01",
+      "reference": 0.333,
+      "ordinary": null,
+      "source": "original",
+      "manifest": "e3659e16d8a209eb204aaa364642fea1dc0a6ab6ad49783aef290262462c1def",
+      "simulation": "PASS dot96 checked 959 results, flushed 16"
+    },
+    {
+      "case": "n12-01-adaptive-fir8x32",
+      "revision": "r01",
+      "reference": 0.179,
+      "ordinary": 0.236,
+      "source": "original",
+      "manifest": "f99bc614fad06cc3da54710707953aa2a44591dfe370e58ca8e4fd5f719b01c8",
+      "simulation": "PASS FIR checked=978 channels=7824 aborted=16"
+    },
+    {
+      "case": "n12-03-stable-sort32",
+      "revision": "r01",
+      "reference": 0.149,
+      "ordinary": 0.174,
+      "source": "original",
+      "manifest": "7ec241529dbb1739ce17a452ef00d7b977df30249874d7b5f116edd68daa449b",
+      "simulation": "PASS stable sort checked=751 records=24032 max_ready_latency=32 aborted=64"
+    },
+    {
+      "case": "n12-05-packet-crc512",
+      "revision": "r01",
+      "reference": 0.795,
+      "ordinary": 1.046,
+      "source": "original",
+      "manifest": "6024fdfaf1cdcac8cfb3d86de32a3a2b13449f38d9589c3b072267a489ae8bb0",
+      "simulation": "PASS CRC beats=2740 packets=587 max_ready_latency=6 aborted=10"
+    },
+    {
+      "case": "n12-08-trellis-acs64",
+      "revision": "r01",
+      "reference": 0.067,
+      "ordinary": 0.234,
+      "source": "original",
+      "manifest": "5057d7dbc56f736c1e24e984b3dece4343250ec4b511336b4b2ee85aa28ad99a",
+      "simulation": "PASS trellis jobs=23 responses=1518 aborted=2 max_ready_latency=3"
+    },
+    {
+      "case": "b0001-08-beamforming",
+      "revision": "r01",
+      "reference": -1.425,
+      "ordinary": -0.814,
+      "source": "original",
+      "manifest": "55d65450a18cd8b4fd9dfa596a7dd184d1a55b51de323fd253cf28d5d25df485",
+      "simulation": "PASS beamforming K=512 checked 771 results, panel writes 8320 plus repeated load at launch"
+    },
+    {
+      "case": "b0002-08-beamforming",
+      "revision": "r01",
+      "reference": -11.311,
+      "ordinary": -2.39,
+      "source": "original",
+      "manifest": "36945218676c27d6424567b84e4f67359ac2164c0c1553175bbd2147ae80a92c",
+      "simulation": "PASS beamforming K=1024 checked 771 results, panel writes 16640 plus repeated load at launch"
+    },
+    {
+      "case": "b0001-03-gated-ffn",
+      "revision": "r01",
+      "reference": -0.52,
+      "ordinary": null,
+      "source": "inspector replay",
+      "manifest": "dd198d84f4e65179b0cba259465422d79ab111e983d4fc1ab724c87beee7be4c",
+      "simulation": "PASS FFN two concurrent 32x64 K=64 engines, exact results=12288, loads=768, response stall cycles=19706, request stall cycles=93373, reset drops=1, launch-to-done=159"
+    },
+    {
+      "case": "b0001-04-stereo",
+      "revision": "r01",
+      "reference": -1.563,
+      "ordinary": 0.022,
+      "source": "inspector replay",
+      "manifest": "f8a00fab73cd31812e994046dae4b3965c7c0bce99656aabfe3f99b450dfc112",
+      "simulation": "PASS stereo K=64 4480 lanes, 4491 replies, 280 stall cycles, 163 compute clocks, overlap, reset and accumulation"
+    },
+    {
+      "case": "b0001-04-stereo",
+      "revision": "r02",
+      "reference": -1.563,
+      "ordinary": 0.022,
+      "source": "inspector replay",
+      "manifest": "9225a5df9890faac151daf1d17589e3eccac7d1739aa5c1781d8ad3d31670903",
+      "simulation": "PASS stereo K=64 4480 lanes, 4491 replies, 280 stall cycles, 163 compute clocks, overlap, reset and accumulation"
+    },
+    {
+      "case": "b0001-04-stereo",
+      "revision": "r03",
+      "reference": -1.563,
+      "ordinary": 0.022,
+      "source": "inspector replay",
+      "manifest": "f54dd9e500f5e104fe870ee4d7c54d601166d3089aeb2073af5fbf54d850b2d0",
+      "simulation": "PASS stereo K=64 4480 lanes, 4491 replies, 280 stall cycles, 163 compute clocks, overlap, reset and accumulation"
+    },
+    {
+      "case": "b0002-04-stereo",
+      "revision": "r01",
+      "reference": -1.813,
+      "ordinary": -1.225,
+      "source": "inspector replay",
+      "manifest": "87f4c5b8e8ee759417e6e04b71d40ca1ee54eacdc9cd291011fac9bc0fa170cf",
+      "simulation": "PASS stereo K=96 4480 lanes, 4491 replies, 309 stall cycles, 192 compute clocks, overlap, reset and accumulation"
+    },
+    {
+      "case": "b0002-04-stereo",
+      "revision": "r02",
+      "reference": -1.813,
+      "ordinary": -1.225,
+      "source": "inspector replay",
+      "manifest": "6b1917685322e25f736326db54f93bba7df2ca775e6a15b4db5fa467f1e1a685",
+      "simulation": "PASS stereo K=96 4480 lanes, 4491 replies, 309 stall cycles, 192 compute clocks, overlap, reset and accumulation"
+    },
+    {
+      "case": "b0002-04-stereo",
+      "revision": "r03",
+      "reference": -1.813,
+      "ordinary": -1.225,
+      "source": "inspector replay",
+      "manifest": "f04a66a7e963aabde796034421ccc1cc837147025e8335f7548b3dafc3f2279b",
+      "simulation": "PASS stereo K=96 4480 lanes, 4491 replies, 309 stall cycles, 192 compute clocks, overlap, reset and accumulation"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.3333333333333335,
+    "xdc": "constraints.xdc",
+    "ppa_requirements": {
+      "dsp": {
+        "max": 0
+      },
+      "lut": {
+        "max": 20000
+      },
+      "ff": {
+        "max": 40000
+      },
+      "bram_tiles": {
+        "max": 16
+      }
+    },
+    "collect_one_optimization": true,
+    "dataset_scope": "FRESH_TOY_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": false,
+    "optimization_request": "Collect one concrete RTL optimization proposal from the baseline measured reports, even when baseline passes. Improve routed critical path at the identical frozen clock, I/O constraints and resource ceilings. Retain all operands, outputs and contract. No optimization guidance is supplied.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "72389731d5d964c5b788c6fcbc5caf58cbc13f61e58b136c545bef1538412b01",
+    "run.tcl": "0d481ecca305a85a574bd913a8669125f68b47b8fc0e3a05d25cba3d7c339c87",
+    "rtl/compute_top.sv": "fb35aba43167798720399883079a26ddfe1d30dd54401a77b4252a5d6bac3d83",
+    "rtl/comp_pipe/cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+    "rtl/comp_pipe/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "rtl/comp_pipe/cp_argmax_tree.sv": "24193cbcf852230e32aea2989c33adb8e93f9d332601ddeda678cf091be823f5"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_argmax64.sv",
+    "testbench_sha256": "546bc030e3c083dae88a8292a978045f2b8dd63406da863829875d303dd5a8bc",
+    "rtl": {
+      "comp_pipe/cp_argmax_tree.sv": "24193cbcf852230e32aea2989c33adb8e93f9d332601ddeda678cf091be823f5",
+      "comp_pipe/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "comp_pipe/cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+      "compute_top.sv": "fb35aba43167798720399883079a26ddfe1d30dd54401a77b4252a5d6bac3d83"
+    }
+  }
+}

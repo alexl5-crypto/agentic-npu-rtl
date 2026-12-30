@@ -1,0 +1,23 @@
+{
+  "components": [
+    {
+      "module": "cp_operand_broadcast",
+      "boundary": "Measured critical boundary: recurrent vector-word BRAM read domain to 3 concurrent GEMV engine product fronts across SLRs (reported routed BRAM-to-product net with very high fanout). Crossing payload per k-step is one signed INT16x16 word (256 bits) plus aligned step-valid/last metadata.",
+      "admission": "Use registered group broadcast admission (no combinational ready chain). Write one 256-bit vector word per cycle into broadcast stage during active compute; stage fans out by physical groups to cap sink count per net and preserve II=1 after pipeline fill.",
+      "parameter_bindings": "WORD_W=256, GROUPS=18 (6 groups/engine for 96 rows at 16 rows/group; tune floorplan-local only if placement evidence changes)."
+    },
+    {
+      "module": "cp_load_dispatch",
+      "boundary": "Top-level loader command boundary: external full-word load command stream to per-engine/per-operand bank write domains. Crossing payload is opaque command containing control fields + 512-bit data beat.",
+      "admission": "Per-destination registered-ready queueing absorbs bank write-port conflicts while preserving in-destination order; upstream can sustain one accepted command per cycle when queues are not full.",
+      "parameter_bindings": "CMD_W=544, DESTS=9 (3 engines x {weights,vector,result-control}), DEST_W=$clog2(9)."
+    }
+  ],
+  "handoff": "Latency/schedule impact: cp_operand_broadcast adds +1 cycle before row products; steady-state compute throughput remains 1 k-step/cycle once filled. cp_load_dispatch does not change compute latency bound; it only decouples load admission and enforces ordered delivery before start. Operating widths remain exact: INT16 operands, INT32 products, INT48 accumulators, 256-bit vector words, 512-bit load data bus.",
+  "selected": [
+    "cp_load_dispatch",
+    "cp_operand_broadcast"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

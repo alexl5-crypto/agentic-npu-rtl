@@ -1,0 +1,44 @@
+{
+  "status": "RTL_GENERATED",
+  "task_type": "INITIAL_GENERATION",
+  "summary": "Implemented top module `compute_top` as the required adapter, preserving exact external interface and binding fixed parameters into immutable catalog `cp_argmax_tree`.",
+  "contract_checks": [
+    {
+      "requirement": "Top module name/ports must exactly match compute_top interface contract.",
+      "satisfied": true,
+      "evidence": "Implemented `compute_top(clk,rst,in_valid,in_ready,values_flat[1023:0],in_tag[15:0],out_valid,out_ready,out_max signed [15:0],out_index[7:0],out_tag[15:0])` exactly."
+    },
+    {
+      "requirement": "Instantiate selected catalog component cp_argmax_tree with declared ports and fixed contract parameterization.",
+      "satisfied": true,
+      "evidence": "`compute_top` instantiates `cp_argmax_tree` with named port connections and parameters LANES=64,ELEM_BITS=16,TAG_BITS=16,INDEX_BITS=8,OUT_FIFO_DEPTH=16,USE_CREDITS=1 (via constrained top parameters)."
+    },
+    {
+      "requirement": "Do not emit selected immutable comp_pipe modules.",
+      "satisfied": true,
+      "evidence": "Only `compute_top.sv` was generated; no `comp_pipe/*` files or replacement module bodies were emitted."
+    },
+    {
+      "requirement": "Parameter legality must enforce INDEX_BITS==8 and fixed architecture constants.",
+      "satisfied": true,
+      "evidence": "Added localparam legality guards for LANES/ELEM_BITS/TAG_BITS/INDEX_BITS/OUT_FIFO_DEPTH/USE_CREDITS matching frozen constraints."
+    },
+    {
+      "requirement": "Synthesizable SystemVerilog only; forbidden constructs absent.",
+      "satisfied": true,
+      "evidence": "Used synthesizable module/logic/parameters and structural instantiation only; no real/shortreal/delay/force-release/classes."
+    }
+  ],
+  "changed_modules": [
+    "compute_top"
+  ],
+  "architecture_conflict": null,
+  "blocked_reason": "",
+  "architecture_changed": false,
+  "interface_changed": false,
+  "latency_changed": false,
+  "known_risks": [
+    "Functional behavior and latency depend on immutable catalog `cp_argmax_tree` implementation supplied externally; this task does not modify or re-emit it."
+  ],
+  "regression_required": "FULL"
+}

@@ -1,0 +1,6 @@
+{
+  "case": "toy1-d04-argmax64",
+  "expected": [
+    "cp_argmax_tree"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/reports/novel-metadata-recovery-20261210/meta-r1-n12-05-packet-crc512.zip",
+  "control_attempt": "synthesis/av2-r0-p0-v0-attempt7",
+  "historical_wns_ns": [
+    0.795,
+    1.046
+  ],
+  "first_unaided_wns_ns": 0.795,
+  "treatment_manifest_sha256": "6024fdfaf1cdcac8cfb3d86de32a3a2b13449f38d9589c3b072267a489ae8bb0"
+}

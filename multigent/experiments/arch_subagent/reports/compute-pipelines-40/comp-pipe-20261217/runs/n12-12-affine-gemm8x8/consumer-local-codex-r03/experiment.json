@@ -1,0 +1,25 @@
+{
+  "case": "n12-12-affine-gemm8x8",
+  "author": "Codex local",
+  "arm": "consumer-local-codex-r03",
+  "components": [
+    "cp_p2_outer_product",
+    "cp_indexed_readout",
+    "cp_credit_sink"
+  ],
+  "testbench": "tb_p2_affine8x8",
+  "archived_reference_wns_ns": [
+    -3.577,
+    -2.509
+  ],
+  "placement": "Archived timing recipe, no added physical constraints",
+  "scope": "Independent local follow-up with arithmetic and protocol simulation. Archived STATIC_ONLY evidence is unchanged.",
+  "comparison_arm": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r02",
+  "parent_wns_ns": 0.13,
+  "parent_whs_ns": -0.033,
+  "parent_manifest_sha256": "d062af528a1986bd3991a37a828e311d9ffc9e10f0ee3bc800b1057499636cb1",
+  "parent_xdc_sha256": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+  "mechanism": "Retain registered DSP multipliers and isolate each signed 25-bit accumulator in a USE_DSP=no fabric leaf.",
+  "local_only": true,
+  "guide_sha256": "942eb108b7ea7af9f38fe456db9866f78367c6d35de23fe99f96c4e952c529fd"
+}

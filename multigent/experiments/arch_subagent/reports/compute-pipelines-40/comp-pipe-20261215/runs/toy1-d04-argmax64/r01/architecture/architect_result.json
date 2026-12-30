@@ -1,0 +1,848 @@
+{
+  "status": "READY",
+  "conflicts": [],
+  "architecture_contract": {
+    "design": {
+      "name": "streaming_argmax64_rv",
+      "version": "1.0",
+      "description": "Ready/valid streaming 64-lane signed INT16 argmax with low-index tie-break and tag passthrough."
+    },
+    "operations": [
+      {
+        "name": "argmax_row_max",
+        "kind": "reduction",
+        "coverage_family": "reduction",
+        "coverage_family_source": "catalog",
+        "features": [
+          "operation",
+          "reduction_length",
+          "axis",
+          "identity_case",
+          "numeric_values"
+        ],
+        "feature_extensions": [
+          "argmax_with_index_output",
+          "tie_break_lowest_index",
+          "fixed_axis_length_64",
+          "signed_twos_complement_compare",
+          "tag_passthrough",
+          "in_order_retirement",
+          "latency_upper_bound_only"
+        ],
+        "semantics": "For each accepted input row, compare all 64 signed lanes. Winner rule between candidates a,b: a wins iff (a.value>b.value) or (a.value==b.value and a.index<b.index). Output max value, winning index, and unchanged tag. Exactly one output per accepted input, in acceptance order.",
+        "inputs": [
+          "input_row_values",
+          "input_row_tag"
+        ],
+        "outputs": [
+          "output_row_max",
+          "output_row_index",
+          "output_row_tag"
+        ]
+      }
+    ],
+    "data_types": [
+      {
+        "name": "int16_tc",
+        "role": "lane_value_and_max",
+        "width_bits": 16,
+        "signed": true,
+        "representation": "two_complement",
+        "conversion_semantics": "No conversion on accepted transfers.",
+        "overflow_semantics": "Not applicable (comparisons only).",
+        "rounding_semantics": "Not applicable."
+      },
+      {
+        "name": "uint16_tag",
+        "role": "transaction_tag",
+        "width_bits": 16,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "Bit-exact passthrough.",
+        "overflow_semantics": "Not applicable.",
+        "rounding_semantics": "Not applicable."
+      },
+      {
+        "name": "uint8_index",
+        "role": "external_lane_index",
+        "width_bits": 8,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "Internal 6-bit winner index zero-extended to 8 bits.",
+        "overflow_semantics": "Not applicable; legal values are 0..63.",
+        "rounding_semantics": "Not applicable."
+      },
+      {
+        "name": "uint6_index_internal",
+        "role": "internal_lane_index",
+        "width_bits": 6,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "Derived from lane position.",
+        "overflow_semantics": "Not applicable.",
+        "rounding_semantics": "Not applicable."
+      }
+    ],
+    "data_objects": [
+      {
+        "name": "input_row_values",
+        "role": "one_attention_row_64xint16",
+        "data_type": "int16_tc",
+        "dimensions": [
+          "lane"
+        ],
+        "producer": "external",
+        "consumers": [
+          "argmax_row_max"
+        ],
+        "external": true
+      },
+      {
+        "name": "input_row_tag",
+        "role": "row_tag",
+        "data_type": "uint16_tag",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "argmax_row_max"
+        ],
+        "external": true
+      },
+      {
+        "name": "output_row_max",
+        "role": "maximum_value",
+        "data_type": "int16_tc",
+        "dimensions": [],
+        "producer": "argmax_row_max",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "output_row_index",
+        "role": "minimum_index_among_max_ties",
+        "data_type": "uint8_index",
+        "dimensions": [],
+        "producer": "argmax_row_max",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "output_row_tag",
+        "role": "retired_tag",
+        "data_type": "uint16_tag",
+        "dimensions": [],
+        "producer": "argmax_row_max",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "lane",
+        "semantic": "Lane index domain for one row; index range is 0 <= lane < LANES (exclusive upper bound). Default build LANES=64 gives legal indices 0..63.",
+        "minimum": 0,
+        "maximum": 64,
+        "runtime_configurable": false,
+        "bound_parameter": "LANES",
+        "range_kind": "index"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "LANES",
+        "default_value": "64",
+        "legality_constraint": "Must equal 64 for this frozen interface/workload.",
+        "description": "Number of INT16 lanes per accepted row."
+      },
+      {
+        "name": "ELEM_BITS",
+        "default_value": "16",
+        "legality_constraint": "Must equal 16.",
+        "description": "Signed lane/max width."
+      },
+      {
+        "name": "TAG_BITS",
+        "default_value": "16",
+        "legality_constraint": "Must equal 16.",
+        "description": "Tag width."
+      },
+      {
+        "name": "OUT_INDEX_BITS",
+        "default_value": "8",
+        "legality_constraint": "Must equal 8 and be >= INTERNAL_INDEX_BITS.",
+        "description": "Top-level output index width required by interface."
+      },
+      {
+        "name": "INTERNAL_INDEX_BITS",
+        "default_value": "6",
+        "legality_constraint": "Must equal ((LANES>1)?$clog2(LANES):1).",
+        "description": "Internal winner-index width used by argmax tree."
+      },
+      {
+        "name": "OUT_FIFO_DEPTH",
+        "default_value": "16",
+        "legality_constraint": "Integer >= 1; default 16.",
+        "description": "Bounded result buffering depth."
+      },
+      {
+        "name": "USE_CREDITS",
+        "default_value": "1",
+        "legality_constraint": "Must equal 1.",
+        "description": "Use credit-reserved output path for deterministic in-order retirement under stalls."
+      },
+      {
+        "name": "MAX_LATENCY_CYCLES",
+        "default_value": "16",
+        "legality_constraint": "Must equal 16.",
+        "description": "Public upper bound from accepted input transfer to retirement when sink is continuously ready and reset is low."
+      }
+    ],
+    "compute": {
+      "organization": "Fully parallel 64-lane compare-reduction tree using registered levels.",
+      "dataflow": "Streaming row-at-a-time; one input row maps to one independent reduction transaction.",
+      "parallelism": "64 lane values consumed per accepted beat; compare tree evaluates all lanes for one row.",
+      "scheduling": "Initiation interval 1 when downstream ready and buffers not full; in-order retirement FIFO preserves acceptance order."
+    },
+    "storage": [
+      {
+        "name": "tree_stage_registers",
+        "stored_objects": [
+          "input_row_values"
+        ],
+        "capacity_expression": "63 candidate registers across 6 reduction levels (32+16+8+4+2+1), each holding value+index",
+        "capacity_at_default_parameters": 63,
+        "access_pattern": "Write next-level candidates every cycle for accepted rows; read by next compare level.",
+        "port_requirements": "Per level, sufficient register fanout for full-lane pairwise compares; no RAM port bottleneck.",
+        "implementation_hint": "Flip-flop pipeline registers.",
+        "reuse_semantics": "Per-transaction ephemeral pipeline state.",
+        "lifetime": "From input acceptance until candidate reaches final level."
+      },
+      {
+        "name": "tag_alignment_registers",
+        "stored_objects": [
+          "input_row_tag"
+        ],
+        "capacity_expression": "One tag per in-flight row through reduction depth.",
+        "capacity_at_default_parameters": 6,
+        "access_pattern": "Shift-register delay aligned to winner candidate timing.",
+        "port_requirements": "1 write + 1 read per cycle.",
+        "implementation_hint": "Flip-flop shift pipeline.",
+        "reuse_semantics": "Tag carried once with its row.",
+        "lifetime": "From acceptance to result assembly."
+      },
+      {
+        "name": "result_fifo",
+        "stored_objects": [
+          "output_row_max",
+          "output_row_index",
+          "output_row_tag"
+        ],
+        "capacity_expression": "OUT_FIFO_DEPTH entries",
+        "capacity_at_default_parameters": 16,
+        "access_pattern": "Enqueue one completed result per cycle max; dequeue on out_valid&&out_ready&&!rst.",
+        "port_requirements": "1 enqueue + 1 dequeue per cycle (simultaneous supported).",
+        "implementation_hint": "Credit sink / small synchronous FIFO.",
+        "reuse_semantics": "No reuse; strict FIFO ordering.",
+        "lifetime": "From result commit until external retirement."
+      }
+    ],
+    "pipeline": [
+      {
+        "stage": "S0_admission",
+        "responsibility": "Accept row+tag on in_valid&&in_ready&&!rst and assign implicit lane indices 0..63.",
+        "registered": true,
+        "valid_behavior": "Accepted transfer creates one in-flight transaction.",
+        "stall_behavior": "If in_valid&& !in_ready, source must hold stable; no transfer occurs."
+      },
+      {
+        "stage": "S1_to_S6_compare_tree",
+        "responsibility": "Six registered pairwise reduction levels over signed values with low-index tie-break.",
+        "registered": true,
+        "valid_behavior": "One transaction can advance per level per cycle.",
+        "stall_behavior": "Backpressure from result path prevents unsafe admission; in-flight state remains coherent."
+      },
+      {
+        "stage": "S7_result_commit",
+        "responsibility": "Pack max + 6-bit index + tag into ordered result queue entry.",
+        "registered": true,
+        "valid_behavior": "Exactly one commit per accepted row.",
+        "stall_behavior": "If queue full, upstream admission is throttled via in_ready."
+      },
+      {
+        "stage": "S8_output",
+        "responsibility": "Drive out_valid/out payload from queue head; retire on out_valid&&out_ready&&!rst.",
+        "registered": true,
+        "valid_behavior": "Output fields stable while stalled.",
+        "stall_behavior": "Hold out_valid and all output fields constant until accepted or reset flushes."
+      }
+    ],
+    "control": {
+      "strategy": "Distributed ready/valid with credit-based output reservation (via selected component).",
+      "state_progression": "IDLE/flowing implicit in pipeline valids and FIFO occupancy; no multi-command FSM.",
+      "counters": [
+        "inflight_count (0..OUT_FIFO_DEPTH)",
+        "fifo_level (0..OUT_FIFO_DEPTH)"
+      ],
+      "error_behavior": "No explicit error output. Protocol violations by producer (changing payload while stalled) are outside guaranteed behavior; accepted transfers still follow contract.",
+      "error_recovery": "Recovery path is synchronous rst assertion, which flushes all in-flight/queued work; after rst deassertion first legal accepted transfer restarts cleanly."
+    },
+    "reset": {
+      "style": "synchronous",
+      "polarity": "active_high",
+      "required_state": "When rst=1 at rising edge: clear pipeline valids, clear FIFO occupancy, drive out_valid=0, block transfer acceptance/retirement (transfer condition includes !rst), and produce no ghost outputs after deassertion."
+    },
+    "latency_model": "Variable due to backpressure. Reference event t0 is an accepted input transfer (in_valid&&in_ready&&!rst) at a rising edge, counted as cycle 0. Completion event is corresponding output transfer (out_valid&&out_ready&&!rst). If out_ready is continuously 1 and rst remains 0 from t0 onward, completion occurs no later than cycle 16 (inclusive). Output stalls add delay by blocking FIFO-head retirement; finite stalls imply finite completion.",
+    "architectural_invariants": [
+      "Each accepted input produces exactly one output tuple (max,index,tag).",
+      "Outputs retire strictly in accepted input order.",
+      "Winner value equals exact signed maximum across all 64 lanes.",
+      "Winner index is the smallest lane index among ties for winner value.",
+      "Tag is bit-exact passthrough from accepted input to corresponding retired output.",
+      "No out_valid assertion during rst=1 and no post-reset ghost output from flushed work.",
+      "Bounded storage only (finite pipeline + OUT_FIFO_DEPTH queue)."
+    ],
+    "open_assumptions": [
+      "Selected comp_pipe cp_argmax_tree because it natively matches signed argmax, low-index tie-break, tag passthrough, and II=1 target with bounded FIFO.",
+      "No external command/status channel is requested; design is pure streaming ready/valid input/output.",
+      "Latency is intentionally frozen as an upper bound (<=16 with continuously ready sink), not an exact-cycle promise.",
+      "Top-level out_index is 8 bits per request; internal argmax index is 6 bits and zero-extended.",
+      "STATIC_ONLY evaluation mode means dynamic functional regression execution is deferred (recorded NOT_RUN) for this trajectory, while functional contract remains unchanged."
+    ]
+  },
+  "interface_contract": {
+    "protocol": "Two independent ready_valid channels: input row channel and output result channel.",
+    "clock": "clk",
+    "reset": "rst",
+    "channels": [
+      {
+        "name": "in_row",
+        "direction": "input",
+        "protocol_profile": "ready_valid",
+        "purpose": "Accept one 64xINT16 row and its tag per transfer.",
+        "data_objects": [
+          "input_row_values",
+          "input_row_tag"
+        ],
+        "metadata": [
+          "in_tag carries transaction tag"
+        ],
+        "framing": "Single-beat frame; one transfer contains all 64 lanes and one tag.",
+        "ordering": "Accepted in transfer order.",
+        "backpressure": "Consumer-driven via in_ready; source may present valid across bubbles and must hold stable while stalled."
+      },
+      {
+        "name": "out_result",
+        "direction": "output",
+        "protocol_profile": "ready_valid",
+        "purpose": "Emit one argmax result tuple per accepted row.",
+        "data_objects": [
+          "output_row_max",
+          "output_row_index",
+          "output_row_tag"
+        ],
+        "metadata": [
+          "out_tag carries original tag"
+        ],
+        "framing": "Single-beat frame; one transfer contains max, index, and tag.",
+        "ordering": "Strict FIFO order matching input acceptance order.",
+        "backpressure": "Sink-driven via out_ready; DUT holds valid and all fields stable while stalled."
+      }
+    ],
+    "signals": [
+      {
+        "name": "clk",
+        "role": "clock",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Rising-edge clock for all synchronous state.",
+        "reset_value": "0"
+      },
+      {
+        "name": "rst",
+        "role": "reset",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Synchronous active-high reset; when high, flushes all work and suppresses transfers.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "in_row",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Input row valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "in_row",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "DUT ready to accept input row.",
+        "reset_value": "0"
+      },
+      {
+        "name": "values_flat",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "in_row",
+        "direction": "input",
+        "width": "LANES*ELEM_BITS",
+        "signed": false,
+        "semantic": "Packed lanes; lane i is values_flat[16*i +: 16] interpreted signed two's complement.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_tag",
+        "role": "metadata",
+        "semantic_class": "identifier",
+        "channel": "in_row",
+        "direction": "input",
+        "width": "TAG_BITS",
+        "signed": false,
+        "semantic": "Opaque tag associated with input row.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "out_result",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Output result valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "out_result",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Sink ready to retire output result.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_max",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "out_result",
+        "direction": "output",
+        "width": "ELEM_BITS",
+        "signed": true,
+        "semantic": "Exact signed maximum over 64 lanes.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_index",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "out_result",
+        "direction": "output",
+        "width": "OUT_INDEX_BITS",
+        "signed": false,
+        "semantic": "Smallest winning lane index (0..63), zero-extended to 8 bits.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_tag",
+        "role": "metadata",
+        "semantic_class": "identifier",
+        "channel": "out_result",
+        "direction": "output",
+        "width": "TAG_BITS",
+        "signed": false,
+        "semantic": "Tag from corresponding accepted input row.",
+        "reset_value": "0"
+      }
+    ],
+    "global_handshake_rules": {
+      "transfer_condition": "For both channels, a transfer occurs only on a rising edge with valid==1 && ready==1 && rst==0.",
+      "stall_behavior": "When valid==1 && ready==0 && rst==0, payload/metadata/last-equivalent fields for that channel must remain stable. If rst is asserted, pending stalled beats are aborted by flush and may be withdrawn; no transfer is counted on reset cycles."
+    }
+  },
+  "module_manifest": {
+    "top": "compute_top",
+    "modules": [
+      {
+        "name": "compute_top",
+        "responsibility": "Top-level adapter exposing required ports; instantiates cp_argmax_tree and zero-extends internal 6-bit index to 8-bit out_index.",
+        "dependencies": [
+          "cp_argmax_tree"
+        ],
+        "parameters": [
+          "LANES",
+          "ELEM_BITS",
+          "TAG_BITS",
+          "OUT_INDEX_BITS",
+          "INTERNAL_INDEX_BITS",
+          "OUT_FIFO_DEPTH",
+          "USE_CREDITS",
+          "MAX_LATENCY_CYCLES"
+        ],
+        "stateful": false,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "Clock."
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "Synchronous active-high reset."
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "Input valid."
+          },
+          {
+            "name": "in_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "Input ready."
+          },
+          {
+            "name": "values_flat",
+            "direction": "input",
+            "width": "LANES*ELEM_BITS",
+            "signed": false,
+            "semantics": "Packed 64xINT16 row."
+          },
+          {
+            "name": "in_tag",
+            "direction": "input",
+            "width": "TAG_BITS",
+            "signed": false,
+            "semantics": "Input tag."
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "Output valid."
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "Output ready."
+          },
+          {
+            "name": "out_max",
+            "direction": "output",
+            "width": "ELEM_BITS",
+            "signed": true,
+            "semantics": "Signed maximum."
+          },
+          {
+            "name": "out_index",
+            "direction": "output",
+            "width": "OUT_INDEX_BITS",
+            "signed": false,
+            "semantics": "Winning index zero-extended to 8 bits."
+          },
+          {
+            "name": "out_tag",
+            "direction": "output",
+            "width": "TAG_BITS",
+            "signed": false,
+            "semantics": "Output tag."
+          }
+        ]
+      },
+      {
+        "name": "cp_argmax_tree",
+        "responsibility": "Registered signed argmax reduction with low-index tie rule, tag passthrough, and ordered buffered output. Configured for LANES=64,ELEM_BITS=16,TAG_BITS=16,INDEX_BITS=6,OUT_FIFO_DEPTH=16,USE_CREDITS=1.",
+        "dependencies": [
+          "cp_credit_sink",
+          "cp_elastic_stage"
+        ],
+        "parameters": [
+          "LANES",
+          "ELEM_BITS",
+          "TAG_BITS",
+          "INTERNAL_INDEX_BITS",
+          "OUT_FIFO_DEPTH",
+          "USE_CREDITS"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "in valid"
+          },
+          {
+            "name": "in_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "in ready"
+          },
+          {
+            "name": "values_flat",
+            "direction": "input",
+            "width": "LANES*ELEM_BITS",
+            "signed": false,
+            "semantics": "values flat"
+          },
+          {
+            "name": "in_tag",
+            "direction": "input",
+            "width": "TAG_BITS",
+            "signed": false,
+            "semantics": "in tag"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "out ready"
+          },
+          {
+            "name": "out_max",
+            "direction": "output",
+            "width": "ELEM_BITS",
+            "signed": true,
+            "semantics": "out max"
+          },
+          {
+            "name": "out_index",
+            "direction": "output",
+            "width": "INTERNAL_INDEX_BITS",
+            "signed": false,
+            "semantics": "out index"
+          },
+          {
+            "name": "out_tag",
+            "direction": "output",
+            "width": "TAG_BITS",
+            "signed": false,
+            "semantics": "out tag"
+          }
+        ]
+      },
+      {
+        "name": "cp_credit_sink",
+        "responsibility": "Dependency module used by cp_argmax_tree for reservation-ordered bounded result buffering and backpressure decoupling.",
+        "dependencies": [],
+        "parameters": [],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "reserve_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "reserve valid"
+          },
+          {
+            "name": "reserve_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "reserve ready"
+          },
+          {
+            "name": "result_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "result valid"
+          },
+          {
+            "name": "result_data",
+            "direction": "input",
+            "width": "DATA_W",
+            "signed": false,
+            "semantics": "result data"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "out ready"
+          },
+          {
+            "name": "out_data",
+            "direction": "output",
+            "width": "DATA_W",
+            "signed": false,
+            "semantics": "out data"
+          }
+        ]
+      },
+      {
+        "name": "cp_elastic_stage",
+        "responsibility": "Dependency module available for registered ready/valid elasticity within cp_argmax_tree implementation.",
+        "dependencies": [],
+        "parameters": [],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "in valid"
+          },
+          {
+            "name": "in_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "in ready"
+          },
+          {
+            "name": "in_data",
+            "direction": "input",
+            "width": "DATA_W",
+            "signed": false,
+            "semantics": "in data"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "out ready"
+          },
+          {
+            "name": "out_data",
+            "direction": "output",
+            "width": "DATA_W",
+            "signed": false,
+            "semantics": "out data"
+          }
+        ]
+      }
+    ]
+  },
+  "acceptance_criteria": {
+    "functional": [
+      "For every accepted input row, output max equals exact mathematical signed max across all 64 INT16 lanes.",
+      "For ties at max value, output index equals smallest lane index among tied lanes.",
+      "Tag accounting: output tag matches corresponding accepted input tag exactly, one-to-one, no loss/duplication, strict acceptance order.",
+      "Lane mapping is exact: lane i decoded from values_flat[16*i +: 16] as signed two's complement, including negatives/extrema.",
+      "Reset behavior: asserting rst flushes all in-flight/queued work, forces out_valid low during reset, and produces no ghost outputs after reset release.",
+      "Protocol behavior: valid output fields are stable while out_valid=1&&out_ready=0&&rst=0; input acceptance only on in_valid&&in_ready&&rst=0.",
+      "Throughput/liveness: with out_ready held high after fill, sustain one accepted input and one retired output per cycle; each accepted input retires within 16 rising edges in that no-stall interval."
+    ],
+    "verification": [
+      "STATIC_ONLY trajectory execution: run deterministic static checks (parse/elaboration/lint/CDC-reset-sanity as available) and record dynamic functional regression status as NOT_RUN.",
+      "Deferred dynamic regression definition (when enabled): include all-negative/all-positive rows, signed extrema, ties at every lane, unique winner at each lane, >=100 randomized full-width rows, input bubbles, prolonged output backpressure, order/tag accounting, reset during stall with in-flight work, and recovery.",
+      "Backpressure and reset tests must verify stall stability, flush semantics, and no post-reset ghost output.",
+      "Latency/throughput checks must verify no-stall <=16-cycle bound and II=1 steady-state under continuously ready sink."
+    ],
+    "rtl": [
+      "SystemVerilog synthesizable RTL only; no forbidden constructs (real/shortreal/delay/force-release/classes).",
+      "No approximate compare logic, no sign interpretation errors, and no truncation of required externally visible fields.",
+      "Bounded storage implementation only; no unbounded queues or dynamic memory."
+    ],
+    "fpga_handoff": [
+      "Target device and constraints are fixed: U280 xcu280-fsvh2892-2L-e, 300 MHz clock (3.333333333333333 ns), 0.10 ns clock uncertainty, 0.25 ns I/O delays, no timing exceptions/clock relaxation.",
+      "Resource ceilings from deterministic Vivado reports: DSP=0, LUT<=20000, FF<=40000, RAMB36<=16.",
+      "Use deterministic tool reports as sole authoritative metrics; do not estimate/fabricate PPA.",
+      "PPA trajectory policy: baseline measurement plus at most one optimization proposal and one re-measurement, with unchanged functionality/constraints/workload."
+    ]
+  }
+}

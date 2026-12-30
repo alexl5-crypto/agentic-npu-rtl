@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.857142857142857,
+    "xdc": "constraints.xdc",
+    "dataset_scope": "novel-metadata-recovery-20261210",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "ppa_requirements": {
+      "lut": {
+        "max": 200000
+      },
+      "ff": {
+        "max": 350000
+      },
+      "dsp": {
+        "max": 256
+      },
+      "bram_tiles": {
+        "max": 256
+      }
+    },
+    "optimization_request": "Collect baseline plus one justified RTL optimization at the fixed clock/constraints. Preserve public latency bounds, throughput and exact behavior. A passing baseline should still receive its one optimization opportunity. No extra repair/third implementation; preserve failures as null PPA with diagnostics.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/compute_top.sv": "37e6d841cbde82f1d7e2c2ff4a695ec399d5c8f5cb24b4efbe82bbbc503fce86",
+    "run.tcl": "3b47c0a20a12820ed11b3c4a571d00ba5a544ca4b8c1266b63a67a77119fddaa",
+    "constraints.xdc": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "compute_top",
+    "architecture_version": 2,
+    "repair_iteration": 0,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "compute_top",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.049 MB sources in 2 modules, into 0.171 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.030 s (elab=0.002, cvt=0.019, bld=0.000); cpu 0.030 s on 1 threads; allocated 22.059 MB\n",
+      "stderr": "%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:115:37: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'out_index' generates 6 bits.\n                                                                                                                                                                 : ... note: In instance 'compute_top'\n  115 |             out_row     = out_index / N_COUNT;\n      |                                     ^\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHTRUNC: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:115:25: Operator ASSIGN expects 3 bits on the Assign RHS, but Assign RHS's DIV generates 32 bits.\n                                                                                                                                                                : ... note: In instance 'compute_top'\n  115 |             out_row     = out_index / N_COUNT;\n      |                         ^\n                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=0.000\n                     ... Use \"/* verilator lint_off WIDTHTRUNC */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:116:37: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'out_index' generates 6 bits.\n                                                                                                                                                                 : ... note: In instance 'compute_top'\n  116 |             out_col     = out_index % N_COUNT;\n      |                                     ^\n%Warning-WIDTHTRUNC: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:116:25: Operator ASSIGN expects 3 bits on the Assign RHS, but Assign RHS's MODDIV generates 32 bits.\n                                                                                                                                                                : ... note: In instance 'compute_top'\n  116 |             out_col     = out_index % N_COUNT;\n      |                         ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:117:43: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'out_index' generates 6 bits.\n                                                                                                                                                                 : ... note: In instance 'compute_top'\n  117 |             out_value   = accum[out_index / N_COUNT][out_index % N_COUNT];\n      |                                           ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:117:64: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'out_index' generates 6 bits.\n                                                                                                                                                                 : ... note: In instance 'compute_top'\n  117 |             out_value   = accum[out_index / N_COUNT][out_index % N_COUNT];\n      |                                                                ^\n%Warning-WIDTHTRUNC: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:145:46: Bit extraction of array[7:0] requires 3 bit index, not 4 bits.\n                                                                                                                                                                : ... note: In instance 'compute_top'\n  145 |                                     A_storage[load_addr[10:7]][load_addr[6:0]] <= load_data[7:0];\n      |                                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:144:47: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 11 bits.\n                                                                                                                                                                 : ... note: In instance 'compute_top'\n  144 |                                 if (load_addr < LOAD_ADDR_COUNT) begin\n      |                                               ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:149:47: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 11 bits.\n                                                                                                                                                                 : ... note: In instance 'compute_top'\n  149 |                                 if (load_addr < LOAD_ADDR_COUNT) begin\n      |                                               ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:193:35: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'k_counter' generates 7 bits.\n                                                                                                                                                                 : ... note: In instance 'compute_top'\n  193 |                     if (k_counter == K_COUNT-1) begin\n      |                                   ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-12-affine-gemm8x8/rtl/compute_top.sv:203:39: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'out_index' generates 6 bits.\n                                                                                                                                                                 : ... note: In instance 'compute_top'\n  203 |                         if (out_index == OUT_COUNT-1) begin\n      |                                       ^~\n",
+      "error_diagnostics": [],
+      "top_module": "compute_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 600,
+      "regression_seconds": 600,
+      "vivado_seconds": 10800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

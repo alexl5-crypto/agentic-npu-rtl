@@ -1,0 +1,21 @@
+{
+  "status": "REVISION_REQUIRED",
+  "summary": "One cross-artifact parameter inconsistency remains for the selected prebuilt comp_pipe components; this can change effective buffering/reservation behavior and should be made unambiguous.",
+  "findings": [
+    {
+      "contract_path": "comp_pipe_selection/components[module=cp_credit_sink]/parameters/DEPTH",
+      "issue": "DEPTH is specified as 16 here, while the architecture contract specifies FIFO_DEPTH=32 for the cp_compact_tree result buffering path (including cp_credit_sink usage). This creates ambiguity about the actual reserved/result queue capacity used by the reviewed architecture.",
+      "requested_change": "Make the effective cp_credit_sink depth for this design explicit and consistent across artifacts (e.g., bind cp_credit_sink DEPTH to FIFO_DEPTH=32 for this build, or clearly mark the standalone cp_credit_sink defaults as non-applicable to this instantiation). Also state the cp_compact_tree-to-cp_credit_sink parameter binding used in this architecture."
+    }
+  ],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "fb92500da98b8e8cdba2781c08965ee2047741c5d78f3b4d44473401f293b1ed",
+    "architect_result.json": "5c70ccd0b541ba9384fd36a6d6f5ac120d747be4bd585f3c90a00b5b31ee624d",
+    "architecture_contract.yaml": "4e71a329e34eca6f797cb80008cf5a625f37c19ea5d8dc64bc84cfc28f7aaac7",
+    "comp_pipe/cp_compact_tree.sv": "e54a37db7f26be44fbf044c6cd70f8ded91f13f607d18a319b5ef580bd69e704",
+    "comp_pipe/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "comp_pipe_selection.json": "1bcd272f772fba99083d5a6f9022d4fb85725186d92eaff2d061058260e8184e",
+    "interface_contract.yaml": "4640d1f5b41dfa68977555614ec910208893145b06a42444af6d78270a14016b",
+    "module_manifest.json": "f47c5e78451b17b8785666f99ce688e353b1d3653b084527caca7551d81ccd89"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": "gpt-5.3-codex",
+  "profile_plan": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-02-attention/profile-r03/profile-plan.json",
+  "profile_sha256": "61f514e48b4dde6788224852f81c2eb226c897d2fc015f415fe1e829b4d5c275",
+  "selected": [
+    "cp_load_dispatch"
+  ],
+  "immutable_library_closure": [
+    "cp_elastic_stage",
+    "cp_load_dispatch"
+  ],
+  "assembly": "Fixed-source adapter bound to the Architect-selected component profile",
+  "rtl": {
+    "attention_score_engine.sv": "fe9ecc73f9992084aae7d562d0dca5817041fc06f1fafabe6de93cc57ac31e0d",
+    "b0001_02_attention_top.sv": "96b8c8238f5ee76a245a252d147df4b01f722ef838d34577212955fae6fa0efb",
+    "cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+    "cp_load_dispatch.sv": "2204eee0a149f0c890382a0a17033150779d8cfc67376d743cbb658a27fce8a8",
+    "systolic_pe_int16_int48.sv": "f297697dfd5f29f1299efb4c4b02469b35562c80dd70556c322a323d195d3fa8"
+  }
+}

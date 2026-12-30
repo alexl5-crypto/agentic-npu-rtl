@@ -1,0 +1,872 @@
+user_request: 'Design n12-02-image-window3x3
+
+
+  Build a streaming 3x3 box-sum image feature stage for 32x32 grayscale frames.
+
+  Ports: start_valid/start_ready, frame_tag[15:0], busy; in_valid/in_ready,
+
+  in_pixel[7:0]; out_valid/out_ready, out_sum[11:0], out_row[4:0],
+
+  out_col[4:0], out_frame_tag[15:0].
+
+  After an accepted start, accept exactly 1024 unsigned pixels in row-major order.
+
+  For every center (r,c) with 1<=r<31 and 1<=c<31, emit the exact unsigned sum of
+
+  its nine pixels, in row-major center order. There are exactly 900 outputs, no
+
+  padding/border outputs; maximum sum is 2295. Coordinates name the CENTER.
+
+  Reuse overlapping windows; the application does not supply preformed windows.
+
+  No overlapping frames; busy lasts through the final output transfer. Reset aborts
+
+  the frame. Uninitialized line-buffer contents must never affect valid outputs.
+
+  With a continuously offered input and ready sink, accept one pixel per clock
+
+  after start and retire the final output within 1100 clocks of start. Legal stalls
+
+  may pause the stream; coordinates and windows must follow accepted pixels.
+
+
+  Fixed physical target: 400 MHz (2.500000000000 ns), 0.10 ns clock uncertainty, 0.25
+  ns input/output delays. Ceilings: 100000 LUTs, 200000 FFs, 64 DSPs, 128 BRAM36-equivalent
+  tiles.
+
+
+  Fixed experiment contract:
+
+  Target standalone OOC U280 xcu280-fsvh2892-2L-e, one clk, synchronous active-high
+  rst.
+
+  Use top module compute_top. Every port is scalar or packed; clk/rst are one-bit
+  inputs.
+
+  Unless individually overridden, all transfers occur only on valid && ready && !rst.
+
+  An upstream source holds every valid payload stable until accepted. A stalled output
+
+  holds valid and all payload fields stable. Arbitrary finite downstream stalls and
+
+  input bubbles are legal; reset aborts pending work and prevents stale valid outputs.
+
+  No output is valid in reset. Payload when invalid is unspecified. Storage is bounded.
+
+  Implement every specified lane, result and throughput; no serialized substitute,
+
+  constant input stand-in, dropped data, relaxed clock, false paths or multicycle
+  paths.
+
+  Keep public latency bounds as bounds; internal stages are implementation decisions.
+
+  No PCIe/HBM shell, AXI/DMA wrapper or application software is requested.
+
+  Only the explicitly listed application ports plus clk/rst are public; internal
+
+  modules and architecture are yours to choose. This is one fixed build; do not add
+
+  runtime shape negotiation or invent extra independent handshakes for atomic fields.
+
+  If declaring zero-based index dimensions in architecture metadata, their maximum
+  is
+
+  the EXCLUSIVE count (indexes 0 <= i < count), not the largest legal index. Separate
+
+  count values such as NNZ, which may equal capacity, from element indexes.
+
+
+  Collection profile: GPT-5.3 only, STATIC_ONLY. Do not generate or run a testbench,
+
+  Cocotb or heavy verification rounds. Preserve the full functional contract above;
+
+  record functional verification NOT_RUN, never PASS. Lint/elaboration still apply.
+
+  Collect the initial RTL and Vivado result, then at most ONE evidence-backed RTL
+
+  optimization and its Vivado result at unchanged constraints. Seek a useful timing
+
+  improvement even if baseline passes; retain passing controls and regressions.
+
+  For a failed baseline implementation, its one diagnostic-driven RTL repair occupies
+
+  the second study slot; no additional optimization or third implementation is allowed.
+
+  The existing cheap accumulator-readout inspector is enabled. Any added result
+
+  latency must stay within this prompt''s bounds. Do not insert extra optimization
+
+  advice, invent a verification pass, or promise closure before measuring it.'
+project_constraints:
+  rtl_constraints:
+    language: SystemVerilog
+    synthesizable_only: true
+    forbidden_constructs:
+    - real
+    - shortreal
+    - delay_statements
+    - force_release
+    - classes
+  verification_policy:
+    exact_integer_match_when_applicable: true
+    randomized_transactions_minimum: 100
+    require_reset_tests: true
+    require_backpressure_tests_when_applicable: true
+    regression_wall_timeout_seconds_minimum: 120
+    require_completion_behavior_tests_when_defined: true
+    require_error_behavior_tests_when_defined: true
+  synthesis_policy:
+    provider: vivado
+    requires_verified_rtl: true
+    result_schema: multigent/schemas/synthesis_result.schema.json
+    authoritative_metrics_source: deterministic_tool_report
+    prohibit_metric_estimation: true
+architect_must_decide_when_unspecified:
+- design_name
+- operation_semantics
+- data_type_semantics
+- logical_data_objects
+- legal_runtime_bounds
+- compile_time_parameters
+- compute_organization
+- parallelism
+- scheduling
+- dataflow
+- storage_and_reuse
+- buffering
+- pipeline_structure
+- interface_protocol
+- interface_payload_mapping
+- framing_and_ordering
+- backpressure_behavior
+- reset_style
+- reset_polarity
+- control_strategy
+- error_recovery
+- latency_model
+- module_decomposition
+provenance:
+  user_supplied_fields:
+  - user_request
+  runtime_injected_fields:
+  - project_constraints
+  - architect_must_decide_when_unspecified
+  - comp_pipe_catalog
+  - comp_pipe_feedback
+comp_pipe_catalog:
+  catalog_sha256: 35cf03d29348a50ce36bc14fbe44525eedd3df86b9b31f120de427a6d0eda1cb
+  components:
+  - module: cp_argmax_tree
+    path: comp_pipe/cp_argmax_tree.sv
+    description: Signed argmax with low-index ties and tag passthrough. Balanced registered
+      compare levels. USE_CREDITS=1 isolates ready at admission, 0 uses elastic levels.
+      FIFO depth must cover latency for sustained II=1.
+    parameters:
+      LANES: '64'
+      ELEM_BITS: '16'
+      TAG_BITS: '16'
+      INDEX_BITS: '(LANES > 1 ? $clog2(LANES) : 1)'
+      OUT_FIFO_DEPTH: '16'
+      USE_CREDITS: 1'b1
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: values_flat
+      direction: input
+      width: LANES*ELEM_BITS
+      signed: false
+      semantics: values flat
+    - name: in_tag
+      direction: input
+      width: TAG_BITS
+      signed: false
+      semantics: in tag
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_max
+      direction: output
+      width: ELEM_BITS
+      signed: true
+      semantics: out max
+    - name: out_index
+      direction: output
+      width: INDEX_BITS
+      signed: false
+      semantics: out index
+    - name: out_tag
+      direction: output
+      width: TAG_BITS
+      signed: false
+      semantics: out tag
+    requires:
+    - cp_credit_sink
+    - cp_elastic_stage
+    sha256: 24193cbcf852230e32aea2989c33adb8e93f9d332601ddeda678cf091be823f5
+  - module: cp_byte_rle
+    path: comp_pipe/cp_byte_rle.sv
+    description: Canonical byte RLE, 1..LANES bytes per input, run lengths 1..MAX_RUN_LENGTH,
+      full-beat II=1 with ready sink. Reserve one private queue token per input; carry
+      the trailing run and split rare final tokens across two ordered output beats.
+    parameters:
+      LANES: '8'
+      TAG_W: '16'
+      MAX_RUN_LENGTH: '255'
+      FIFO_DEPTH: '16'
+    local_width_symbols:
+    - COUNT_W
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: in_data
+      direction: input
+      width: LANES*8
+      signed: false
+      semantics: in data
+    - name: in_count
+      direction: input
+      width: COUNT_W
+      signed: false
+      semantics: in count
+    - name: in_last
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in last
+    - name: in_tag
+      direction: input
+      width: TAG_W
+      signed: false
+      semantics: in tag
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_pairs
+      direction: output
+      width: LANES*16
+      signed: false
+      semantics: out pairs
+    - name: out_count
+      direction: output
+      width: COUNT_W
+      signed: false
+      semantics: out count
+    - name: out_last
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out last
+    - name: out_tag
+      direction: output
+      width: TAG_W
+      signed: false
+      semantics: out tag
+    requires:
+    - cp_compact_tree
+    - cp_credit_sink
+    sha256: cfb2d3c6e1867952799dc3d7988e79c9ec86b4d195b7af44ad5e19ec42fe39d2
+  - module: cp_compact_tree
+    path: comp_pipe/cp_compact_tree.sv
+    description: Stable keep-mask pack into one fixed-width beat and count, zero unused
+      lanes, rotate/merge ranks across registered levels. Exactly one output per input
+      including keep=0. Set FIFO depth for II=1 and latency for the original public
+      bound.
+    parameters:
+      LANES: '32'
+      LANE_W: '32'
+      TAG_W: '16'
+      COUNT_W: $clog2(LANES + 1)
+      FIFO_DEPTH: '32'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: in_data
+      direction: input
+      width: LANES*LANE_W
+      signed: false
+      semantics: in data
+    - name: in_keep
+      direction: input
+      width: LANES
+      signed: false
+      semantics: in keep
+    - name: in_tag
+      direction: input
+      width: TAG_W
+      signed: false
+      semantics: in tag
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_data
+      direction: output
+      width: LANES*LANE_W
+      signed: false
+      semantics: out data
+    - name: out_count
+      direction: output
+      width: COUNT_W
+      signed: false
+      semantics: out count
+    - name: out_tag
+      direction: output
+      width: TAG_W
+      signed: false
+      semantics: out tag
+    requires:
+    - cp_credit_sink
+    sha256: e54a37db7f26be44fbf044c6cd70f8ded91f13f607d18a319b5ef580bd69e704
+  - module: cp_credit_sink
+    path: comp_pipe/cp_credit_sink.sv
+    description: Reserve one slot per accepted fixed-output transaction. A result
+      commits exactly once and in reservation order without a ready input. Return
+      credit on output transfer. Worst-case in-flight and queued results fit in DEPTH.
+    parameters:
+      DATA_W: '32'
+      DEPTH: '16'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: reserve_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: reserve valid
+    - name: reserve_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: reserve ready
+    - name: result_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: result valid
+    - name: result_data
+      direction: input
+      width: DATA_W
+      signed: false
+      semantics: result data
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_data
+      direction: output
+      width: DATA_W
+      signed: false
+      semantics: out data
+    requires: []
+    sha256: 41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d
+  - module: cp_csr_gather_sum
+    path: comp_pipe/cp_csr_gather_sum.sv
+    description: Unstalled masked SRAM gather and signed reduction with one lane group
+      per cycle. Register nonzero addresses, dependent vector addresses, operands,
+      products and sums. Align row metadata and reserve output space in the caller.
+      Memory responses are combinational from registered addresses.
+    parameters:
+      LANES: '4'
+      NZ_ADDR_W: '9'
+      COL_W: '8'
+      DATA_W: '16'
+      ACC_W: '48'
+      META_W: '7'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_lane_valid
+      direction: input
+      width: LANES
+      signed: false
+      semantics: in lane valid
+    - name: in_nz_addr
+      direction: input
+      width: LANES*NZ_ADDR_W
+      signed: false
+      semantics: in nz addr
+    - name: in_meta
+      direction: input
+      width: META_W
+      signed: false
+      semantics: in meta
+    - name: nz_addr
+      direction: output
+      width: LANES*NZ_ADDR_W
+      signed: false
+      semantics: nz addr
+    - name: nz_col
+      direction: input
+      width: LANES*COL_W
+      signed: false
+      semantics: nz col
+    - name: nz_value
+      direction: input
+      width: LANES*DATA_W
+      signed: false
+      semantics: nz value
+    - name: x_addr
+      direction: output
+      width: LANES*COL_W
+      signed: false
+      semantics: x addr
+    - name: x_value
+      direction: input
+      width: LANES*DATA_W
+      signed: false
+      semantics: x value
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_meta
+      direction: output
+      width: META_W
+      signed: false
+      semantics: out meta
+    - name: out_sum
+      direction: output
+      width: ACC_W
+      signed: true
+      semantics: out sum
+    requires: []
+    sha256: 31eac8c85c3d590ac7ecccc02480daf30188421ef1a556b45244d4ba7ebb6bb0
+  - module: cp_elastic_stage
+    path: comp_pipe/cp_elastic_stage.sv
+    description: Two-slot ready/valid register boundary. Ready depends only on registered
+      occupancy. One beat per clock when continuously drained.
+    parameters:
+      DATA_W: '32'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: in_data
+      direction: input
+      width: DATA_W
+      signed: false
+      semantics: in data
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_data
+      direction: output
+      width: DATA_W
+      signed: false
+      semantics: out data
+    requires: []
+    sha256: 9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba
+  - module: cp_indexed_readout
+    path: comp_pipe/cp_indexed_readout.sv
+    description: Sample one addressed word from live row-major accumulators at the
+      issue edge. Power-of-two small tiles and registered bounded merges. II=1 with
+      pre-reserved response space. Valid aligns with the selected word. Legal indexes
+      only at this interface.
+    parameters:
+      ROWS: '32'
+      COLS: '48'
+      WORD_W: '48'
+      TILE_ROWS: '4'
+      TILE_COLS: '4'
+      ROW_W: '(ROWS > 1 ? $clog2(ROWS) : 1)'
+      COL_W: '(COLS > 1 ? $clog2(COLS) : 1)'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_row
+      direction: input
+      width: ROW_W
+      signed: false
+      semantics: in row
+    - name: in_col
+      direction: input
+      width: COL_W
+      signed: false
+      semantics: in col
+    - name: in_words
+      direction: input
+      width: ROWS*COLS*WORD_W
+      signed: false
+      semantics: in words
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_word
+      direction: output
+      width: WORD_W
+      signed: false
+      semantics: out word
+    requires: []
+    sha256: 1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01
+  - module: cp_load_dispatch
+    path: comp_pipe/cp_load_dispatch.sv
+    description: One independent registered-ready queue per destination for opaque
+      address/data/write commands. Ordered within each destination. Outer driver must
+      gate commands by engine legality and order compute start behind all owed writes.
+    parameters:
+      CMD_W: '544'
+      DESTS: '4'
+      DEST_W: '(DESTS > 1) ? $clog2(DESTS) : 1'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: in_dest
+      direction: input
+      width: DEST_W
+      signed: false
+      semantics: in dest
+    - name: in_cmd
+      direction: input
+      width: CMD_W
+      signed: false
+      semantics: in cmd
+    - name: out_valid
+      direction: output
+      width: DESTS
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: DESTS
+      signed: false
+      semantics: out ready
+    - name: out_cmd
+      direction: output
+      width: DESTS*CMD_W
+      signed: false
+      semantics: out cmd
+    requires:
+    - cp_elastic_stage
+    sha256: 2204eee0a149f0c890382a0a17033150779d8cfc67376d743cbb658a27fce8a8
+  - module: cp_operand_broadcast
+    path: comp_pipe/cp_operand_broadcast.sv
+    description: One-cycle registered vector-operand distribution with distinct physical
+      groups. Pack data without truncation; align the other operands, local updates
+      and last/valid metadata. Place groups near their consumers and audit mapped
+      fanout.
+    parameters:
+      WORD_W: '256'
+      GROUPS: '8'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_word
+      direction: input
+      width: WORD_W
+      signed: false
+      semantics: in word
+    - name: group_valid
+      direction: output
+      width: GROUPS
+      signed: false
+      semantics: group valid
+    - name: group_words
+      direction: output
+      width: GROUPS*WORD_W
+      signed: false
+      semantics: group words
+    requires: []
+    sha256: 8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591
+  - module: cp_window_sum3x3
+    path: comp_pipe/cp_window_sum3x3.sv
+    description: Row-major 3x3 unsigned window sum with dual line banks, interior
+      result credit, frame tag/coordinates, restart after final transfer. Supports
+      full pixel-per-clock admission with a ready sink.
+    parameters:
+      WIDTH: '32'
+      HEIGHT: '32'
+      PIXEL_W: '8'
+      TAG_W: '16'
+      FIFO_DEPTH: '16'
+    local_width_symbols:
+    - COL_W
+    - ROW_W
+    - SUM_W
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: start_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: start valid
+    - name: start_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: start ready
+    - name: frame_tag
+      direction: input
+      width: TAG_W
+      signed: false
+      semantics: frame tag
+    - name: busy
+      direction: output
+      width: '1'
+      signed: false
+      semantics: busy
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: in_pixel
+      direction: input
+      width: PIXEL_W
+      signed: false
+      semantics: in pixel
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_sum
+      direction: output
+      width: SUM_W
+      signed: false
+      semantics: out sum
+    - name: out_row
+      direction: output
+      width: ROW_W
+      signed: false
+      semantics: out row
+    - name: out_col
+      direction: output
+      width: COL_W
+      signed: false
+      semantics: out col
+    - name: out_frame_tag
+      direction: output
+      width: TAG_W
+      signed: false
+      semantics: out frame tag
+    requires:
+    - cp_credit_sink
+    sha256: b77265f41dd82b5aeed97dc61ac114a8a0324e43722ef79620110c437d940f33
+comp_pipe_feedback: 'Keep the public calculation and rate. Apply the original STATIC_ONLY
+  requirement to the archived native graph; this separate experiment adds an independently
+  owned simulation gate after RTL. Never put required functional execution into the
+  frozen native verification profile. For prebuilt module interfaces use the exact
+  catalog parameter names, not application aliases. Declare the binding in the parent.
+  Model nonzero-based emitted coordinates as inclusive value domains. Correct the
+  prior reviewer findings: [{"contract_path": "architecture/architecture_contract.yaml::dimensions[center_row_index],
+  dimensions[center_col_index]", "issue": "These dimensions are tagged range_kind=index
+  (interpreted as [0,count)) but semantics require emitted coordinate values 1..30.
+  Current definitions (minimum=0, maximum=30, bound_parameter=CENTER_ROWS/CENTER_COLS)
+  therefore conflict with the stated coordinate domain and can yield different compliance
+  interpretations.", "requested_change": "Make center coordinate dimensions unambiguous:
+  either (A) model them as non-index inclusive coordinate domains (1..HEIGHT-2 / 1..WIDTH-2),
+  or (B) keep index semantics as 0..CENTER_* and add separate explicit emitted-coordinate
+  mapping rules. Ensure emitted out_row/out_col legality remains exactly 1..30 for
+  the fixed build."}, {"contract_path": "architecture/module_manifest.json::modules[name=cp_credit_sink].parameters",
+  "issue": "cp_credit_sink is declared with parameters RESULT_W/FIFO_DEPTH, but the
+  selected catalog interface defines DATA_W/DEPTH. This violates the requirement to
+  use exact prebuilt comp_pipe catalog interfaces.", "requested_change": "Align cp_credit_sink
+  module interface to catalog names and meanings (DATA_W, DEPTH), or explicitly introduce
+  a named adapter/wrapper module in the manifest that maps local names to the exact
+  catalog module without changing catalog-facing ports/parameters."}, {"contract_path":
+  "architecture/acceptance_criteria.yaml::verification", "issue": "Verification criteria
+  require directed/randomized testbench execution (including >=100 randomized frames),
+  but the user\u2019s fixed collection profile is STATIC_ONLY with functional verification
+  required to be recorded as NOT_RUN and not PASS. These requirements are contradictory.",
+  "requested_change": "Condition verification execution requirements so they are N/A
+  under STATIC_ONLY, while retaining the mandatory evidence field requirement of functional
+  verification status NOT_RUN for this run profile."}]'

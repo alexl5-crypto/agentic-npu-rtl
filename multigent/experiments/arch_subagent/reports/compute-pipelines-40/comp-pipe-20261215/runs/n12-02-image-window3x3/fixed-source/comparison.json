@@ -1,0 +1,9 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/reports/novel-metadata-recovery-20261210/meta-r1-n12-02-image-window3x3.zip",
+  "control_attempt": "synthesis/av1-r0-p0-v0-attempt5",
+  "historical_wns_ns": [
+    -0.183,
+    -0.279
+  ],
+  "treatment_manifest_sha256": "602dfe46aa926d02561cdd8ba8ae3a35c3e2315239ebd78ca4faec5f1f943d53"
+}

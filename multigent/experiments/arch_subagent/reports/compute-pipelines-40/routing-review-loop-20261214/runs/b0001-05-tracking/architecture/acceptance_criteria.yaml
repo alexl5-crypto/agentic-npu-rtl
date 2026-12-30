@@ -1,0 +1,37 @@
+functional:
+- Given loaded A and B operands, each selected engine computes exact signed INT48
+  GEMM panel C=A*B over K_DEPTH iterations.
+- Both engines can be started in the same cycle via start mask and progress concurrently
+  without serialization.
+- Load transfers targeting busy engine are rejected (no memory update) and set corresponding
+  error bit.
+- Result read request with legal indices after done returns addressed C[e,row,col]
+  sign-extended to 64 bits.
+- Result read response order equals accepted request order under single-outstanding
+  policy.
+- Reset clears busy/done/error/valid state and invalidates retained results; operand
+  BRAM contents are not reset.
+verification:
+- 'STATIC_ONLY policy: functional verification NOT_RUN by authorization.'
+- Contract/schema consistency checks pass for ports, objects, dimensions, parameters,
+  and reciprocal producer/consumer links.
+- Verilator lint/elaboration required on generated RTL.
+- One deterministic native Vivado run (synth/place/route/report flow) required; timing
+  closure not mandatory.
+rtl:
+- Synthesizable SystemVerilog only; forbidden constructs real/shortreal/delay/force_release/classes
+  absent.
+- Top-level RTL ports exactly match interface signals and widths.
+- Each logical operand bank is instantiated in its own generate scope with local synchronous
+  BRAM process.
+- No monolithic multiwrite result RAM; per-PE/local retained accumulation with hierarchical
+  read selector is implemented.
+- No KEEP/DONT_TOUCH occupancy faking and no hidden constant operand substitution.
+fpga_handoff:
+- Target part fixed to xcu280-fsvh2892-2L-e with single clock and synchronous active-high
+  reset.
+- Clock constraint fixed at 225 MHz period 4.444444444 ns for reporting.
+- Report measured utilization/timing/power only from Vivado artifacts; analytical
+  sizing remains labeled estimate.
+- Baseline PPA plus at most one additional PPA optimization iteration is allowed by
+  campaign policy.

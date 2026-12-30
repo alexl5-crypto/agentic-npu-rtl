@@ -1,0 +1,349 @@
+design:
+  name: n12_10_byte_rle8
+  version: '1.0'
+  description: Packet byte run-length encoder, up to 8 input bytes per beat, canonical
+    (length,value) output pairs.
+operations:
+- name: packet_byte_rle8_encode
+  kind: compression
+  coverage_family: compression
+  coverage_family_source: catalog
+  features:
+  - block_size
+  - direction
+  - compressibility
+  - boundaries
+  - malformed_input
+  feature_extensions:
+  - canonical_rle_split_255
+  - cross_beat_run_matching
+  - packet_tag_passthrough
+  - fixed_8byte_in_8pair_out_beats
+  semantics: 'For each accepted packet, consume bytes in source order (byte0 at in_data[8*i
+    +: 8], i<in_count). Form maximal runs of equal byte values across beat boundaries
+    but never across packets. Emit each run as one or more pairs (length,value) with
+    length in 1..255 using canonical split: repeated 255-length pairs then one nonzero
+    remainder. Pack 1..8 pairs per output beat in order; pair i uses out_pairs[16*i
+    +:8]=length and out_pairs[16*i+8 +:8]=value; unused pairs are zero. Emit exactly
+    one out_last=1 beat per packet with constant packet tag.'
+  inputs:
+  - in_data_bytes
+  - in_byte_count
+  - in_last_flag
+  - in_packet_tag
+  outputs:
+  - out_pair_words
+  - out_pair_count
+  - out_last_flag
+  - out_packet_tag
+data_types:
+- name: u1_flag
+  role: handshake/frame flags
+  width_bits: 1
+  signed: false
+  representation: unsigned
+  conversion_semantics: No conversion
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: u4_count
+  role: per-beat element count
+  width_bits: 4
+  signed: false
+  representation: unsigned
+  conversion_semantics: No conversion
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: u8_byte
+  role: byte value and run length element
+  width_bits: 8
+  signed: false
+  representation: unsigned
+  conversion_semantics: No conversion
+  overflow_semantics: wrap (internal arithmetic width prevents observable wrap)
+  rounding_semantics: not_applicable
+- name: u16_tag
+  role: packet tag
+  width_bits: 16
+  signed: false
+  representation: unsigned
+  conversion_semantics: No conversion
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: u64_in_data
+  role: 8-byte packed input beat
+  width_bits: 64
+  signed: false
+  representation: packed unsigned lanes
+  conversion_semantics: Only lanes 0..in_count-1 are consumed
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: u16_pair
+  role: packed (length,value) pair
+  width_bits: 16
+  signed: false
+  representation: packed unsigned {value[15:8],length[7:0]}
+  conversion_semantics: No conversion
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: u128_out_pairs
+  role: 8 packed output pairs
+  width_bits: 128
+  signed: false
+  representation: packed unsigned lanes
+  conversion_semantics: Only lanes 0..out_count-1 are valid
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+data_objects:
+- name: in_data_bytes
+  role: input packed bytes
+  data_type: u64_in_data
+  dimensions:
+  - input_lane_idx
+  producer: external
+  consumers:
+  - packet_byte_rle8_encode
+  external: true
+- name: in_byte_count
+  role: input valid byte count per beat
+  data_type: u4_count
+  dimensions: []
+  producer: external
+  consumers:
+  - packet_byte_rle8_encode
+  external: true
+- name: in_last_flag
+  role: input end-of-packet marker
+  data_type: u1_flag
+  dimensions: []
+  producer: external
+  consumers:
+  - packet_byte_rle8_encode
+  external: true
+- name: in_packet_tag
+  role: input packet identifier
+  data_type: u16_tag
+  dimensions: []
+  producer: external
+  consumers:
+  - packet_byte_rle8_encode
+  external: true
+- name: out_pair_words
+  role: output packed pair beat
+  data_type: u128_out_pairs
+  dimensions:
+  - output_pair_lane_idx
+  producer: packet_byte_rle8_encode
+  consumers:
+  - external
+  external: true
+- name: out_pair_count
+  role: output valid pair count per beat
+  data_type: u4_count
+  dimensions: []
+  producer: packet_byte_rle8_encode
+  consumers:
+  - external
+  external: true
+- name: out_last_flag
+  role: output end-of-packet marker
+  data_type: u1_flag
+  dimensions: []
+  producer: packet_byte_rle8_encode
+  consumers:
+  - external
+  external: true
+- name: out_packet_tag
+  role: output packet identifier
+  data_type: u16_tag
+  dimensions: []
+  producer: packet_byte_rle8_encode
+  consumers:
+  - external
+  external: true
+dimensions:
+- name: input_lane_idx
+  semantic: Input byte lane index within one beat; legal index 0<=i<LANES (exclusive).
+  minimum: 0
+  maximum: 8
+  runtime_configurable: false
+  bound_parameter: LANES
+  range_kind: index
+- name: output_pair_lane_idx
+  semantic: Output pair lane index within one beat; legal index 0<=i<LANES (exclusive).
+  minimum: 0
+  maximum: 8
+  runtime_configurable: false
+  bound_parameter: LANES
+  range_kind: index
+- name: packet_byte_idx
+  semantic: Packet byte position index; for packet length L, legal index 0<=i<L with
+    1<=L<=MAX_PACKET_BYTES.
+  minimum: 0
+  maximum: 1024
+  runtime_configurable: true
+  bound_parameter: MAX_PACKET_BYTES
+  range_kind: index
+- name: input_beat_idx
+  semantic: Input beat index in a packet; legal count is 1..MAX_INPUT_BEATS with index
+    0<=i<beat_count.
+  minimum: 0
+  maximum: 128
+  runtime_configurable: true
+  bound_parameter: MAX_INPUT_BEATS
+  range_kind: index
+- name: output_pair_idx
+  semantic: Logical output pair index in packet stream; legal index 0<=i<pair_count
+    and pair_count<=MAX_PACKET_BYTES.
+  minimum: 0
+  maximum: 1024
+  runtime_configurable: true
+  bound_parameter: MAX_PACKET_BYTES
+  range_kind: index
+- name: output_beat_idx
+  semantic: Output beat index in packet stream; legal count is 1..MAX_OUTPUT_BEATS
+    with index 0<=i<beat_count.
+  minimum: 0
+  maximum: 128
+  runtime_configurable: true
+  bound_parameter: MAX_OUTPUT_BEATS
+  range_kind: index
+parameters:
+- name: LANES
+  default_value: '8'
+  legality_constraint: LANES == 8
+  description: Fixed bytes per input beat and pairs per output beat.
+- name: TAG_W
+  default_value: '16'
+  legality_constraint: TAG_W == 16
+  description: Packet tag width.
+- name: MAX_RUN_LENGTH
+  default_value: '255'
+  legality_constraint: MAX_RUN_LENGTH == 255
+  description: Maximum emitted run length per pair.
+- name: MAX_PACKET_BYTES
+  default_value: '1024'
+  legality_constraint: 1 <= MAX_PACKET_BYTES <= 1024 and MAX_PACKET_BYTES % 1 == 0
+  description: Maximum legal packet payload length in bytes.
+- name: MAX_INPUT_BEATS
+  default_value: '128'
+  legality_constraint: MAX_INPUT_BEATS == (MAX_PACKET_BYTES + LANES - 1)/LANES
+  description: Maximum accepted input beats per packet.
+- name: MAX_OUTPUT_BEATS
+  default_value: '128'
+  legality_constraint: MAX_OUTPUT_BEATS == (MAX_PACKET_BYTES + LANES - 1)/LANES
+  description: Maximum output beats per packet worst case (alternating bytes).
+- name: FIFO_DEPTH
+  default_value: '32'
+  legality_constraint: FIFO_DEPTH >= 4
+  description: Internal bounded elastic/output queue depth for stall absorption and
+    timing.
+compute:
+  organization: Single streaming byte-RLE pipeline using catalog cp_byte_rle.
+  dataflow: Ingress beat decode -> run-state update and canonical split -> pair compaction/packing
+    -> egress ready/valid.
+  parallelism: Up to 8 byte comparisons/updates per accepted input beat; up to 8 emitted
+    pairs per output beat.
+  scheduling: One input beat/cycle sustainable when out_ready=1 within packet. Backpressure
+    propagates via in_ready when bounded buffers fill.
+storage:
+- name: run_state_regs
+  stored_objects:
+  - in_packet_tag
+  capacity_expression: 1 active run context (run_valid, run_value, run_len, packet_tag,
+    packet_byte_count)
+  capacity_at_default_parameters: 1
+  access_pattern: Read/modify/write every accepted byte; flushed on packet end or
+    reset.
+  port_requirements: Register read+write each cycle.
+  implementation_hint: FF registers
+  reuse_semantics: State reused across consecutive beats of same packet only.
+  lifetime: From first accepted beat of packet until packet finalization or reset.
+- name: out_pair_fifo
+  stored_objects:
+  - out_pair_words
+  - out_pair_count
+  - out_last_flag
+  - out_packet_tag
+  capacity_expression: FIFO_DEPTH beats
+  capacity_at_default_parameters: 32
+  access_pattern: Sequential enqueue by encoder, dequeue by output handshake.
+  port_requirements: 1 write + 1 read per cycle support for II=1 paths.
+  implementation_hint: SRL/LUTRAM or small BRAM FIFO
+  reuse_semantics: No data reuse; each beat consumed once.
+  lifetime: From pair generation until accepted on output channel.
+- name: ingress_skid
+  stored_objects:
+  - in_data_bytes
+  - in_byte_count
+  - in_last_flag
+  - in_packet_tag
+  capacity_expression: 1 beat
+  capacity_at_default_parameters: 1
+  access_pattern: Capture when downstream stage temporarily not ready.
+  port_requirements: Single write/read per cycle.
+  implementation_hint: Elastic skid registers
+  reuse_semantics: Temporary hold only.
+  lifetime: Until consumed by encode stage or reset.
+pipeline:
+- stage: s0_ingress_handshake
+  responsibility: Accept legal input beat, lane-qualify by in_count, enforce packet
+    continuity rules.
+  registered: true
+  valid_behavior: Transfer only when in_valid && in_ready && !rst.
+  stall_behavior: If not accepted, upstream must hold valid/payload stable; internal
+    state unchanged.
+- stage: s1_run_update_split
+  responsibility: Compare bytes with current run, update run length, emit canonical
+    split tokens on transitions or 255 overflow.
+  registered: true
+  valid_behavior: Processes accepted bytes in-order; run matching crosses beat boundaries
+    within packet.
+  stall_behavior: No byte/state advancement without admitted beat/token capacity.
+- stage: s2_pair_pack_queue
+  responsibility: Pack 1..8 ordered pairs into out_pairs, zero unused lanes, assign
+    out_count/out_last/out_tag, queue for egress.
+  registered: true
+  valid_behavior: Exactly one final out_last beat per packet.
+  stall_behavior: While out_valid && !out_ready, out_valid and all out_* payload fields
+    remain stable.
+control:
+  strategy: Single in-order packet FSM with beat and byte counters plus malformed-packet
+    drop substate.
+  state_progression: IDLE -> IN_PACKET -> (optional DROP_PACKET on protocol violation)
+    -> IDLE after accepted terminal condition. Next packet can start only in IDLE.
+  counters:
+  - pkt_byte_count (0..MAX_PACKET_BYTES)
+  - pkt_in_beats (0..MAX_INPUT_BEATS)
+  - pkt_out_pairs (0..MAX_PACKET_BYTES)
+  - pkt_out_beats (0..MAX_OUTPUT_BEATS)
+  error_behavior: Protocol violations (accepted in_count outside 1..8, tag change
+    before last, byte total > MAX_PACKET_BYTES, missing last before bound exhaustion)
+    mark current packet illegal; module suppresses outputs for that packet and drains
+    input until accepted in_last.
+  error_recovery: After accepting terminating in_last of illegal packet, FSM returns
+    to IDLE and next legal packet is accepted normally. Reset also returns to IDLE
+    and clears all pending work.
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: rst=1 clears FSM to IDLE, clears run state, invalidates queued outputs,
+    drives out_valid=0, and permits fresh packet acceptance after rst deassertion.
+latency_model: 'Bounded liveness (not fixed exact cycle): Let Tref be cycle of accepted
+  final input beat (in_valid&&in_ready&&in_last&&!rst). With out_ready held high from
+  Tref+1 onward, final output beat transfer (out_valid&&out_ready&&out_last) occurs
+  within <=64 cycles. If downstream stalls while a beat is pending, completion bound
+  extends by exactly the number of stall cycles where out_valid&& !out_ready.'
+architectural_invariants:
+- No run spans across packet boundaries.
+- Each emitted pair has 1<=length<=255; no zero-length pair is emitted.
+- Concatenated output pairs equal unique canonical split of maximal input runs.
+- Output pair order matches source byte order.
+- Exactly one out_last=1 transfer per legal packet; out_tag equals packet input tag.
+- Reset discards partial runs and pending encoded pairs; no stale output after reset.
+open_assumptions:
+- Selected catalog module cp_byte_rle satisfies required full-input-beat II=1 behavior
+  for ready sink and continuous full beats.
+- No packet interleaving is attempted by source; source follows ready/valid stability
+  contract.
+- Since no public error signal is requested, malformed-packet handling is sink-and-recover
+  behavior internal to the contract.

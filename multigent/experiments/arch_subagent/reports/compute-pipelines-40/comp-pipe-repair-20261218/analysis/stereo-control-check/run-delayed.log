@@ -1,0 +1,17 @@
+job=1 camera=0 row=0 col=0 expected=35 observed=35   PASS
+job=1 camera=0 row=1 col=0 expected=6 observed=6   PASS
+job=1 camera=1 row=0 col=0 expected=35 observed=35   PASS
+job=1 camera=1 row=1 col=0 expected=6 observed=6   PASS
+job=2 camera=0 row=0 col=0 expected=77 observed=77   PASS
+job=2 camera=0 row=1 col=0 expected=6 observed=6   PASS
+job=2 camera=1 row=0 col=0 expected=77 observed=77   PASS
+job=2 camera=1 row=1 col=0 expected=6 observed=6   PASS
+job=3 camera=0 row=0 col=0 expected=0 observed=0   PASS
+job=3 camera=0 row=1 col=0 expected=6 observed=6   PASS
+job=3 camera=1 row=0 col=0 expected=0 observed=0   PASS
+job=3 camera=1 row=1 col=0 expected=6 observed=6   PASS
+RESULT matches=12 mismatches=0
+- tb_stereo_tail.sv:58: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 21ns; walltime 0.320 s; speed 64.992 ns/s
+- Verilator: cpu 0.320 s on 1 threads; allocated 10 MB

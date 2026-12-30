@@ -1,0 +1,41 @@
+{
+  "role": "synthesis failure, recovery only",
+  "reference_ns": null,
+  "selected": {
+    "omitted_reports": [],
+    "archive": "data/evidence/c03-control.zip",
+    "archive_sha256": "b1e2510c945e081612695ce4c6e0b915f6e630894c920ad4a518e62bc089ba32",
+    "prefix": "synthesis/",
+    "status": "IMPLEMENTATION_FAILED",
+    "wns": null,
+    "whs": null,
+    "part": "xcu280-fsvh2892-2L-e",
+    "period": 2.0
+  },
+  "history": [
+    {
+      "omitted_reports": [],
+      "archive": "data/evidence/c03-control.zip",
+      "archive_sha256": "b1e2510c945e081612695ce4c6e0b915f6e630894c920ad4a518e62bc089ba32",
+      "prefix": "synthesis/",
+      "status": "IMPLEMENTATION_FAILED",
+      "wns": null,
+      "whs": null,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 2.0
+    },
+    {
+      "omitted_reports": [],
+      "archive": "data/evidence/c03-guided.zip",
+      "archive_sha256": "0c1ade96568b94aae4cdb74b5c8704412470be94259e7248772d23d4974ef05f",
+      "prefix": "synthesis/",
+      "status": "IMPLEMENTATION_FAILED",
+      "wns": null,
+      "whs": null,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 2.0
+    }
+  ],
+  "top": "compute_top",
+  "request_sha256": "57d6c46726b6c9283ac50d96e5f29d1951284ad4bb5ba4e4f4d0c32d68da0adf"
+}

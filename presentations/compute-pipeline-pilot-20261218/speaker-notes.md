@@ -1,0 +1,9 @@
+The original pilot selected ten designs whose first optimization had lost slack, tied, or made only a small gain while still missing setup. This is a selected cohort, not a random sample of FPGA workloads. Keep these workloads separate from the later ten additions.
+
+Only Argmax64 passed setup and hold initially. The ordinary optimization round produced no additional timing passes. Six designs passed with the initial reviewed pipeline builds. Attention and QKV then passed under automatic placement after targeted changes, bringing the total to eight. Each restored one advance signal per engine. Attention also shifted the clear pulse along the diagonals. QKV separated response admission from the low address bits of the first data selector. The individual changes were not isolated.
+
+Every design with a routed original improved worst setup slack. The original GRU had no legal route and hence has no numerical gain. A separate inspector replay had −1.292 ns. The best pipeline GRU reached −0.650 ns. It and LSTM are the remaining setup misses. The RLE gain includes a functional repair to final partial packets. Slack measures margin at the requested clock, not application latency or throughput.
+
+Best means the best observed legal setup slack for each design across the reviewed trials through December 17. These include agent-generated RTL, reviewed library adapters and local Codex revisions, with different numbers of attempts. This is not an autonomous first-try success rate. The original archive used static verification. Pipeline builds passed targeted arithmetic and protocol tests. The measurements use standalone Vivado 2023.2 implementations on the U280 with each workload's original clock.
+
+Evidence is in measurements.json alongside the editable slide. The original pilot is documented in multigent/comp_pipe/results.md. The December 17 reruns for QKV and attention are included in the comp-pipe-20261217 validated review.

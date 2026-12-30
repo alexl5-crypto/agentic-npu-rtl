@@ -1,0 +1,798 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec 16 01:29:31 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file pre_route_critical_paths.rpt
+| Design            : compute_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Physopt postPlace
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.517ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            row_results_buffer_reg[4][41]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.697ns  (logic 0.600ns (22.247%)  route 2.097ns (77.753%))
+  Logic Levels:           10  (CARRY8=5 LUT5=1 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3457, unset)         0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X46Y391        FDRE                                         r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y391        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/Q
+                         net (fo=416, estimated)      0.642     0.750    u_cp_csr_gather_sum/cp_out_meta[2]
+    SLICE_X39Y378        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     0.801 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109/O
+                         net (fo=1, routed)           0.023     0.824    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109_n_0
+    SLICE_X39Y378        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     0.885 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72/O
+                         net (fo=1, routed)           0.000     0.885    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72_n_0
+    SLICE_X39Y378        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     0.913 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29/O
+                         net (fo=1, estimated)        0.481     1.394    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29_n_0
+    SLICE_X43Y381        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.036     1.430 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9/O
+                         net (fo=1, routed)           0.009     1.439    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9_n_0
+    SLICE_X43Y381        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     1.625 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.651    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2_n_0
+    SLICE_X43Y382        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.666 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.692    u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2_n_0
+    SLICE_X43Y383        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.707 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.733    u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2_n_0
+    SLICE_X43Y384        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.748 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.774    u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2_n_0
+    SLICE_X43Y385        CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     1.850 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][47]_i_4/O[1]
+                         net (fo=1, estimated)        0.336     2.186    u_cp_csr_gather_sum/in3[41]
+    SLICE_X41Y391        LUT5 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     2.225 r  u_cp_csr_gather_sum/row_results_buffer[1][41]_i_1/O
+                         net (fo=32, estimated)       0.502     2.727    u_cp_csr_gather_sum_n_30
+    SLICE_X39Y393        FDRE                                         r  row_results_buffer_reg[4][41]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3457, unset)         0.021     3.354    clk
+    SLICE_X39Y393        FDRE                                         r  row_results_buffer_reg[4][41]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X39Y393        FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     3.244    row_results_buffer_reg[4][41]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.727    
+  -------------------------------------------------------------------
+                         slack                                  0.517    
+
+Slack (MET) :             0.525ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            row_results_buffer_reg[2][40]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.689ns  (logic 0.580ns (21.569%)  route 2.109ns (78.431%))
+  Logic Levels:           10  (CARRY8=5 LUT5=1 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3457, unset)         0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X46Y391        FDRE                                         r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y391        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/Q
+                         net (fo=416, estimated)      0.642     0.750    u_cp_csr_gather_sum/cp_out_meta[2]
+    SLICE_X39Y378        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     0.801 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109/O
+                         net (fo=1, routed)           0.023     0.824    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109_n_0
+    SLICE_X39Y378        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     0.885 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72/O
+                         net (fo=1, routed)           0.000     0.885    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72_n_0
+    SLICE_X39Y378        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     0.913 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29/O
+                         net (fo=1, estimated)        0.481     1.394    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29_n_0
+    SLICE_X43Y381        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.036     1.430 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9/O
+                         net (fo=1, routed)           0.009     1.439    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9_n_0
+    SLICE_X43Y381        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     1.625 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.651    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2_n_0
+    SLICE_X43Y382        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.666 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.692    u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2_n_0
+    SLICE_X43Y383        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.707 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.733    u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2_n_0
+    SLICE_X43Y384        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.748 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.774    u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2_n_0
+    SLICE_X43Y385        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.830 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][47]_i_4/O[0]
+                         net (fo=1, estimated)        0.256     2.086    u_cp_csr_gather_sum/in3[40]
+    SLICE_X41Y389        LUT5 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     2.125 r  u_cp_csr_gather_sum/row_results_buffer[1][40]_i_1/O
+                         net (fo=32, estimated)       0.594     2.719    u_cp_csr_gather_sum_n_31
+    SLICE_X39Y396        FDRE                                         r  row_results_buffer_reg[2][40]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3457, unset)         0.021     3.354    clk
+    SLICE_X39Y396        FDRE                                         r  row_results_buffer_reg[2][40]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X39Y396        FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     3.244    row_results_buffer_reg[2][40]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.719    
+  -------------------------------------------------------------------
+                         slack                                  0.525    
+
+Slack (MET) :             0.527ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            row_results_buffer_reg[9][41]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.687ns  (logic 0.600ns (22.330%)  route 2.087ns (77.670%))
+  Logic Levels:           10  (CARRY8=5 LUT5=1 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3457, unset)         0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X46Y391        FDRE                                         r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y391        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/Q
+                         net (fo=416, estimated)      0.642     0.750    u_cp_csr_gather_sum/cp_out_meta[2]
+    SLICE_X39Y378        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     0.801 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109/O
+                         net (fo=1, routed)           0.023     0.824    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109_n_0
+    SLICE_X39Y378        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     0.885 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72/O
+                         net (fo=1, routed)           0.000     0.885    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72_n_0
+    SLICE_X39Y378        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     0.913 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29/O
+                         net (fo=1, estimated)        0.481     1.394    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29_n_0
+    SLICE_X43Y381        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.036     1.430 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9/O
+                         net (fo=1, routed)           0.009     1.439    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9_n_0
+    SLICE_X43Y381        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     1.625 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.651    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2_n_0
+    SLICE_X43Y382        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.666 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.692    u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2_n_0
+    SLICE_X43Y383        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.707 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.733    u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2_n_0
+    SLICE_X43Y384        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.748 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.774    u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2_n_0
+    SLICE_X43Y385        CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     1.850 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][47]_i_4/O[1]
+                         net (fo=1, estimated)        0.336     2.186    u_cp_csr_gather_sum/in3[41]
+    SLICE_X41Y391        LUT5 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     2.225 r  u_cp_csr_gather_sum/row_results_buffer[1][41]_i_1/O
+                         net (fo=32, estimated)       0.492     2.717    u_cp_csr_gather_sum_n_30
+    SLICE_X39Y394        FDRE                                         r  row_results_buffer_reg[9][41]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3457, unset)         0.021     3.354    clk
+    SLICE_X39Y394        FDRE                                         r  row_results_buffer_reg[9][41]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X39Y394        FDRE (Setup_GFF_SLICEM_C_D)
+                                                      0.025     3.244    row_results_buffer_reg[9][41]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.717    
+  -------------------------------------------------------------------
+                         slack                                  0.527    
+
+Slack (MET) :             0.531ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            row_results_buffer_reg[25][40]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.683ns  (logic 0.580ns (21.618%)  route 2.103ns (78.382%))
+  Logic Levels:           10  (CARRY8=5 LUT5=1 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3457, unset)         0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X46Y391        FDRE                                         r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y391        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/Q
+                         net (fo=416, estimated)      0.642     0.750    u_cp_csr_gather_sum/cp_out_meta[2]
+    SLICE_X39Y378        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     0.801 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109/O
+                         net (fo=1, routed)           0.023     0.824    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109_n_0
+    SLICE_X39Y378        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     0.885 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72/O
+                         net (fo=1, routed)           0.000     0.885    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72_n_0
+    SLICE_X39Y378        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     0.913 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29/O
+                         net (fo=1, estimated)        0.481     1.394    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29_n_0
+    SLICE_X43Y381        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.036     1.430 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9/O
+                         net (fo=1, routed)           0.009     1.439    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9_n_0
+    SLICE_X43Y381        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     1.625 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.651    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2_n_0
+    SLICE_X43Y382        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.666 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.692    u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2_n_0
+    SLICE_X43Y383        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.707 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.733    u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2_n_0
+    SLICE_X43Y384        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.748 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.774    u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2_n_0
+    SLICE_X43Y385        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.830 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][47]_i_4/O[0]
+                         net (fo=1, estimated)        0.256     2.086    u_cp_csr_gather_sum/in3[40]
+    SLICE_X41Y389        LUT5 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     2.125 r  u_cp_csr_gather_sum/row_results_buffer[1][40]_i_1/O
+                         net (fo=32, estimated)       0.588     2.713    u_cp_csr_gather_sum_n_31
+    SLICE_X39Y397        FDRE                                         r  row_results_buffer_reg[25][40]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3457, unset)         0.021     3.354    clk
+    SLICE_X39Y397        FDRE                                         r  row_results_buffer_reg[25][40]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X39Y397        FDRE (Setup_AFF2_SLICEM_C_D)
+                                                      0.025     3.244    row_results_buffer_reg[25][40]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.713    
+  -------------------------------------------------------------------
+                         slack                                  0.531    
+
+Slack (MET) :             0.533ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            row_results_buffer_reg[8][41]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.681ns  (logic 0.600ns (22.380%)  route 2.081ns (77.620%))
+  Logic Levels:           10  (CARRY8=5 LUT5=1 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3457, unset)         0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X46Y391        FDRE                                         r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y391        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/Q
+                         net (fo=416, estimated)      0.642     0.750    u_cp_csr_gather_sum/cp_out_meta[2]
+    SLICE_X39Y378        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     0.801 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109/O
+                         net (fo=1, routed)           0.023     0.824    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109_n_0
+    SLICE_X39Y378        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     0.885 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72/O
+                         net (fo=1, routed)           0.000     0.885    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72_n_0
+    SLICE_X39Y378        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     0.913 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29/O
+                         net (fo=1, estimated)        0.481     1.394    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29_n_0
+    SLICE_X43Y381        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.036     1.430 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9/O
+                         net (fo=1, routed)           0.009     1.439    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9_n_0
+    SLICE_X43Y381        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     1.625 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.651    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2_n_0
+    SLICE_X43Y382        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.666 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.692    u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2_n_0
+    SLICE_X43Y383        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.707 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.733    u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2_n_0
+    SLICE_X43Y384        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.748 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.774    u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2_n_0
+    SLICE_X43Y385        CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     1.850 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][47]_i_4/O[1]
+                         net (fo=1, estimated)        0.336     2.186    u_cp_csr_gather_sum/in3[41]
+    SLICE_X41Y391        LUT5 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     2.225 r  u_cp_csr_gather_sum/row_results_buffer[1][41]_i_1/O
+                         net (fo=32, estimated)       0.486     2.711    u_cp_csr_gather_sum_n_30
+    SLICE_X39Y393        FDRE                                         r  row_results_buffer_reg[8][41]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3457, unset)         0.021     3.354    clk
+    SLICE_X39Y393        FDRE                                         r  row_results_buffer_reg[8][41]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X39Y393        FDRE (Setup_CFF2_SLICEM_C_D)
+                                                      0.025     3.244    row_results_buffer_reg[8][41]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.711    
+  -------------------------------------------------------------------
+                         slack                                  0.533    
+
+Slack (MET) :             0.534ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            row_results_buffer_reg[4][40]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.680ns  (logic 0.580ns (21.642%)  route 2.100ns (78.358%))
+  Logic Levels:           10  (CARRY8=5 LUT5=1 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3457, unset)         0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X46Y391        FDRE                                         r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y391        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/Q
+                         net (fo=416, estimated)      0.642     0.750    u_cp_csr_gather_sum/cp_out_meta[2]
+    SLICE_X39Y378        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     0.801 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109/O
+                         net (fo=1, routed)           0.023     0.824    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109_n_0
+    SLICE_X39Y378        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     0.885 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72/O
+                         net (fo=1, routed)           0.000     0.885    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72_n_0
+    SLICE_X39Y378        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     0.913 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29/O
+                         net (fo=1, estimated)        0.481     1.394    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29_n_0
+    SLICE_X43Y381        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.036     1.430 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9/O
+                         net (fo=1, routed)           0.009     1.439    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9_n_0
+    SLICE_X43Y381        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     1.625 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.651    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2_n_0
+    SLICE_X43Y382        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.666 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.692    u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2_n_0
+    SLICE_X43Y383        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.707 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.733    u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2_n_0
+    SLICE_X43Y384        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.748 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.774    u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2_n_0
+    SLICE_X43Y385        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.830 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][47]_i_4/O[0]
+                         net (fo=1, estimated)        0.256     2.086    u_cp_csr_gather_sum/in3[40]
+    SLICE_X41Y389        LUT5 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     2.125 r  u_cp_csr_gather_sum/row_results_buffer[1][40]_i_1/O
+                         net (fo=32, estimated)       0.585     2.710    u_cp_csr_gather_sum_n_31
+    SLICE_X39Y396        FDRE                                         r  row_results_buffer_reg[4][40]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3457, unset)         0.021     3.354    clk
+    SLICE_X39Y396        FDRE                                         r  row_results_buffer_reg[4][40]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X39Y396        FDRE (Setup_DFF2_SLICEM_C_D)
+                                                      0.025     3.244    row_results_buffer_reg[4][40]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.710    
+  -------------------------------------------------------------------
+                         slack                                  0.534    
+
+Slack (MET) :             0.535ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            row_results_buffer_reg[1][42]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.678ns  (logic 0.587ns (21.919%)  route 2.091ns (78.081%))
+  Logic Levels:           10  (CARRY8=5 LUT5=1 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3457, unset)         0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X46Y391        FDRE                                         r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y391        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/Q
+                         net (fo=416, estimated)      0.642     0.750    u_cp_csr_gather_sum/cp_out_meta[2]
+    SLICE_X39Y378        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     0.801 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109/O
+                         net (fo=1, routed)           0.023     0.824    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109_n_0
+    SLICE_X39Y378        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     0.885 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72/O
+                         net (fo=1, routed)           0.000     0.885    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72_n_0
+    SLICE_X39Y378        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     0.913 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29/O
+                         net (fo=1, estimated)        0.481     1.394    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29_n_0
+    SLICE_X43Y381        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.036     1.430 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9/O
+                         net (fo=1, routed)           0.009     1.439    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9_n_0
+    SLICE_X43Y381        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     1.625 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.651    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2_n_0
+    SLICE_X43Y382        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.666 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.692    u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2_n_0
+    SLICE_X43Y383        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.707 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.733    u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2_n_0
+    SLICE_X43Y384        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.748 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.774    u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2_n_0
+    SLICE_X43Y385        CARRY8 (Prop_CARRY8_SLICEL_CI_O[2])
+                                                      0.067     1.841 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][47]_i_4/O[2]
+                         net (fo=1, estimated)        0.179     2.020    u_cp_csr_gather_sum/in3[42]
+    SLICE_X43Y387        LUT5 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.035     2.055 r  u_cp_csr_gather_sum/row_results_buffer[1][42]_i_1/O
+                         net (fo=32, estimated)       0.653     2.708    u_cp_csr_gather_sum_n_29
+    SLICE_X38Y390        FDRE                                         r  row_results_buffer_reg[1][42]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3457, unset)         0.020     3.353    clk
+    SLICE_X38Y390        FDRE                                         r  row_results_buffer_reg[1][42]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X38Y390        FDRE (Setup_HFF2_SLICEL_C_D)
+                                                      0.025     3.243    row_results_buffer_reg[1][42]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -2.708    
+  -------------------------------------------------------------------
+                         slack                                  0.535    
+
+Slack (MET) :             0.548ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            row_results_buffer_reg[4][42]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.666ns  (logic 0.587ns (22.018%)  route 2.079ns (77.982%))
+  Logic Levels:           10  (CARRY8=5 LUT5=1 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3457, unset)         0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X46Y391        FDRE                                         r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y391        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/Q
+                         net (fo=416, estimated)      0.642     0.750    u_cp_csr_gather_sum/cp_out_meta[2]
+    SLICE_X39Y378        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     0.801 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109/O
+                         net (fo=1, routed)           0.023     0.824    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109_n_0
+    SLICE_X39Y378        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     0.885 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72/O
+                         net (fo=1, routed)           0.000     0.885    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72_n_0
+    SLICE_X39Y378        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     0.913 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29/O
+                         net (fo=1, estimated)        0.481     1.394    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29_n_0
+    SLICE_X43Y381        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.036     1.430 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9/O
+                         net (fo=1, routed)           0.009     1.439    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9_n_0
+    SLICE_X43Y381        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     1.625 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.651    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2_n_0
+    SLICE_X43Y382        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.666 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.692    u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2_n_0
+    SLICE_X43Y383        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.707 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.733    u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2_n_0
+    SLICE_X43Y384        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.748 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.774    u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2_n_0
+    SLICE_X43Y385        CARRY8 (Prop_CARRY8_SLICEL_CI_O[2])
+                                                      0.067     1.841 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][47]_i_4/O[2]
+                         net (fo=1, estimated)        0.179     2.020    u_cp_csr_gather_sum/in3[42]
+    SLICE_X43Y387        LUT5 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.035     2.055 r  u_cp_csr_gather_sum/row_results_buffer[1][42]_i_1/O
+                         net (fo=32, estimated)       0.641     2.696    u_cp_csr_gather_sum_n_29
+    SLICE_X39Y390        FDRE                                         r  row_results_buffer_reg[4][42]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3457, unset)         0.021     3.354    clk
+    SLICE_X39Y390        FDRE                                         r  row_results_buffer_reg[4][42]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X39Y390        FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     3.244    row_results_buffer_reg[4][42]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.696    
+  -------------------------------------------------------------------
+                         slack                                  0.548    
+
+Slack (MET) :             0.551ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            row_results_buffer_reg[14][41]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.663ns  (logic 0.600ns (22.531%)  route 2.063ns (77.469%))
+  Logic Levels:           10  (CARRY8=5 LUT5=1 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3457, unset)         0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X46Y391        FDRE                                         r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y391        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/Q
+                         net (fo=416, estimated)      0.642     0.750    u_cp_csr_gather_sum/cp_out_meta[2]
+    SLICE_X39Y378        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     0.801 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109/O
+                         net (fo=1, routed)           0.023     0.824    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109_n_0
+    SLICE_X39Y378        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     0.885 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72/O
+                         net (fo=1, routed)           0.000     0.885    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72_n_0
+    SLICE_X39Y378        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     0.913 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29/O
+                         net (fo=1, estimated)        0.481     1.394    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29_n_0
+    SLICE_X43Y381        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.036     1.430 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9/O
+                         net (fo=1, routed)           0.009     1.439    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9_n_0
+    SLICE_X43Y381        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     1.625 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.651    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2_n_0
+    SLICE_X43Y382        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.666 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.692    u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2_n_0
+    SLICE_X43Y383        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.707 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.733    u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2_n_0
+    SLICE_X43Y384        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.748 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.774    u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2_n_0
+    SLICE_X43Y385        CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     1.850 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][47]_i_4/O[1]
+                         net (fo=1, estimated)        0.336     2.186    u_cp_csr_gather_sum/in3[41]
+    SLICE_X41Y391        LUT5 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     2.225 r  u_cp_csr_gather_sum/row_results_buffer[1][41]_i_1/O
+                         net (fo=32, estimated)       0.468     2.693    u_cp_csr_gather_sum_n_30
+    SLICE_X39Y394        FDRE                                         r  row_results_buffer_reg[14][41]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3457, unset)         0.021     3.354    clk
+    SLICE_X39Y394        FDRE                                         r  row_results_buffer_reg[14][41]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X39Y394        FDRE (Setup_GFF2_SLICEM_C_D)
+                                                      0.025     3.244    row_results_buffer_reg[14][41]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.693    
+  -------------------------------------------------------------------
+                         slack                                  0.551    
+
+Slack (MET) :             0.557ns  (required time - arrival time)
+  Source:                 u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            row_results_buffer_reg[5][40]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        2.657ns  (logic 0.580ns (21.829%)  route 2.077ns (78.171%))
+  Logic Levels:           10  (CARRY8=5 LUT5=1 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3457, unset)         0.030     0.030    u_cp_csr_gather_sum/clk
+    SLICE_X46Y391        FDRE                                         r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y391        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_cp_csr_gather_sum/meta_pipe_reg[5][2]__0/Q
+                         net (fo=416, estimated)      0.642     0.750    u_cp_csr_gather_sum/cp_out_meta[2]
+    SLICE_X39Y378        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     0.801 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109/O
+                         net (fo=1, routed)           0.023     0.824    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_109_n_0
+    SLICE_X39Y378        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     0.885 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72/O
+                         net (fo=1, routed)           0.000     0.885    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_72_n_0
+    SLICE_X39Y378        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     0.913 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29/O
+                         net (fo=1, estimated)        0.481     1.394    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_29_n_0
+    SLICE_X43Y381        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.036     1.430 r  u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9/O
+                         net (fo=1, routed)           0.009     1.439    u_cp_csr_gather_sum/row_results_buffer[1][15]_i_9_n_0
+    SLICE_X43Y381        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     1.625 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.651    u_cp_csr_gather_sum/row_results_buffer_reg[1][15]_i_2_n_0
+    SLICE_X43Y382        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.666 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.692    u_cp_csr_gather_sum/row_results_buffer_reg[1][23]_i_2_n_0
+    SLICE_X43Y383        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.707 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.733    u_cp_csr_gather_sum/row_results_buffer_reg[1][31]_i_2_n_0
+    SLICE_X43Y384        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.748 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.774    u_cp_csr_gather_sum/row_results_buffer_reg[1][39]_i_2_n_0
+    SLICE_X43Y385        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.830 r  u_cp_csr_gather_sum/row_results_buffer_reg[1][47]_i_4/O[0]
+                         net (fo=1, estimated)        0.256     2.086    u_cp_csr_gather_sum/in3[40]
+    SLICE_X41Y389        LUT5 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     2.125 r  u_cp_csr_gather_sum/row_results_buffer[1][40]_i_1/O
+                         net (fo=32, estimated)       0.562     2.687    u_cp_csr_gather_sum_n_31
+    SLICE_X39Y396        FDRE                                         r  row_results_buffer_reg[5][40]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3457, unset)         0.021     3.354    clk
+    SLICE_X39Y396        FDRE                                         r  row_results_buffer_reg[5][40]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X39Y396        FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     3.244    row_results_buffer_reg[5][40]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -2.687    
+  -------------------------------------------------------------------
+                         slack                                  0.557    
+
+
+
+

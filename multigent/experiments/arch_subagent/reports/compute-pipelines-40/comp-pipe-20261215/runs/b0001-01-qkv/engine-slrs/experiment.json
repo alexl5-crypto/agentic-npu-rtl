@@ -1,0 +1,16 @@
+{
+  "case": "b0001-01-qkv",
+  "arm": "fixed-source QKV, physical-constraint intervention",
+  "components": [
+    "cp_indexed_readout",
+    "cp_credit_sink",
+    "cp_systolic_skew"
+  ],
+  "placement": {
+    "engine_0": "SLR0",
+    "engine_1": "SLR1",
+    "engine_2": "SLR2"
+  },
+  "comparison_arm": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/fixed-source",
+  "unchanged_verified_rtl": true
+}

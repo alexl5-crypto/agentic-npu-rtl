@@ -1,0 +1,20 @@
+{
+  "case": "b0002-08-beamforming",
+  "arm": "consumer-local-codex-r01",
+  "author": "Codex local",
+  "components": [
+    "cp_p3_beam_combine",
+    "cp_p3_beam_engine",
+    "cp_p2_gru_dot16",
+    "cp_operand_broadcast"
+  ],
+  "testbench": "tb_p3_beam1024",
+  "reference_wns_ns": [
+    -11.311,
+    -2.39
+  ],
+  "control": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/controls/b0002-08-beamforming",
+  "control_manifest_sha256": "a5684678319b8761fb6619a22f0789e0cb42cc3ba39a4717a47e115d5f56c417",
+  "placement": "automatic",
+  "scope": "Four concurrent real 64-row by 1024 projections, full signed 16x16 multiply, 48-bit row sums and 49-bit complex results. Standalone public-interface arithmetic and transport gate on full physical dimensions."
+}

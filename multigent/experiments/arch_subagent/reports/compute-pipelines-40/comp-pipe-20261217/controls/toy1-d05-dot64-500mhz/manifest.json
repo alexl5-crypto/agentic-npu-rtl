@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.0,
+    "xdc": "constraints.xdc",
+    "ppa_requirements": {
+      "dsp": {
+        "max": 128
+      },
+      "lut": {
+        "max": 20000
+      },
+      "ff": {
+        "max": 40000
+      },
+      "bram_tiles": {
+        "max": 16
+      }
+    },
+    "collect_one_optimization": true,
+    "dataset_scope": "FRESH_TOY_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": false,
+    "optimization_request": "Collect one concrete RTL optimization proposal from the baseline measured reports, even when baseline passes. Improve routed critical path at the identical frozen clock, I/O constraints and resource ceilings. Retain all operands, outputs and contract. No optimization guidance is supplied.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/compute_top.sv": "0269020e6bcf2ae1721b9fff4ec2abc9b7ea20e371d7f19c2c65f6228d6e66b2",
+    "rtl/dotp64_pipeline_core.sv": "c73ec008bcec843fd978b4eb9953d1471c84b78f60b21e6986fad4d5d08215fe",
+    "run.tcl": "deb156edf209eb65fb21b50db8b34093058ec3be5489a15aa63e8c883cd2a38a",
+    "constraints.xdc": "cc9e66ea18d4589135ff3d79c9f9accc957c6900723fec8128b2f5d157bb9980"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "compute_top",
+    "architecture_version": 1,
+    "repair_iteration": 0,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "compute_top",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d05-dot64-500mhz/rtl/compute_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d05-dot64-500mhz/rtl/dotp64_pipeline_core.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d05-dot64-500mhz/rtl/compute_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d05-dot64-500mhz/rtl/dotp64_pipeline_core.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.062 MB sources in 3 modules, into 0.120 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.020 s (elab=0.001, cvt=0.012, bld=0.000); cpu 0.020 s on 1 threads; allocated 20.918 MB\n",
+      "stderr": "",
+      "error_diagnostics": [],
+      "top_module": "compute_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 1200,
+      "regression_seconds": 1800,
+      "vivado_seconds": 10800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

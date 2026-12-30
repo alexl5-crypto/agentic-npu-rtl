@@ -1,0 +1,1 @@
+For registered direct row and column requests, localize the two low bits of each coordinate at the 4x4 tile addressed on T. Preserve T+1 sampling of old accumulators even on a simultaneous clearing launch. Register each local selection level and delay the tile index to the T+3 merge. Keep one reserved reply, the original seven-edge internal response and external latency.

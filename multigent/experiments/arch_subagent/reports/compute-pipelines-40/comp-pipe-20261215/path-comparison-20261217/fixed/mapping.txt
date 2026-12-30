@@ -1,0 +1,40 @@
+operand source gen_eng[0].u_engine/gen_row[22].gen_col[31].u_pe/b_out_reg[8]/Q branch gen_eng[0].u_engine/gen_row[25].gen_col[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/B[8] sinks 2
+gen_eng[0].u_engine/gen_row[22].gen_col[31].u_pe/b_out_reg[8]/Q SLICE_X88Y322 X2Y5 SLR1
+gen_eng[0].u_engine/gen_row[25].gen_col[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/B[8] DSP48E2_X14Y105 X3Y4 SLR1
+sinks gen_eng[0].u_engine/gen_row[25].gen_col[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/B[8] gen_eng[0].u_engine/gen_row[23].gen_col[31].u_pe/b_out_reg[8]/D
+route node count 32
+node INT_X79Y358/EE4_E_BEG6
+node INT_X79Y358/INT_NODE_SDQ_38_INT_OUT0
+node INT_X81Y358/BYPASS_E7
+node INT_X81Y358/BYPASS_E9
+node INT_X81Y358/INT_NODE_IMUX_12_INT_OUT1
+node INT_X81Y358/INT_NODE_IMUX_19_INT_OUT1
+node INT_X81Y358/INT_NODE_GLOBAL_8_INT_OUT1
+node INT_X79Y346/NN12_BEG7
+node INT_X79Y334/NN12_BEG6
+node CLEM_X55Y322/CLE_CLE_M_SITE_0_FQ
+node INT_X55Y322/INT_NODE_SDQ_80_INT_OUT1
+node INT_X55Y322/SS4_W_BEG6
+node INT_X79Y322/NN12_BEG6
+node INT_X55Y318/INT_NODE_SDQ_80_INT_OUT1
+node INT_X55Y318/SS4_W_BEG6
+node INT_X79Y318/INT_NODE_SDQ_35_INT_OUT0
+node INT_X79Y318/NN4_E_BEG5
+node INT_X55Y314/EE12_BEG5
+node INT_X55Y314/SS12_BEG5
+node INT_X61Y314/EE12_BEG5
+node INT_X67Y314/EE12_BEG6
+node INT_X73Y314/EE12_BEG6
+node INT_X79Y314/INT_NODE_SDQ_35_INT_OUT0
+node INT_X79Y314/NN4_E_BEG5
+node INT_X55Y302/EE12_BEG5
+node INT_X61Y302/EE12_BEG5
+node INT_X67Y302/SS12_BEG5
+node INT_X67Y290/SS12_BEG4
+node INT_X67Y278/IMUX_E32
+node INT_X67Y278/INT_NODE_IMUX_19_INT_OUT1
+node INT_X67Y278/INT_INT_SDQ_6_INT_OUT0
+node INT_X67Y278/INT_NODE_SDQ_82_INT_OUT0
+enable source gen_eng[1].u_engine/busy_reg_0_BUFG_inst/O branch gen_eng[1].u_engine/gen_row[27].gen_col[16].u_pe/accum_out_reg/DSP_A_B_DATA_INST/CEA1 sinks 27402
+gen_eng[1].u_engine/busy_reg_0_BUFG_inst/O BUFGCE_X0Y97 X4Y4 SLR1
+gen_eng[1].u_engine/gen_row[27].gen_col[16].u_pe/accum_out_reg/DSP_A_B_DATA_INST/CEA1 DSP48E2_X16Y140 X4Y6 SLR1

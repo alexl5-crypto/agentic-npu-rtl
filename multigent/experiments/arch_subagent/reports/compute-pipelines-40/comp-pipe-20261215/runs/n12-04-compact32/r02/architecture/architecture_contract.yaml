@@ -1,0 +1,255 @@
+design:
+  name: n12_04_compact32
+  version: '1.0'
+  description: 32-lane stable sparse packet compactor with one input/output beat interface
+    and bounded latency.
+operations:
+- name: compact32_packet
+  kind: stream_compaction
+  coverage_family: stable_packet_compaction
+  coverage_family_source: novel
+  features:
+  - stable_lane_order
+  - mask_selected_copy
+  - popcount_count
+  - zero_fill_unused_lanes
+  - single_output_per_input_including_empty
+  - no_cross_input_state
+  feature_extensions:
+  - opaque_payload_passthrough
+  - tag_passthrough
+  - ii1_when_output_ready
+  - latency_bounded_under_ready_sink
+  semantics: 'For each accepted input beat, for lane index i in ascending order 0..LANES-1:
+    if keep[i]=1, copy 32-bit lane i payload into next output lane position. out_count
+    equals popcount(keep). Output lanes with index >= out_count are 0. Exactly one
+    output beat is produced per accepted input beat, including keep=0. out_tag equals
+    in_tag. No mixing across different input beats.'
+  inputs:
+  - in_data_obj
+  - in_keep_obj
+  - in_tag_obj
+  outputs:
+  - out_data_obj
+  - out_count_obj
+  - out_tag_obj
+data_types:
+- name: lane_word_t
+  role: per-lane payload
+  width_bits: 32
+  signed: false
+  representation: logic_vector
+  conversion_semantics: bit-preserving copy only
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: packet_data_t
+  role: 32-lane payload packet
+  width_bits: 1024
+  signed: false
+  representation: packed_logic_vector
+  conversion_semantics: 'lane slicing at 32*i +: 32'
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: keep_mask_t
+  role: lane keep mask
+  width_bits: 32
+  signed: false
+  representation: packed_logic_vector
+  conversion_semantics: bit i selects lane i
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: tag_t
+  role: transaction tag
+  width_bits: 16
+  signed: false
+  representation: logic_vector
+  conversion_semantics: bit-preserving passthrough
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: count_t
+  role: selected-lane count
+  width_bits: 6
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: exact popcount result 0..32
+  overflow_semantics: not_applicable (width covers max 32)
+  rounding_semantics: not_applicable
+data_objects:
+- name: in_data_obj
+  role: input payload packet
+  data_type: packet_data_t
+  dimensions:
+  - lane_index
+  producer: external
+  consumers:
+  - compact32_packet
+  external: true
+- name: in_keep_obj
+  role: input keep mask
+  data_type: keep_mask_t
+  dimensions:
+  - lane_index
+  producer: external
+  consumers:
+  - compact32_packet
+  external: true
+- name: in_tag_obj
+  role: input tag
+  data_type: tag_t
+  dimensions: []
+  producer: external
+  consumers:
+  - compact32_packet
+  external: true
+- name: out_data_obj
+  role: compacted payload packet
+  data_type: packet_data_t
+  dimensions:
+  - packed_lane_index
+  producer: compact32_packet
+  consumers:
+  - external
+  external: true
+- name: out_count_obj
+  role: number of valid compacted lanes
+  data_type: count_t
+  dimensions: []
+  producer: compact32_packet
+  consumers:
+  - external
+  external: true
+- name: out_tag_obj
+  role: output tag
+  data_type: tag_t
+  dimensions: []
+  producer: compact32_packet
+  consumers:
+  - external
+  external: true
+dimensions:
+- name: lane_index
+  semantic: Input lane index domain 0 <= i < LANES; EXCLUSIVE maximum equals LANES
+    (default 32).
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: LANES
+  range_kind: index
+- name: packed_lane_index
+  semantic: Output packed lane slot domain 0 <= j < LANES; slots j >= out_count are
+    zero-filled.
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: LANES
+  range_kind: index
+- name: selected_count_value
+  semantic: Popcount value domain 0..LANES inclusive (default 0..32).
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: LANES
+parameters:
+- name: LANES
+  default_value: '32'
+  legality_constraint: integer, LANES=32 for this fixed build
+  description: Number of physical lanes
+- name: LANE_W
+  default_value: '32'
+  legality_constraint: integer, LANE_W=32 for this fixed build
+  description: Bits per lane payload
+- name: TAG_W
+  default_value: '16'
+  legality_constraint: integer, TAG_W=16 for this fixed build
+  description: Tag width
+- name: COUNT_W
+  default_value: $clog2(LANES+1)
+  legality_constraint: COUNT_W >= 1
+  description: Encoded count width
+- name: FIFO_DEPTH
+  default_value: '32'
+  legality_constraint: integer, FIFO_DEPTH >= 1
+  description: Output reservation/result queue depth; bound to cp_compact_tree.FIFO_DEPTH
+    and cp_credit_sink.DEPTH in this design
+compute:
+  organization: single-stream fixed-function compaction datapath using catalog cp_compact_tree
+  dataflow: per-beat stateless transform then ordered output queue commit
+  parallelism: 32 lanes processed per accepted beat
+  scheduling: one beat admitted per cycle when in_ready=1; one beat emitted per cycle
+    when out_ready=1
+storage:
+- name: output_queue_storage
+  stored_objects:
+  - out_data_obj
+  - out_count_obj
+  - out_tag_obj
+  capacity_expression: FIFO_DEPTH entries of (LANES*LANE_W + COUNT_W + TAG_W) bits
+  capacity_at_default_parameters: 33472
+  access_pattern: one reservation per accepted input, one in-order commit per computed
+    result, one dequeue per output transfer
+  port_requirements: enqueue and dequeue each up to 1 beat/cycle
+  implementation_hint: cp_credit_sink within cp_compact_tree
+  reuse_semantics: no data reuse across beats
+  lifetime: from input acceptance until corresponding output transfer or reset abort
+pipeline:
+- stage: s0_accept
+  responsibility: accept atomic input beat when in_valid&&in_ready&&!rst and reserve
+    one output slot
+  registered: true
+  valid_behavior: captures input data/keep/tag exactly once per accepted beat
+  stall_behavior: if reservation unavailable or downstream backpressure propagates,
+    in_ready=0 and no acceptance
+- stage: s1_to_sN_compact
+  responsibility: compute stable compaction mapping, popcount, and zero-fill unused
+    lanes
+  registered: true
+  valid_behavior: produces exactly one result token for each accepted input token
+  stall_behavior: internal elastic/queued behavior preserves token order; no duplication
+    or loss
+- stage: s_out_queue
+  responsibility: hold result under out_valid until out_ready&&out_valid&&!rst transfer
+  registered: true
+  valid_behavior: ordered output with aligned data/count/tag
+  stall_behavior: while stalled, out_valid and payload fields remain stable
+control:
+  strategy: ready/valid flow control with reservation-based in-flight accounting
+  state_progression: idle/flowing states implicit in queue occupancy; each accepted
+    input creates one outstanding token and each accepted output retires one token
+  counters:
+  - outstanding_count (0..FIFO_DEPTH)
+  - optional popcount intermediate per beat
+  error_behavior: No explicit error output; protocol misuse outside contract (e.g.,
+    unstable input while stalled) is out-of-contract. Reset aborts in-flight work.
+  error_recovery: synchronous reset clears all valid/occupancy state; legal traffic
+    may resume immediately after reset deassertion.
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: out_valid deasserted, queues empty, no stale pending outputs, handshake/control
+    state initialized
+latency_model: 'Variable latency due to downstream stalls. Reference event: accepted
+  input beat at cycle t where transfer=(in_valid&&in_ready&&!rst). Completion event:
+  corresponding accepted output beat at cycle u where transfer=(out_valid&&out_ready&&!rst).
+  Under continuously ready sink (out_ready=1) and no reset interruption, 1 <= (u-t)
+  <= 24 cycles for every beat. Additional downstream stall cycles add 1:1 delay. Reset
+  between t and u aborts that beat and forbids later stale emission.'
+architectural_invariants:
+- Exactly one output beat per accepted input beat, including keep=0.
+- out_count equals popcount(in_keep).
+- Selected lanes appear in ascending original lane order.
+- Unused output lanes are zero.
+- out_tag equals input tag of the same accepted beat.
+- No cross-beat compaction or data mixing.
+- Input/output acceptance suppressed while rst=1; out_valid=0 during rst=1.
+open_assumptions:
+- Selected catalog module cp_compact_tree is functionally aligned with the requested
+  stable compaction semantics and throughput.
+- 'Instance binding is fixed for this build: cp_compact_tree(LANES=32, LANE_W=32,
+  TAG_W=16, COUNT_W=$clog2(33)=6, FIFO_DEPTH=32).'
+- 'Feedback-required binding is explicit: cp_compact_tree dependency binding sets
+  cp_credit_sink.DEPTH=FIFO_DEPTH=32 (library standalone default DEPTH=16 is non-applicable
+  here).'
+- No extra command/status sideband is added because user requested only listed ports
+  plus clk/rst.
+- Functional verification execution is outside this contract run and recorded as NOT_RUN
+  per STATIC_ONLY profile.

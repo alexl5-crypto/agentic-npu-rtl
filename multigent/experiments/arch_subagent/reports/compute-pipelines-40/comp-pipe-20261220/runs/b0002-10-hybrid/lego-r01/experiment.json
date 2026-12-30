@@ -1,0 +1,31 @@
+{
+  "case": "b0002-10-hybrid",
+  "arm": "lego-r01",
+  "testbench": "tb_p4_hybrid",
+  "components": [
+    "cp_indexed_readout",
+    "cp_operand_broadcast",
+    "cp_p3_stereo_spatial_readout",
+    "cp_p4_hybrid_bank",
+    "cp_p4_hybrid_gemm",
+    "cp_p4_hybrid_gemv",
+    "cp_p4_hybrid_row",
+    "cp_systolic_skew",
+    "cp_wave_mac",
+    "cp_wave_stereo_engine"
+  ],
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "Independent full-size top-level arithmetic and handshake simulation, standalone U280 at archived 250 MHz",
+  "expected_dsp": 4096,
+  "compute_cycles": [
+    184,
+    184,
+    136
+  ],
+  "read_latency_cycles": {
+    "gemm": 12,
+    "gemv": 8,
+    "gemv_pair": 9
+  }
+}

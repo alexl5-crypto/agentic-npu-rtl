@@ -1,0 +1,54 @@
+functional:
+- For each accepted frame start, exactly 1024 pixels are accepted on ch_pixels before
+  frame completion.
+- Input pixel order is interpreted strictly row-major over 32x32.
+- Exactly 900 outputs are transferred on ch_results per completed frame, with no border
+  outputs.
+- Each output sum exactly equals unsigned sum of the corresponding 3x3 neighborhood;
+  max observed legal sum <=2295.
+- 'Output coordinates are center coordinates and appear in row-major center order:
+  (1,1) ... (30,30).'
+- All outputs of a frame carry the accepted frame_tag of that frame.
+- 'No frame overlap: no second start transfer while busy=1.'
+- busy stays asserted through the final output transfer cycle and deasserts the next
+  cycle.
+- With continuous pixel offer after start and out_ready always 1, one pixel is accepted
+  per cycle and final output transfer occurs within 1100 cycles from start acceptance.
+- Reset during any phase aborts frame, clears pending outputs, and no stale pre-reset
+  output is transferred after reset release.
+- Uninitialized/invalid line-buffer contents do not affect any transferred output
+  (first valid output only after sufficient accepted pixels).
+verification:
+- Reference-model comparison uses exact integer arithmetic (no tolerance).
+- Run directed boundary tests for all-zero frame, all-255 frame, impulse pixel, checkerboard,
+  and random frames.
+- Run randomized regression with >=100 legal frame transactions including random input
+  bubbles and random finite output backpressure.
+- 'Include reset tests: reset in IDLE, during ingest, during output stall, and immediately
+  before/after final output.'
+- 'Include protocol/lifecycle tests: start while busy (must stall, not accept), held
+  start_valid until ready, held in_valid while stalled with stable payload, held out_valid
+  under out_ready=0 with stable payload.'
+- Completion behavior tests verify per-frame output count and busy deassert ordering.
+- 'Error-behavior scope: no explicit error signal; verify non-acceptance/recovery
+  behavior for out-of-phase transfers and legal resume.'
+- For this collection profile, functional verification result field is recorded as
+  NOT_RUN in produced evidence artifacts (not PASS).
+rtl:
+- 'Generated RTL must be synthesizable SystemVerilog and avoid forbidden constructs:
+  real, shortreal, delay statements, force/release, classes.'
+- Top module name must be compute_top with only declared public ports plus clk/rst.
+- No false paths or multicycle path exceptions used to satisfy timing contract.
+- Storage remains bounded; no unbounded queues.
+- Backpressure and stall-stability properties hold exactly per ready/valid rules with
+  !rst transfer gating.
+fpga_handoff:
+- Target flow is Vivado OOC for xcu280-fsvh2892-2L-e, single clk, synchronous active-high
+  rst.
+- Constraints use 400 MHz clock period 2.5 ns, clock uncertainty 0.10 ns, input/output
+  delays 0.25 ns.
+- Report deterministic tool outputs only; do not estimate or fabricate PPA/timing
+  metrics.
+- 'Resource ceilings to enforce/check: LUT<=100000, FF<=200000, DSP<=64, BRAM36<=128.'
+- 'Per fixed experiment contract: baseline implementation plus at most one evidence-backed
+  RTL optimization (or one repair if baseline fails) under unchanged constraints.'

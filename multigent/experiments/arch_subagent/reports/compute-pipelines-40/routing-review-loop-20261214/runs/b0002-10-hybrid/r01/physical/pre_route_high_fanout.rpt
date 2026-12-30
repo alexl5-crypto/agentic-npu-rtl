@@ -1,0 +1,71 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Mon Dec 14 03:30:06 2026
+| Host         : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 50 -file pre_route_high_fanout.rpt
+| Design       : b0002_10_hybrid_top
+| Device       : xcu280
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++-------------------------------------------------------------+--------+-------------+
+| Net Name                                                    | Fanout | Driver Type |
++-------------------------------------------------------------+--------+-------------+
+| rst                                                         |  60520 | PORT        |
+| u_gemv_engine/accum                                         |   6144 | LUT6        |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[8][0]              |   3543 | BUFGCE      |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[7]_0[0]            |   3472 | BUFGCE      |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[9][0]              |   3411 | BUFGCE      |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[9]_0[0]            |   3411 | BUFGCE      |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[7]_1[0]            |   2857 | BUFGCE      |
+| G_GEMM[1].u_gemm_engine/SR[0]_bufg_place                    |   2837 | LUT3        |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[7][0]_bufg_place   |   2447 | LUT3        |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[9]_1[0]            |   2378 | BUFGCE      |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[9]_1[0]_bufg_place |   2231 | LUT3        |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[7][0]              |   2162 | BUFGCE      |
+| G_GEMM[1].u_gemm_engine/SR[0]                               |   1772 | BUFGCE      |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[7]_1[0]_bufg_place |   1752 | LUT3        |
+| G_GEMM[1].u_gemm_engine/G_PE_ROW[1].G_PE_COL[16].u_pe/RSTP  |   1533 | BUFGCE      |
+| G_GEMM[0].u_gemm_engine/G_PE_ROW[1].G_PE_COL[16].u_pe/RSTP  |   1419 | BUFGCE      |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[9][0]_bufg_place   |   1198 | LUT3        |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[9]_0[0]_bufg_place |   1198 | LUT3        |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[7]_0[0]_bufg_place |   1137 | LUT3        |
+| G_GEMM[1].u_gemm_engine/read_req_reg_reg[8][0]_bufg_place   |   1066 | LUT3        |
+| read_req_reg_reg_n_0_[6]                                    |    688 | FDRE        |
+| G_GEMM[0].u_gemm_engine/p_0_out__111                        |    580 | LUT1        |
+| load_cmd_payload[17]                                        |    419 | PORT        |
+| load_cmd_payload[18]                                        |    419 | PORT        |
+| load_cmd_payload[12]                                        |    418 | PORT        |
+| load_cmd_payload[13]                                        |    418 | PORT        |
+| load_cmd_payload[14]                                        |    418 | PORT        |
+| load_cmd_payload[15]                                        |    418 | PORT        |
+| load_cmd_payload[16]                                        |    418 | PORT        |
+| u_gemv_engine/read_rsp_valid_r_reg[0]                       |    393 | LUT4        |
+| u_gemv_engine/read_group_pipe_reg[1]_402[2]                 |    385 | FDRE        |
+| u_gemv_engine/read_group_pipe_reg[1]_402[3]                 |    385 | FDRE        |
+| u_gemv_engine/read_group_pipe_reg[1]_402[4]                 |    385 | FDRE        |
+| u_gemv_engine/read_group_pipe_reg[1]_402[1]                 |    384 | FDRE        |
+| u_gemv_engine/u_x_bank/q[111]                               |    384 | RAMB36E2    |
+| u_gemv_engine/u_x_bank/q[127]                               |    384 | RAMB36E2    |
+| u_gemv_engine/u_x_bank/q[15]                                |    384 | RAMB36E2    |
+| u_gemv_engine/u_x_bank/q[31]                                |    384 | RAMB36E2    |
+| u_gemv_engine/u_x_bank/q[47]                                |    384 | RAMB36E2    |
+| u_gemv_engine/u_x_bank/q[63]                                |    384 | RAMB36E2    |
+| u_gemv_engine/u_x_bank/q[79]                                |    384 | RAMB36E2    |
+| u_gemv_engine/u_x_bank/q[95]                                |    384 | RAMB36E2    |
+| read_req_reg_reg_n_0_[5]_repN_57                            |    365 | FDRE        |
+| read_req_reg_reg_n_0_[6]_repN_15                            |    365 | FDRE        |
+| read_req_reg_reg_n_0_[5]_repN_113                           |    361 | FDRE        |
+| read_req_reg_reg_n_0_[6]_repN_111                           |    361 | FDRE        |
+| read_req_reg_reg_n_0_[5]_repN_5                             |    360 | FDRE        |
+| read_req_reg_reg_n_0_[6]_repN_13                            |    360 | FDRE        |
+| read_req_reg_reg_n_0_[5]_repN_137                           |    354 | FDRE        |
+| read_req_reg_reg_n_0_[5]_repN_41                            |    354 | FDRE        |
++-------------------------------------------------------------+--------+-------------+
+
+

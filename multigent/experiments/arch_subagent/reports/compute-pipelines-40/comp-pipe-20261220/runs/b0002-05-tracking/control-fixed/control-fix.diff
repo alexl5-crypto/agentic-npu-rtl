@@ -1,0 +1,121 @@
+--- a/rtl/gemm_engine.sv
++++ b/rtl/gemm_engine.sv
+@@ -75,6 +75,7 @@
+ 
+     logic [RUN_W-1:0] run_count;
+     logic [K_W-1:0]   k_count;
++    logic             clear_accum_pending;
+     logic             clear_accum_pulse;
+     logic             read_issue;
+     logic             read_valid_d;
+@@ -107,7 +108,10 @@
+     logic signed [ACC_W-1:0] row_data [0:ROW_STAGES][0:ROW_TILES-1];
+     logic                    row_hit  [0:ROW_STAGES][0:ROW_TILES-1];
+ 
+-    assign read_issue = busy && (k_count < K_W'(PE_K));
++    // A request accepted on the same edge as start samples the old
++    // accumulator at the readout leaf two clocks later. Issue the first
++    // RAM read on that edge and let the leaf sample before the NBA clear.
++    assign read_issue = busy && !clear_accum_pending && (k_count < K_W'(PE_K));
+ 
+     always_ff @(posedge clk) begin
+         if (rst) begin
+@@ -115,12 +119,14 @@
+             done              <= 1'b0;
+             run_count         <= '0;
+             k_count           <= '0;
++            clear_accum_pending <= 1'b0;
+             clear_accum_pulse <= 1'b0;
+             active_a_bank     <= 1'b0;
+             active_b_bank     <= 1'b0;
+             read_valid_d      <= 1'b0;
+         end else begin
+-            clear_accum_pulse <= 1'b0;
++            clear_accum_pending <= 1'b0;
++            clear_accum_pulse <= clear_accum_pending;
+             read_valid_d      <= read_issue;
+ 
+             if (start_fire && !busy) begin
+@@ -136,10 +142,10 @@
+                     active_b_bank <= 1'b0;
+                 end
+                 if (start_clear_accum)
+-                    clear_accum_pulse <= 1'b1;
++                    clear_accum_pending <= 1'b1;
+             end else if (busy) begin
+                 run_count <= run_count + RUN_W'(1);
+-                if (k_count < K_W'(PE_K))
++                if (read_issue)
+                     k_count <= k_count + K_W'(1);
+                 if (run_count == RUN_W'(RUN_CYCLES-1)) begin
+                     busy <= 1'b0;
+@@ -207,17 +213,45 @@
+ 
+     generate
+         for (gr = 0; gr < PE_ROWS; gr++) begin : G_A_BOUNDARY
++            logic signed [15:0] selected;
+             if (OPERAND_BUFFERS == 1) begin
+-                assign a_boundary[gr] = a_rd_data[0][gr];
++                assign selected = a_rd_data[0][gr];
+             end else begin
+-                assign a_boundary[gr] = active_a_bank ? a_rd_data[1][gr] : a_rd_data[0][gr];
++                assign selected = active_a_bank ? a_rd_data[1][gr] : a_rd_data[0][gr];
++            end
++            // Match the valid wave at PE (r,c), which arrives at k+r+c.
++            // The PE valid chain discards all stale data before that wave.
++            if (gr == 0) begin
++                assign a_boundary[gr] = selected;
++            end else begin : G_SKEW
++                logic signed [15:0] delay_q [0:gr-1];
++                always_ff @(posedge clk) begin
++                    delay_q[0] <= selected;
++                    for (int d=1; d<gr; d++)
++                        delay_q[d] <= delay_q[d-1];
++                end
++                assign a_boundary[gr] = delay_q[gr-1];
+             end
+         end
+         for (gc = 0; gc < PE_COLS; gc++) begin : G_B_BOUNDARY
++            logic signed [15:0] selected;
+             if (OPERAND_BUFFERS == 1) begin
+-                assign b_boundary[gc] = b_rd_data[0][gc];
++                assign selected = b_rd_data[0][gc];
+             end else begin
+-                assign b_boundary[gc] = active_b_bank ? b_rd_data[1][gc] : b_rd_data[0][gc];
++                assign selected = active_b_bank ? b_rd_data[1][gc] : b_rd_data[0][gc];
++            end
++            // Match the valid wave at PE (r,c), which arrives at k+r+c.
++            // The PE valid chain discards all stale data before that wave.
++            if (gc == 0) begin
++                assign b_boundary[gc] = selected;
++            end else begin : G_SKEW
++                logic signed [15:0] delay_q [0:gc-1];
++                always_ff @(posedge clk) begin
++                    delay_q[0] <= selected;
++                    for (int d=1; d<gc; d++)
++                        delay_q[d] <= delay_q[d-1];
++                end
++                assign b_boundary[gc] = delay_q[gc-1];
+             end
+         end
+     endgenerate
+--- a/rtl/tracking_covariance_top.sv
++++ b/rtl/tracking_covariance_top.sv
+@@ -96,7 +96,7 @@
+             assign start_fire_eng[g] = start_fire && start_mask[g];
+ 
+             if ((NUM_ENGINES == 2) && (g == 0)) begin : G_ENG_SLR0
+-                (* keep_hierarchy = "yes", USER_SLR_ASSIGNMENT = "SLR0" *)
++                (* keep_hierarchy = "yes" *)
+                 gemm_engine #(
+                     .PE_ROWS(PE_ROWS),
+                     .PE_COLS(PE_COLS),
+@@ -128,7 +128,7 @@
+                     .result_valid(eng_result_valid[g])
+                 );
+             end else if ((NUM_ENGINES == 2) && (g == 1)) begin : G_ENG_SLR1
+-                (* keep_hierarchy = "yes", USER_SLR_ASSIGNMENT = "SLR1" *)
++                (* keep_hierarchy = "yes" *)
+                 gemm_engine #(
+                     .PE_ROWS(PE_ROWS),
+                     .PE_COLS(PE_COLS),

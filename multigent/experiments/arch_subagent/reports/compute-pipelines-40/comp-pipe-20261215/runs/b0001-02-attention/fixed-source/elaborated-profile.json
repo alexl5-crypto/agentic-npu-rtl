@@ -1,0 +1,22 @@
+{
+  "top": "b0001_02_attention_top",
+  "rtl": {
+    "attention_score_engine.sv": "fe9ecc73f9992084aae7d562d0dca5817041fc06f1fafabe6de93cc57ac31e0d",
+    "b0001_02_attention_top.sv": "96b8c8238f5ee76a245a252d147df4b01f722ef838d34577212955fae6fa0efb",
+    "cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+    "cp_load_dispatch.sv": "2204eee0a149f0c890382a0a17033150779d8cfc67376d743cbb658a27fce8a8",
+    "systolic_pe_int16_int48.sv": "f297697dfd5f29f1299efb4c4b02469b35562c80dd70556c322a323d195d3fa8"
+  },
+  "profile": {
+    "cp_load_dispatch": [
+      {
+        "parameters": {
+          "CMD_W": 532,
+          "DESTS": 4,
+          "DEST_W": 2
+        },
+        "instances": 1
+      }
+    ]
+  }
+}

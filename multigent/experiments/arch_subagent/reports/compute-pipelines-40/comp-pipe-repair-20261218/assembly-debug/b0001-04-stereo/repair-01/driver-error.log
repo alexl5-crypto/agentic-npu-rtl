@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/repair.py", line 135, in run
+    assemble(parent,w,target)
+  File "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/repair.py", line 58, in assemble
+    raise ValueError('Need one unambiguous parameterized binding')
+ValueError: Need one unambiguous parameterized binding

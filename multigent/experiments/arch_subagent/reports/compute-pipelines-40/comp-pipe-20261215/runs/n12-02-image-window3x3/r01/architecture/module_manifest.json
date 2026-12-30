@@ -1,0 +1,332 @@
+{
+  "top": "compute_top",
+  "modules": [
+    {
+      "name": "compute_top",
+      "responsibility": "Top-level public interface module; instantiates cp_window_sum3x3 with fixed build parameters and exposes only requested ports.",
+      "dependencies": [
+        "cp_window_sum3x3"
+      ],
+      "parameters": [
+        "WIDTH",
+        "HEIGHT",
+        "PIXEL_W",
+        "TAG_W",
+        "SUM_W",
+        "ROW_W",
+        "COL_W",
+        "TOTAL_PIXELS",
+        "CENTER_ROWS",
+        "CENTER_COLS",
+        "TOTAL_OUTPUTS",
+        "FIFO_DEPTH",
+        "RESULT_W"
+      ],
+      "stateful": false,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous active-high reset."
+        },
+        {
+          "name": "start_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Start valid."
+        },
+        {
+          "name": "start_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Start ready."
+        },
+        {
+          "name": "frame_tag",
+          "direction": "input",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "Frame tag on start command."
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Busy status."
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input pixel valid."
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input pixel ready."
+        },
+        {
+          "name": "in_pixel",
+          "direction": "input",
+          "width": "PIXEL_W",
+          "signed": false,
+          "semantics": "Input pixel value."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output ready."
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "SUM_W",
+          "signed": false,
+          "semantics": "3x3 window sum."
+        },
+        {
+          "name": "out_row",
+          "direction": "output",
+          "width": "ROW_W",
+          "signed": false,
+          "semantics": "Center row coordinate."
+        },
+        {
+          "name": "out_col",
+          "direction": "output",
+          "width": "COL_W",
+          "signed": false,
+          "semantics": "Center col coordinate."
+        },
+        {
+          "name": "out_frame_tag",
+          "direction": "output",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "Output frame tag."
+        }
+      ]
+    },
+    {
+      "name": "cp_window_sum3x3",
+      "responsibility": "Core streaming 3x3 window-sum engine with line-buffer reuse, coordinate/tag generation, and ordered result buffering.",
+      "dependencies": [
+        "cp_credit_sink"
+      ],
+      "parameters": [
+        "WIDTH",
+        "HEIGHT",
+        "PIXEL_W",
+        "TAG_W",
+        "FIFO_DEPTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous active-high reset."
+        },
+        {
+          "name": "start_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Start command valid."
+        },
+        {
+          "name": "start_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Start command ready."
+        },
+        {
+          "name": "frame_tag",
+          "direction": "input",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "Frame tag captured on accepted start."
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Engine busy indicator."
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input pixel valid."
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input pixel ready."
+        },
+        {
+          "name": "in_pixel",
+          "direction": "input",
+          "width": "PIXEL_W",
+          "signed": false,
+          "semantics": "Input pixel."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output tuple valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output tuple ready."
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "SUM_W",
+          "signed": false,
+          "semantics": "Output sum; exact unsigned 3x3 box sum."
+        },
+        {
+          "name": "out_row",
+          "direction": "output",
+          "width": "ROW_W",
+          "signed": false,
+          "semantics": "Output center row coordinate."
+        },
+        {
+          "name": "out_col",
+          "direction": "output",
+          "width": "COL_W",
+          "signed": false,
+          "semantics": "Output center col coordinate."
+        },
+        {
+          "name": "out_frame_tag",
+          "direction": "output",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "Output frame tag passthrough."
+        }
+      ]
+    },
+    {
+      "name": "cp_credit_sink",
+      "responsibility": "Ordered bounded result queue used internally by cp_window_sum3x3 for backpressure-safe output retirement.",
+      "dependencies": [],
+      "parameters": [
+        "RESULT_W",
+        "FIFO_DEPTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Reset."
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Reservation valid for fixed-output transaction slot."
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Reservation ready."
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Result commit valid."
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "RESULT_W",
+          "signed": false,
+          "semantics": "Committed result data."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output ready."
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "RESULT_W",
+          "signed": false,
+          "semantics": "Output result data."
+        }
+      ]
+    }
+  ]
+}

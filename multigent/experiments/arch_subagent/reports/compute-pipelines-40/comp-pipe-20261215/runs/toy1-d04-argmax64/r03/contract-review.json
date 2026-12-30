@@ -1,0 +1,16 @@
+{
+  "status": "APPROVED",
+  "summary": "Contracts are internally consistent with the user request and comp_pipe catalog usage: top-level ports/signing/widths match exactly, argmax semantics (signed compare across all 64 lanes with smallest-index tie-break) are explicit, ready/valid/reset/ordering rules are executable, bounded credit-backed storage and throughput/latency obligations are stated, and STATIC_ONLY scope is applied without weakening functional requirements.",
+  "findings": [],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "aad687d8db25ea7c372f8322afa9528a8c42d315c862b478148a98216b5a4359",
+    "architect_result.json": "d875b2f63617493cf7c1b2e5ebca8c5cf05e24a54477b1d6fcaaea3fa9426fc9",
+    "architecture_contract.yaml": "3ec455a3acf9c33aa7ba2863ced3bb5a7c902b2de6141236a2658f263d02292e",
+    "comp_pipe/cp_argmax_tree.sv": "24193cbcf852230e32aea2989c33adb8e93f9d332601ddeda678cf091be823f5",
+    "comp_pipe/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "comp_pipe/cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+    "comp_pipe_selection.json": "755495859530007031fe3e45dbfac42075128541f23bdcf89fd36d702d02f1c5",
+    "interface_contract.yaml": "65a5caa117430b0ddcaff1be4d5ed567813544bdd68da36913cf0648af643a0a",
+    "module_manifest.json": "abf1168a6a35e3be79095da822e33633da5969eaa481973b940bfd45ed9f8903"
+  }
+}

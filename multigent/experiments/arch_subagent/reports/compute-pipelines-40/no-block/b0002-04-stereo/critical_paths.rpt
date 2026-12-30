@@ -1,0 +1,788 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Fri Dec  4 14:17:43 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file critical_paths.rpt
+| Design            : b0002_04_stereo_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -1.225ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[10]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 1.981ns (37.969%)  route 3.236ns (62.031%))
+  Logic Levels:           10  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT2=2 LUT6=3)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=125029, unset)       0.030     0.030    g_eng[0].u_engine/clk
+    SLICE_X142Y388       FDRE                                         r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y388       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/Q
+                         net (fo=111, routed)         0.134     0.240    g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out_reg[0]_2
+    SLICE_X143Y388       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.149     0.389 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out[15]_i_3__6/O
+                         net (fo=89, routed)          0.572     0.961    g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_4__21
+    SLICE_X137Y389       LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.014 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_5__6/O
+                         net (fo=3, routed)           1.236     2.250    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_3
+    SLICE_X91Y391        LUT6 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.053     2.303 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_4__21/O
+                         net (fo=1, routed)           0.061     2.364    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/p_2430_in
+    SLICE_X91Y391        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.148     2.512 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19/O
+                         net (fo=16, routed)          0.933     3.445    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_n_0
+    SLICE_X44Y391        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.497 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[4]_i_1__36/O
+                         net (fo=4, routed)           0.300     3.797    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/B[4]
+    DSP48E2_X5Y150       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     3.948 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     3.948    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X5Y150       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     4.021 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     4.021    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X5Y150       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[10])
+                                                      0.609     4.630 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER_INST/V[10]
+                         net (fo=1, routed)           0.000     4.630    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER.V<10>
+    DSP48E2_X5Y150       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[10]_V_DATA[10])
+                                                      0.046     4.676 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA_INST/V_DATA[10]
+                         net (fo=1, routed)           0.000     4.676    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA.V_DATA<10>
+    DSP48E2_X5Y150       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[10]_ALU_OUT[10])
+                                                      0.571     5.247 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU_INST/ALU_OUT[10]
+                         net (fo=1, routed)           0.000     5.247    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU.ALU_OUT<10>
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=125029, unset)       0.043     4.043    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/CLK
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X5Y150       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[10])
+                                                      0.015     4.023    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.023    
+                         arrival time                          -5.247    
+  -------------------------------------------------------------------
+                         slack                                 -1.225    
+
+Slack (VIOLATED) :        -1.225ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[11]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 1.981ns (37.969%)  route 3.236ns (62.031%))
+  Logic Levels:           10  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT2=2 LUT6=3)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=125029, unset)       0.030     0.030    g_eng[0].u_engine/clk
+    SLICE_X142Y388       FDRE                                         r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y388       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/Q
+                         net (fo=111, routed)         0.134     0.240    g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out_reg[0]_2
+    SLICE_X143Y388       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.149     0.389 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out[15]_i_3__6/O
+                         net (fo=89, routed)          0.572     0.961    g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_4__21
+    SLICE_X137Y389       LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.014 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_5__6/O
+                         net (fo=3, routed)           1.236     2.250    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_3
+    SLICE_X91Y391        LUT6 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.053     2.303 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_4__21/O
+                         net (fo=1, routed)           0.061     2.364    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/p_2430_in
+    SLICE_X91Y391        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.148     2.512 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19/O
+                         net (fo=16, routed)          0.933     3.445    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_n_0
+    SLICE_X44Y391        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.497 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[4]_i_1__36/O
+                         net (fo=4, routed)           0.300     3.797    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/B[4]
+    DSP48E2_X5Y150       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     3.948 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     3.948    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X5Y150       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     4.021 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     4.021    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X5Y150       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[11])
+                                                      0.609     4.630 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER_INST/V[11]
+                         net (fo=1, routed)           0.000     4.630    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER.V<11>
+    DSP48E2_X5Y150       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[11]_V_DATA[11])
+                                                      0.046     4.676 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA_INST/V_DATA[11]
+                         net (fo=1, routed)           0.000     4.676    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA.V_DATA<11>
+    DSP48E2_X5Y150       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[11]_ALU_OUT[11])
+                                                      0.571     5.247 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU_INST/ALU_OUT[11]
+                         net (fo=1, routed)           0.000     5.247    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU.ALU_OUT<11>
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=125029, unset)       0.043     4.043    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/CLK
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X5Y150       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[11])
+                                                      0.015     4.023    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.023    
+                         arrival time                          -5.247    
+  -------------------------------------------------------------------
+                         slack                                 -1.225    
+
+Slack (VIOLATED) :        -1.225ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[12]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 1.981ns (37.969%)  route 3.236ns (62.031%))
+  Logic Levels:           10  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT2=2 LUT6=3)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=125029, unset)       0.030     0.030    g_eng[0].u_engine/clk
+    SLICE_X142Y388       FDRE                                         r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y388       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/Q
+                         net (fo=111, routed)         0.134     0.240    g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out_reg[0]_2
+    SLICE_X143Y388       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.149     0.389 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out[15]_i_3__6/O
+                         net (fo=89, routed)          0.572     0.961    g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_4__21
+    SLICE_X137Y389       LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.014 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_5__6/O
+                         net (fo=3, routed)           1.236     2.250    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_3
+    SLICE_X91Y391        LUT6 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.053     2.303 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_4__21/O
+                         net (fo=1, routed)           0.061     2.364    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/p_2430_in
+    SLICE_X91Y391        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.148     2.512 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19/O
+                         net (fo=16, routed)          0.933     3.445    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_n_0
+    SLICE_X44Y391        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.497 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[4]_i_1__36/O
+                         net (fo=4, routed)           0.300     3.797    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/B[4]
+    DSP48E2_X5Y150       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     3.948 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     3.948    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X5Y150       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     4.021 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     4.021    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X5Y150       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[12])
+                                                      0.609     4.630 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER_INST/V[12]
+                         net (fo=1, routed)           0.000     4.630    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER.V<12>
+    DSP48E2_X5Y150       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[12]_V_DATA[12])
+                                                      0.046     4.676 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA_INST/V_DATA[12]
+                         net (fo=1, routed)           0.000     4.676    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA.V_DATA<12>
+    DSP48E2_X5Y150       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[12]_ALU_OUT[12])
+                                                      0.571     5.247 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU_INST/ALU_OUT[12]
+                         net (fo=1, routed)           0.000     5.247    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU.ALU_OUT<12>
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=125029, unset)       0.043     4.043    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/CLK
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X5Y150       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[12])
+                                                      0.015     4.023    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.023    
+                         arrival time                          -5.247    
+  -------------------------------------------------------------------
+                         slack                                 -1.225    
+
+Slack (VIOLATED) :        -1.225ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[13]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 1.981ns (37.969%)  route 3.236ns (62.031%))
+  Logic Levels:           10  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT2=2 LUT6=3)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=125029, unset)       0.030     0.030    g_eng[0].u_engine/clk
+    SLICE_X142Y388       FDRE                                         r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y388       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/Q
+                         net (fo=111, routed)         0.134     0.240    g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out_reg[0]_2
+    SLICE_X143Y388       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.149     0.389 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out[15]_i_3__6/O
+                         net (fo=89, routed)          0.572     0.961    g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_4__21
+    SLICE_X137Y389       LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.014 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_5__6/O
+                         net (fo=3, routed)           1.236     2.250    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_3
+    SLICE_X91Y391        LUT6 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.053     2.303 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_4__21/O
+                         net (fo=1, routed)           0.061     2.364    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/p_2430_in
+    SLICE_X91Y391        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.148     2.512 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19/O
+                         net (fo=16, routed)          0.933     3.445    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_n_0
+    SLICE_X44Y391        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.497 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[4]_i_1__36/O
+                         net (fo=4, routed)           0.300     3.797    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/B[4]
+    DSP48E2_X5Y150       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     3.948 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     3.948    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X5Y150       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     4.021 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     4.021    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X5Y150       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[13])
+                                                      0.609     4.630 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER_INST/V[13]
+                         net (fo=1, routed)           0.000     4.630    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER.V<13>
+    DSP48E2_X5Y150       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[13]_V_DATA[13])
+                                                      0.046     4.676 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA_INST/V_DATA[13]
+                         net (fo=1, routed)           0.000     4.676    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA.V_DATA<13>
+    DSP48E2_X5Y150       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[13]_ALU_OUT[13])
+                                                      0.571     5.247 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU_INST/ALU_OUT[13]
+                         net (fo=1, routed)           0.000     5.247    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU.ALU_OUT<13>
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=125029, unset)       0.043     4.043    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/CLK
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X5Y150       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[13])
+                                                      0.015     4.023    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.023    
+                         arrival time                          -5.247    
+  -------------------------------------------------------------------
+                         slack                                 -1.225    
+
+Slack (VIOLATED) :        -1.225ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[14]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 1.981ns (37.969%)  route 3.236ns (62.031%))
+  Logic Levels:           10  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT2=2 LUT6=3)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=125029, unset)       0.030     0.030    g_eng[0].u_engine/clk
+    SLICE_X142Y388       FDRE                                         r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y388       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/Q
+                         net (fo=111, routed)         0.134     0.240    g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out_reg[0]_2
+    SLICE_X143Y388       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.149     0.389 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out[15]_i_3__6/O
+                         net (fo=89, routed)          0.572     0.961    g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_4__21
+    SLICE_X137Y389       LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.014 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_5__6/O
+                         net (fo=3, routed)           1.236     2.250    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_3
+    SLICE_X91Y391        LUT6 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.053     2.303 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_4__21/O
+                         net (fo=1, routed)           0.061     2.364    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/p_2430_in
+    SLICE_X91Y391        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.148     2.512 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19/O
+                         net (fo=16, routed)          0.933     3.445    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_n_0
+    SLICE_X44Y391        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.497 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[4]_i_1__36/O
+                         net (fo=4, routed)           0.300     3.797    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/B[4]
+    DSP48E2_X5Y150       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     3.948 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     3.948    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X5Y150       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     4.021 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     4.021    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X5Y150       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[14])
+                                                      0.609     4.630 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER_INST/V[14]
+                         net (fo=1, routed)           0.000     4.630    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER.V<14>
+    DSP48E2_X5Y150       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[14]_V_DATA[14])
+                                                      0.046     4.676 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA_INST/V_DATA[14]
+                         net (fo=1, routed)           0.000     4.676    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA.V_DATA<14>
+    DSP48E2_X5Y150       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[14]_ALU_OUT[14])
+                                                      0.571     5.247 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU_INST/ALU_OUT[14]
+                         net (fo=1, routed)           0.000     5.247    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU.ALU_OUT<14>
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=125029, unset)       0.043     4.043    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/CLK
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X5Y150       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[14])
+                                                      0.015     4.023    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.023    
+                         arrival time                          -5.247    
+  -------------------------------------------------------------------
+                         slack                                 -1.225    
+
+Slack (VIOLATED) :        -1.225ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[15]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 1.981ns (37.969%)  route 3.236ns (62.031%))
+  Logic Levels:           10  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT2=2 LUT6=3)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=125029, unset)       0.030     0.030    g_eng[0].u_engine/clk
+    SLICE_X142Y388       FDRE                                         r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y388       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/Q
+                         net (fo=111, routed)         0.134     0.240    g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out_reg[0]_2
+    SLICE_X143Y388       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.149     0.389 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out[15]_i_3__6/O
+                         net (fo=89, routed)          0.572     0.961    g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_4__21
+    SLICE_X137Y389       LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.014 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_5__6/O
+                         net (fo=3, routed)           1.236     2.250    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_3
+    SLICE_X91Y391        LUT6 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.053     2.303 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_4__21/O
+                         net (fo=1, routed)           0.061     2.364    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/p_2430_in
+    SLICE_X91Y391        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.148     2.512 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19/O
+                         net (fo=16, routed)          0.933     3.445    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_n_0
+    SLICE_X44Y391        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.497 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[4]_i_1__36/O
+                         net (fo=4, routed)           0.300     3.797    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/B[4]
+    DSP48E2_X5Y150       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     3.948 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     3.948    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X5Y150       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     4.021 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     4.021    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X5Y150       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[15])
+                                                      0.609     4.630 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER_INST/V[15]
+                         net (fo=1, routed)           0.000     4.630    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER.V<15>
+    DSP48E2_X5Y150       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[15]_V_DATA[15])
+                                                      0.046     4.676 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA_INST/V_DATA[15]
+                         net (fo=1, routed)           0.000     4.676    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA.V_DATA<15>
+    DSP48E2_X5Y150       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[15]_ALU_OUT[15])
+                                                      0.571     5.247 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU_INST/ALU_OUT[15]
+                         net (fo=1, routed)           0.000     5.247    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU.ALU_OUT<15>
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=125029, unset)       0.043     4.043    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/CLK
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X5Y150       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[15])
+                                                      0.015     4.023    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.023    
+                         arrival time                          -5.247    
+  -------------------------------------------------------------------
+                         slack                                 -1.225    
+
+Slack (VIOLATED) :        -1.225ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[16]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 1.981ns (37.969%)  route 3.236ns (62.031%))
+  Logic Levels:           10  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT2=2 LUT6=3)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=125029, unset)       0.030     0.030    g_eng[0].u_engine/clk
+    SLICE_X142Y388       FDRE                                         r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y388       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/Q
+                         net (fo=111, routed)         0.134     0.240    g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out_reg[0]_2
+    SLICE_X143Y388       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.149     0.389 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out[15]_i_3__6/O
+                         net (fo=89, routed)          0.572     0.961    g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_4__21
+    SLICE_X137Y389       LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.014 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_5__6/O
+                         net (fo=3, routed)           1.236     2.250    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_3
+    SLICE_X91Y391        LUT6 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.053     2.303 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_4__21/O
+                         net (fo=1, routed)           0.061     2.364    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/p_2430_in
+    SLICE_X91Y391        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.148     2.512 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19/O
+                         net (fo=16, routed)          0.933     3.445    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_n_0
+    SLICE_X44Y391        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.497 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[4]_i_1__36/O
+                         net (fo=4, routed)           0.300     3.797    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/B[4]
+    DSP48E2_X5Y150       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     3.948 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     3.948    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X5Y150       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     4.021 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     4.021    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X5Y150       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[16])
+                                                      0.609     4.630 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER_INST/V[16]
+                         net (fo=1, routed)           0.000     4.630    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER.V<16>
+    DSP48E2_X5Y150       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[16]_V_DATA[16])
+                                                      0.046     4.676 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA_INST/V_DATA[16]
+                         net (fo=1, routed)           0.000     4.676    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA.V_DATA<16>
+    DSP48E2_X5Y150       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[16]_ALU_OUT[16])
+                                                      0.571     5.247 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU_INST/ALU_OUT[16]
+                         net (fo=1, routed)           0.000     5.247    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU.ALU_OUT<16>
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=125029, unset)       0.043     4.043    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/CLK
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X5Y150       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[16])
+                                                      0.015     4.023    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.023    
+                         arrival time                          -5.247    
+  -------------------------------------------------------------------
+                         slack                                 -1.225    
+
+Slack (VIOLATED) :        -1.225ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[17]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 1.981ns (37.969%)  route 3.236ns (62.031%))
+  Logic Levels:           10  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT2=2 LUT6=3)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=125029, unset)       0.030     0.030    g_eng[0].u_engine/clk
+    SLICE_X142Y388       FDRE                                         r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y388       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/Q
+                         net (fo=111, routed)         0.134     0.240    g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out_reg[0]_2
+    SLICE_X143Y388       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.149     0.389 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out[15]_i_3__6/O
+                         net (fo=89, routed)          0.572     0.961    g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_4__21
+    SLICE_X137Y389       LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.014 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_5__6/O
+                         net (fo=3, routed)           1.236     2.250    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_3
+    SLICE_X91Y391        LUT6 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.053     2.303 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_4__21/O
+                         net (fo=1, routed)           0.061     2.364    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/p_2430_in
+    SLICE_X91Y391        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.148     2.512 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19/O
+                         net (fo=16, routed)          0.933     3.445    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_n_0
+    SLICE_X44Y391        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.497 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[4]_i_1__36/O
+                         net (fo=4, routed)           0.300     3.797    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/B[4]
+    DSP48E2_X5Y150       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     3.948 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     3.948    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X5Y150       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     4.021 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     4.021    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X5Y150       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[17])
+                                                      0.609     4.630 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER_INST/V[17]
+                         net (fo=1, routed)           0.000     4.630    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER.V<17>
+    DSP48E2_X5Y150       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[17]_V_DATA[17])
+                                                      0.046     4.676 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA_INST/V_DATA[17]
+                         net (fo=1, routed)           0.000     4.676    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA.V_DATA<17>
+    DSP48E2_X5Y150       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[17]_ALU_OUT[17])
+                                                      0.571     5.247 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU_INST/ALU_OUT[17]
+                         net (fo=1, routed)           0.000     5.247    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU.ALU_OUT<17>
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[17]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=125029, unset)       0.043     4.043    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/CLK
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X5Y150       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[17])
+                                                      0.015     4.023    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.023    
+                         arrival time                          -5.247    
+  -------------------------------------------------------------------
+                         slack                                 -1.225    
+
+Slack (VIOLATED) :        -1.225ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[18]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 1.981ns (37.969%)  route 3.236ns (62.031%))
+  Logic Levels:           10  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT2=2 LUT6=3)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=125029, unset)       0.030     0.030    g_eng[0].u_engine/clk
+    SLICE_X142Y388       FDRE                                         r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y388       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/Q
+                         net (fo=111, routed)         0.134     0.240    g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out_reg[0]_2
+    SLICE_X143Y388       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.149     0.389 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out[15]_i_3__6/O
+                         net (fo=89, routed)          0.572     0.961    g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_4__21
+    SLICE_X137Y389       LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.014 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_5__6/O
+                         net (fo=3, routed)           1.236     2.250    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_3
+    SLICE_X91Y391        LUT6 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.053     2.303 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_4__21/O
+                         net (fo=1, routed)           0.061     2.364    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/p_2430_in
+    SLICE_X91Y391        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.148     2.512 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19/O
+                         net (fo=16, routed)          0.933     3.445    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_n_0
+    SLICE_X44Y391        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.497 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[4]_i_1__36/O
+                         net (fo=4, routed)           0.300     3.797    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/B[4]
+    DSP48E2_X5Y150       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     3.948 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     3.948    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X5Y150       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     4.021 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     4.021    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X5Y150       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[18])
+                                                      0.609     4.630 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER_INST/V[18]
+                         net (fo=1, routed)           0.000     4.630    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER.V<18>
+    DSP48E2_X5Y150       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[18]_V_DATA[18])
+                                                      0.046     4.676 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA_INST/V_DATA[18]
+                         net (fo=1, routed)           0.000     4.676    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA.V_DATA<18>
+    DSP48E2_X5Y150       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[18]_ALU_OUT[18])
+                                                      0.571     5.247 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU_INST/ALU_OUT[18]
+                         net (fo=1, routed)           0.000     5.247    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU.ALU_OUT<18>
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[18]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=125029, unset)       0.043     4.043    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/CLK
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X5Y150       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[18])
+                                                      0.015     4.023    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.023    
+                         arrival time                          -5.247    
+  -------------------------------------------------------------------
+                         slack                                 -1.225    
+
+Slack (VIOLATED) :        -1.225ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[19]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 1.981ns (37.969%)  route 3.236ns (62.031%))
+  Logic Levels:           10  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT2=2 LUT6=3)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=125029, unset)       0.030     0.030    g_eng[0].u_engine/clk
+    SLICE_X142Y388       FDRE                                         r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y388       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[0].u_engine/step_ctr_reg[4]_rep__0/Q
+                         net (fo=111, routed)         0.134     0.240    g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out_reg[0]_2
+    SLICE_X143Y388       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.149     0.389 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[4].u_pe/a_out[15]_i_3__6/O
+                         net (fo=89, routed)          0.572     0.961    g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_4__21
+    SLICE_X137Y389       LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.014 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[53].u_pe/b_out[15]_i_5__6/O
+                         net (fo=3, routed)           1.236     2.250    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_3
+    SLICE_X91Y391        LUT6 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.053     2.303 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_4__21/O
+                         net (fo=1, routed)           0.061     2.364    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/p_2430_in
+    SLICE_X91Y391        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.148     2.512 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19/O
+                         net (fo=16, routed)          0.933     3.445    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[15]_i_2__19_n_0
+    SLICE_X44Y391        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.497 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/b_out[4]_i_1__36/O
+                         net (fo=4, routed)           0.300     3.797    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/B[4]
+    DSP48E2_X5Y150       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     3.948 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     3.948    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X5Y150       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     4.021 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     4.021    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X5Y150       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[19])
+                                                      0.609     4.630 f  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER_INST/V[19]
+                         net (fo=1, routed)           0.000     4.630    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_MULTIPLIER.V<19>
+    DSP48E2_X5Y150       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[19]_V_DATA[19])
+                                                      0.046     4.676 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA_INST/V_DATA[19]
+                         net (fo=1, routed)           0.000     4.676    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_M_DATA.V_DATA<19>
+    DSP48E2_X5Y150       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[19]_ALU_OUT[19])
+                                                      0.571     5.247 r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU_INST/ALU_OUT[19]
+                         net (fo=1, routed)           0.000     5.247    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_ALU.ALU_OUT<19>
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/ALU_OUT[19]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=125029, unset)       0.043     4.043    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/CLK
+    DSP48E2_X5Y150       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X5Y150       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[19])
+                                                      0.015     4.023    g_eng[0].u_engine/g_pe_r[0].g_pe_c[51].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.023    
+                         arrival time                          -5.247    
+  -------------------------------------------------------------------
+                         slack                                 -1.225    
+
+
+
+

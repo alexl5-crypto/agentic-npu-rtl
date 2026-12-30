@@ -1,0 +1,9 @@
+{
+  "status": "READY",
+  "selected": [
+    "cp_byte_rle",
+    "cp_compact_tree",
+    "cp_credit_sink"
+  ],
+  "repair": "Saved model response; metadata only, independently re-reviewed"
+}

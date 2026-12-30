@@ -1,0 +1,5 @@
+In the 350 MHz archive, k_counter drives a combinational value selection, signed difference, product and accumulator update in one cycle (19 mapped levels, −3.577 ns). Ordinary round one introduces a product cut but still has 16 levels from k_counter to a product register (−2.509 ns).
+
+Separate the address and arithmetic intervals. Use one synchronous bank per A row and B column with registered read data. Zero-extend unsigned bytes, subtract zero points as signed nine-bit values, then register each delta. A cp_p2_outer_product streams 128 sets of 64 parallel products, with registered multipliers and a product-only first update in each lane. A 25-bit signed accumulator covers the maximum magnitude 128×255² = 8,323,200. A registered cp_indexed_readout with 2×2 leaves drains row-major values. Align the original column bias, add in 33 signed bits and sign-extend the result to 48. Reserve an eight-entry credit queue slot per issued word. Hold the job tag until the final word retires and admit no overlapping load/start. No placement rules.
+
+The separate local simulation checks arithmetic and protocol. Archived STATIC_ONLY verification remains unchanged.

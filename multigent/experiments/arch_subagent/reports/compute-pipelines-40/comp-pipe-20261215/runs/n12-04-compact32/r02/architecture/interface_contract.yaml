@@ -1,0 +1,143 @@
+protocol: ready_valid
+clock: clk
+reset: rst
+channels:
+- name: input_packet_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: accept one atomic input packet (data+keep+tag)
+  data_objects:
+  - in_data_obj
+  - in_keep_obj
+  - in_tag_obj
+  metadata: []
+  framing: single-beat packet; no separate start/end markers
+  ordering: acceptance order defines job order; no reordering
+  backpressure: DUT drives in_ready; transfer only when in_valid&&in_ready&&!rst
+- name: output_packet_ch
+  direction: output
+  protocol_profile: ready_valid
+  purpose: emit one compacted output packet (data+count+tag) per accepted input
+  data_objects:
+  - out_data_obj
+  - out_count_obj
+  - out_tag_obj
+  metadata: []
+  framing: single-beat packet; one output beat per accepted input beat
+  ordering: output order matches accepted input order
+  backpressure: sink drives out_ready; DUT holds valid/payload stable while stalled
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Primary synchronous clock.
+  reset_value: '0'
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset. When rst=1, transfers are suppressed, out_valid=0,
+    and in-flight work is aborted.
+  reset_value: '1'
+- name: in_valid
+  role: valid
+  semantic_class: null
+  channel: input_packet_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Producer valid for input packet.
+  reset_value: '0'
+- name: in_ready
+  role: ready
+  semantic_class: null
+  channel: input_packet_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: DUT ready to accept input packet.
+  reset_value: '0'
+- name: in_data
+  role: payload
+  semantic_class: data
+  channel: input_packet_ch
+  direction: input
+  width: '1024'
+  signed: false
+  semantic: '32 lanes, lane i at bits [32*i +: 32].'
+  reset_value: '0'
+- name: in_keep
+  role: keep
+  semantic_class: byte_enable
+  channel: input_packet_ch
+  direction: input
+  width: '32'
+  signed: false
+  semantic: Lane keep mask; bit i qualifies lane i.
+  reset_value: '0'
+- name: in_tag
+  role: metadata
+  semantic_class: identifier
+  channel: input_packet_ch
+  direction: input
+  width: '16'
+  signed: false
+  semantic: Opaque tag associated with packet.
+  reset_value: '0'
+- name: out_valid
+  role: valid
+  semantic_class: null
+  channel: output_packet_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: DUT valid for output packet.
+  reset_value: '0'
+- name: out_ready
+  role: ready
+  semantic_class: null
+  channel: output_packet_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Sink ready for output packet.
+  reset_value: '0'
+- name: out_data
+  role: payload
+  semantic_class: data
+  channel: output_packet_ch
+  direction: output
+  width: '1024'
+  signed: false
+  semantic: Compacted lanes in slots 0..out_count-1; remaining slots zero.
+  reset_value: '0'
+- name: out_count
+  role: metadata
+  semantic_class: length
+  channel: output_packet_ch
+  direction: output
+  width: '6'
+  signed: false
+  semantic: Number of kept lanes, 0..32.
+  reset_value: '0'
+- name: out_tag
+  role: metadata
+  semantic_class: identifier
+  channel: output_packet_ch
+  direction: output
+  width: '16'
+  signed: false
+  semantic: Tag passthrough corresponding to same packet.
+  reset_value: '0'
+global_handshake_rules:
+  transfer_condition: A channel transfer occurs iff ready && valid && !rst.
+  stall_behavior: Input producer must hold valid payload stable until transfer. DUT
+    must hold out_valid and all output payload/metadata stable while out_valid &&
+    !out_ready. Reset may withdraw pending valid and abort pending beats.

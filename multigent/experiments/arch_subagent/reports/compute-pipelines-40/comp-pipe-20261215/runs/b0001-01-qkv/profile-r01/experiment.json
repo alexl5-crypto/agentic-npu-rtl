@@ -1,0 +1,1 @@
+{"case": "b0001-01-qkv", "expected": ["cp_indexed_readout"], "timing_evidence": "250 MHz. Each PE accumulator has a broad combinational index mux into a central result register. Keep local banks and all concurrent engines. Directed checks also caught missing operand skew."}

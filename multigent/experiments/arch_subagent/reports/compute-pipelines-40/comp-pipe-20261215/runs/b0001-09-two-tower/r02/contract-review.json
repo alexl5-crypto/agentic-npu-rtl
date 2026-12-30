@@ -1,0 +1,25 @@
+{
+  "status": "REVISION_REQUIRED",
+  "summary": "Contract is close, but has blocking ambiguities/contradictions in verification scope and global read-response ordering that can lead to divergent compliant implementations.",
+  "findings": [
+    {
+      "contract_path": "architecture/acceptance_criteria.yaml::verification",
+      "issue": "Verification requirements are internally contradictory for the authorized STATIC_ONLY trajectory: it says functional simulation/regression must be NOT_RUN, but also requires protocol/backpressure/reset/completion tests and randomized transactions with a software oracle.",
+      "requested_change": "Make verification scope consistent with STATIC_ONLY by marking simulation-based checks as not required for this run (informative/future), while keeping lint/elaboration and Vivado artifact requirements normative."
+    },
+    {
+      "contract_path": "architecture/interface_contract.yaml::channels[read_req_ch,resp_ch] + architecture/architecture_contract.yaml::control/state_progression + acceptance_criteria.functional[\"Output ordering for read responses equals accepted read_req order.\"]",
+      "issue": "Global read-response ordering is required, but response merge behavior across two concurrently running engines is not frozen. With per-engine response generation, different arbitration/credit choices could reorder responses while still matching other rules.",
+      "requested_change": "Add an explicit architectural rule for cross-engine read-response handling (e.g., single global outstanding read, or mandatory in-order response queue/tagging and deterministic arbiter) so accepted read_req order is unambiguous and implementable."
+    }
+  ],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "1ca455401a4f3b7c19369bdf124ca25fb86294cb8d72bd0af7dadc702c84d3a4",
+    "architect_result.json": "52f75caa869478a30d0b98f76785f4b569ffc49f9d1b38d7ff1f7b146980d3b7",
+    "architecture_contract.yaml": "b5f92614a67d5a818a2e6f387a6a7c96c67f78d76761ad80c98208ef735bcb26",
+    "comp_pipe/cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+    "comp_pipe_selection.json": "7a23c25f4d84ff416f4314e5bd8c4f9a2c1774912a027995c2d4d967c6775f0f",
+    "interface_contract.yaml": "cd7731a716f84b3744bb5f48e98fb85300a480b2d20d014db656499e6f8a1c04",
+    "module_manifest.json": "bec24f9a1cc7113fd7766b5d469113f931730379a24457db26db6a90e18cfe47"
+  }
+}

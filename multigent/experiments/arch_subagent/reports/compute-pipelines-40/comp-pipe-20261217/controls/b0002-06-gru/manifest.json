@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "b0002_06_gru_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 4.0,
+    "dataset_scope": "FRESH_PROMPT_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": true,
+    "rtl_integrity_requirements": {
+      "minimum_dsp": 3687,
+      "modeled_dsp": 4608
+    },
+    "optimization_request": "At most ONE additional optimization proposal after the baseline; preserve all physical engines, arithmetic and outputs. Improve routed timing at the fixed clock. A timing-failing result is still a useful data point. No requirement to reach passing timing before stopping.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/b0002_06_gru_top.sv": "cf4e7d782b8995d00f2b9811e8882b43a64a0905c5bf6fe2d129c4a8e3b7d89d",
+    "rtl/gru_gemv_engine.sv": "501338941bd376de0c0406b091f23165661603eb73ffc0aac2de5521216076e0",
+    "rtl/gru_loader_ctrl.sv": "05af47405d33adcb0a42c819124d8e59a168540e8ac9511aacaeeed4ab24365b",
+    "rtl/gru_row_dot16.sv": "baf39f68d69bf20d3ca9ca2f1acc36de04603d63d6aa6f7da073f0e6d8d8e4c8",
+    "run.tcl": "f8f172d068b33f94ec2fff415bcb8b91467af7b8dfabfc5422d572e02b411266"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "b0002_06_gru_top",
+    "architecture_version": 1,
+    "repair_iteration": 0,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "b0002_06_gru_top",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/b0002_06_gru_top.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_loader_ctrl.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_row_dot16.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/b0002_06_gru_top.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_loader_ctrl.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_row_dot16.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.168 MB sources in 5 modules, into 7.419 MB in 17 C++ files needing 0.000 MB\n- Verilator: Walltime 1.714 s (elab=0.018, cvt=1.504, bld=0.000); cpu 1.714 s on 1 threads; allocated 118.840 MB\n",
+      "stderr": "%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_loader_ctrl.sv:45:41: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'engine_id_raw' generates 2 bits.\n                                                                                                                 : ... note: In instance 'b0002_06_gru_top.u_loader_ctrl'\n   45 |     assign eng_valid   = (engine_id_raw < ENGINE_COUNT);\n      |                                         ^\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_loader_ctrl.sv:52:60: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'word_addr' generates 6 bits.\n                                                                                                                 : ... note: In instance 'b0002_06_gru_top.u_loader_ctrl'\n   52 |             range_valid = (group_id == 7'd0) && (word_addr < K_WORDS);\n      |                                                            ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_loader_ctrl.sv:54:37: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'group_id' generates 7 bits.\n                                                                                                                 : ... note: In instance 'b0002_06_gru_top.u_loader_ctrl'\n   54 |             range_valid = (group_id < ROWS) && (word_addr < K_WORDS);\n      |                                     ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_loader_ctrl.sv:54:59: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'word_addr' generates 6 bits.\n                                                                                                                 : ... note: In instance 'b0002_06_gru_top.u_loader_ctrl'\n   54 |             range_valid = (group_id < ROWS) && (word_addr < K_WORDS);\n      |                                                           ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv:70:62: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'k_count' generates 7 bits.\n                                                                                                                 : ... note: In instance 'b0002_06_gru_top.g_engines[2].u_engine'\n   70 |     assign compute_issue = (state == ST_COMPUTE) && (k_count < K_WORDS);\n      |                                                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv:79:85: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'wr_word_addr' generates 6 bits.\n                                                                                                                 : ... note: In instance 'b0002_06_gru_top.g_engines[2].u_engine'\n   79 |         if (wr_fire && idle_for_write && (wr_operand_kind == 2'd0) && (wr_word_addr < K_WORDS)) begin\n      |                                                                                     ^\n%Warning-WIDTHTRUNC: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv:83:35: Bit extraction of array[63:0] requires 6 bit index, not 7 bits.\n                                                                                                                : ... note: In instance 'b0002_06_gru_top.g_engines[2].u_engine'\n   83 |             vec_rd_word <= vec_mem[k_count];\n      |                                   ^\n                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=0.000\n                     ... Use \"/* verilator lint_off WIDTHTRUNC */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv:93:115: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'wr_word_addr' generates 6 bits.\n                                                                                                                  : ... note: In instance 'b0002_06_gru_top.g_engines[2].u_engine'\n   93 |                 if (wr_fire && idle_for_write && (wr_operand_kind == 2'd1) && (wr_row_idx == gi) && (wr_word_addr < K_WORDS)) begin\n      |                                                                                                                   ^\n%Warning-WIDTHTRUNC: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv:97:47: Bit extraction of array[63:0] requires 6 bit index, not 7 bits.\n                                                                                                                : ... note: In instance 'b0002_06_gru_top.g_engines[2].u_engine'\n   97 |                     wgt_rd_word[gi] <= wgt_mem[k_count];\n      |                                               ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv:138:44: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'wr_word_addr' generates 6 bits.\n                                                                                                                  : ... note: In instance 'b0002_06_gru_top.g_engines[2].u_engine'\n  138 |                 end else if ((wr_word_addr >= K_WORDS) || ((wr_operand_kind == 2'd1) && (wr_row_idx >= ROWS))) begin\n      |                                            ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv:138:101: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'wr_row_idx' generates 7 bits.\n                                                                                                                   : ... note: In instance 'b0002_06_gru_top.g_engines[2].u_engine'\n  138 |                 end else if ((wr_word_addr >= K_WORDS) || ((wr_operand_kind == 2'd1) && (wr_row_idx >= ROWS))) begin\n      |                                                                                                     ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv:159:37: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'k_count' generates 7 bits.\n                                                                                                                  : ... note: In instance 'b0002_06_gru_top.g_engines[2].u_engine'\n  159 |                         if (k_count < K_WORDS) begin\n      |                                     ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv:167:41: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'drain_count' generates 3 bits.\n                                                                                                                  : ... note: In instance 'b0002_06_gru_top.g_engines[2].u_engine'\n  167 |                         if (drain_count < PIPE_DOT_LAT) begin\n      |                                         ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/gru_gemv_engine.sv:194:34: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'read_req_row' generates 7 bits.\n                                                                                                                  : ... note: In instance 'b0002_06_gru_top.g_engines[2].u_engine'\n  194 |                 if (read_req_row < ROWS) begin\n      |                                  ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/b0002_06_gru_top.sv:101:45: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'req_engine_idx' generates 2 bits.\n                                                                                                                   : ... note: In instance 'b0002_06_gru_top'\n  101 |     assign req_eng_valid  = (req_engine_idx < ENGINE_COUNT);\n      |                                             ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-06-gru/rtl/b0002_06_gru_top.sv:102:42: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'req_row_idx' generates 7 bits.\n                                                                                                                   : ... note: In instance 'b0002_06_gru_top'\n  102 |     assign req_row_valid  = (req_row_idx < ROWS);\n      |                                          ^\n",
+      "error_diagnostics": [],
+      "top_module": "b0002_06_gru_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 1200,
+      "regression_seconds": 1800,
+      "vivado_seconds": 28800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

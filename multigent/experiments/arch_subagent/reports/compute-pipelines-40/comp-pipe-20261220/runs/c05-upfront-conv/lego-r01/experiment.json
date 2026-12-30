@@ -1,0 +1,12 @@
+{
+  "case": "c05-upfront-conv",
+  "arm": "lego-r01",
+  "components": [
+    "cp_p4_dot_core"
+  ],
+  "testbench": "tb_p4_fixed112",
+  "placement": "automatic",
+  "scope": "U280 OOC, independent full-size top-level simulation",
+  "author": "Local Codex",
+  "latency": 16
+}

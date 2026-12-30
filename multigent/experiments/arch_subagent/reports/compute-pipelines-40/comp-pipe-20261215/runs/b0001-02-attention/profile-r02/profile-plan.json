@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "module": "cp_elastic_stage",
+      "boundary": "Insert at the measured critical boundary: from top-level accepted load command (`load_valid&&load_ready`) to each engine-local BRAM write control fanout (write enable/address/data). Keep existing loader decode, systolic skew, and result readout unchanged.",
+      "admission": "Ready/valid two-slot admission on the 532-bit atomic load packet (20 control + 512 data). Transfer rule remains `ready&&valid`; payload held stable while stalled. This registers ready and decouples distant BRAM enable timing while preserving sustained 1 beat/clk when drained.",
+      "parameter_bindings": "DATA_W=532; instantiate one stage per independent load write path (minimum: per engine destination queue output)."
+    }
+  ],
+  "handoff": "Smallest change: add only this boundary register stage. Public loader bandwidth remains 1x512b beat/cycle; load-to-local-write latency increases by +1 cycle (and up to +2 cycles buffering under transient backpressure), so start/owed-write gating must account for the staged acceptance point. No arithmetic width, numerical behavior, array structure, or result ordering changes.",
+  "selected": [
+    "cp_elastic_stage"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MISMATCH"
+}

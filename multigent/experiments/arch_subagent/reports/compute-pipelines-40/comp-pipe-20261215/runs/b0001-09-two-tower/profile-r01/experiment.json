@@ -1,0 +1,1 @@
+{"case": "b0001-09-two-tower", "expected": ["cp_operand_broadcast"], "timing_evidence": "225 MHz. The first product stage is already isolated, but the vector BRAM to DSP-operand stage has a 1,920-sink net and zero intervening logic."}

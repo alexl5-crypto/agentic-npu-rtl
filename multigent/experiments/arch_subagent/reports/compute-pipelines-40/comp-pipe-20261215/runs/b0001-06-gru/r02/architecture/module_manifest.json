@@ -1,0 +1,390 @@
+{
+  "top": "b0001_06_gru_top",
+  "modules": [
+    {
+      "name": "b0001_06_gru_top",
+      "responsibility": "Top-level interface decode, per-engine instantiation/control, load/start/read handshakes, status/error generation.",
+      "dependencies": [
+        "gru_gemv_engine",
+        "cp_operand_broadcast"
+      ],
+      "parameters": [
+        "ENGINES",
+        "ROWS",
+        "LANES",
+        "K",
+        "KV_WORDS",
+        "DATA_W",
+        "ACC_W",
+        "LOAD_DATA_W",
+        "ROW_IDX_W",
+        "ENGINE_IDX_W",
+        "KWORD_ADDR_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "synchronous active-high reset"
+        },
+        {
+          "name": "load_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "load channel valid"
+        },
+        {
+          "name": "load_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "load channel ready"
+        },
+        {
+          "name": "load_payload",
+          "direction": "input",
+          "width": "530",
+          "signed": false,
+          "semantics": "packed load command"
+        },
+        {
+          "name": "start_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start channel valid"
+        },
+        {
+          "name": "start_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "start channel ready"
+        },
+        {
+          "name": "start_payload",
+          "direction": "input",
+          "width": "7",
+          "signed": false,
+          "semantics": "packed start command"
+        },
+        {
+          "name": "read_req_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read request valid"
+        },
+        {
+          "name": "read_req_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read request ready"
+        },
+        {
+          "name": "read_req_payload",
+          "direction": "input",
+          "width": "9",
+          "signed": false,
+          "semantics": "packed read request"
+        },
+        {
+          "name": "read_rsp_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read response valid"
+        },
+        {
+          "name": "read_rsp_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read response ready"
+        },
+        {
+          "name": "read_rsp_payload",
+          "direction": "output",
+          "width": "76",
+          "signed": false,
+          "semantics": "packed read response"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "ENGINES",
+          "signed": false,
+          "semantics": "per-engine busy"
+        },
+        {
+          "name": "done",
+          "direction": "output",
+          "width": "ENGINES",
+          "signed": false,
+          "semantics": "per-engine done pulse"
+        },
+        {
+          "name": "protocol_error",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "illegal command pulse"
+        }
+      ]
+    },
+    {
+      "name": "gru_gemv_engine",
+      "responsibility": "One engine: operand memories, vector broadcast feed, row dot/reduce/accumulate pipeline, busy/done control, readout mux.",
+      "dependencies": [
+        "gru_dot16_reduce",
+        "cp_operand_broadcast"
+      ],
+      "parameters": [
+        "ROWS",
+        "LANES",
+        "K",
+        "KV_WORDS",
+        "DATA_W",
+        "ACC_W",
+        "ROW_IDX_W",
+        "KWORD_ADDR_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reset"
+        },
+        {
+          "name": "load_we",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "qualified legal load strobe"
+        },
+        {
+          "name": "load_operand_sel",
+          "direction": "input",
+          "width": "2",
+          "signed": false,
+          "semantics": "0=weight 1=vector"
+        },
+        {
+          "name": "load_row_idx",
+          "direction": "input",
+          "width": "ROW_IDX_W",
+          "signed": false,
+          "semantics": "weight row index"
+        },
+        {
+          "name": "load_kword_addr",
+          "direction": "input",
+          "width": "KWORD_ADDR_W",
+          "signed": false,
+          "semantics": "kword address"
+        },
+        {
+          "name": "load_data",
+          "direction": "input",
+          "width": "LOAD_DATA_W",
+          "signed": false,
+          "semantics": "load data word"
+        },
+        {
+          "name": "start",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start pulse"
+        },
+        {
+          "name": "sum_clear",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clear accumulators at job start"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine busy"
+        },
+        {
+          "name": "done",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "done pulse"
+        },
+        {
+          "name": "read_req_fire",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "accepted read request for this engine"
+        },
+        {
+          "name": "read_row_idx",
+          "direction": "input",
+          "width": "ROW_IDX_W",
+          "signed": false,
+          "semantics": "row select"
+        },
+        {
+          "name": "read_rsp_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read response valid before top mux"
+        },
+        {
+          "name": "read_rsp_data64",
+          "direction": "output",
+          "width": "64",
+          "signed": false,
+          "semantics": "sign-extended accumulator"
+        }
+      ]
+    },
+    {
+      "name": "gru_dot16_reduce",
+      "responsibility": "Per-row lane products and balanced registered reduction to sint48 partial.",
+      "dependencies": [],
+      "parameters": [
+        "LANES",
+        "DATA_W",
+        "ACC_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reset for valid pipeline only"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "input valid"
+        },
+        {
+          "name": "a_word",
+          "direction": "input",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "weight word lanes"
+        },
+        {
+          "name": "b_word",
+          "direction": "input",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "vector word lanes"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "output valid"
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "ACC_W",
+          "signed": true,
+          "semantics": "reduced signed sum"
+        }
+      ]
+    },
+    {
+      "name": "cp_operand_broadcast",
+      "responsibility": "Catalog one-cycle registered vector-word distribution to row groups.",
+      "dependencies": [],
+      "parameters": [
+        "WORD_W",
+        "GROUPS"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_word",
+          "direction": "input",
+          "width": "WORD_W",
+          "signed": false,
+          "semantics": "in word"
+        },
+        {
+          "name": "group_valid",
+          "direction": "output",
+          "width": "GROUPS",
+          "signed": false,
+          "semantics": "group valid"
+        },
+        {
+          "name": "group_words",
+          "direction": "output",
+          "width": "GROUPS*WORD_W",
+          "signed": false,
+          "semantics": "group words"
+        }
+      ]
+    }
+  ]
+}

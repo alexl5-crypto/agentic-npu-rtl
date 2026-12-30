@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-14T10:49:15.121329+00:00",
+  "model": "gpt-5.3-codex",
+  "cases": {
+    "b0001-03-gated-ffn": {
+      "parent": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-03-gated-ffn/synthesis/av2-r1-p0-v0-attempt5/rtl",
+      "parent_sha256": {
+        "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+        "gemm_engine.sv": "8c41c1e70b38069dd145c3211fce5d5d03298c476fc4bb804cbfc036a0e256c5",
+        "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+        "result_selector.sv": "fa120a217cad1a397d8487f7c5890ead3f42bdd92c7ecce9707820c91dd9b208"
+      },
+      "reference": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/rtl",
+      "reference_sha256": {
+        "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+        "gemm_engine.sv": "9478d3d0c4aa386bc04cd2aa5d04f46a7098e59feae049ce282aee0bb4f5ed0c",
+        "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+        "result_selector.sv": "f9e83d5a78616928975aebc23d161b98980a67c4b139106937f8acf608c9b7c3"
+      },
+      "reference_manifest_sha256": "2e7e5d4211616874c825208830d9b1b8b325273be265e64ead3ea6b90fd2986d"
+    },
+    "b0002-10-hybrid": {
+      "parent": "/mnt/storage/alex/ppa-guidance-study-20261201/hybrid-physical-followup-20261209/runs/b0002-10-hybrid/inputs/parent-rtl",
+      "parent_sha256": {
+        "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+        "gemm_engine.sv": "e5ea28bc412479027bd4886c5b97382a014a54cab5d17f500330e1b702ea746d",
+        "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+        "gemv_engine.sv": "e3ef205715107c156515b0df10c01ae13c4ef209f59e37134252079898b61eac",
+        "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+      },
+      "reference": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0002-10-hybrid/r01/rtl",
+      "reference_sha256": {
+        "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+        "gemm_engine.sv": "428e37156c4fa01f633c85396111409f3defba79f34b11d4f8a9d65f17ab8c51",
+        "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+        "gemv_engine.sv": "d96651b8277b8882ac1b9700a002463cd282ba1bd59fbe7103da1a278535a3ed",
+        "gemv_operand_bank.sv": "651a248e9821d75f5566c16cdfc9f18daa5bee989cdebf440137858d01a5a237",
+        "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+      },
+      "reference_manifest_sha256": "bb6daa7442284a7e5ef9ec9b238f730bdb1759ca9a5438629977ec979b6c5fe2"
+    }
+  },
+  "budget_usd": 5,
+  "scope": "Reference-guided regression of the corrected patch-up checks"
+}

@@ -1,0 +1,184 @@
+protocol: ready_valid
+clock: clk
+reset: rst
+channels:
+- name: start_cmd
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Accept one frame-start command carrying frame tag.
+  data_objects:
+  - start_frame_tag
+  metadata: []
+  framing: Single-beat command per frame.
+  ordering: Commands accepted only when idle; no overlap, strictly one frame at a
+    time.
+  backpressure: start_ready deasserted while busy or rst.
+- name: pixel_in
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Ingress grayscale pixels for current frame.
+  data_objects:
+  - in_pixel_stream
+  metadata: []
+  framing: Exactly PIXELS_PER_FRAME accepted beats per frame after accepted start.
+  ordering: 'Row-major pixel order: (0,0) to (31,31).'
+  backpressure: in_ready may stall; source must hold in_pixel stable while in_valid=1
+    and in_ready=0.
+- name: sum_out
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Egress interior 3x3 sums with center coordinates and frame tag.
+  data_objects:
+  - out_sum_stream
+  - out_row_stream
+  - out_col_stream
+  - out_frame_tag_stream
+  metadata: []
+  framing: Exactly OUTPUTS_PER_FRAME accepted beats per completed frame.
+  ordering: 'Row-major center order: row 1..30, col 1..30.'
+  backpressure: Sink may stall arbitrarily; DUT holds out_valid and all payload fields
+    stable until accepted.
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Primary synchronous clock.
+  reset_value: '0'
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset; when rst=1 all transfers are suppressed
+    and in-flight frame is aborted.
+  reset_value: '1'
+- name: start_valid
+  role: valid
+  semantic_class: null
+  channel: start_cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Start command valid.
+  reset_value: '0'
+- name: start_ready
+  role: ready
+  semantic_class: null
+  channel: start_cmd
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Start command ready; high only when idle and not rst.
+  reset_value: '0'
+- name: frame_tag
+  role: payload
+  semantic_class: command
+  channel: start_cmd
+  direction: input
+  width: TAG_W
+  signed: false
+  semantic: Frame identifier captured on accepted start.
+  reset_value: '0'
+- name: busy
+  role: busy
+  semantic_class: null
+  channel: null
+  direction: output
+  width: '1'
+  signed: false
+  semantic: High from accepted start until final output transfer of that frame; low
+    in reset.
+  reset_value: '0'
+- name: in_valid
+  role: valid
+  semantic_class: null
+  channel: pixel_in
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Input pixel valid.
+  reset_value: '0'
+- name: in_ready
+  role: ready
+  semantic_class: null
+  channel: pixel_in
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Input pixel ready for current frame.
+  reset_value: '0'
+- name: in_pixel
+  role: payload
+  semantic_class: data
+  channel: pixel_in
+  direction: input
+  width: PIXEL_W
+  signed: false
+  semantic: Unsigned grayscale pixel.
+  reset_value: '0'
+- name: out_valid
+  role: valid
+  semantic_class: null
+  channel: sum_out
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Output result valid.
+  reset_value: '0'
+- name: out_ready
+  role: ready
+  semantic_class: null
+  channel: sum_out
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Output result ready from sink.
+  reset_value: '0'
+- name: out_sum
+  role: payload
+  semantic_class: data
+  channel: sum_out
+  direction: output
+  width: '12'
+  signed: false
+  semantic: Exact unsigned 3x3 sum for emitted center.
+  reset_value: '0'
+- name: out_row
+  role: payload
+  semantic_class: data
+  channel: sum_out
+  direction: output
+  width: '5'
+  signed: false
+  semantic: Center row coordinate, inclusive values 1..30.
+  reset_value: '0'
+- name: out_col
+  role: payload
+  semantic_class: data
+  channel: sum_out
+  direction: output
+  width: '5'
+  signed: false
+  semantic: Center column coordinate, inclusive values 1..30.
+  reset_value: '0'
+- name: out_frame_tag
+  role: metadata
+  semantic_class: identifier
+  channel: sum_out
+  direction: output
+  width: TAG_W
+  signed: false
+  semantic: Frame tag associated with output.
+  reset_value: '0'
+global_handshake_rules:
+  transfer_condition: For all ready_valid channels, a transfer occurs only on valid
+    && ready && !rst.
+  stall_behavior: If valid=1 and ready=0, payload/metadata on that channel remain
+    stable until transfer; reset may abort pending beat by deasserting valid and clearing
+    in-flight state.

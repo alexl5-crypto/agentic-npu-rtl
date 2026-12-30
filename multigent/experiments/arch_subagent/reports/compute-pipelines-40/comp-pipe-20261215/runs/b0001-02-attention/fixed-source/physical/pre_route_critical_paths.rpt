@@ -1,0 +1,649 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec 16 00:21:35 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file pre_route_critical_paths.rpt
+| Design            : b0001_02_attention_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Physopt postPlace
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -1.439ns  (required time - arrival time)
+  Source:                 gen_eng[0].u_engine/gen_row[20].gen_col[21].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[0].u_engine/req_data_latched_reg[38]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.719ns  (logic 0.645ns (13.668%)  route 4.074ns (86.332%))
+  Logic Levels:           7  (LUT5=3 LUT6=4)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.020ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=165860, unset)       0.060     0.060    gen_eng[0].u_engine/gen_row[20].gen_col[21].u_pe/accum_out_reg/CLK
+    DSP48E2_X24Y135      DSP_OUTPUT                                   r  gen_eng[0].u_engine/gen_row[20].gen_col[21].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X24Y135      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[38])
+                                                      0.271     0.331 r  gen_eng[0].u_engine/gen_row[20].gen_col[21].u_pe/accum_out_reg/DSP_OUTPUT_INST/P[38]
+                         net (fo=1, estimated)        0.273     0.604    gen_eng[0].u_engine/gen_row[20].gen_col[22].u_pe/req_data_latched[47]_i_659_0[38]
+    SLICE_X177Y359       LUT6 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.036     0.640 r  gen_eng[0].u_engine/gen_row[20].gen_col[22].u_pe/req_data_latched[38]_i_258/O
+                         net (fo=1, estimated)        0.308     0.948    gen_eng[0].u_engine/gen_row[20].gen_col[22].u_pe/req_data_latched[38]_i_258_n_0
+    SLICE_X169Y355       LUT5 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.090     1.038 r  gen_eng[0].u_engine/gen_row[20].gen_col[22].u_pe/req_data_latched[38]_i_104/O
+                         net (fo=1, estimated)        0.629     1.667    gen_eng[0].u_engine/gen_row[20].gen_col[31].u_pe/req_data_latched[38]_i_12_0
+    SLICE_X151Y332       LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.035     1.702 r  gen_eng[0].u_engine/gen_row[20].gen_col[31].u_pe/req_data_latched[38]_i_35/O
+                         net (fo=1, estimated)        0.774     2.476    gen_eng[0].u_engine/gen_row[21].gen_col[17].u_pe/req_data_latched[38]_i_4
+    SLICE_X133Y298       LUT5 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.038     2.514 r  gen_eng[0].u_engine/gen_row[21].gen_col[17].u_pe/req_data_latched[38]_i_12/O
+                         net (fo=1, estimated)        0.733     3.247    gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[38]_i_2_1
+    SLICE_X113Y296       LUT5 (Prop_A6LUT_SLICEL_I4_O)
+                                                      0.090     3.337 r  gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[38]_i_4/O
+                         net (fo=1, estimated)        1.218     4.555    gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[38]_i_4_n_0
+    SLR Crossing[1->0]   
+    SLICE_X113Y218       LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.590 r  gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[38]_i_2/O
+                         net (fo=1, estimated)        0.091     4.681    gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[38]_i_2_n_0
+    SLICE_X113Y218       LUT6 (Prop_A6LUT_SLICEL_I4_O)
+                                                      0.050     4.731 r  gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[38]_i_1/O
+                         net (fo=1, routed)           0.048     4.779    gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe_n_9
+    SLICE_X113Y218       FDRE                                         r  gen_eng[0].u_engine/req_data_latched_reg[38]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=165860, unset)       0.020     3.353    gen_eng[0].u_engine/clk
+    SLICE_X113Y218       FDRE                                         r  gen_eng[0].u_engine/req_data_latched_reg[38]/C
+                         clock pessimism              0.000     3.353    
+                         inter-SLR compensation      -0.003     3.350    
+                         clock uncertainty           -0.035     3.315    
+    SLICE_X113Y218       FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     3.340    gen_eng[0].u_engine/req_data_latched_reg[38]
+  -------------------------------------------------------------------
+                         required time                          3.340    
+                         arrival time                          -4.779    
+  -------------------------------------------------------------------
+                         slack                                 -1.439    
+
+Slack (VIOLATED) :        -1.439ns  (required time - arrival time)
+  Source:                 gen_eng[0].u_engine/gen_row[19].gen_col[20].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[0].u_engine/req_data_latched_reg[44]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.719ns  (logic 0.513ns (10.871%)  route 4.206ns (89.129%))
+  Logic Levels:           6  (LUT5=4 LUT6=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.020ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=165860, unset)       0.060     0.060    gen_eng[0].u_engine/gen_row[19].gen_col[20].u_pe/accum_out_reg/CLK
+    DSP48E2_X26Y131      DSP_OUTPUT                                   r  gen_eng[0].u_engine/gen_row[19].gen_col[20].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X26Y131      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[44])
+                                                      0.214     0.274 r  gen_eng[0].u_engine/gen_row[19].gen_col[20].u_pe/accum_out_reg/DSP_OUTPUT_INST/P[44]
+                         net (fo=1, estimated)        0.639     0.913    gen_eng[0].u_engine/gen_row[19].gen_col[20].u_pe/p_439_in[44]
+    SLICE_X173Y346       LUT6 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.035     0.948 r  gen_eng[0].u_engine/gen_row[19].gen_col[20].u_pe/req_data_latched[44]_i_210/O
+                         net (fo=1, estimated)        0.447     1.395    gen_eng[0].u_engine/gen_row[19].gen_col[20].u_pe/req_data_latched[44]_i_210_n_0
+    SLICE_X155Y343       LUT6 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.050     1.445 r  gen_eng[0].u_engine/gen_row[19].gen_col[20].u_pe/req_data_latched[44]_i_88/O
+                         net (fo=1, estimated)        0.820     2.265    gen_eng[0].u_engine/gen_row[19].gen_col[27].u_pe/req_data_latched[44]_i_10
+    SLICE_X142Y306       LUT5 (Prop_D6LUT_SLICEM_I2_O)
+                                                      0.037     2.302 r  gen_eng[0].u_engine/gen_row[19].gen_col[27].u_pe/req_data_latched[44]_i_30/O
+                         net (fo=1, estimated)        0.094     2.396    gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[44]_i_4_1
+    SLICE_X142Y306       LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     2.433 r  gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[44]_i_10/O
+                         net (fo=1, estimated)        0.314     2.747    gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[44]_i_10_n_0
+    SLICE_X132Y299       LUT5 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     2.798 r  gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[44]_i_4/O
+                         net (fo=1, estimated)        1.843     4.641    gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[44]_i_4_n_0
+    SLR Crossing[1->0]   
+    SLICE_X116Y213       LUT5 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.089     4.730 r  gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe/req_data_latched[44]_i_1_comp/O
+                         net (fo=1, routed)           0.049     4.779    gen_eng[0].u_engine/gen_row[19].gen_col[0].u_pe_n_3
+    SLICE_X116Y213       FDRE                                         r  gen_eng[0].u_engine/req_data_latched_reg[44]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=165860, unset)       0.020     3.353    gen_eng[0].u_engine/clk
+    SLICE_X116Y213       FDRE                                         r  gen_eng[0].u_engine/req_data_latched_reg[44]/C
+                         clock pessimism              0.000     3.353    
+                         inter-SLR compensation      -0.003     3.350    
+                         clock uncertainty           -0.035     3.315    
+    SLICE_X116Y213       FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     3.340    gen_eng[0].u_engine/req_data_latched_reg[44]
+  -------------------------------------------------------------------
+                         required time                          3.340    
+                         arrival time                          -4.779    
+  -------------------------------------------------------------------
+                         slack                                 -1.439    
+
+Slack (VIOLATED) :        -1.438ns  (required time - arrival time)
+  Source:                 gen_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[0]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.757ns  (logic 1.142ns (24.007%)  route 3.615ns (75.993%))
+  Logic Levels:           3  (DSP_ALU=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=165860, unset)       0.030     0.030    gen_eng[1].u_engine/clk
+    SLICE_X122Y211       FDRE                                         r  gen_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y211       FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  gen_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=2, estimated)        0.148     0.258    gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/busy_reg_0_repN_alias
+    SLICE_X123Y211       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.123     0.381 r  gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/accum_out_reg_i_2__2/O
+                         net (fo=31, estimated)       1.086     1.467    gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/DSP_ALU_INST
+    SLICE_X89Y210        LUT6 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.149     1.616 r  gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/accum_out_reg_i_1__106/O
+                         net (fo=24, estimated)       2.381     3.997    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/OPMODE[4]
+    SLR Crossing[0->1]   
+    DSP48E2_X15Y142      DSP_ALU (Prop_DSP_ALU_DSP48E2_OPMODE[4]_ALU_OUT[0])
+                                                      0.790     4.787 r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU_INST/ALU_OUT[0]
+                         net (fo=1, routed)           0.000     4.787    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU.ALU_OUT<0>
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=165860, unset)       0.043     3.376    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/CLK
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         inter-SLR compensation      -0.006     3.370    
+                         clock uncertainty           -0.035     3.334    
+    DSP48E2_X15Y142      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[0])
+                                                      0.015     3.349    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.349    
+                         arrival time                          -4.787    
+  -------------------------------------------------------------------
+                         slack                                 -1.438    
+
+Slack (VIOLATED) :        -1.438ns  (required time - arrival time)
+  Source:                 gen_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[10]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.757ns  (logic 1.142ns (24.007%)  route 3.615ns (75.993%))
+  Logic Levels:           3  (DSP_ALU=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=165860, unset)       0.030     0.030    gen_eng[1].u_engine/clk
+    SLICE_X122Y211       FDRE                                         r  gen_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y211       FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  gen_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=2, estimated)        0.148     0.258    gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/busy_reg_0_repN_alias
+    SLICE_X123Y211       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.123     0.381 r  gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/accum_out_reg_i_2__2/O
+                         net (fo=31, estimated)       1.086     1.467    gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/DSP_ALU_INST
+    SLICE_X89Y210        LUT6 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.149     1.616 r  gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/accum_out_reg_i_1__106/O
+                         net (fo=24, estimated)       2.381     3.997    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/OPMODE[4]
+    SLR Crossing[0->1]   
+    DSP48E2_X15Y142      DSP_ALU (Prop_DSP_ALU_DSP48E2_OPMODE[4]_ALU_OUT[10])
+                                                      0.790     4.787 r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU_INST/ALU_OUT[10]
+                         net (fo=1, routed)           0.000     4.787    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU.ALU_OUT<10>
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=165860, unset)       0.043     3.376    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/CLK
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         inter-SLR compensation      -0.006     3.370    
+                         clock uncertainty           -0.035     3.334    
+    DSP48E2_X15Y142      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[10])
+                                                      0.015     3.349    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.349    
+                         arrival time                          -4.787    
+  -------------------------------------------------------------------
+                         slack                                 -1.438    
+
+Slack (VIOLATED) :        -1.438ns  (required time - arrival time)
+  Source:                 gen_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[11]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.757ns  (logic 1.142ns (24.007%)  route 3.615ns (75.993%))
+  Logic Levels:           3  (DSP_ALU=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=165860, unset)       0.030     0.030    gen_eng[1].u_engine/clk
+    SLICE_X122Y211       FDRE                                         r  gen_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y211       FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  gen_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=2, estimated)        0.148     0.258    gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/busy_reg_0_repN_alias
+    SLICE_X123Y211       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.123     0.381 r  gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/accum_out_reg_i_2__2/O
+                         net (fo=31, estimated)       1.086     1.467    gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/DSP_ALU_INST
+    SLICE_X89Y210        LUT6 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.149     1.616 r  gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/accum_out_reg_i_1__106/O
+                         net (fo=24, estimated)       2.381     3.997    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/OPMODE[4]
+    SLR Crossing[0->1]   
+    DSP48E2_X15Y142      DSP_ALU (Prop_DSP_ALU_DSP48E2_OPMODE[4]_ALU_OUT[11])
+                                                      0.790     4.787 r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU_INST/ALU_OUT[11]
+                         net (fo=1, routed)           0.000     4.787    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU.ALU_OUT<11>
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=165860, unset)       0.043     3.376    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/CLK
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         inter-SLR compensation      -0.006     3.370    
+                         clock uncertainty           -0.035     3.334    
+    DSP48E2_X15Y142      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[11])
+                                                      0.015     3.349    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.349    
+                         arrival time                          -4.787    
+  -------------------------------------------------------------------
+                         slack                                 -1.438    
+
+Slack (VIOLATED) :        -1.438ns  (required time - arrival time)
+  Source:                 gen_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[12]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.757ns  (logic 1.142ns (24.007%)  route 3.615ns (75.993%))
+  Logic Levels:           3  (DSP_ALU=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=165860, unset)       0.030     0.030    gen_eng[1].u_engine/clk
+    SLICE_X122Y211       FDRE                                         r  gen_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y211       FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  gen_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=2, estimated)        0.148     0.258    gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/busy_reg_0_repN_alias
+    SLICE_X123Y211       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.123     0.381 r  gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/accum_out_reg_i_2__2/O
+                         net (fo=31, estimated)       1.086     1.467    gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/DSP_ALU_INST
+    SLICE_X89Y210        LUT6 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.149     1.616 r  gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/accum_out_reg_i_1__106/O
+                         net (fo=24, estimated)       2.381     3.997    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/OPMODE[4]
+    SLR Crossing[0->1]   
+    DSP48E2_X15Y142      DSP_ALU (Prop_DSP_ALU_DSP48E2_OPMODE[4]_ALU_OUT[12])
+                                                      0.790     4.787 r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU_INST/ALU_OUT[12]
+                         net (fo=1, routed)           0.000     4.787    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU.ALU_OUT<12>
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=165860, unset)       0.043     3.376    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/CLK
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         inter-SLR compensation      -0.006     3.370    
+                         clock uncertainty           -0.035     3.334    
+    DSP48E2_X15Y142      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[12])
+                                                      0.015     3.349    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.349    
+                         arrival time                          -4.787    
+  -------------------------------------------------------------------
+                         slack                                 -1.438    
+
+Slack (VIOLATED) :        -1.438ns  (required time - arrival time)
+  Source:                 gen_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[13]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.757ns  (logic 1.142ns (24.007%)  route 3.615ns (75.993%))
+  Logic Levels:           3  (DSP_ALU=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=165860, unset)       0.030     0.030    gen_eng[1].u_engine/clk
+    SLICE_X122Y211       FDRE                                         r  gen_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y211       FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  gen_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=2, estimated)        0.148     0.258    gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/busy_reg_0_repN_alias
+    SLICE_X123Y211       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.123     0.381 r  gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/accum_out_reg_i_2__2/O
+                         net (fo=31, estimated)       1.086     1.467    gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/DSP_ALU_INST
+    SLICE_X89Y210        LUT6 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.149     1.616 r  gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/accum_out_reg_i_1__106/O
+                         net (fo=24, estimated)       2.381     3.997    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/OPMODE[4]
+    SLR Crossing[0->1]   
+    DSP48E2_X15Y142      DSP_ALU (Prop_DSP_ALU_DSP48E2_OPMODE[4]_ALU_OUT[13])
+                                                      0.790     4.787 r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU_INST/ALU_OUT[13]
+                         net (fo=1, routed)           0.000     4.787    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU.ALU_OUT<13>
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=165860, unset)       0.043     3.376    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/CLK
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         inter-SLR compensation      -0.006     3.370    
+                         clock uncertainty           -0.035     3.334    
+    DSP48E2_X15Y142      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[13])
+                                                      0.015     3.349    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.349    
+                         arrival time                          -4.787    
+  -------------------------------------------------------------------
+                         slack                                 -1.438    
+
+Slack (VIOLATED) :        -1.438ns  (required time - arrival time)
+  Source:                 gen_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[14]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.757ns  (logic 1.142ns (24.007%)  route 3.615ns (75.993%))
+  Logic Levels:           3  (DSP_ALU=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=165860, unset)       0.030     0.030    gen_eng[1].u_engine/clk
+    SLICE_X122Y211       FDRE                                         r  gen_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y211       FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  gen_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=2, estimated)        0.148     0.258    gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/busy_reg_0_repN_alias
+    SLICE_X123Y211       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.123     0.381 r  gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/accum_out_reg_i_2__2/O
+                         net (fo=31, estimated)       1.086     1.467    gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/DSP_ALU_INST
+    SLICE_X89Y210        LUT6 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.149     1.616 r  gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/accum_out_reg_i_1__106/O
+                         net (fo=24, estimated)       2.381     3.997    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/OPMODE[4]
+    SLR Crossing[0->1]   
+    DSP48E2_X15Y142      DSP_ALU (Prop_DSP_ALU_DSP48E2_OPMODE[4]_ALU_OUT[14])
+                                                      0.790     4.787 r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU_INST/ALU_OUT[14]
+                         net (fo=1, routed)           0.000     4.787    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU.ALU_OUT<14>
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=165860, unset)       0.043     3.376    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/CLK
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         inter-SLR compensation      -0.006     3.370    
+                         clock uncertainty           -0.035     3.334    
+    DSP48E2_X15Y142      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[14])
+                                                      0.015     3.349    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.349    
+                         arrival time                          -4.787    
+  -------------------------------------------------------------------
+                         slack                                 -1.438    
+
+Slack (VIOLATED) :        -1.438ns  (required time - arrival time)
+  Source:                 gen_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[15]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.757ns  (logic 1.142ns (24.007%)  route 3.615ns (75.993%))
+  Logic Levels:           3  (DSP_ALU=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=165860, unset)       0.030     0.030    gen_eng[1].u_engine/clk
+    SLICE_X122Y211       FDRE                                         r  gen_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y211       FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  gen_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=2, estimated)        0.148     0.258    gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/busy_reg_0_repN_alias
+    SLICE_X123Y211       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.123     0.381 r  gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/accum_out_reg_i_2__2/O
+                         net (fo=31, estimated)       1.086     1.467    gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/DSP_ALU_INST
+    SLICE_X89Y210        LUT6 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.149     1.616 r  gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/accum_out_reg_i_1__106/O
+                         net (fo=24, estimated)       2.381     3.997    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/OPMODE[4]
+    SLR Crossing[0->1]   
+    DSP48E2_X15Y142      DSP_ALU (Prop_DSP_ALU_DSP48E2_OPMODE[4]_ALU_OUT[15])
+                                                      0.790     4.787 r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU_INST/ALU_OUT[15]
+                         net (fo=1, routed)           0.000     4.787    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU.ALU_OUT<15>
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=165860, unset)       0.043     3.376    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/CLK
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         inter-SLR compensation      -0.006     3.370    
+                         clock uncertainty           -0.035     3.334    
+    DSP48E2_X15Y142      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[15])
+                                                      0.015     3.349    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.349    
+                         arrival time                          -4.787    
+  -------------------------------------------------------------------
+                         slack                                 -1.438    
+
+Slack (VIOLATED) :        -1.438ns  (required time - arrival time)
+  Source:                 gen_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[16]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.757ns  (logic 1.142ns (24.007%)  route 3.615ns (75.993%))
+  Logic Levels:           3  (DSP_ALU=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=165860, unset)       0.030     0.030    gen_eng[1].u_engine/clk
+    SLICE_X122Y211       FDRE                                         r  gen_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y211       FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.080     0.110 r  gen_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=2, estimated)        0.148     0.258    gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/busy_reg_0_repN_alias
+    SLICE_X123Y211       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.123     0.381 r  gen_eng[1].u_engine/gen_row[0].gen_col[1].u_pe/accum_out_reg_i_2__2/O
+                         net (fo=31, estimated)       1.086     1.467    gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/DSP_ALU_INST
+    SLICE_X89Y210        LUT6 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.149     1.616 r  gen_eng[1].u_engine/gen_row[0].gen_col[23].u_pe/accum_out_reg_i_1__106/O
+                         net (fo=24, estimated)       2.381     3.997    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/OPMODE[4]
+    SLR Crossing[0->1]   
+    DSP48E2_X15Y142      DSP_ALU (Prop_DSP_ALU_DSP48E2_OPMODE[4]_ALU_OUT[16])
+                                                      0.790     4.787 r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU_INST/ALU_OUT[16]
+                         net (fo=1, routed)           0.000     4.787    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_ALU.ALU_OUT<16>
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/ALU_OUT[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=165860, unset)       0.043     3.376    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/CLK
+    DSP48E2_X15Y142      DSP_OUTPUT                                   r  gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         inter-SLR compensation      -0.006     3.370    
+                         clock uncertainty           -0.035     3.334    
+    DSP48E2_X15Y142      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[16])
+                                                      0.015     3.349    gen_eng[1].u_engine/gen_row[22].gen_col[1].u_pe/accum_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.349    
+                         arrival time                          -4.787    
+  -------------------------------------------------------------------
+                         slack                                 -1.438    
+
+
+
+

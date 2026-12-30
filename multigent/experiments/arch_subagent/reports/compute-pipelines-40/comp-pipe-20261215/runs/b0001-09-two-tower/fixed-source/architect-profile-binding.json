@@ -1,0 +1,18 @@
+{
+  "model": "gpt-5.3-codex",
+  "profile_plan": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-09-two-tower/profile-r02/profile-plan.json",
+  "profile_sha256": "4591ea1d5884e3f1667e641c6374f436a9531a47c3d068710c680eafd7f4dca3",
+  "selected": [
+    "cp_operand_broadcast"
+  ],
+  "immutable_library_closure": [
+    "cp_operand_broadcast"
+  ],
+  "assembly": "Fixed-source adapter bound to the Architect-selected component profile",
+  "rtl": {
+    "b0001_09_two_tower_top.sv": "6619422bce6f49369e130494ca1f0b7d3cc840ee04f1b29996a5a8094472753b",
+    "cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+    "gemv_projection_engine.sv": "58b8049f38f92bd7d5b1bed3f3e0d232c5f50645e76fa5c114d9ea0df2fd006c",
+    "gemv_row_mac16.sv": "0771a1480b42c95034759f05ea59958848c364564677b83fe369673d614446f2"
+  }
+}

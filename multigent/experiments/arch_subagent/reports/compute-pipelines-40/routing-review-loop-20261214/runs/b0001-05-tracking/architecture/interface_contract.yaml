@@ -1,0 +1,282 @@
+protocol: custom_ready_valid_scalar_control
+clock: clk
+reset: rst
+channels:
+- name: cmd
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Job start control.
+  data_objects: []
+  metadata:
+  - cmd_payload
+  framing: One transfer is one start command beat.
+  ordering: Commands observed in transfer order.
+  backpressure: cmd_ready deasserted when any commanded engine not idle.
+- name: load
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Operand loading into A/B banks.
+  data_objects:
+  - A_matrix_loaded
+  - B_matrix_loaded
+  metadata:
+  - load_engine_id
+  - load_operand_sel
+  - load_bank_sel
+  - load_group_idx
+  - load_k_addr
+  framing: One transfer carries one 512-bit lane pack plus separate control fields.
+  ordering: In-order per transfer; random addressed writes allowed by explicit fields.
+  backpressure: load_ready high only when targeted engine idle and load pipeline available.
+- name: result_req
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Addressed scalar result request.
+  data_objects:
+  - result_index_req
+  metadata: []
+  framing: One transfer carries packed {engine,row,col}.
+  ordering: Only one outstanding request allowed.
+  backpressure: result_req_ready low when request already in flight or addressed engine
+    not done.
+- name: result_rsp
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Scalar result response.
+  data_objects:
+  - result_word_rsp
+  metadata: []
+  framing: One transfer carries one 64-bit sign-extended sum.
+  ordering: Matches accepted request order (single outstanding).
+  backpressure: If stalled, hold rsp_valid and rsp_payload stable.
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: System clock, target 225 MHz constraint.
+  reset_value: '0'
+  address_domain: null
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_valid
+  role: valid
+  semantic_class: null
+  channel: cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Start command valid.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_ready
+  role: ready
+  semantic_class: null
+  channel: cmd
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Start command ready.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_payload
+  role: payload
+  semantic_class: control_word
+  channel: cmd
+  direction: input
+  width: '5'
+  signed: false
+  semantic: 'Packed command: [1:0] start_mask, [2] sum_clear (legal only 1''b1), [4:3]
+    bank_sel_for_engine1:0 when GEMM_OPERAND_BANKS=2 else legal only 2''b00.'
+  reset_value: '0'
+  address_domain: null
+- name: load_valid
+  role: valid
+  semantic_class: null
+  channel: load
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Operand load valid.
+  reset_value: '0'
+  address_domain: null
+- name: load_ready
+  role: ready
+  semantic_class: null
+  channel: load
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Operand load ready.
+  reset_value: '0'
+  address_domain: null
+- name: load_payload
+  role: payload
+  semantic_class: data_word
+  channel: load
+  direction: input
+  width: '512'
+  signed: false
+  semantic: 512-bit data; lane i uses bits [16*i +:16]. For group_idx=0 lanes map
+    rows/cols 0..31; group_idx=1 lanes map 32..47 and high unused lanes ignored.
+  reset_value: '0'
+  address_domain: null
+- name: load_engine_id
+  role: metadata
+  semantic_class: engine_index
+  channel: load
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Target engine index 0..1.
+  reset_value: '0'
+  address_domain: null
+- name: load_operand_sel
+  role: metadata
+  semantic_class: operand_selector
+  channel: load
+  direction: input
+  width: '1'
+  signed: false
+  semantic: 0 selects A row banks, 1 selects B column banks.
+  reset_value: '0'
+  address_domain: null
+- name: load_bank_sel
+  role: metadata
+  semantic_class: bank_selector
+  channel: load
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Operand bank select; legal only 0 when GEMM_OPERAND_BANKS=1.
+  reset_value: '0'
+  address_domain: null
+- name: load_group_idx
+  role: metadata
+  semantic_class: group_index
+  channel: load
+  direction: input
+  width: '1'
+  signed: false
+  semantic: 'Lane group index: 0 for lanes 0..31, 1 for lanes 32..47.'
+  reset_value: '0'
+  address_domain: null
+- name: load_k_addr
+  role: metadata
+  semantic_class: address_index
+  channel: load
+  direction: input
+  width: '6'
+  signed: false
+  semantic: k address 0..K_DEPTH-1 for all lanes in beat.
+  reset_value: '0'
+  address_domain:
+    minimum: 0
+    maximum: 63
+    alignment_bytes: 1
+- name: result_req_valid
+  role: valid
+  semantic_class: null
+  channel: result_req
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Result request valid.
+  reset_value: '0'
+  address_domain: null
+- name: result_req_ready
+  role: ready
+  semantic_class: null
+  channel: result_req
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Result request ready.
+  reset_value: '0'
+  address_domain: null
+- name: result_req_payload
+  role: payload
+  semantic_class: index_word
+  channel: result_req
+  direction: input
+  width: '13'
+  signed: false
+  semantic: Packed {col[12:7], row[6:1], engine[0]}.
+  reset_value: '0'
+  address_domain: null
+- name: result_rsp_valid
+  role: valid
+  semantic_class: null
+  channel: result_rsp
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Result response valid.
+  reset_value: '0'
+  address_domain: null
+- name: result_rsp_ready
+  role: ready
+  semantic_class: null
+  channel: result_rsp
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Result response ready.
+  reset_value: '0'
+  address_domain: null
+- name: result_rsp_payload
+  role: payload
+  semantic_class: result_word
+  channel: result_rsp
+  direction: output
+  width: '64'
+  signed: true
+  semantic: Sign-extended retained sum; bits[47:0]=C[e,row,col], bits[63:48]=sign.
+  reset_value: '0'
+  address_domain: null
+- name: busy
+  role: busy
+  semantic_class: engine_mask
+  channel: null
+  direction: output
+  width: '2'
+  signed: false
+  semantic: Per-engine busy flags.
+  reset_value: '0'
+  address_domain: null
+- name: done
+  role: completion
+  semantic_class: engine_mask
+  channel: null
+  direction: output
+  width: '2'
+  signed: false
+  semantic: Per-engine done flags; cleared by next accepted start affecting engine
+    or reset.
+  reset_value: '0'
+  address_domain: null
+- name: error
+  role: error
+  semantic_class: engine_mask
+  channel: null
+  direction: output
+  width: '2'
+  signed: false
+  semantic: Per-engine sticky error flags for illegal timing/index command usage.
+  reset_value: '0'
+  address_domain: null
+global_handshake_rules:
+  transfer_condition: A channel transfer occurs on rising clk edge when valid && ready.
+  stall_behavior: While valid=1 and ready=0, payload and channel metadata must remain
+    stable until transfer.

@@ -1,0 +1,638 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Thu Dec  3 16:02:28 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file critical_paths.rpt
+| Design            : b0002_07_lstm_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.835ns  (required time - arrival time)
+  Source:                 g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[19]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 2.242ns (50.747%)  route 2.176ns (49.253%))
+  Logic Levels:           5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253655, unset)       0.076     0.076    clk
+    RAMB36_X7Y101        RAMB36E2                                     r  g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X7Y101        RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTBDOUT[31])
+                                                      0.837     0.913 f  g_vec_bank[0].vec_mem_reg_2/DOUTBDOUT[31]
+                         net (fo=960, routed)         2.176     3.089    g_engines[0].u_engine/p_0_out__140/A[18]
+    DSP48E2_X6Y242       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.192     3.281 r  g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     3.281    g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X6Y242       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.076     3.357 r  g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     3.357    g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X6Y242       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[19])
+                                                      0.505     3.862 f  g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER_INST/U[19]
+                         net (fo=1, routed)           0.000     3.862    g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER.U<19>
+    DSP48E2_X6Y242       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[19]_U_DATA[19])
+                                                      0.047     3.909 r  g_engines[0].u_engine/p_0_out__140/DSP_M_DATA_INST/U_DATA[19]
+                         net (fo=1, routed)           0.000     3.909    g_engines[0].u_engine/p_0_out__140/DSP_M_DATA.U_DATA<19>
+    DSP48E2_X6Y242       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[19]_ALU_OUT[19])
+                                                      0.585     4.494 r  g_engines[0].u_engine/p_0_out__140/DSP_ALU_INST/ALU_OUT[19]
+                         net (fo=1, routed)           0.000     4.494    g_engines[0].u_engine/p_0_out__140/DSP_ALU.ALU_OUT<19>
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[19]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=253655, unset)       0.043     3.679    g_engines[0].u_engine/p_0_out__140/CLK
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X6Y242       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[19])
+                                                      0.015     3.659    g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.659    
+                         arrival time                          -4.494    
+  -------------------------------------------------------------------
+                         slack                                 -0.835    
+
+Slack (VIOLATED) :        -0.835ns  (required time - arrival time)
+  Source:                 g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[20]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 2.242ns (50.747%)  route 2.176ns (49.253%))
+  Logic Levels:           5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253655, unset)       0.076     0.076    clk
+    RAMB36_X7Y101        RAMB36E2                                     r  g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X7Y101        RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTBDOUT[31])
+                                                      0.837     0.913 f  g_vec_bank[0].vec_mem_reg_2/DOUTBDOUT[31]
+                         net (fo=960, routed)         2.176     3.089    g_engines[0].u_engine/p_0_out__140/A[18]
+    DSP48E2_X6Y242       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.192     3.281 r  g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     3.281    g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X6Y242       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.076     3.357 r  g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     3.357    g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X6Y242       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[20])
+                                                      0.505     3.862 f  g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER_INST/U[20]
+                         net (fo=1, routed)           0.000     3.862    g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER.U<20>
+    DSP48E2_X6Y242       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[20]_U_DATA[20])
+                                                      0.047     3.909 r  g_engines[0].u_engine/p_0_out__140/DSP_M_DATA_INST/U_DATA[20]
+                         net (fo=1, routed)           0.000     3.909    g_engines[0].u_engine/p_0_out__140/DSP_M_DATA.U_DATA<20>
+    DSP48E2_X6Y242       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[20]_ALU_OUT[20])
+                                                      0.585     4.494 r  g_engines[0].u_engine/p_0_out__140/DSP_ALU_INST/ALU_OUT[20]
+                         net (fo=1, routed)           0.000     4.494    g_engines[0].u_engine/p_0_out__140/DSP_ALU.ALU_OUT<20>
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[20]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=253655, unset)       0.043     3.679    g_engines[0].u_engine/p_0_out__140/CLK
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X6Y242       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[20])
+                                                      0.015     3.659    g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.659    
+                         arrival time                          -4.494    
+  -------------------------------------------------------------------
+                         slack                                 -0.835    
+
+Slack (VIOLATED) :        -0.835ns  (required time - arrival time)
+  Source:                 g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[21]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 2.242ns (50.747%)  route 2.176ns (49.253%))
+  Logic Levels:           5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253655, unset)       0.076     0.076    clk
+    RAMB36_X7Y101        RAMB36E2                                     r  g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X7Y101        RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTBDOUT[31])
+                                                      0.837     0.913 f  g_vec_bank[0].vec_mem_reg_2/DOUTBDOUT[31]
+                         net (fo=960, routed)         2.176     3.089    g_engines[0].u_engine/p_0_out__140/A[18]
+    DSP48E2_X6Y242       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.192     3.281 r  g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     3.281    g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X6Y242       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.076     3.357 r  g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     3.357    g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X6Y242       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[21])
+                                                      0.505     3.862 f  g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER_INST/U[21]
+                         net (fo=1, routed)           0.000     3.862    g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER.U<21>
+    DSP48E2_X6Y242       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[21]_U_DATA[21])
+                                                      0.047     3.909 r  g_engines[0].u_engine/p_0_out__140/DSP_M_DATA_INST/U_DATA[21]
+                         net (fo=1, routed)           0.000     3.909    g_engines[0].u_engine/p_0_out__140/DSP_M_DATA.U_DATA<21>
+    DSP48E2_X6Y242       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[21]_ALU_OUT[21])
+                                                      0.585     4.494 r  g_engines[0].u_engine/p_0_out__140/DSP_ALU_INST/ALU_OUT[21]
+                         net (fo=1, routed)           0.000     4.494    g_engines[0].u_engine/p_0_out__140/DSP_ALU.ALU_OUT<21>
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[21]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=253655, unset)       0.043     3.679    g_engines[0].u_engine/p_0_out__140/CLK
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X6Y242       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[21])
+                                                      0.015     3.659    g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.659    
+                         arrival time                          -4.494    
+  -------------------------------------------------------------------
+                         slack                                 -0.835    
+
+Slack (VIOLATED) :        -0.835ns  (required time - arrival time)
+  Source:                 g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[22]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 2.242ns (50.747%)  route 2.176ns (49.253%))
+  Logic Levels:           5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253655, unset)       0.076     0.076    clk
+    RAMB36_X7Y101        RAMB36E2                                     r  g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X7Y101        RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTBDOUT[31])
+                                                      0.837     0.913 f  g_vec_bank[0].vec_mem_reg_2/DOUTBDOUT[31]
+                         net (fo=960, routed)         2.176     3.089    g_engines[0].u_engine/p_0_out__140/A[18]
+    DSP48E2_X6Y242       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.192     3.281 r  g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     3.281    g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X6Y242       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.076     3.357 r  g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     3.357    g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X6Y242       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[22])
+                                                      0.505     3.862 f  g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER_INST/U[22]
+                         net (fo=1, routed)           0.000     3.862    g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER.U<22>
+    DSP48E2_X6Y242       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[22]_U_DATA[22])
+                                                      0.047     3.909 r  g_engines[0].u_engine/p_0_out__140/DSP_M_DATA_INST/U_DATA[22]
+                         net (fo=1, routed)           0.000     3.909    g_engines[0].u_engine/p_0_out__140/DSP_M_DATA.U_DATA<22>
+    DSP48E2_X6Y242       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[22]_ALU_OUT[22])
+                                                      0.585     4.494 r  g_engines[0].u_engine/p_0_out__140/DSP_ALU_INST/ALU_OUT[22]
+                         net (fo=1, routed)           0.000     4.494    g_engines[0].u_engine/p_0_out__140/DSP_ALU.ALU_OUT<22>
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[22]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=253655, unset)       0.043     3.679    g_engines[0].u_engine/p_0_out__140/CLK
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X6Y242       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[22])
+                                                      0.015     3.659    g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.659    
+                         arrival time                          -4.494    
+  -------------------------------------------------------------------
+                         slack                                 -0.835    
+
+Slack (VIOLATED) :        -0.835ns  (required time - arrival time)
+  Source:                 g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[23]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 2.242ns (50.747%)  route 2.176ns (49.253%))
+  Logic Levels:           5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253655, unset)       0.076     0.076    clk
+    RAMB36_X7Y101        RAMB36E2                                     r  g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X7Y101        RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTBDOUT[31])
+                                                      0.837     0.913 f  g_vec_bank[0].vec_mem_reg_2/DOUTBDOUT[31]
+                         net (fo=960, routed)         2.176     3.089    g_engines[0].u_engine/p_0_out__140/A[18]
+    DSP48E2_X6Y242       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.192     3.281 r  g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     3.281    g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X6Y242       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.076     3.357 r  g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     3.357    g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X6Y242       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[23])
+                                                      0.505     3.862 f  g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER_INST/U[23]
+                         net (fo=1, routed)           0.000     3.862    g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER.U<23>
+    DSP48E2_X6Y242       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[23]_U_DATA[23])
+                                                      0.047     3.909 r  g_engines[0].u_engine/p_0_out__140/DSP_M_DATA_INST/U_DATA[23]
+                         net (fo=1, routed)           0.000     3.909    g_engines[0].u_engine/p_0_out__140/DSP_M_DATA.U_DATA<23>
+    DSP48E2_X6Y242       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[23]_ALU_OUT[23])
+                                                      0.585     4.494 r  g_engines[0].u_engine/p_0_out__140/DSP_ALU_INST/ALU_OUT[23]
+                         net (fo=1, routed)           0.000     4.494    g_engines[0].u_engine/p_0_out__140/DSP_ALU.ALU_OUT<23>
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[23]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=253655, unset)       0.043     3.679    g_engines[0].u_engine/p_0_out__140/CLK
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X6Y242       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[23])
+                                                      0.015     3.659    g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.659    
+                         arrival time                          -4.494    
+  -------------------------------------------------------------------
+                         slack                                 -0.835    
+
+Slack (VIOLATED) :        -0.835ns  (required time - arrival time)
+  Source:                 g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[24]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 2.242ns (50.747%)  route 2.176ns (49.253%))
+  Logic Levels:           5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253655, unset)       0.076     0.076    clk
+    RAMB36_X7Y101        RAMB36E2                                     r  g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X7Y101        RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTBDOUT[31])
+                                                      0.837     0.913 f  g_vec_bank[0].vec_mem_reg_2/DOUTBDOUT[31]
+                         net (fo=960, routed)         2.176     3.089    g_engines[0].u_engine/p_0_out__140/A[18]
+    DSP48E2_X6Y242       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.192     3.281 r  g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     3.281    g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X6Y242       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.076     3.357 r  g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     3.357    g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X6Y242       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[24])
+                                                      0.505     3.862 f  g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER_INST/U[24]
+                         net (fo=1, routed)           0.000     3.862    g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER.U<24>
+    DSP48E2_X6Y242       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[24]_U_DATA[24])
+                                                      0.047     3.909 r  g_engines[0].u_engine/p_0_out__140/DSP_M_DATA_INST/U_DATA[24]
+                         net (fo=1, routed)           0.000     3.909    g_engines[0].u_engine/p_0_out__140/DSP_M_DATA.U_DATA<24>
+    DSP48E2_X6Y242       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[24]_ALU_OUT[24])
+                                                      0.585     4.494 r  g_engines[0].u_engine/p_0_out__140/DSP_ALU_INST/ALU_OUT[24]
+                         net (fo=1, routed)           0.000     4.494    g_engines[0].u_engine/p_0_out__140/DSP_ALU.ALU_OUT<24>
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[24]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=253655, unset)       0.043     3.679    g_engines[0].u_engine/p_0_out__140/CLK
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X6Y242       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[24])
+                                                      0.015     3.659    g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.659    
+                         arrival time                          -4.494    
+  -------------------------------------------------------------------
+                         slack                                 -0.835    
+
+Slack (VIOLATED) :        -0.835ns  (required time - arrival time)
+  Source:                 g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[25]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 2.242ns (50.747%)  route 2.176ns (49.253%))
+  Logic Levels:           5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253655, unset)       0.076     0.076    clk
+    RAMB36_X7Y101        RAMB36E2                                     r  g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X7Y101        RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTBDOUT[31])
+                                                      0.837     0.913 f  g_vec_bank[0].vec_mem_reg_2/DOUTBDOUT[31]
+                         net (fo=960, routed)         2.176     3.089    g_engines[0].u_engine/p_0_out__140/A[18]
+    DSP48E2_X6Y242       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.192     3.281 r  g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     3.281    g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X6Y242       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.076     3.357 r  g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     3.357    g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X6Y242       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[25])
+                                                      0.505     3.862 f  g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER_INST/U[25]
+                         net (fo=1, routed)           0.000     3.862    g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER.U<25>
+    DSP48E2_X6Y242       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[25]_U_DATA[25])
+                                                      0.047     3.909 r  g_engines[0].u_engine/p_0_out__140/DSP_M_DATA_INST/U_DATA[25]
+                         net (fo=1, routed)           0.000     3.909    g_engines[0].u_engine/p_0_out__140/DSP_M_DATA.U_DATA<25>
+    DSP48E2_X6Y242       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[25]_ALU_OUT[25])
+                                                      0.585     4.494 r  g_engines[0].u_engine/p_0_out__140/DSP_ALU_INST/ALU_OUT[25]
+                         net (fo=1, routed)           0.000     4.494    g_engines[0].u_engine/p_0_out__140/DSP_ALU.ALU_OUT<25>
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[25]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=253655, unset)       0.043     3.679    g_engines[0].u_engine/p_0_out__140/CLK
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X6Y242       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[25])
+                                                      0.015     3.659    g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.659    
+                         arrival time                          -4.494    
+  -------------------------------------------------------------------
+                         slack                                 -0.835    
+
+Slack (VIOLATED) :        -0.835ns  (required time - arrival time)
+  Source:                 g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[26]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 2.242ns (50.747%)  route 2.176ns (49.253%))
+  Logic Levels:           5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253655, unset)       0.076     0.076    clk
+    RAMB36_X7Y101        RAMB36E2                                     r  g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X7Y101        RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTBDOUT[31])
+                                                      0.837     0.913 f  g_vec_bank[0].vec_mem_reg_2/DOUTBDOUT[31]
+                         net (fo=960, routed)         2.176     3.089    g_engines[0].u_engine/p_0_out__140/A[18]
+    DSP48E2_X6Y242       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.192     3.281 r  g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     3.281    g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X6Y242       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.076     3.357 r  g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     3.357    g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X6Y242       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[26])
+                                                      0.505     3.862 f  g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER_INST/U[26]
+                         net (fo=1, routed)           0.000     3.862    g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER.U<26>
+    DSP48E2_X6Y242       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[26]_U_DATA[26])
+                                                      0.047     3.909 r  g_engines[0].u_engine/p_0_out__140/DSP_M_DATA_INST/U_DATA[26]
+                         net (fo=1, routed)           0.000     3.909    g_engines[0].u_engine/p_0_out__140/DSP_M_DATA.U_DATA<26>
+    DSP48E2_X6Y242       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[26]_ALU_OUT[26])
+                                                      0.585     4.494 r  g_engines[0].u_engine/p_0_out__140/DSP_ALU_INST/ALU_OUT[26]
+                         net (fo=1, routed)           0.000     4.494    g_engines[0].u_engine/p_0_out__140/DSP_ALU.ALU_OUT<26>
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[26]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=253655, unset)       0.043     3.679    g_engines[0].u_engine/p_0_out__140/CLK
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X6Y242       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[26])
+                                                      0.015     3.659    g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.659    
+                         arrival time                          -4.494    
+  -------------------------------------------------------------------
+                         slack                                 -0.835    
+
+Slack (VIOLATED) :        -0.835ns  (required time - arrival time)
+  Source:                 g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[27]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 2.242ns (50.747%)  route 2.176ns (49.253%))
+  Logic Levels:           5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253655, unset)       0.076     0.076    clk
+    RAMB36_X7Y101        RAMB36E2                                     r  g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X7Y101        RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTBDOUT[31])
+                                                      0.837     0.913 f  g_vec_bank[0].vec_mem_reg_2/DOUTBDOUT[31]
+                         net (fo=960, routed)         2.176     3.089    g_engines[0].u_engine/p_0_out__140/A[18]
+    DSP48E2_X6Y242       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.192     3.281 r  g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     3.281    g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X6Y242       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.076     3.357 r  g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     3.357    g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X6Y242       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[27])
+                                                      0.505     3.862 f  g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER_INST/U[27]
+                         net (fo=1, routed)           0.000     3.862    g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER.U<27>
+    DSP48E2_X6Y242       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[27]_U_DATA[27])
+                                                      0.047     3.909 r  g_engines[0].u_engine/p_0_out__140/DSP_M_DATA_INST/U_DATA[27]
+                         net (fo=1, routed)           0.000     3.909    g_engines[0].u_engine/p_0_out__140/DSP_M_DATA.U_DATA<27>
+    DSP48E2_X6Y242       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[27]_ALU_OUT[27])
+                                                      0.585     4.494 r  g_engines[0].u_engine/p_0_out__140/DSP_ALU_INST/ALU_OUT[27]
+                         net (fo=1, routed)           0.000     4.494    g_engines[0].u_engine/p_0_out__140/DSP_ALU.ALU_OUT<27>
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[27]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=253655, unset)       0.043     3.679    g_engines[0].u_engine/p_0_out__140/CLK
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X6Y242       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[27])
+                                                      0.015     3.659    g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.659    
+                         arrival time                          -4.494    
+  -------------------------------------------------------------------
+                         slack                                 -0.835    
+
+Slack (VIOLATED) :        -0.835ns  (required time - arrival time)
+  Source:                 g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[28]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 2.242ns (50.747%)  route 2.176ns (49.253%))
+  Logic Levels:           5  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253655, unset)       0.076     0.076    clk
+    RAMB36_X7Y101        RAMB36E2                                     r  g_vec_bank[0].vec_mem_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X7Y101        RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTBDOUT[31])
+                                                      0.837     0.913 f  g_vec_bank[0].vec_mem_reg_2/DOUTBDOUT[31]
+                         net (fo=960, routed)         2.176     3.089    g_engines[0].u_engine/p_0_out__140/A[18]
+    DSP48E2_X6Y242       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.192     3.281 r  g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     3.281    g_engines[0].u_engine/p_0_out__140/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X6Y242       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.076     3.357 r  g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     3.357    g_engines[0].u_engine/p_0_out__140/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X6Y242       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[28])
+                                                      0.505     3.862 f  g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER_INST/U[28]
+                         net (fo=1, routed)           0.000     3.862    g_engines[0].u_engine/p_0_out__140/DSP_MULTIPLIER.U<28>
+    DSP48E2_X6Y242       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[28]_U_DATA[28])
+                                                      0.047     3.909 r  g_engines[0].u_engine/p_0_out__140/DSP_M_DATA_INST/U_DATA[28]
+                         net (fo=1, routed)           0.000     3.909    g_engines[0].u_engine/p_0_out__140/DSP_M_DATA.U_DATA<28>
+    DSP48E2_X6Y242       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[28]_ALU_OUT[28])
+                                                      0.585     4.494 r  g_engines[0].u_engine/p_0_out__140/DSP_ALU_INST/ALU_OUT[28]
+                         net (fo=1, routed)           0.000     4.494    g_engines[0].u_engine/p_0_out__140/DSP_ALU.ALU_OUT<28>
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/ALU_OUT[28]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=253655, unset)       0.043     3.679    g_engines[0].u_engine/p_0_out__140/CLK
+    DSP48E2_X6Y242       DSP_OUTPUT                                   r  g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X6Y242       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[28])
+                                                      0.015     3.659    g_engines[0].u_engine/p_0_out__140/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.659    
+                         arrival time                          -4.494    
+  -------------------------------------------------------------------
+                         slack                                 -0.835    
+
+
+
+

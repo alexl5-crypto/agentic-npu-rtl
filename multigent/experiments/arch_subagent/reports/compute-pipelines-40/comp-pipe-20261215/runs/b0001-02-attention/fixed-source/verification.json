@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "Independent top-level arithmetic and transport simulation",
+  "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_attention_score.sv",
+  "testbench_sha256": "f374f21c326fd1b45ef38320af3741603a3c185aac6afc070b54cf95159b7f12",
+  "rtl": {
+    "attention_score_engine.sv": "fe9ecc73f9992084aae7d562d0dca5817041fc06f1fafabe6de93cc57ac31e0d",
+    "b0001_02_attention_top.sv": "96b8c8238f5ee76a245a252d147df4b01f722ef838d34577212955fae6fa0efb",
+    "cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+    "cp_load_dispatch.sv": "2204eee0a149f0c890382a0a17033150779d8cfc67376d743cbb658a27fce8a8",
+    "systolic_pe_int16_int48.sv": "f297697dfd5f29f1299efb4c4b02469b35562c80dd70556c322a323d195d3fa8"
+  }
+}

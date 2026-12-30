@@ -1,0 +1,27 @@
+{
+  "case": "toy1-d05-dot64-500mhz",
+  "arm": "consumer-local-codex-r02",
+  "author": "Codex local",
+  "components": [
+    "cp_p2_dot_tree",
+    "cp_credit_sink"
+  ],
+  "testbench": "tb_p2_dot64_500",
+  "reference_paths": [
+    {
+      "attempt": "synthesis/av1-r0-p0-v0-attempt4",
+      "wns_ns": -43.624,
+      "source": "b_flat[1023]",
+      "destination": "u_core/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[0]"
+    },
+    {
+      "attempt": "synthesis/av1-r0-p1-v0-attempt8",
+      "wns_ns": 0.13,
+      "source": "u_core/g_tree.g_noextra.sum32_s2_reg[12]/DSP_OUTPUT_INST/CLK",
+      "destination": "u_core/g_tree.g_noextra.sum16_s3_reg[6]/DSP_OUTPUT_INST/ALU_OUT[37]"
+    }
+  ],
+  "archive_sha256": "331881c432684a8c4b3517699f6ee849047ebf8cbc3644b38376c4d3b314b58b",
+  "placement": "No explicit placement constraints",
+  "verification_scope": "Independent public-port simulation after generation, separate from historical static-only runs"
+}

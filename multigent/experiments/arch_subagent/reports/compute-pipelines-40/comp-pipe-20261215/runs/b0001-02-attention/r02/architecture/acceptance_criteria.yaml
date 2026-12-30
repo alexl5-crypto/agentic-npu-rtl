@@ -1,0 +1,34 @@
+functional:
+- 'For every accepted start bit on idle engine e: output accumulator equals Init +
+  dot-product over k=0..TILE_K-1 with signed INT16 operands and signed INT48 accumulation.'
+- No scaling/masking/softmax/bias/activation/quantization effects exist in this IP;
+  those behaviors must be absent.
+- Accepted result request returns exactly addressed engine,row,col accumulator sign-extended
+  to 64 bits.
+- Engine done pulses once per completed accepted start on that engine.
+- 'Atomic load rule: control and data beats must be accepted in same cycle or neither
+  accepted.'
+- Reset aborts in-flight handshakes and invalidates pre-reset partial-job visibility.
+verification:
+- 'STATIC_ONLY trajectory: functional simulation/regression status recorded as NOT_RUN.'
+- Run lint and elaboration checks on generated SystemVerilog; zero fatal errors.
+- If protocol tests are executed, include ready/valid stall stability and reset behavior
+  on all channels.
+- If completion behavior tests are executed, verify busy/done ordering and back-to-back
+  legal starts on different engines.
+rtl:
+- Synthesizable SystemVerilog only; no forbidden constructs (real/shortreal/delay/force/class).
+- Top-level ports exactly match frozen harness list and widths.
+- Per-bank operand memories declared inside generate scopes with local address dimensions
+  and synchronous BRAM-style processes.
+- No monolithic multiwrite result RAM; accumulators retained per-PE/per-engine and
+  read through hierarchical selector.
+fpga_handoff:
+- Target part exactly xcu280-fsvh2892-2L-e with single clk and synchronous active-high
+  reset.
+- Clock constraint fixed at 3.333333 ns (300 MHz) for reporting; timing closure not
+  required for acceptance.
+- Report utilization/timing/power only from deterministic Vivado reports; no estimated/fabricated
+  metrics.
+- Baseline PPA plus at most one additional optimization iteration; record failures
+  without shrinking required hardware.

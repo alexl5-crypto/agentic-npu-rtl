@@ -1,0 +1,31 @@
+{
+  "status": "REVISION_REQUIRED",
+  "summary": "Contract is close, but has three blocking consistency issues: center-coordinate dimension encoding conflicts with index-range rules, cp_credit_sink catalog interface is not preserved exactly, and verification acceptance criteria conflict with STATIC_ONLY/NOT_RUN collection constraints.",
+  "findings": [
+    {
+      "contract_path": "architecture/architecture_contract.yaml::dimensions[center_row_index], dimensions[center_col_index]",
+      "issue": "These dimensions are tagged range_kind=index (interpreted as [0,count)) but semantics require emitted coordinate values 1..30. Current definitions (minimum=0, maximum=30, bound_parameter=CENTER_ROWS/CENTER_COLS) therefore conflict with the stated coordinate domain and can yield different compliance interpretations.",
+      "requested_change": "Make center coordinate dimensions unambiguous: either (A) model them as non-index inclusive coordinate domains (1..HEIGHT-2 / 1..WIDTH-2), or (B) keep index semantics as 0..CENTER_* and add separate explicit emitted-coordinate mapping rules. Ensure emitted out_row/out_col legality remains exactly 1..30 for the fixed build."
+    },
+    {
+      "contract_path": "architecture/module_manifest.json::modules[name=cp_credit_sink].parameters",
+      "issue": "cp_credit_sink is declared with parameters RESULT_W/FIFO_DEPTH, but the selected catalog interface defines DATA_W/DEPTH. This violates the requirement to use exact prebuilt comp_pipe catalog interfaces.",
+      "requested_change": "Align cp_credit_sink module interface to catalog names and meanings (DATA_W, DEPTH), or explicitly introduce a named adapter/wrapper module in the manifest that maps local names to the exact catalog module without changing catalog-facing ports/parameters."
+    },
+    {
+      "contract_path": "architecture/acceptance_criteria.yaml::verification",
+      "issue": "Verification criteria require directed/randomized testbench execution (including >=100 randomized frames), but the user\u2019s fixed collection profile is STATIC_ONLY with functional verification required to be recorded as NOT_RUN and not PASS. These requirements are contradictory.",
+      "requested_change": "Condition verification execution requirements so they are N/A under STATIC_ONLY, while retaining the mandatory evidence field requirement of functional verification status NOT_RUN for this run profile."
+    }
+  ],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "b82d0bd89308e2bc23e7ba6e51ccdb069e1582885b3f55421e5a865c4ceaf276",
+    "architect_result.json": "7b1327a92f0f69871bac4f6f0fb30fb00db6b2cfd577e4ee4f1775e30688db72",
+    "architecture_contract.yaml": "231d6143b02fc708f066a4a20d22497b35cc2c82d3a07c0cc14499722a9960ac",
+    "comp_pipe/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "comp_pipe/cp_window_sum3x3.sv": "b77265f41dd82b5aeed97dc61ac114a8a0324e43722ef79620110c437d940f33",
+    "comp_pipe_selection.json": "3127affa3365a7790cccdc8c589b0d08c37ec468fb1ee3d684892a168f3e8ce2",
+    "interface_contract.yaml": "3d90f4b5e8e72aa0e6b5097c873ebd742efebdba5dd45d8905299c91a5a474f7",
+    "module_manifest.json": "c1eda7847c0d1b3b978546875c9888e3e950a245b0852982cc80d0517b66edf8"
+  }
+}

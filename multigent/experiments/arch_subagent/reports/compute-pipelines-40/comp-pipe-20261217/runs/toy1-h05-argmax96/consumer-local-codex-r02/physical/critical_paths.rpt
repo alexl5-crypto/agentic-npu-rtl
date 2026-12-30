@@ -1,0 +1,588 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Thu Dec 17 19:38:02 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file critical_paths.rpt
+| Design            : compute_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.639ns  (required time - arrival time)
+  Source:                 u_argmax/g_level[0].g_reserved.payload_reg[98]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_argmax/g_level[1].g_reserved.payload_reg[64]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        1.575ns  (logic 0.553ns (35.102%)  route 1.022ns (64.898%))
+  Logic Levels:           3  (CARRY8=1 LUT1=1 LUT4=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3427, unset)         0.029     0.029    u_argmax/clk
+    SLICE_X33Y26         FDRE                                         r  u_argmax/g_level[0].g_reserved.payload_reg[98]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X33Y26         FDRE (Prop_FFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  u_argmax/g_level[0].g_reserved.payload_reg[98]/Q
+                         net (fo=3, routed)           0.590     0.698    u_argmax/g_level[0].g_reserved.payload_reg_n_0_[98]
+    SLICE_X34Y25         LUT4 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.125     0.823 r  u_argmax/g_level[1].g_reserved.payload[64]_i_17/O
+                         net (fo=1, routed)           0.016     0.839    u_argmax/g_level[1].g_reserved.payload[64]_i_17_n_0
+    SLICE_X34Y25         CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.197     1.036 f  u_argmax/g_level[1].g_reserved.payload_reg[64]_i_2/CO[7]
+                         net (fo=17, routed)          0.358     1.394    u_argmax/g_level[1].g_compare.g_pair[2].g_both.left_wins
+    SLICE_X30Y24         LUT1 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.152     1.546 r  u_argmax/g_level[1].g_reserved.payload[64]_i_1/O
+                         net (fo=1, routed)           0.058     1.604    u_argmax/g_level[1].next_payload[64]
+    SLICE_X30Y24         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[64]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3427, unset)         0.021     3.354    u_argmax/clk
+    SLICE_X30Y24         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[64]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X30Y24         FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     3.244    u_argmax/g_level[1].g_reserved.payload_reg[64]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -1.604    
+  -------------------------------------------------------------------
+                         slack                                  1.639    
+
+Slack (MET) :             1.695ns  (required time - arrival time)
+  Source:                 u_argmax/g_level[0].g_reserved.payload_reg[467]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_argmax/g_level[1].g_reserved.payload_reg[220]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        1.517ns  (logic 0.511ns (33.674%)  route 1.006ns (66.326%))
+  Logic Levels:           3  (CARRY8=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3427, unset)         0.030     0.030    u_argmax/clk
+    SLICE_X31Y38         FDRE                                         r  u_argmax/g_level[0].g_reserved.payload_reg[467]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y38         FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_argmax/g_level[0].g_reserved.payload_reg[467]/Q
+                         net (fo=3, routed)           0.554     0.662    u_argmax/g_level[0].g_reserved.payload_reg_n_0_[467]
+    SLICE_X33Y38         LUT4 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.148     0.810 r  u_argmax/g_level[1].g_reserved.payload[232]_i_13/O
+                         net (fo=1, routed)           0.011     0.821    u_argmax/g_level[1].g_reserved.payload[232]_i_13_n_0
+    SLICE_X33Y38         CARRY8 (Prop_CARRY8_SLICEL_S[5]_CO[7])
+                                                      0.162     0.983 r  u_argmax/g_level[1].g_reserved.payload_reg[232]_i_2/CO[7]
+                         net (fo=17, routed)          0.392     1.374    u_argmax/g_level[1].g_compare.g_pair[9].g_both.left_wins
+    SLICE_X32Y39         LUT3 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.123     1.497 r  u_argmax/g_level[1].g_reserved.payload[220]_i_1/O
+                         net (fo=1, routed)           0.050     1.547    u_argmax/g_level[1].next_payload[220]
+    SLICE_X32Y39         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[220]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3427, unset)         0.020     3.353    u_argmax/clk
+    SLICE_X32Y39         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[220]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X32Y39         FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     3.243    u_argmax/g_level[1].g_reserved.payload_reg[220]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -1.547    
+  -------------------------------------------------------------------
+                         slack                                  1.695    
+
+Slack (MET) :             1.714ns  (required time - arrival time)
+  Source:                 u_argmax/g_level[0].g_reserved.payload_reg[554]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_argmax/g_level[1].g_reserved.payload_reg[280]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        1.499ns  (logic 0.454ns (30.280%)  route 1.045ns (69.720%))
+  Logic Levels:           3  (CARRY8=1 LUT1=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3427, unset)         0.029     0.029    u_argmax/clk
+    SLICE_X33Y31         FDRE                                         r  u_argmax/g_level[0].g_reserved.payload_reg[554]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X33Y31         FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  u_argmax/g_level[0].g_reserved.payload_reg[554]/Q
+                         net (fo=3, routed)           0.552     0.660    u_argmax/g_level[0].g_reserved.payload_reg_n_0_[554]
+    SLICE_X34Y30         LUT4 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.089     0.749 r  u_argmax/g_level[1].g_reserved.payload[280]_i_17/O
+                         net (fo=1, routed)           0.016     0.765    u_argmax/g_level[1].g_reserved.payload[280]_i_17_n_0
+    SLICE_X34Y30         CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.197     0.962 f  u_argmax/g_level[1].g_reserved.payload_reg[280]_i_2/CO[7]
+                         net (fo=17, routed)          0.429     1.391    u_argmax/g_level[1].g_compare.g_pair[11].g_both.left_wins
+    SLICE_X32Y32         LUT1 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.089     1.480 r  u_argmax/g_level[1].g_reserved.payload[280]_i_1/O
+                         net (fo=1, routed)           0.048     1.528    u_argmax/g_level[1].next_payload[280]
+    SLICE_X32Y32         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[280]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3427, unset)         0.020     3.353    u_argmax/clk
+    SLICE_X32Y32         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[280]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X32Y32         FDRE (Setup_GFF_SLICEL_C_D)
+                                                      0.025     3.243    u_argmax/g_level[1].g_reserved.payload_reg[280]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -1.528    
+  -------------------------------------------------------------------
+                         slack                                  1.714    
+
+Slack (MET) :             1.716ns  (required time - arrival time)
+  Source:                 u_argmax/g_level[0].g_reserved.payload_reg[467]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_argmax/g_level[1].g_reserved.payload_reg[221]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        1.496ns  (logic 0.524ns (35.015%)  route 0.972ns (64.985%))
+  Logic Levels:           3  (CARRY8=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3427, unset)         0.030     0.030    u_argmax/clk
+    SLICE_X31Y38         FDRE                                         r  u_argmax/g_level[0].g_reserved.payload_reg[467]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y38         FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_argmax/g_level[0].g_reserved.payload_reg[467]/Q
+                         net (fo=3, routed)           0.554     0.662    u_argmax/g_level[0].g_reserved.payload_reg_n_0_[467]
+    SLICE_X33Y38         LUT4 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.148     0.810 r  u_argmax/g_level[1].g_reserved.payload[232]_i_13/O
+                         net (fo=1, routed)           0.011     0.821    u_argmax/g_level[1].g_reserved.payload[232]_i_13_n_0
+    SLICE_X33Y38         CARRY8 (Prop_CARRY8_SLICEL_S[5]_CO[7])
+                                                      0.162     0.983 r  u_argmax/g_level[1].g_reserved.payload_reg[232]_i_2/CO[7]
+                         net (fo=17, routed)          0.392     1.374    u_argmax/g_level[1].g_compare.g_pair[9].g_both.left_wins
+    SLICE_X32Y39         LUT3 (Prop_C5LUT_SLICEL_I1_O)
+                                                      0.136     1.510 r  u_argmax/g_level[1].g_reserved.payload[221]_i_1/O
+                         net (fo=1, routed)           0.016     1.526    u_argmax/g_level[1].next_payload[221]
+    SLICE_X32Y39         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[221]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3427, unset)         0.020     3.353    u_argmax/clk
+    SLICE_X32Y39         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[221]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X32Y39         FDRE (Setup_CFF2_SLICEL_C_D)
+                                                      0.025     3.243    u_argmax/g_level[1].g_reserved.payload_reg[221]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -1.526    
+  -------------------------------------------------------------------
+                         slack                                  1.716    
+
+Slack (MET) :             1.717ns  (required time - arrival time)
+  Source:                 u_argmax/g_level[0].g_reserved.payload_reg[467]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_argmax/g_level[1].g_reserved.payload_reg[232]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        1.495ns  (logic 0.438ns (29.294%)  route 1.057ns (70.706%))
+  Logic Levels:           3  (CARRY8=1 LUT1=1 LUT4=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3427, unset)         0.030     0.030    u_argmax/clk
+    SLICE_X31Y38         FDRE                                         r  u_argmax/g_level[0].g_reserved.payload_reg[467]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y38         FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  u_argmax/g_level[0].g_reserved.payload_reg[467]/Q
+                         net (fo=3, routed)           0.554     0.662    u_argmax/g_level[0].g_reserved.payload_reg_n_0_[467]
+    SLICE_X33Y38         LUT4 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.148     0.810 r  u_argmax/g_level[1].g_reserved.payload[232]_i_13/O
+                         net (fo=1, routed)           0.011     0.821    u_argmax/g_level[1].g_reserved.payload[232]_i_13_n_0
+    SLICE_X33Y38         CARRY8 (Prop_CARRY8_SLICEL_S[5]_CO[7])
+                                                      0.162     0.983 f  u_argmax/g_level[1].g_reserved.payload_reg[232]_i_2/CO[7]
+                         net (fo=17, routed)          0.443     1.425    u_argmax/g_level[1].g_compare.g_pair[9].g_both.left_wins
+    SLICE_X32Y32         LUT1 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.050     1.475 r  u_argmax/g_level[1].g_reserved.payload[232]_i_1/O
+                         net (fo=1, routed)           0.050     1.525    u_argmax/g_level[1].next_payload[232]
+    SLICE_X32Y32         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[232]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3427, unset)         0.020     3.353    u_argmax/clk
+    SLICE_X32Y32         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[232]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X32Y32         FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     3.243    u_argmax/g_level[1].g_reserved.payload_reg[232]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -1.525    
+  -------------------------------------------------------------------
+                         slack                                  1.717    
+
+Slack (MET) :             1.719ns  (required time - arrival time)
+  Source:                 u_argmax/g_level[0].g_reserved.payload_reg[2294]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_argmax/g_level[1].g_reserved.payload_reg[1144]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        1.494ns  (logic 0.405ns (27.116%)  route 1.089ns (72.884%))
+  Logic Levels:           3  (CARRY8=1 LUT1=1 LUT4=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3427, unset)         0.030     0.030    u_argmax/clk
+    SLICE_X16Y38         FDRE                                         r  u_argmax/g_level[0].g_reserved.payload_reg[2294]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y38         FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_argmax/g_level[0].g_reserved.payload_reg[2294]/Q
+                         net (fo=3, routed)           0.561     0.670    u_argmax/g_level[0].g_reserved.payload_reg_n_0_[2294]
+    SLICE_X16Y39         LUT4 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.152     0.822 r  u_argmax/g_level[1].g_reserved.payload[1144]_i_11/O
+                         net (fo=1, routed)           0.015     0.837    u_argmax/g_level[1].g_reserved.payload[1144]_i_11_n_0
+    SLICE_X16Y39         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.124     0.961 f  u_argmax/g_level[1].g_reserved.payload_reg[1144]_i_2/CO[7]
+                         net (fo=17, routed)          0.464     1.425    u_argmax/g_level[1].g_compare.g_pair[47].g_both.left_wins
+    SLICE_X20Y37         LUT1 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.050     1.475 r  u_argmax/g_level[1].g_reserved.payload[1144]_i_1/O
+                         net (fo=1, routed)           0.049     1.524    u_argmax/g_level[1].next_payload[1144]
+    SLICE_X20Y37         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[1144]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3427, unset)         0.020     3.353    u_argmax/clk
+    SLICE_X20Y37         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[1144]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X20Y37         FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     3.243    u_argmax/g_level[1].g_reserved.payload_reg[1144]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -1.524    
+  -------------------------------------------------------------------
+                         slack                                  1.719    
+
+Slack (MET) :             1.723ns  (required time - arrival time)
+  Source:                 u_argmax/g_level[0].g_reserved.payload_reg[1344]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_argmax/g_level[1].g_reserved.payload_reg[678]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        1.490ns  (logic 0.547ns (36.700%)  route 0.943ns (63.300%))
+  Logic Levels:           3  (CARRY8=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3427, unset)         0.029     0.029    u_argmax/clk
+    SLICE_X25Y51         FDRE                                         r  u_argmax/g_level[0].g_reserved.payload_reg[1344]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X25Y51         FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  u_argmax/g_level[0].g_reserved.payload_reg[1344]/Q
+                         net (fo=3, routed)           0.499     0.607    u_argmax/g_level[0].g_reserved.payload_reg_n_0_[1344]
+    SLICE_X26Y52         LUT4 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.149     0.756 r  u_argmax/g_level[1].g_reserved.payload[688]_i_18/O
+                         net (fo=1, routed)           0.009     0.765    u_argmax/g_level[1].g_reserved.payload[688]_i_18_n_0
+    SLICE_X26Y52         CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.197     0.962 r  u_argmax/g_level[1].g_reserved.payload_reg[688]_i_2/CO[7]
+                         net (fo=17, routed)          0.386     1.348    u_argmax/g_level[1].g_compare.g_pair[28].g_both.left_wins
+    SLICE_X24Y53         LUT3 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.122     1.470 r  u_argmax/g_level[1].g_reserved.payload[678]_i_1/O
+                         net (fo=1, routed)           0.049     1.519    u_argmax/g_level[1].next_payload[678]
+    SLICE_X24Y53         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[678]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3427, unset)         0.020     3.353    u_argmax/clk
+    SLICE_X24Y53         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[678]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X24Y53         FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     3.243    u_argmax/g_level[1].g_reserved.payload_reg[678]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -1.519    
+  -------------------------------------------------------------------
+                         slack                                  1.723    
+
+Slack (MET) :             1.741ns  (required time - arrival time)
+  Source:                 u_argmax/g_level[0].g_reserved.payload_reg[768]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_argmax/g_level[1].g_reserved.payload_reg[400]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        1.474ns  (logic 0.524ns (35.547%)  route 0.950ns (64.453%))
+  Logic Levels:           3  (CARRY8=1 LUT1=1 LUT4=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3427, unset)         0.029     0.029    u_argmax/clk
+    SLICE_X15Y25         FDRE                                         r  u_argmax/g_level[0].g_reserved.payload_reg[768]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y25         FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  u_argmax/g_level[0].g_reserved.payload_reg[768]/Q
+                         net (fo=3, routed)           0.433     0.541    u_argmax/g_level[0].g_reserved.payload_reg_n_0_[768]
+    SLICE_X15Y26         LUT4 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.149     0.690 r  u_argmax/g_level[1].g_reserved.payload[400]_i_18/O
+                         net (fo=1, routed)           0.009     0.699    u_argmax/g_level[1].g_reserved.payload[400]_i_18_n_0
+    SLICE_X15Y26         CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.197     0.896 f  u_argmax/g_level[1].g_reserved.payload_reg[400]_i_2/CO[7]
+                         net (fo=17, routed)          0.437     1.332    u_argmax/g_level[1].g_compare.g_pair[16].g_both.left_wins
+    SLICE_X17Y31         LUT1 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.099     1.431 r  u_argmax/g_level[1].g_reserved.payload[400]_i_1/O
+                         net (fo=1, routed)           0.072     1.503    u_argmax/g_level[1].next_payload[400]
+    SLICE_X17Y31         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[400]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3427, unset)         0.021     3.354    u_argmax/clk
+    SLICE_X17Y31         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[400]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.135     3.219    
+    SLICE_X17Y31         FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     3.244    u_argmax/g_level[1].g_reserved.payload_reg[400]
+  -------------------------------------------------------------------
+                         required time                          3.244    
+                         arrival time                          -1.503    
+  -------------------------------------------------------------------
+                         slack                                  1.741    
+
+Slack (MET) :             1.746ns  (required time - arrival time)
+  Source:                 u_argmax/g_level[0].g_reserved.payload_reg[1344]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_argmax/g_level[1].g_reserved.payload_reg[679]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        1.467ns  (logic 0.558ns (38.025%)  route 0.909ns (61.975%))
+  Logic Levels:           3  (CARRY8=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3427, unset)         0.029     0.029    u_argmax/clk
+    SLICE_X25Y51         FDRE                                         r  u_argmax/g_level[0].g_reserved.payload_reg[1344]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X25Y51         FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  u_argmax/g_level[0].g_reserved.payload_reg[1344]/Q
+                         net (fo=3, routed)           0.499     0.607    u_argmax/g_level[0].g_reserved.payload_reg_n_0_[1344]
+    SLICE_X26Y52         LUT4 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.149     0.756 r  u_argmax/g_level[1].g_reserved.payload[688]_i_18/O
+                         net (fo=1, routed)           0.009     0.765    u_argmax/g_level[1].g_reserved.payload[688]_i_18_n_0
+    SLICE_X26Y52         CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.197     0.962 r  u_argmax/g_level[1].g_reserved.payload_reg[688]_i_2/CO[7]
+                         net (fo=17, routed)          0.386     1.348    u_argmax/g_level[1].g_compare.g_pair[28].g_both.left_wins
+    SLICE_X24Y53         LUT3 (Prop_D5LUT_SLICEL_I1_O)
+                                                      0.133     1.481 r  u_argmax/g_level[1].g_reserved.payload[679]_i_1/O
+                         net (fo=1, routed)           0.015     1.496    u_argmax/g_level[1].next_payload[679]
+    SLICE_X24Y53         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[679]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3427, unset)         0.020     3.353    u_argmax/clk
+    SLICE_X24Y53         FDRE                                         r  u_argmax/g_level[1].g_reserved.payload_reg[679]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X24Y53         FDRE (Setup_DFF2_SLICEL_C_D)
+                                                      0.025     3.243    u_argmax/g_level[1].g_reserved.payload_reg[679]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -1.496    
+  -------------------------------------------------------------------
+                         slack                                  1.746    
+
+Slack (MET) :             1.747ns  (required time - arrival time)
+  Source:                 u_argmax/g_level[4].g_reserved.payload_reg[26]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            u_argmax/g_level[5].g_reserved.payload_reg[20]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        1.466ns  (logic 0.519ns (35.411%)  route 0.947ns (64.589%))
+  Logic Levels:           3  (CARRY8=1 LUT1=1 LUT4=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.353 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3427, unset)         0.030     0.030    u_argmax/clk
+    SLICE_X28Y30         FDRE                                         r  u_argmax/g_level[4].g_reserved.payload_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y30         FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_argmax/g_level[4].g_reserved.payload_reg[26]/Q
+                         net (fo=3, routed)           0.451     0.560    u_argmax/g_level[4].g_reserved.payload_reg[26]
+    SLICE_X29Y27         LUT4 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.148     0.708 r  u_argmax/g_level[5].g_reserved.payload[20]_i_17/O
+                         net (fo=1, routed)           0.009     0.717    u_argmax/g_level[5].g_reserved.payload[20]_i_17_n_0
+    SLICE_X29Y27         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.193     0.910 f  u_argmax/g_level[5].g_reserved.payload_reg[20]_i_2/CO[7]
+                         net (fo=21, routed)          0.435     1.346    u_argmax/g_level[5].g_compare.g_pair[0].g_both.left_wins
+    SLICE_X22Y29         LUT1 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.099     1.445 r  u_argmax/g_level[5].g_reserved.payload[20]_i_1/O
+                         net (fo=1, routed)           0.051     1.496    u_argmax/g_level[5].next_payload[20]
+    SLICE_X22Y29         FDRE                                         r  u_argmax/g_level[5].g_reserved.payload_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=3427, unset)         0.020     3.353    u_argmax/clk
+    SLICE_X22Y29         FDRE                                         r  u_argmax/g_level[5].g_reserved.payload_reg[20]/C
+                         clock pessimism              0.000     3.353    
+                         clock uncertainty           -0.135     3.218    
+    SLICE_X22Y29         FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.025     3.243    u_argmax/g_level[5].g_reserved.payload_reg[20]
+  -------------------------------------------------------------------
+                         required time                          3.243    
+                         arrival time                          -1.496    
+  -------------------------------------------------------------------
+                         slack                                  1.747    
+
+
+
+

@@ -1,0 +1,268 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec 16 11:54:49 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -from {g_eng[1].u_engine/busy_reg/C g_eng[1].u_engine/busy_reg_lopt_replica/C g_eng[1].u_engine/busy_reg_replica/C g_eng[1].u_engine/busy_reg_replica_1/C g_eng[1].u_engine/busy_reg_replica_2/C g_eng[1].u_engine/busy_reg_replica_3/C g_eng[1].u_engine/busy_reg_replica_4/C g_eng[1].u_engine/busy_reg_replica_5/C g_eng[1].u_engine/busy_reg_replica_6/C g_eng[1].u_engine/busy_reg_replica_7/C g_eng[1].u_engine/busy_reg_replica_8/C g_eng[1].u_engine/busy_reg_replica_9/C} -to {g_eng[1].u_engine/busy_reg_replica_9} -delay_type max -max_paths 5 -nworst 1 -path_type full_clock_expanded -file busy_to_rstp.rpt
+| Design            : b0001_01_qkv_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.278ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica_7/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[22].g_pe_col[13].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.051ns  (logic 0.173ns (4.271%)  route 3.878ns (95.729%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=113668, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X104Y314       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica_7/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X104Y314       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica_7/Q
+                         net (fo=174, routed)         1.282     1.388    g_eng[1].u_engine/g_pe_row[26].g_pe_col[9].u_pe/busy_reg_0_repN_7_alias
+    SLICE_X120Y358       LUT3 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.097     1.485 r  g_eng[1].u_engine/g_pe_row[26].g_pe_col[9].u_pe/acc_out_reg_i_1__5/O
+                         net (fo=44, routed)          2.595     4.081    g_eng[1].u_engine/g_pe_row[22].g_pe_col[13].u_pe/acc_out_reg/RSTP
+    DSP48E2_X28Y168      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[13].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=113668, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[22].g_pe_col[13].u_pe/acc_out_reg/CLK
+    DSP48E2_X28Y168      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[13].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X28Y168      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[22].g_pe_col[13].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -4.081    
+  -------------------------------------------------------------------
+                         slack                                 -0.278    
+
+Slack (VIOLATED) :        -0.278ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica_7/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[22].g_pe_col[15].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.050ns  (logic 0.173ns (4.271%)  route 3.877ns (95.729%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=113668, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X104Y314       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica_7/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X104Y314       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica_7/Q
+                         net (fo=174, routed)         1.282     1.388    g_eng[1].u_engine/g_pe_row[26].g_pe_col[9].u_pe/busy_reg_0_repN_7_alias
+    SLICE_X120Y358       LUT3 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.097     1.485 r  g_eng[1].u_engine/g_pe_row[26].g_pe_col[9].u_pe/acc_out_reg_i_1__5/O
+                         net (fo=44, routed)          2.595     4.080    g_eng[1].u_engine/g_pe_row[22].g_pe_col[15].u_pe/acc_out_reg/RSTP
+    DSP48E2_X28Y170      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[15].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=113668, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[22].g_pe_col[15].u_pe/acc_out_reg/CLK
+    DSP48E2_X28Y170      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[15].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X28Y170      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[22].g_pe_col[15].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -4.080    
+  -------------------------------------------------------------------
+                         slack                                 -0.278    
+
+Slack (VIOLATED) :        -0.273ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica_7/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[22].g_pe_col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.046ns  (logic 0.173ns (4.276%)  route 3.873ns (95.724%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=113668, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X104Y314       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica_7/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X104Y314       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica_7/Q
+                         net (fo=174, routed)         1.282     1.388    g_eng[1].u_engine/g_pe_row[26].g_pe_col[9].u_pe/busy_reg_0_repN_7_alias
+    SLICE_X120Y358       LUT3 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.097     1.485 r  g_eng[1].u_engine/g_pe_row[26].g_pe_col[9].u_pe/acc_out_reg_i_1__5/O
+                         net (fo=44, routed)          2.590     4.076    g_eng[1].u_engine/g_pe_row[22].g_pe_col[14].u_pe/acc_out_reg/RSTP
+    DSP48E2_X28Y169      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=113668, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[22].g_pe_col[14].u_pe/acc_out_reg/CLK
+    DSP48E2_X28Y169      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X28Y169      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[22].g_pe_col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -4.076    
+  -------------------------------------------------------------------
+                         slack                                 -0.273    
+
+Slack (VIOLATED) :        -0.218ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica_7/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[22].g_pe_col[11].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        3.991ns  (logic 0.173ns (4.335%)  route 3.818ns (95.665%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=113668, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X104Y314       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica_7/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X104Y314       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica_7/Q
+                         net (fo=174, routed)         1.282     1.388    g_eng[1].u_engine/g_pe_row[26].g_pe_col[9].u_pe/busy_reg_0_repN_7_alias
+    SLICE_X120Y358       LUT3 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.097     1.485 r  g_eng[1].u_engine/g_pe_row[26].g_pe_col[9].u_pe/acc_out_reg_i_1__5/O
+                         net (fo=44, routed)          2.536     4.021    g_eng[1].u_engine/g_pe_row[22].g_pe_col[11].u_pe/acc_out_reg/RSTP
+    DSP48E2_X28Y166      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[11].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=113668, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[22].g_pe_col[11].u_pe/acc_out_reg/CLK
+    DSP48E2_X28Y166      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[11].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X28Y166      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[22].g_pe_col[11].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -4.021    
+  -------------------------------------------------------------------
+                         slack                                 -0.218    
+
+Slack (VIOLATED) :        -0.218ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica_7/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[22].g_pe_col[12].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        3.991ns  (logic 0.173ns (4.335%)  route 3.818ns (95.665%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=113668, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X104Y314       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica_7/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X104Y314       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica_7/Q
+                         net (fo=174, routed)         1.282     1.388    g_eng[1].u_engine/g_pe_row[26].g_pe_col[9].u_pe/busy_reg_0_repN_7_alias
+    SLICE_X120Y358       LUT3 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.097     1.485 r  g_eng[1].u_engine/g_pe_row[26].g_pe_col[9].u_pe/acc_out_reg_i_1__5/O
+                         net (fo=44, routed)          2.536     4.021    g_eng[1].u_engine/g_pe_row[22].g_pe_col[12].u_pe/acc_out_reg/RSTP
+    DSP48E2_X28Y167      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[12].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=113668, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[22].g_pe_col[12].u_pe/acc_out_reg/CLK
+    DSP48E2_X28Y167      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[12].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X28Y167      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[22].g_pe_col[12].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -4.021    
+  -------------------------------------------------------------------
+                         slack                                 -0.218    
+
+
+
+

@@ -1,0 +1,728 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Thu Dec  3 13:12:14 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file critical_paths.rpt
+| Design            : b0001_04_stereo_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -3.080ns  (required time - arrival time)
+  Source:                 GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[43].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][35]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        7.031ns  (logic 0.777ns (11.051%)  route 6.254ns (88.949%))
+  Logic Levels:           8  (LUT6=4 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=117138, unset)       0.060     0.060    GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[43].u_pe/acc_reg_reg/CLK
+    DSP48E2_X29Y135      DSP_OUTPUT                                   r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[43].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X29Y135      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[35])
+                                                      0.209     0.269 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[43].u_pe/acc_reg_reg/DSP_OUTPUT_INST/P[35]
+                         net (fo=1, routed)           5.235     5.504    GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[43].u_pe/p_1580_in[35]
+    SLICE_X112Y369       LUT6 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.036     5.540 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[43].u_pe/rsp_pipe_data[0][35]_i_892__0/O
+                         net (fo=1, routed)           0.009     5.549    GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[43].u_pe/rsp_pipe_data[0][35]_i_892__0_n_0
+    SLICE_X112Y369       MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.056     5.605 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][35]_i_456__0/O
+                         net (fo=1, routed)           0.000     5.605    GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][35]_i_456__0_n_0
+    SLICE_X112Y369       MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     5.631 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[11].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][35]_i_238__0/O
+                         net (fo=1, routed)           0.390     6.021    GEN_ENGINE[1].u_engine/GEN_PE_ROW[12].GEN_PE_COL[19].u_pe/rsp_pipe_data_reg[0][35]_i_39__0_1
+    SLICE_X114Y364       LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.149     6.170 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[12].GEN_PE_COL[19].u_pe/rsp_pipe_data[0][35]_i_90__0/O
+                         net (fo=1, routed)           0.017     6.187    GEN_ENGINE[1].u_engine/GEN_PE_ROW[12].GEN_PE_COL[19].u_pe/rsp_pipe_data[0][35]_i_90__0_n_0
+    SLICE_X114Y364       MUXF7 (Prop_F7MUX_AB_SLICEM_I0_O)
+                                                      0.060     6.247 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[12].GEN_PE_COL[19].u_pe/rsp_pipe_data_reg[0][35]_i_39__0/O
+                         net (fo=1, routed)           0.000     6.247    GEN_ENGINE[1].u_engine/GEN_PE_ROW[10].GEN_PE_COL[3].u_pe/rsp_pipe_data[0][35]_i_4__0
+    SLICE_X114Y364       MUXF8 (Prop_F8MUX_BOT_SLICEM_I1_O)
+                                                      0.028     6.275 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[10].GEN_PE_COL[3].u_pe/rsp_pipe_data_reg[0][35]_i_13__0/O
+                         net (fo=1, routed)           0.261     6.536    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][35]
+    SLICE_X114Y369       LUT6 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.125     6.661 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][35]_i_4__0/O
+                         net (fo=1, routed)           0.276     6.937    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][35]_0
+    SLICE_X114Y361       LUT6 (Prop_C6LUT_SLICEM_I5_O)
+                                                      0.088     7.025 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data[0][35]_i_1__0/O
+                         net (fo=1, routed)           0.066     7.091    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe_n_30
+    SLICE_X114Y361       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][35]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=117138, unset)       0.021     4.021    GEN_ENGINE[1].u_engine/clk
+    SLICE_X114Y361       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][35]/C
+                         clock pessimism              0.000     4.021    
+                         clock uncertainty           -0.035     3.986    
+    SLICE_X114Y361       FDRE (Setup_CFF_SLICEM_C_D)
+                                                      0.025     4.011    GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][35]
+  -------------------------------------------------------------------
+                         required time                          4.011    
+                         arrival time                          -7.091    
+  -------------------------------------------------------------------
+                         slack                                 -3.080    
+
+Slack (VIOLATED) :        -2.734ns  (required time - arrival time)
+  Source:                 GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[8].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][34]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        6.684ns  (logic 0.777ns (11.625%)  route 5.907ns (88.375%))
+  Logic Levels:           8  (LUT6=4 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=117138, unset)       0.060     0.060    GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[8].u_pe/acc_reg_reg/CLK
+    DSP48E2_X15Y130      DSP_OUTPUT                                   r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[8].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X15Y130      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[34])
+                                                      0.210     0.270 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[8].u_pe/acc_reg_reg/DSP_OUTPUT_INST/P[34]
+                         net (fo=1, routed)           2.260     2.530    GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][47]_i_417__0_1[34]
+    SLICE_X196Y389       LUT6 (Prop_D6LUT_SLICEM_I5_O)
+                                                      0.088     2.618 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[11].u_pe/rsp_pipe_data[0][34]_i_812__0/O
+                         net (fo=1, routed)           0.025     2.643    GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[11].u_pe/rsp_pipe_data[0][34]_i_812__0_n_0
+    SLICE_X196Y389       MUXF7 (Prop_F7MUX_CD_SLICEM_I0_O)
+                                                      0.062     2.705 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][34]_i_416__0/O
+                         net (fo=1, routed)           0.000     2.705    GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][34]_i_416__0_n_0
+    SLICE_X196Y389       MUXF8 (Prop_F8MUX_BOT_SLICEM_I0_O)
+                                                      0.030     2.735 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][34]_i_218__0/O
+                         net (fo=1, routed)           3.032     5.767    GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][34]_i_36__0_0
+    SLICE_X117Y366       LUT6 (Prop_C6LUT_SLICEL_I3_O)
+                                                      0.146     5.913 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[15].GEN_PE_COL[43].u_pe/rsp_pipe_data[0][34]_i_85__0/O
+                         net (fo=1, routed)           0.010     5.923    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][34]_i_12__0_0
+    SLICE_X117Y366       MUXF7 (Prop_F7MUX_CD_SLICEL_I1_O)
+                                                      0.057     5.980 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][34]_i_36__0/O
+                         net (fo=1, routed)           0.000     5.980    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][34]_i_36__0_n_0
+    SLICE_X117Y366       MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     6.006 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][34]_i_12__0/O
+                         net (fo=1, routed)           0.229     6.235    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][34]_i_12__0_n_0
+    SLICE_X117Y366       LUT6 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.123     6.358 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][34]_i_4__0/O
+                         net (fo=1, routed)           0.305     6.663    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][34]_0
+    SLICE_X116Y366       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.035     6.698 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data[0][34]_i_1__0/O
+                         net (fo=1, routed)           0.046     6.744    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe_n_31
+    SLICE_X116Y366       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][34]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=117138, unset)       0.020     4.020    GEN_ENGINE[1].u_engine/clk
+    SLICE_X116Y366       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][34]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X116Y366       FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.025     4.010    GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][34]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -6.744    
+  -------------------------------------------------------------------
+                         slack                                 -2.734    
+
+Slack (VIOLATED) :        -2.612ns  (required time - arrival time)
+  Source:                 GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[49].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][23]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 0.834ns (12.710%)  route 5.728ns (87.290%))
+  Logic Levels:           8  (LUT6=4 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=117138, unset)       0.060     0.060    GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[49].u_pe/acc_reg_reg/CLK
+    DSP48E2_X3Y149       DSP_OUTPUT                                   r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[49].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X3Y149       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[23])
+                                                      0.214     0.274 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[49].u_pe/acc_reg_reg/DSP_OUTPUT_INST/P[23]
+                         net (fo=1, routed)           3.472     3.746    GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][47]_i_386__0_0[23]
+    SLICE_X142Y387       LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.089     3.835 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][23]_i_750__0/O
+                         net (fo=1, routed)           0.017     3.852    GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][23]_i_750__0_n_0
+    SLICE_X142Y387       MUXF7 (Prop_F7MUX_AB_SLICEM_I0_O)
+                                                      0.060     3.912 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][23]_i_385__0/O
+                         net (fo=1, routed)           0.000     3.912    GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[43].u_pe/rsp_pipe_data[0][23]_i_81__0
+    SLICE_X142Y387       MUXF8 (Prop_F8MUX_BOT_SLICEM_I1_O)
+                                                      0.028     3.940 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][23]_i_202__0/O
+                         net (fo=1, routed)           1.666     5.606    GEN_ENGINE[1].u_engine/GEN_PE_ROW[20].GEN_PE_COL[19].u_pe/rsp_pipe_data_reg[0][23]_i_34__0_0
+    SLICE_X113Y345       LUT6 (Prop_C6LUT_SLICEL_I3_O)
+                                                      0.123     5.729 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[20].GEN_PE_COL[19].u_pe/rsp_pipe_data[0][23]_i_81__0/O
+                         net (fo=1, routed)           0.010     5.739    GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][23]_i_11__0_0
+    SLICE_X113Y345       MUXF7 (Prop_F7MUX_CD_SLICEL_I1_O)
+                                                      0.057     5.796 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][23]_i_34__0/O
+                         net (fo=1, routed)           0.000     5.796    GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][23]_i_34__0_n_0
+    SLICE_X113Y345       MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     5.822 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][23]_i_11__0/O
+                         net (fo=1, routed)           0.373     6.195    GEN_ENGINE[1].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][23]_1
+    SLICE_X113Y357       LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.148     6.343 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][23]_i_3__0/O
+                         net (fo=1, routed)           0.142     6.485    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][23]
+    SLICE_X113Y358       LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.089     6.574 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data[0][23]_i_1__0/O
+                         net (fo=1, routed)           0.048     6.622    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe_n_42
+    SLICE_X113Y358       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=117138, unset)       0.020     4.020    GEN_ENGINE[1].u_engine/clk
+    SLICE_X113Y358       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][23]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X113Y358       FDRE (Setup_GFF_SLICEL_C_D)
+                                                      0.025     4.010    GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][23]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -6.622    
+  -------------------------------------------------------------------
+                         slack                                 -2.612    
+
+Slack (VIOLATED) :        -2.331ns  (required time - arrival time)
+  Source:                 GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[47].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][27]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        6.281ns  (logic 0.860ns (13.692%)  route 5.421ns (86.308%))
+  Logic Levels:           8  (LUT6=4 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=117138, unset)       0.060     0.060    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[47].u_pe/acc_reg_reg/CLK
+    DSP48E2_X22Y148      DSP_OUTPUT                                   r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[47].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X22Y148      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[27])
+                                                      0.223     0.283 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[47].u_pe/acc_reg_reg/DSP_OUTPUT_INST/P[27]
+                         net (fo=1, routed)           1.107     1.390    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[47].u_pe/p_1408_in[27]
+    SLICE_X183Y348       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.149     1.539 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[47].u_pe/rsp_pipe_data[0][27]_i_791__0/O
+                         net (fo=1, routed)           0.009     1.548    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][27]_i_212__0
+    SLICE_X183Y348       MUXF7 (Prop_F7MUX_AB_SLICEL_I1_O)
+                                                      0.057     1.605 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][27]_i_405__0/O
+                         net (fo=1, routed)           0.000     1.605    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][27]_i_84__0_0
+    SLICE_X183Y348       MUXF8 (Prop_F8MUX_BOT_SLICEL_I1_O)
+                                                      0.026     1.631 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][27]_i_212__0/O
+                         net (fo=1, routed)           3.926     5.557    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][27]_i_212__0_n_0
+    SLICE_X116Y371       LUT6 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.146     5.703 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][27]_i_84__0/O
+                         net (fo=1, routed)           0.009     5.712    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][27]_i_84__0_n_0
+    SLICE_X116Y371       MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.056     5.768 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][27]_i_36__0/O
+                         net (fo=1, routed)           0.000     5.768    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][27]_i_36__0_n_0
+    SLICE_X116Y371       MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     5.794 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][27]_i_12__0/O
+                         net (fo=1, routed)           0.228     6.022    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][27]_i_12__0_n_0
+    SLICE_X116Y372       LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     6.110 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][27]_i_4__0/O
+                         net (fo=1, routed)           0.093     6.203    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][27]_0
+    SLICE_X116Y372       LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.089     6.292 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data[0][27]_i_1__0/O
+                         net (fo=1, routed)           0.049     6.341    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe_n_38
+    SLICE_X116Y372       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=117138, unset)       0.020     4.020    GEN_ENGINE[1].u_engine/clk
+    SLICE_X116Y372       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][27]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X116Y372       FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     4.010    GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][27]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -6.341    
+  -------------------------------------------------------------------
+                         slack                                 -2.331    
+
+Slack (VIOLATED) :        -2.302ns  (required time - arrival time)
+  Source:                 GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[5].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][4]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        6.252ns  (logic 0.742ns (11.868%)  route 5.510ns (88.132%))
+  Logic Levels:           8  (LUT6=4 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=117138, unset)       0.060     0.060    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[5].u_pe/acc_reg_reg/CLK
+    DSP48E2_X24Y149      DSP_OUTPUT                                   r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[5].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X24Y149      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[4])
+                                                      0.210     0.270 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[5].u_pe/acc_reg_reg/DSP_OUTPUT_INST/P[4]
+                         net (fo=1, routed)           1.144     1.414    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[7].u_pe/rsp_pipe_data_reg[0][47]_i_507__0[4]
+    SLICE_X215Y345       LUT6 (Prop_C6LUT_SLICEL_I3_O)
+                                                      0.088     1.502 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[7].u_pe/rsp_pipe_data[0][4]_i_993__0/O
+                         net (fo=1, routed)           0.010     1.512    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[3].u_pe/rsp_pipe_data_reg[0][4]_i_263__0_0
+    SLICE_X215Y345       MUXF7 (Prop_F7MUX_CD_SLICEL_I1_O)
+                                                      0.057     1.569 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[3].u_pe/rsp_pipe_data_reg[0][4]_i_506__0/O
+                         net (fo=1, routed)           0.000     1.569    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[3].u_pe/rsp_pipe_data_reg[0][4]_i_506__0_n_0
+    SLICE_X215Y345       MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     1.595 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[3].u_pe/rsp_pipe_data_reg[0][4]_i_263__0/O
+                         net (fo=1, routed)           2.962     4.557    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][4]_i_42__0_2
+    SLICE_X145Y364       LUT6 (Prop_D6LUT_SLICEM_I5_O)
+                                                      0.145     4.702 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][4]_i_96__0/O
+                         net (fo=1, routed)           0.025     4.727    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][4]_i_96__0_n_0
+    SLICE_X145Y364       MUXF7 (Prop_F7MUX_CD_SLICEM_I0_O)
+                                                      0.062     4.789 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][4]_i_42__0/O
+                         net (fo=1, routed)           0.000     4.789    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][4]_i_42__0_n_0
+    SLICE_X145Y364       MUXF8 (Prop_F8MUX_BOT_SLICEM_I0_O)
+                                                      0.030     4.819 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][4]_i_15__0/O
+                         net (fo=1, routed)           1.228     6.047    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][4]_1
+    SLICE_X112Y353       LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.036     6.083 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][4]_i_4__0/O
+                         net (fo=1, routed)           0.091     6.174    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][4]_0
+    SLICE_X112Y353       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.088     6.262 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data[0][4]_i_1__0/O
+                         net (fo=1, routed)           0.050     6.312    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe_n_61
+    SLICE_X112Y353       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=117138, unset)       0.020     4.020    GEN_ENGINE[1].u_engine/clk
+    SLICE_X112Y353       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][4]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X112Y353       FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     4.010    GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][4]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -6.312    
+  -------------------------------------------------------------------
+                         slack                                 -2.302    
+
+Slack (VIOLATED) :        -2.188ns  (required time - arrival time)
+  Source:                 GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[55].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][44]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        6.138ns  (logic 0.893ns (14.549%)  route 5.245ns (85.451%))
+  Logic Levels:           8  (LUT6=4 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=117138, unset)       0.060     0.060    GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[55].u_pe/acc_reg_reg/CLK
+    DSP48E2_X17Y97       DSP_OUTPUT                                   r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[55].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X17Y97       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[44])
+                                                      0.214     0.274 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[55].u_pe/acc_reg_reg/DSP_OUTPUT_INST/P[44]
+                         net (fo=1, routed)           2.949     3.223    GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[55].u_pe/p_1008_in[44]
+    SLICE_X89Y383        LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.347 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[55].u_pe/rsp_pipe_data[0][44]_i_787__0/O
+                         net (fo=1, routed)           0.009     3.356    GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][44]_i_211__0
+    SLICE_X89Y383        MUXF7 (Prop_F7MUX_AB_SLICEL_I1_O)
+                                                      0.057     3.413 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][44]_i_403__0/O
+                         net (fo=1, routed)           0.000     3.413    GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[43].u_pe/rsp_pipe_data[0][44]_i_83__0
+    SLICE_X89Y383        MUXF8 (Prop_F8MUX_BOT_SLICEL_I1_O)
+                                                      0.026     3.439 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][44]_i_211__0/O
+                         net (fo=1, routed)           1.115     4.554    GEN_ENGINE[1].u_engine/GEN_PE_ROW[22].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][44]_i_35__0_1
+    SLICE_X115Y334       LUT6 (Prop_A6LUT_SLICEM_I5_O)
+                                                      0.090     4.644 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[22].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][44]_i_83__0/O
+                         net (fo=1, routed)           0.011     4.655    GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][44]_i_11__0
+    SLICE_X115Y334       MUXF7 (Prop_F7MUX_AB_SLICEM_I1_O)
+                                                      0.058     4.713 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[21].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][44]_i_35__0/O
+                         net (fo=1, routed)           0.000     4.713    GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[11].u_pe/rsp_pipe_data[0][44]_i_3__0
+    SLICE_X115Y334       MUXF8 (Prop_F8MUX_BOT_SLICEM_I1_O)
+                                                      0.028     4.741 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[19].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][44]_i_11__0/O
+                         net (fo=1, routed)           0.618     5.359    GEN_ENGINE[1].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][44]_1
+    SLICE_X107Y350       LUT6 (Prop_A6LUT_SLICEM_I5_O)
+                                                      0.150     5.509 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][44]_i_3__0/O
+                         net (fo=1, routed)           0.494     6.003    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][44]
+    SLICE_X113Y357       LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     6.149 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data[0][44]_i_1__0/O
+                         net (fo=1, routed)           0.049     6.198    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe_n_21
+    SLICE_X113Y357       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][44]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=117138, unset)       0.020     4.020    GEN_ENGINE[1].u_engine/clk
+    SLICE_X113Y357       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][44]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X113Y357       FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     4.010    GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][44]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -6.198    
+  -------------------------------------------------------------------
+                         slack                                 -2.188    
+
+Slack (VIOLATED) :        -2.186ns  (required time - arrival time)
+  Source:                 GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            GEN_ENGINE[0].u_engine/rsp_pipe_data_reg[0][26]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        6.136ns  (logic 0.893ns (14.553%)  route 5.243ns (85.447%))
+  Logic Levels:           8  (LUT6=4 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=117138, unset)       0.060     0.060    GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/acc_reg_reg/CLK
+    DSP48E2_X27Y64       DSP_OUTPUT                                   r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X27Y64       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[26])
+                                                      0.264     0.324 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/acc_reg_reg/DSP_OUTPUT_INST/P[26]
+                         net (fo=1, routed)           2.880     3.204    GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/p_380_in[26]
+    SLICE_X191Y122       LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.037     3.241 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/rsp_pipe_data[0][26]_i_560/O
+                         net (fo=1, routed)           0.025     3.266    GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/rsp_pipe_data[0][26]_i_560_n_0
+    SLICE_X191Y122       MUXF7 (Prop_F7MUX_CD_SLICEM_I0_O)
+                                                      0.062     3.328 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][26]_i_290/O
+                         net (fo=1, routed)           0.000     3.328    GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][26]_i_290_n_0
+    SLICE_X191Y122       MUXF8 (Prop_F8MUX_BOT_SLICEM_I0_O)
+                                                      0.030     3.358 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][26]_i_155/O
+                         net (fo=1, routed)           0.435     3.793    GEN_ENGINE[0].u_engine/GEN_PE_ROW[34].GEN_PE_COL[3].u_pe/rsp_pipe_data_reg[0][26]_i_28_1
+    SLICE_X181Y122       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     3.916 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[34].GEN_PE_COL[3].u_pe/rsp_pipe_data[0][26]_i_69/O
+                         net (fo=1, routed)           0.010     3.926    GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][26]_i_8_0
+    SLICE_X181Y122       MUXF7 (Prop_F7MUX_CD_SLICEL_I1_O)
+                                                      0.057     3.983 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][26]_i_28/O
+                         net (fo=1, routed)           0.000     3.983    GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][26]_i_28_n_0
+    SLICE_X181Y122       MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     4.009 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][26]_i_8/O
+                         net (fo=1, routed)           1.527     5.536    GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][26]_i_8_n_0
+    SLICE_X116Y124       LUT6 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.148     5.684 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][26]_i_3/O
+                         net (fo=1, routed)           0.317     6.001    GEN_ENGINE[0].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][26]
+    SLICE_X116Y124       LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     6.147 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data[0][26]_i_1/O
+                         net (fo=1, routed)           0.049     6.196    GEN_ENGINE[0].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe_n_39
+    SLICE_X116Y124       FDRE                                         r  GEN_ENGINE[0].u_engine/rsp_pipe_data_reg[0][26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=117138, unset)       0.020     4.020    GEN_ENGINE[0].u_engine/clk
+    SLICE_X116Y124       FDRE                                         r  GEN_ENGINE[0].u_engine/rsp_pipe_data_reg[0][26]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X116Y124       FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     4.010    GEN_ENGINE[0].u_engine/rsp_pipe_data_reg[0][26]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -6.196    
+  -------------------------------------------------------------------
+                         slack                                 -2.186    
+
+Slack (VIOLATED) :        -2.143ns  (required time - arrival time)
+  Source:                 GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[23].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            GEN_ENGINE[0].u_engine/rsp_pipe_data_reg[0][30]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        6.093ns  (logic 0.756ns (12.408%)  route 5.337ns (87.592%))
+  Logic Levels:           8  (LUT6=4 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=117138, unset)       0.060     0.060    GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[23].u_pe/acc_reg_reg/CLK
+    DSP48E2_X27Y70       DSP_OUTPUT                                   r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[23].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X27Y70       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[30])
+                                                      0.223     0.283 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[23].u_pe/acc_reg_reg/DSP_OUTPUT_INST/P[30]
+                         net (fo=1, routed)           2.973     3.256    GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[23].u_pe/p_368_in[30]
+    SLICE_X191Y120       LUT6 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.090     3.346 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[23].u_pe/rsp_pipe_data[0][30]_i_563/O
+                         net (fo=1, routed)           0.011     3.357    GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[19].u_pe/rsp_pipe_data_reg[0][30]_i_155
+    SLICE_X191Y120       MUXF7 (Prop_F7MUX_AB_SLICEM_I1_O)
+                                                      0.058     3.415 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[19].u_pe/rsp_pipe_data_reg[0][30]_i_291/O
+                         net (fo=1, routed)           0.000     3.415    GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/rsp_pipe_data[0][30]_i_69
+    SLICE_X191Y120       MUXF8 (Prop_F8MUX_BOT_SLICEM_I1_O)
+                                                      0.028     3.443 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[33].GEN_PE_COL[11].u_pe/rsp_pipe_data_reg[0][30]_i_155/O
+                         net (fo=1, routed)           0.660     4.103    GEN_ENGINE[0].u_engine/GEN_PE_ROW[34].GEN_PE_COL[3].u_pe/rsp_pipe_data_reg[0][30]_i_28_1
+    SLICE_X175Y121       LUT6 (Prop_C6LUT_SLICEM_I5_O)
+                                                      0.088     4.191 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[34].GEN_PE_COL[3].u_pe/rsp_pipe_data[0][30]_i_69/O
+                         net (fo=1, routed)           0.021     4.212    GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][30]_i_8_0
+    SLICE_X175Y121       MUXF7 (Prop_F7MUX_CD_SLICEM_I1_O)
+                                                      0.061     4.273 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][30]_i_28/O
+                         net (fo=1, routed)           0.000     4.273    GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][30]_i_28_n_0
+    SLICE_X175Y121       MUXF8 (Prop_F8MUX_BOT_SLICEM_I0_O)
+                                                      0.030     4.303 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][30]_i_8/O
+                         net (fo=1, routed)           1.493     5.796    GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][30]_i_8_n_0
+    SLICE_X116Y127       LUT6 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.089     5.885 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[32].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][30]_i_3/O
+                         net (fo=1, routed)           0.130     6.015    GEN_ENGINE[0].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][30]
+    SLICE_X116Y127       LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.089     6.104 r  GEN_ENGINE[0].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data[0][30]_i_1/O
+                         net (fo=1, routed)           0.049     6.153    GEN_ENGINE[0].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe_n_35
+    SLICE_X116Y127       FDRE                                         r  GEN_ENGINE[0].u_engine/rsp_pipe_data_reg[0][30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=117138, unset)       0.020     4.020    GEN_ENGINE[0].u_engine/clk
+    SLICE_X116Y127       FDRE                                         r  GEN_ENGINE[0].u_engine/rsp_pipe_data_reg[0][30]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X116Y127       FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     4.010    GEN_ENGINE[0].u_engine/rsp_pipe_data_reg[0][30]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -6.153    
+  -------------------------------------------------------------------
+                         slack                                 -2.143    
+
+Slack (VIOLATED) :        -2.064ns  (required time - arrival time)
+  Source:                 GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[42].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][47]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        6.014ns  (logic 0.673ns (11.191%)  route 5.341ns (88.809%))
+  Logic Levels:           8  (LUT6=4 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=117138, unset)       0.060     0.060    GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[42].u_pe/acc_reg_reg/CLK
+    DSP48E2_X25Y133      DSP_OUTPUT                                   r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[42].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X25Y133      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[47])
+                                                      0.216     0.276 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[42].u_pe/acc_reg_reg/DSP_OUTPUT_INST/P[47]
+                         net (fo=1, routed)           4.463     4.739    GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[43].u_pe/P[47]
+    SLICE_X115Y381       LUT6 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.125     4.864 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[43].u_pe/rsp_pipe_data[0][47]_i_841__0/O
+                         net (fo=1, routed)           0.014     4.878    GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[43].u_pe/rsp_pipe_data[0][47]_i_841__0_n_0
+    SLICE_X115Y381       MUXF7 (Prop_F7MUX_GH_SLICEM_I0_O)
+                                                      0.059     4.937 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][47]_i_431__0/O
+                         net (fo=1, routed)           0.000     4.937    GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][47]_i_431__0_n_0
+    SLICE_X115Y381       MUXF8 (Prop_F8MUX_TOP_SLICEM_I0_O)
+                                                      0.028     4.965 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[17].GEN_PE_COL[43].u_pe/rsp_pipe_data_reg[0][47]_i_226__0/O
+                         net (fo=1, routed)           0.385     5.350    GEN_ENGINE[1].u_engine/GEN_PE_ROW[18].GEN_PE_COL[3].u_pe/rsp_pipe_data_reg[0][47]_i_38__0
+    SLICE_X113Y358       LUT6 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     5.440 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[18].GEN_PE_COL[3].u_pe/rsp_pipe_data[0][47]_i_88__0/O
+                         net (fo=1, routed)           0.009     5.449    GEN_ENGINE[1].u_engine/GEN_PE_ROW[16].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][47]_i_13__0
+    SLICE_X113Y358       MUXF7 (Prop_F7MUX_AB_SLICEL_I1_O)
+                                                      0.057     5.506 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[16].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][47]_i_38__0/O
+                         net (fo=1, routed)           0.000     5.506    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][47]_i_5__0_0
+    SLICE_X113Y358       MUXF8 (Prop_F8MUX_BOT_SLICEL_I1_O)
+                                                      0.026     5.532 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][47]_i_13__0/O
+                         net (fo=1, routed)           0.235     5.767    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][47]_i_13__0_n_0
+    SLICE_X114Y360       LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.037     5.804 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][47]_i_5__0/O
+                         net (fo=1, routed)           0.184     5.988    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][47]_0
+    SLICE_X113Y358       LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.035     6.023 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data[0][47]_i_2__0/O
+                         net (fo=1, routed)           0.051     6.074    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe_n_18
+    SLICE_X113Y358       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][47]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=117138, unset)       0.020     4.020    GEN_ENGINE[1].u_engine/clk
+    SLICE_X113Y358       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][47]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X113Y358       FDRE (Setup_FFF_SLICEL_C_D)
+                                                      0.025     4.010    GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][47]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -6.074    
+  -------------------------------------------------------------------
+                         slack                                 -2.064    
+
+Slack (VIOLATED) :        -2.034ns  (required time - arrival time)
+  Source:                 GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[7].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][11]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        5.984ns  (logic 0.915ns (15.291%)  route 5.069ns (84.709%))
+  Logic Levels:           8  (LUT6=4 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=117138, unset)       0.060     0.060    GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[7].u_pe/acc_reg_reg/CLK
+    DSP48E2_X30Y129      DSP_OUTPUT                                   r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[7].u_pe/acc_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X30Y129      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[11])
+                                                      0.197     0.257 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[7].u_pe/acc_reg_reg/DSP_OUTPUT_INST/P[11]
+                         net (fo=1, routed)           3.131     3.388    GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[7].u_pe/p_2176_in[11]
+    SLICE_X145Y363       LUT6 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     3.512 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[7].u_pe/rsp_pipe_data[0][11]_i_983__0/O
+                         net (fo=1, routed)           0.012     3.524    GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[3].u_pe/rsp_pipe_data_reg[0][11]_i_260__0
+    SLICE_X145Y363       MUXF7 (Prop_F7MUX_EF_SLICEM_I1_O)
+                                                      0.059     3.583 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[1].GEN_PE_COL[3].u_pe/rsp_pipe_data_reg[0][11]_i_501__0/O
+                         net (fo=1, routed)           0.000     3.583    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][11]_i_96__0_0
+    SLICE_X145Y363       MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     3.611 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][11]_i_260__0/O
+                         net (fo=1, routed)           0.333     3.944    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][11]_i_260__0_n_0
+    SLICE_X142Y358       LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.145     4.089 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][11]_i_96__0/O
+                         net (fo=1, routed)           0.025     4.114    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data[0][11]_i_96__0_n_0
+    SLICE_X142Y358       MUXF7 (Prop_F7MUX_CD_SLICEM_I0_O)
+                                                      0.062     4.176 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][11]_i_42__0/O
+                         net (fo=1, routed)           0.000     4.176    GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][11]_i_42__0_n_0
+    SLICE_X142Y358       MUXF8 (Prop_F8MUX_BOT_SLICEM_I0_O)
+                                                      0.030     4.206 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[0].GEN_PE_COL[51].u_pe/rsp_pipe_data_reg[0][11]_i_15__0/O
+                         net (fo=1, routed)           0.998     5.204    GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data_reg[0][11]_1
+    SLICE_X116Y355       LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.123     5.327 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[14].GEN_PE_COL[35].u_pe/rsp_pipe_data[0][11]_i_4__0/O
+                         net (fo=1, routed)           0.524     5.851    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data_reg[0][11]_0
+    SLICE_X116Y355       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     5.998 r  GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe/rsp_pipe_data[0][11]_i_1__0/O
+                         net (fo=1, routed)           0.046     6.044    GEN_ENGINE[1].u_engine/GEN_PE_ROW[37].GEN_PE_COL[27].u_pe_n_54
+    SLICE_X116Y355       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=117138, unset)       0.020     4.020    GEN_ENGINE[1].u_engine/clk
+    SLICE_X116Y355       FDRE                                         r  GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][11]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X116Y355       FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.025     4.010    GEN_ENGINE[1].u_engine/rsp_pipe_data_reg[0][11]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -6.044    
+  -------------------------------------------------------------------
+                         slack                                 -2.034    
+
+
+
+

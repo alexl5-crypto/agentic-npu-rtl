@@ -1,0 +1,22 @@
+{
+  "top": "b0001_06_gru_top",
+  "rtl": {
+    "b0001_06_gru_top.sv": "6bccaa243b59b86938e14855cba7881d84295648bf01b2147fda8c89257b089f",
+    "cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+    "dot16_reduce48.sv": "a4f28a98424e318b8c383eca3a6b85aad767fcbefa8059798eb47d2987a5df8e",
+    "gru_gemv_engine.sv": "9939553f1764350a91c2b3d658c7f1629c873d87cf0d7b45f63008d33cc40293",
+    "result_read_mux.sv": "a9df279c8188a1d10f1b5f83fe69ba6436cc33928ad993814759b26b4cbc49da",
+    "sync_word_bank.sv": "7c3cc9b92857e2d16263ffb7f883fe1fba3e8b33bd682bb75232d370afd75f38"
+  },
+  "profile": {
+    "cp_operand_broadcast": [
+      {
+        "parameters": {
+          "WORD_W": 256,
+          "GROUPS": 12
+        },
+        "instances": 3
+      }
+    ]
+  }
+}

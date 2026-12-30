@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Thu Dec 17 19:35:06 2026
+| Host         : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file synthesis_hierarchical_utilization.rpt
+| Design       : compute_top
+| Device       : xcu280-fsvh2892-2L-e
+| Speed File   : -2L
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------+----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|      Instance     |     Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------+----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| compute_top       |          (top) |       1728 |       1688 |      24 |   16 | 3364 |      0 |      0 |    0 |          0 |
+|   u_argmax        | cp_argmax_tree |       1728 |       1688 |      24 |   16 | 3364 |      0 |      0 |    0 |          0 |
+|     (u_argmax)    | cp_argmax_tree |       1660 |       1644 |       0 |   16 | 3301 |      0 |      0 |    0 |          0 |
+|     g_sink.u_sink | cp_credit_sink |         68 |         44 |      24 |    0 |   63 |      0 |      0 |    0 |          0 |
++-------------------+----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+
+

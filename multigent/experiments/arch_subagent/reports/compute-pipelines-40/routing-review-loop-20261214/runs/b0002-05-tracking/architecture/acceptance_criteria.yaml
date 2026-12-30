@@ -1,0 +1,30 @@
+functional:
+- Structure contains exactly 2 concurrently startable GEMM engines, each fixed at
+  48x48x96.
+- Arithmetic is signed INT16 operands, exact INT32 products, exact signed INT48 accumulation,
+  no saturation/quantization/activation.
+- Load protocol writes only when targeted engine idle; compute uses previously loaded
+  operands only.
+- Start mask may launch multiple idle engines in same cycle; each selected engine
+  maintains independent busy/done lifecycle.
+- Result read returns one sign-extended 48-bit accumulator per request using explicit
+  engine,row,col index.
+verification:
+- 'STATIC_ONLY policy honored: functional verification status recorded as NOT_RUN.'
+- Contract passes schema/port consistency and plausible hardware contract review.
+- Verilator lint/elaboration is required; no TB generation, simulation, randomized
+  coverage, or automatic verifier-metadata compilation required.
+rtl:
+- All modules are synthesizable SystemVerilog; forbidden constructs (real/shortreal/delay/force/class)
+  absent.
+- Top module ports exactly match interface signal list and directions/widths.
+- Operand memories are per-engine/per-row(A)/per-column(B) banks in generate scopes
+  with synchronous BRAM-style processes and no reset clearing.
+- No monolithic multiwrite result RAM; accumulators retained per-PE/per-engine and
+  read via registered selector.
+fpga_handoff:
+- One deterministic Vivado run targets part xcu280-fsvh2892-2L-e at 225 MHz constraint.
+- Reported PPA/timing/utilization must come only from actual Vivado artifacts; analytical
+  sizing remains labeled estimate.
+- Baseline plus at most one additional PPA optimization iteration is allowed; timing
+  closure is not required for acceptance.

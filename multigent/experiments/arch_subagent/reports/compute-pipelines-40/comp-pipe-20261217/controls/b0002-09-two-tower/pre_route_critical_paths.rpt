@@ -1,0 +1,1538 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Thu Dec  3 01:09:34 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file pre_route_critical_paths.rpt
+| Design            : two_tower_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Physopt postPlace
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -11.037ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[0]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 12.306ns (79.764%)  route 3.122ns (20.236%))
+  Logic Levels:           35  (DSP_A_B_DATA=1 DSP_ALU=16 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=15 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.487 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=144656, unset)       0.076     0.076    g_eng[1].u_engine/clk
+    RAMB36_X8Y30         RAMB36E2                                     r  g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  g_eng[1].u_engine/vector_mem_reg_0/DOUTADOUT[15]
+                         net (fo=384, estimated)      2.685     3.597    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/B[16]
+    DSP48E2_X0Y67        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.151     3.748 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000     3.748    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X0Y67        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.073     3.821 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000     3.821    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X0Y67        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_V[43])
+                                                      0.609     4.430 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     4.430    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X0Y67        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     4.476 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     4.476    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X0Y67        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     5.047 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.047    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y67        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.169 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     5.207    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//PCIN[47]
+    DSP48E2_X0Y68        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.753 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.753    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y68        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.875 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     5.889    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/PCIN[47]
+    DSP48E2_X0Y69        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.435 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.435    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.557 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     6.595    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/PCIN[47]
+    DSP48E2_X0Y70        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.141 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.141    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y70        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.263 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     7.277    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/PCIN[47]
+    DSP48E2_X0Y71        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.823 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.823    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y71        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.945 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     7.983    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/PCIN[47]
+    DSP48E2_X0Y72        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     8.529 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.529    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y72        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     8.651 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     8.665    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/PCIN[47]
+    DSP48E2_X0Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.211 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.211    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     9.333 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     9.371    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/PCIN[47]
+    DSP48E2_X0Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.917 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.917    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.039 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    10.053    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/PCIN[47]
+    DSP48E2_X0Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    10.599 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    10.599    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.721 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    10.759    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/PCIN[47]
+    DSP48E2_X0Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.305 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.305    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    11.427 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    11.441    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/PCIN[47]
+    DSP48E2_X0Y77        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.987 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.987    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y77        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.109 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.073    12.182    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/PCIN[47]
+    DSP48E2_X0Y78        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    12.728 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    12.728    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y78        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.850 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    12.864    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/PCIN[47]
+    DSP48E2_X0Y79        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    13.410 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    13.410    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y79        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    13.532 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    13.570    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/PCIN[47]
+    DSP48E2_X0Y80        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.116 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.116    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y80        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.238 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    14.252    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/PCIN[47]
+    DSP48E2_X0Y81        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.798 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.798    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y81        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.920 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    14.958    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/PCIN[47]
+    DSP48E2_X0Y82        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[0])
+                                                      0.546    15.504 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU_INST/ALU_OUT[0]
+                         net (fo=1, routed)           0.000    15.504    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU.ALU_OUT<0>
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=144656, unset)       0.043     4.487    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/CLK
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.487    
+                         clock uncertainty           -0.035     4.452    
+    DSP48E2_X0Y82        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[0])
+                                                      0.015     4.467    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.467    
+                         arrival time                         -15.504    
+  -------------------------------------------------------------------
+                         slack                                -11.037    
+
+Slack (VIOLATED) :        -11.037ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[10]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 12.306ns (79.764%)  route 3.122ns (20.236%))
+  Logic Levels:           35  (DSP_A_B_DATA=1 DSP_ALU=16 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=15 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.487 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=144656, unset)       0.076     0.076    g_eng[1].u_engine/clk
+    RAMB36_X8Y30         RAMB36E2                                     r  g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  g_eng[1].u_engine/vector_mem_reg_0/DOUTADOUT[15]
+                         net (fo=384, estimated)      2.685     3.597    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/B[16]
+    DSP48E2_X0Y67        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.151     3.748 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000     3.748    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X0Y67        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.073     3.821 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000     3.821    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X0Y67        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_V[43])
+                                                      0.609     4.430 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     4.430    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X0Y67        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     4.476 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     4.476    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X0Y67        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     5.047 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.047    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y67        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.169 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     5.207    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//PCIN[47]
+    DSP48E2_X0Y68        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.753 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.753    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y68        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.875 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     5.889    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/PCIN[47]
+    DSP48E2_X0Y69        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.435 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.435    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.557 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     6.595    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/PCIN[47]
+    DSP48E2_X0Y70        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.141 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.141    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y70        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.263 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     7.277    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/PCIN[47]
+    DSP48E2_X0Y71        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.823 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.823    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y71        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.945 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     7.983    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/PCIN[47]
+    DSP48E2_X0Y72        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     8.529 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.529    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y72        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     8.651 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     8.665    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/PCIN[47]
+    DSP48E2_X0Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.211 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.211    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     9.333 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     9.371    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/PCIN[47]
+    DSP48E2_X0Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.917 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.917    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.039 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    10.053    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/PCIN[47]
+    DSP48E2_X0Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    10.599 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    10.599    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.721 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    10.759    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/PCIN[47]
+    DSP48E2_X0Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.305 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.305    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    11.427 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    11.441    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/PCIN[47]
+    DSP48E2_X0Y77        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.987 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.987    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y77        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.109 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.073    12.182    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/PCIN[47]
+    DSP48E2_X0Y78        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    12.728 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    12.728    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y78        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.850 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    12.864    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/PCIN[47]
+    DSP48E2_X0Y79        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    13.410 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    13.410    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y79        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    13.532 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    13.570    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/PCIN[47]
+    DSP48E2_X0Y80        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.116 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.116    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y80        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.238 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    14.252    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/PCIN[47]
+    DSP48E2_X0Y81        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.798 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.798    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y81        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.920 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    14.958    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/PCIN[47]
+    DSP48E2_X0Y82        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[10])
+                                                      0.546    15.504 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU_INST/ALU_OUT[10]
+                         net (fo=1, routed)           0.000    15.504    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU.ALU_OUT<10>
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=144656, unset)       0.043     4.487    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/CLK
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.487    
+                         clock uncertainty           -0.035     4.452    
+    DSP48E2_X0Y82        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[10])
+                                                      0.015     4.467    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.467    
+                         arrival time                         -15.504    
+  -------------------------------------------------------------------
+                         slack                                -11.037    
+
+Slack (VIOLATED) :        -11.037ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[11]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 12.306ns (79.764%)  route 3.122ns (20.236%))
+  Logic Levels:           35  (DSP_A_B_DATA=1 DSP_ALU=16 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=15 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.487 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=144656, unset)       0.076     0.076    g_eng[1].u_engine/clk
+    RAMB36_X8Y30         RAMB36E2                                     r  g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  g_eng[1].u_engine/vector_mem_reg_0/DOUTADOUT[15]
+                         net (fo=384, estimated)      2.685     3.597    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/B[16]
+    DSP48E2_X0Y67        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.151     3.748 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000     3.748    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X0Y67        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.073     3.821 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000     3.821    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X0Y67        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_V[43])
+                                                      0.609     4.430 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     4.430    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X0Y67        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     4.476 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     4.476    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X0Y67        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     5.047 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.047    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y67        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.169 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     5.207    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//PCIN[47]
+    DSP48E2_X0Y68        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.753 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.753    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y68        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.875 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     5.889    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/PCIN[47]
+    DSP48E2_X0Y69        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.435 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.435    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.557 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     6.595    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/PCIN[47]
+    DSP48E2_X0Y70        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.141 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.141    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y70        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.263 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     7.277    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/PCIN[47]
+    DSP48E2_X0Y71        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.823 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.823    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y71        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.945 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     7.983    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/PCIN[47]
+    DSP48E2_X0Y72        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     8.529 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.529    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y72        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     8.651 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     8.665    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/PCIN[47]
+    DSP48E2_X0Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.211 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.211    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     9.333 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     9.371    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/PCIN[47]
+    DSP48E2_X0Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.917 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.917    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.039 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    10.053    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/PCIN[47]
+    DSP48E2_X0Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    10.599 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    10.599    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.721 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    10.759    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/PCIN[47]
+    DSP48E2_X0Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.305 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.305    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    11.427 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    11.441    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/PCIN[47]
+    DSP48E2_X0Y77        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.987 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.987    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y77        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.109 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.073    12.182    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/PCIN[47]
+    DSP48E2_X0Y78        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    12.728 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    12.728    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y78        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.850 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    12.864    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/PCIN[47]
+    DSP48E2_X0Y79        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    13.410 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    13.410    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y79        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    13.532 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    13.570    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/PCIN[47]
+    DSP48E2_X0Y80        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.116 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.116    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y80        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.238 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    14.252    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/PCIN[47]
+    DSP48E2_X0Y81        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.798 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.798    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y81        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.920 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    14.958    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/PCIN[47]
+    DSP48E2_X0Y82        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[11])
+                                                      0.546    15.504 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU_INST/ALU_OUT[11]
+                         net (fo=1, routed)           0.000    15.504    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU.ALU_OUT<11>
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=144656, unset)       0.043     4.487    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/CLK
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.487    
+                         clock uncertainty           -0.035     4.452    
+    DSP48E2_X0Y82        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[11])
+                                                      0.015     4.467    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.467    
+                         arrival time                         -15.504    
+  -------------------------------------------------------------------
+                         slack                                -11.037    
+
+Slack (VIOLATED) :        -11.037ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[12]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 12.306ns (79.764%)  route 3.122ns (20.236%))
+  Logic Levels:           35  (DSP_A_B_DATA=1 DSP_ALU=16 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=15 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.487 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=144656, unset)       0.076     0.076    g_eng[1].u_engine/clk
+    RAMB36_X8Y30         RAMB36E2                                     r  g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  g_eng[1].u_engine/vector_mem_reg_0/DOUTADOUT[15]
+                         net (fo=384, estimated)      2.685     3.597    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/B[16]
+    DSP48E2_X0Y67        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.151     3.748 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000     3.748    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X0Y67        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.073     3.821 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000     3.821    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X0Y67        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_V[43])
+                                                      0.609     4.430 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     4.430    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X0Y67        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     4.476 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     4.476    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X0Y67        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     5.047 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.047    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y67        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.169 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     5.207    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//PCIN[47]
+    DSP48E2_X0Y68        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.753 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.753    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y68        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.875 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     5.889    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/PCIN[47]
+    DSP48E2_X0Y69        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.435 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.435    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.557 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     6.595    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/PCIN[47]
+    DSP48E2_X0Y70        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.141 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.141    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y70        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.263 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     7.277    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/PCIN[47]
+    DSP48E2_X0Y71        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.823 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.823    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y71        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.945 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     7.983    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/PCIN[47]
+    DSP48E2_X0Y72        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     8.529 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.529    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y72        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     8.651 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     8.665    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/PCIN[47]
+    DSP48E2_X0Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.211 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.211    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     9.333 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     9.371    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/PCIN[47]
+    DSP48E2_X0Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.917 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.917    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.039 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    10.053    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/PCIN[47]
+    DSP48E2_X0Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    10.599 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    10.599    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.721 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    10.759    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/PCIN[47]
+    DSP48E2_X0Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.305 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.305    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    11.427 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    11.441    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/PCIN[47]
+    DSP48E2_X0Y77        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.987 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.987    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y77        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.109 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.073    12.182    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/PCIN[47]
+    DSP48E2_X0Y78        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    12.728 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    12.728    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y78        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.850 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    12.864    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/PCIN[47]
+    DSP48E2_X0Y79        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    13.410 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    13.410    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y79        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    13.532 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    13.570    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/PCIN[47]
+    DSP48E2_X0Y80        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.116 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.116    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y80        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.238 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    14.252    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/PCIN[47]
+    DSP48E2_X0Y81        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.798 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.798    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y81        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.920 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    14.958    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/PCIN[47]
+    DSP48E2_X0Y82        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[12])
+                                                      0.546    15.504 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU_INST/ALU_OUT[12]
+                         net (fo=1, routed)           0.000    15.504    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU.ALU_OUT<12>
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=144656, unset)       0.043     4.487    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/CLK
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.487    
+                         clock uncertainty           -0.035     4.452    
+    DSP48E2_X0Y82        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[12])
+                                                      0.015     4.467    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.467    
+                         arrival time                         -15.504    
+  -------------------------------------------------------------------
+                         slack                                -11.037    
+
+Slack (VIOLATED) :        -11.037ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[13]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 12.306ns (79.764%)  route 3.122ns (20.236%))
+  Logic Levels:           35  (DSP_A_B_DATA=1 DSP_ALU=16 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=15 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.487 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=144656, unset)       0.076     0.076    g_eng[1].u_engine/clk
+    RAMB36_X8Y30         RAMB36E2                                     r  g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  g_eng[1].u_engine/vector_mem_reg_0/DOUTADOUT[15]
+                         net (fo=384, estimated)      2.685     3.597    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/B[16]
+    DSP48E2_X0Y67        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.151     3.748 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000     3.748    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X0Y67        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.073     3.821 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000     3.821    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X0Y67        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_V[43])
+                                                      0.609     4.430 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     4.430    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X0Y67        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     4.476 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     4.476    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X0Y67        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     5.047 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.047    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y67        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.169 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     5.207    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//PCIN[47]
+    DSP48E2_X0Y68        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.753 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.753    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y68        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.875 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     5.889    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/PCIN[47]
+    DSP48E2_X0Y69        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.435 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.435    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.557 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     6.595    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/PCIN[47]
+    DSP48E2_X0Y70        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.141 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.141    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y70        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.263 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     7.277    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/PCIN[47]
+    DSP48E2_X0Y71        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.823 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.823    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y71        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.945 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     7.983    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/PCIN[47]
+    DSP48E2_X0Y72        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     8.529 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.529    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y72        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     8.651 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     8.665    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/PCIN[47]
+    DSP48E2_X0Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.211 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.211    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     9.333 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     9.371    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/PCIN[47]
+    DSP48E2_X0Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.917 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.917    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.039 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    10.053    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/PCIN[47]
+    DSP48E2_X0Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    10.599 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    10.599    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.721 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    10.759    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/PCIN[47]
+    DSP48E2_X0Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.305 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.305    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    11.427 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    11.441    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/PCIN[47]
+    DSP48E2_X0Y77        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.987 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.987    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y77        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.109 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.073    12.182    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/PCIN[47]
+    DSP48E2_X0Y78        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    12.728 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    12.728    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y78        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.850 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    12.864    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/PCIN[47]
+    DSP48E2_X0Y79        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    13.410 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    13.410    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y79        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    13.532 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    13.570    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/PCIN[47]
+    DSP48E2_X0Y80        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.116 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.116    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y80        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.238 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    14.252    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/PCIN[47]
+    DSP48E2_X0Y81        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.798 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.798    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y81        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.920 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    14.958    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/PCIN[47]
+    DSP48E2_X0Y82        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[13])
+                                                      0.546    15.504 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU_INST/ALU_OUT[13]
+                         net (fo=1, routed)           0.000    15.504    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU.ALU_OUT<13>
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=144656, unset)       0.043     4.487    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/CLK
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.487    
+                         clock uncertainty           -0.035     4.452    
+    DSP48E2_X0Y82        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[13])
+                                                      0.015     4.467    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.467    
+                         arrival time                         -15.504    
+  -------------------------------------------------------------------
+                         slack                                -11.037    
+
+Slack (VIOLATED) :        -11.037ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[14]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 12.306ns (79.764%)  route 3.122ns (20.236%))
+  Logic Levels:           35  (DSP_A_B_DATA=1 DSP_ALU=16 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=15 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.487 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=144656, unset)       0.076     0.076    g_eng[1].u_engine/clk
+    RAMB36_X8Y30         RAMB36E2                                     r  g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  g_eng[1].u_engine/vector_mem_reg_0/DOUTADOUT[15]
+                         net (fo=384, estimated)      2.685     3.597    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/B[16]
+    DSP48E2_X0Y67        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.151     3.748 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000     3.748    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X0Y67        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.073     3.821 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000     3.821    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X0Y67        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_V[43])
+                                                      0.609     4.430 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     4.430    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X0Y67        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     4.476 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     4.476    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X0Y67        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     5.047 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.047    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y67        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.169 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     5.207    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//PCIN[47]
+    DSP48E2_X0Y68        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.753 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.753    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y68        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.875 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     5.889    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/PCIN[47]
+    DSP48E2_X0Y69        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.435 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.435    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.557 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     6.595    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/PCIN[47]
+    DSP48E2_X0Y70        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.141 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.141    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y70        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.263 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     7.277    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/PCIN[47]
+    DSP48E2_X0Y71        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.823 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.823    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y71        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.945 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     7.983    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/PCIN[47]
+    DSP48E2_X0Y72        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     8.529 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.529    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y72        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     8.651 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     8.665    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/PCIN[47]
+    DSP48E2_X0Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.211 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.211    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     9.333 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     9.371    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/PCIN[47]
+    DSP48E2_X0Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.917 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.917    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.039 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    10.053    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/PCIN[47]
+    DSP48E2_X0Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    10.599 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    10.599    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.721 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    10.759    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/PCIN[47]
+    DSP48E2_X0Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.305 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.305    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    11.427 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    11.441    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/PCIN[47]
+    DSP48E2_X0Y77        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.987 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.987    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y77        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.109 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.073    12.182    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/PCIN[47]
+    DSP48E2_X0Y78        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    12.728 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    12.728    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y78        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.850 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    12.864    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/PCIN[47]
+    DSP48E2_X0Y79        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    13.410 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    13.410    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y79        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    13.532 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    13.570    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/PCIN[47]
+    DSP48E2_X0Y80        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.116 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.116    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y80        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.238 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    14.252    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/PCIN[47]
+    DSP48E2_X0Y81        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.798 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.798    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y81        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.920 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    14.958    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/PCIN[47]
+    DSP48E2_X0Y82        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[14])
+                                                      0.546    15.504 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU_INST/ALU_OUT[14]
+                         net (fo=1, routed)           0.000    15.504    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU.ALU_OUT<14>
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=144656, unset)       0.043     4.487    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/CLK
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.487    
+                         clock uncertainty           -0.035     4.452    
+    DSP48E2_X0Y82        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[14])
+                                                      0.015     4.467    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.467    
+                         arrival time                         -15.504    
+  -------------------------------------------------------------------
+                         slack                                -11.037    
+
+Slack (VIOLATED) :        -11.037ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[15]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 12.306ns (79.764%)  route 3.122ns (20.236%))
+  Logic Levels:           35  (DSP_A_B_DATA=1 DSP_ALU=16 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=15 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.487 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=144656, unset)       0.076     0.076    g_eng[1].u_engine/clk
+    RAMB36_X8Y30         RAMB36E2                                     r  g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  g_eng[1].u_engine/vector_mem_reg_0/DOUTADOUT[15]
+                         net (fo=384, estimated)      2.685     3.597    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/B[16]
+    DSP48E2_X0Y67        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.151     3.748 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000     3.748    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X0Y67        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.073     3.821 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000     3.821    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X0Y67        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_V[43])
+                                                      0.609     4.430 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     4.430    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X0Y67        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     4.476 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     4.476    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X0Y67        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     5.047 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.047    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y67        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.169 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     5.207    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//PCIN[47]
+    DSP48E2_X0Y68        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.753 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.753    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y68        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.875 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     5.889    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/PCIN[47]
+    DSP48E2_X0Y69        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.435 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.435    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.557 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     6.595    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/PCIN[47]
+    DSP48E2_X0Y70        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.141 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.141    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y70        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.263 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     7.277    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/PCIN[47]
+    DSP48E2_X0Y71        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.823 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.823    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y71        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.945 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     7.983    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/PCIN[47]
+    DSP48E2_X0Y72        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     8.529 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.529    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y72        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     8.651 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     8.665    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/PCIN[47]
+    DSP48E2_X0Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.211 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.211    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     9.333 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     9.371    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/PCIN[47]
+    DSP48E2_X0Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.917 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.917    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.039 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    10.053    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/PCIN[47]
+    DSP48E2_X0Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    10.599 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    10.599    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.721 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    10.759    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/PCIN[47]
+    DSP48E2_X0Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.305 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.305    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    11.427 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    11.441    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/PCIN[47]
+    DSP48E2_X0Y77        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.987 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.987    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y77        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.109 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.073    12.182    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/PCIN[47]
+    DSP48E2_X0Y78        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    12.728 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    12.728    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y78        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.850 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    12.864    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/PCIN[47]
+    DSP48E2_X0Y79        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    13.410 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    13.410    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y79        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    13.532 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    13.570    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/PCIN[47]
+    DSP48E2_X0Y80        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.116 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.116    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y80        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.238 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    14.252    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/PCIN[47]
+    DSP48E2_X0Y81        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.798 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.798    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y81        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.920 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    14.958    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/PCIN[47]
+    DSP48E2_X0Y82        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[15])
+                                                      0.546    15.504 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU_INST/ALU_OUT[15]
+                         net (fo=1, routed)           0.000    15.504    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU.ALU_OUT<15>
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=144656, unset)       0.043     4.487    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/CLK
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.487    
+                         clock uncertainty           -0.035     4.452    
+    DSP48E2_X0Y82        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[15])
+                                                      0.015     4.467    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.467    
+                         arrival time                         -15.504    
+  -------------------------------------------------------------------
+                         slack                                -11.037    
+
+Slack (VIOLATED) :        -11.037ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[16]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 12.306ns (79.764%)  route 3.122ns (20.236%))
+  Logic Levels:           35  (DSP_A_B_DATA=1 DSP_ALU=16 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=15 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.487 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=144656, unset)       0.076     0.076    g_eng[1].u_engine/clk
+    RAMB36_X8Y30         RAMB36E2                                     r  g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  g_eng[1].u_engine/vector_mem_reg_0/DOUTADOUT[15]
+                         net (fo=384, estimated)      2.685     3.597    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/B[16]
+    DSP48E2_X0Y67        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.151     3.748 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000     3.748    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X0Y67        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.073     3.821 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000     3.821    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X0Y67        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_V[43])
+                                                      0.609     4.430 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     4.430    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X0Y67        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     4.476 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     4.476    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X0Y67        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     5.047 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.047    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y67        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.169 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     5.207    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//PCIN[47]
+    DSP48E2_X0Y68        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.753 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.753    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y68        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.875 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     5.889    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/PCIN[47]
+    DSP48E2_X0Y69        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.435 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.435    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.557 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     6.595    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/PCIN[47]
+    DSP48E2_X0Y70        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.141 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.141    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y70        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.263 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     7.277    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/PCIN[47]
+    DSP48E2_X0Y71        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.823 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.823    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y71        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.945 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     7.983    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/PCIN[47]
+    DSP48E2_X0Y72        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     8.529 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.529    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y72        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     8.651 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     8.665    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/PCIN[47]
+    DSP48E2_X0Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.211 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.211    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     9.333 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     9.371    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/PCIN[47]
+    DSP48E2_X0Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.917 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.917    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.039 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    10.053    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/PCIN[47]
+    DSP48E2_X0Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    10.599 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    10.599    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.721 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    10.759    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/PCIN[47]
+    DSP48E2_X0Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.305 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.305    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    11.427 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    11.441    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/PCIN[47]
+    DSP48E2_X0Y77        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.987 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.987    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y77        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.109 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.073    12.182    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/PCIN[47]
+    DSP48E2_X0Y78        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    12.728 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    12.728    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y78        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.850 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    12.864    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/PCIN[47]
+    DSP48E2_X0Y79        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    13.410 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    13.410    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y79        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    13.532 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    13.570    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/PCIN[47]
+    DSP48E2_X0Y80        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.116 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.116    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y80        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.238 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    14.252    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/PCIN[47]
+    DSP48E2_X0Y81        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.798 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.798    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y81        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.920 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    14.958    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/PCIN[47]
+    DSP48E2_X0Y82        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[16])
+                                                      0.546    15.504 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU_INST/ALU_OUT[16]
+                         net (fo=1, routed)           0.000    15.504    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU.ALU_OUT<16>
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=144656, unset)       0.043     4.487    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/CLK
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.487    
+                         clock uncertainty           -0.035     4.452    
+    DSP48E2_X0Y82        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[16])
+                                                      0.015     4.467    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.467    
+                         arrival time                         -15.504    
+  -------------------------------------------------------------------
+                         slack                                -11.037    
+
+Slack (VIOLATED) :        -11.037ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[17]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 12.306ns (79.764%)  route 3.122ns (20.236%))
+  Logic Levels:           35  (DSP_A_B_DATA=1 DSP_ALU=16 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=15 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.487 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=144656, unset)       0.076     0.076    g_eng[1].u_engine/clk
+    RAMB36_X8Y30         RAMB36E2                                     r  g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  g_eng[1].u_engine/vector_mem_reg_0/DOUTADOUT[15]
+                         net (fo=384, estimated)      2.685     3.597    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/B[16]
+    DSP48E2_X0Y67        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.151     3.748 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000     3.748    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X0Y67        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.073     3.821 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000     3.821    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X0Y67        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_V[43])
+                                                      0.609     4.430 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     4.430    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X0Y67        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     4.476 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     4.476    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X0Y67        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     5.047 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.047    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y67        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.169 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     5.207    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//PCIN[47]
+    DSP48E2_X0Y68        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.753 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.753    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y68        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.875 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     5.889    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/PCIN[47]
+    DSP48E2_X0Y69        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.435 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.435    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.557 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     6.595    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/PCIN[47]
+    DSP48E2_X0Y70        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.141 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.141    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y70        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.263 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     7.277    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/PCIN[47]
+    DSP48E2_X0Y71        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.823 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.823    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y71        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.945 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     7.983    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/PCIN[47]
+    DSP48E2_X0Y72        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     8.529 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.529    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y72        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     8.651 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     8.665    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/PCIN[47]
+    DSP48E2_X0Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.211 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.211    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     9.333 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     9.371    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/PCIN[47]
+    DSP48E2_X0Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.917 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.917    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.039 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    10.053    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/PCIN[47]
+    DSP48E2_X0Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    10.599 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    10.599    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.721 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    10.759    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/PCIN[47]
+    DSP48E2_X0Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.305 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.305    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    11.427 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    11.441    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/PCIN[47]
+    DSP48E2_X0Y77        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.987 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.987    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y77        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.109 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.073    12.182    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/PCIN[47]
+    DSP48E2_X0Y78        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    12.728 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    12.728    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y78        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.850 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    12.864    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/PCIN[47]
+    DSP48E2_X0Y79        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    13.410 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    13.410    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y79        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    13.532 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    13.570    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/PCIN[47]
+    DSP48E2_X0Y80        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.116 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.116    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y80        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.238 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    14.252    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/PCIN[47]
+    DSP48E2_X0Y81        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.798 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.798    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y81        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.920 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    14.958    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/PCIN[47]
+    DSP48E2_X0Y82        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[17])
+                                                      0.546    15.504 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU_INST/ALU_OUT[17]
+                         net (fo=1, routed)           0.000    15.504    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU.ALU_OUT<17>
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[17]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=144656, unset)       0.043     4.487    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/CLK
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.487    
+                         clock uncertainty           -0.035     4.452    
+    DSP48E2_X0Y82        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[17])
+                                                      0.015     4.467    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.467    
+                         arrival time                         -15.504    
+  -------------------------------------------------------------------
+                         slack                                -11.037    
+
+Slack (VIOLATED) :        -11.037ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[18]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 12.306ns (79.764%)  route 3.122ns (20.236%))
+  Logic Levels:           35  (DSP_A_B_DATA=1 DSP_ALU=16 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=15 DSP_PREADD_DATA=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.487 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=144656, unset)       0.076     0.076    g_eng[1].u_engine/clk
+    RAMB36_X8Y30         RAMB36E2                                     r  g_eng[1].u_engine/vector_mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  g_eng[1].u_engine/vector_mem_reg_0/DOUTADOUT[15]
+                         net (fo=384, estimated)      2.685     3.597    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/B[16]
+    DSP48E2_X0Y67        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.151     3.748 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000     3.748    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X0Y67        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.073     3.821 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000     3.821    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X0Y67        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_V[43])
+                                                      0.609     4.430 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     4.430    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X0Y67        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     4.476 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     4.476    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X0Y67        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     5.047 f  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.047    g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y67        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.169 r  g_eng[1].u_engine/g_rows[56].u_row_mac/prod_bus0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     5.207    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//PCIN[47]
+    DSP48E2_X0Y68        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.753 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.753    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y68        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.875 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce//DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     5.889    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/PCIN[47]
+    DSP48E2_X0Y69        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.435 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.435    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.557 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     6.595    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/PCIN[47]
+    DSP48E2_X0Y70        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.141 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.141    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y70        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.263 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     7.277    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/PCIN[47]
+    DSP48E2_X0Y71        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     7.823 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.823    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y71        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     7.945 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     7.983    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/PCIN[47]
+    DSP48E2_X0Y72        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     8.529 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.529    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y72        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     8.651 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__3/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014     8.665    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/PCIN[47]
+    DSP48E2_X0Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.211 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.211    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     9.333 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__4/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038     9.371    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/PCIN[47]
+    DSP48E2_X0Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     9.917 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     9.917    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.039 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    10.053    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/PCIN[47]
+    DSP48E2_X0Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    10.599 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    10.599    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    10.721 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    10.759    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/PCIN[47]
+    DSP48E2_X0Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.305 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.305    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    11.427 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    11.441    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/PCIN[47]
+    DSP48E2_X0Y77        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    11.987 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    11.987    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y77        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.109 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.073    12.182    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/PCIN[47]
+    DSP48E2_X0Y78        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    12.728 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    12.728    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y78        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    12.850 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    12.864    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/PCIN[47]
+    DSP48E2_X0Y79        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    13.410 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    13.410    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y79        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    13.532 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    13.570    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/PCIN[47]
+    DSP48E2_X0Y80        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.116 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.116    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y80        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.238 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.014    14.252    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/PCIN[47]
+    DSP48E2_X0Y81        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546    14.798 f  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.798    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X0Y81        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122    14.920 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, estimated)        0.038    14.958    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/PCIN[47]
+    DSP48E2_X0Y82        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[18])
+                                                      0.546    15.504 r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU_INST/ALU_OUT[18]
+                         net (fo=1, routed)           0.000    15.504    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_ALU.ALU_OUT<18>
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[18]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=144656, unset)       0.043     4.487    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/CLK
+    DSP48E2_X0Y82        DSP_OUTPUT                                   r  g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.487    
+                         clock uncertainty           -0.035     4.452    
+    DSP48E2_X0Y82        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[18])
+                                                      0.015     4.467    g_eng[1].u_engine/g_rows[56].u_row_mac/u_reduce/sum_pipe_reg[0]/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          4.467    
+                         arrival time                         -15.504    
+  -------------------------------------------------------------------
+                         slack                                -11.037    
+
+
+
+

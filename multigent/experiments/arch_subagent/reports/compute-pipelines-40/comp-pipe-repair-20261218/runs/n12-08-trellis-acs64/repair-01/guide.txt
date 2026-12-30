@@ -1,0 +1,1 @@
+Split a wide, ordered queue into 128-bit or narrower local FIFOs. Keep the same depth and identical reset, reserve, commit and retire events on each stripe. Use one representative ready/valid pair only if occupancy is independent of data.

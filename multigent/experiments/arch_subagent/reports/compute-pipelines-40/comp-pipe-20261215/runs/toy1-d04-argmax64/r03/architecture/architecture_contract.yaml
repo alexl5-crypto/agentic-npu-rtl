@@ -1,0 +1,226 @@
+design:
+  name: streaming_argmax64_rv
+  version: '1.0'
+  description: Streaming 64-lane signed INT16 argmax with lowest-index tie break and
+    tag passthrough.
+operations:
+- name: argmax64_signed
+  kind: reduction
+  coverage_family: reduction
+  coverage_family_source: catalog
+  features:
+  - operation
+  - reduction_length
+  - axis
+  - identity_case
+  - numeric_values
+  feature_extensions:
+  - argmax_value_and_index
+  - tie_break_smallest_index
+  - tag_passthrough
+  - strict_signed_int16_compare
+  - fixed_vector_length_64
+  semantics: For each accepted input transaction, compare all 64 signed 16-bit lanes
+    values_flat[16*i +:16]. Output out_max as exact maximum signed value. Output out_index
+    as the smallest lane index i among lanes whose value equals out_max. Copy in_tag
+    to out_tag. One output transaction per accepted input, in acceptance order, no
+    loss/duplication.
+  inputs:
+  - in_row_values
+  - in_row_tag
+  outputs:
+  - out_row_max
+  - out_row_index
+  - out_row_tag
+data_types:
+- name: sint16
+  role: lane_value_and_max
+  width_bits: 16
+  signed: true
+  representation: two_complement
+  conversion_semantics: No conversion; lane bits interpreted directly as signed INT16.
+  overflow_semantics: No arithmetic overflow path; compare-only datapath.
+  rounding_semantics: not_applicable
+- name: uint8
+  role: lane_index
+  width_bits: 8
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: Index encoded as zero-extended binary lane id 0..63.
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: uint16
+  role: transaction_tag
+  width_bits: 16
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: Tag copied unchanged input to output.
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+- name: packed_sint16x64
+  role: input_payload
+  width_bits: 1024
+  signed: false
+  representation: packed_vector
+  conversion_semantics: Lane i maps to bits [16*i +:16].
+  overflow_semantics: not_applicable
+  rounding_semantics: not_applicable
+data_objects:
+- name: in_row_values
+  role: one_attention_row_values
+  data_type: packed_sint16x64
+  dimensions: []
+  producer: external
+  consumers:
+  - argmax64_signed
+  external: true
+- name: in_row_tag
+  role: input_transaction_tag
+  data_type: uint16
+  dimensions: []
+  producer: external
+  consumers:
+  - argmax64_signed
+  external: true
+- name: out_row_max
+  role: row_maximum_value
+  data_type: sint16
+  dimensions: []
+  producer: argmax64_signed
+  consumers:
+  - external
+  external: true
+- name: out_row_index
+  role: row_argmax_index
+  data_type: uint8
+  dimensions: []
+  producer: argmax64_signed
+  consumers:
+  - external
+  external: true
+- name: out_row_tag
+  role: output_transaction_tag
+  data_type: uint16
+  dimensions: []
+  producer: argmax64_signed
+  consumers:
+  - external
+  external: true
+dimensions:
+- name: lane_index
+  semantic: Index of lane within fixed 64-lane row, legal 0<=lane_index<LANES.
+  minimum: 0
+  maximum: 64
+  runtime_configurable: false
+  bound_parameter: LANES
+  range_kind: index
+parameters:
+- name: LANES
+  default_value: '64'
+  legality_constraint: LANES == 64
+  description: Fixed lane count per request; cannot vary.
+- name: ELEM_BITS
+  default_value: '16'
+  legality_constraint: ELEM_BITS == 16
+  description: Signed element width.
+- name: TAG_BITS
+  default_value: '16'
+  legality_constraint: TAG_BITS == 16
+  description: Tag width.
+- name: INDEX_BITS
+  default_value: '8'
+  legality_constraint: INDEX_BITS == 8
+  description: Public out_index width fixed to exact 8 bits.
+- name: OUT_FIFO_DEPTH
+  default_value: '16'
+  legality_constraint: OUT_FIFO_DEPTH == 16
+  description: Credit/result queue depth per feedback and bounded-storage requirement.
+- name: USE_CREDITS
+  default_value: '1'
+  legality_constraint: USE_CREDITS == 1
+  description: Use credit-admission mode in cp_argmax_tree.
+compute:
+  organization: Single-stream pipeline using catalog cp_argmax_tree with registered
+    comparison levels and credit-backed ordered result queue.
+  dataflow: Input transaction admitted when reservation available; full 64-lane compare
+    reduction; result enqueued then drained on output ready/valid.
+  parallelism: 64-lane parallel compare network per accepted input; one transaction/cycle
+    sustainable after fill with ready sink.
+  scheduling: In-order streaming; no multi-job reordering; backpressure only at input
+    admission and output drain.
+storage:
+- name: result_credit_fifo
+  stored_objects:
+  - out_row_max
+  - out_row_index
+  - out_row_tag
+  capacity_expression: OUT_FIFO_DEPTH entries
+  capacity_at_default_parameters: 16
+  access_pattern: One reserve per accepted input; one ordered commit per computed
+    result; one dequeue per output transfer.
+  port_requirements: 1 enqueue/commit path and 1 dequeue path per cycle as provided
+    by cp_credit_sink internals.
+  implementation_hint: Use catalog cp_credit_sink via cp_argmax_tree.
+  reuse_semantics: No data reuse across jobs; each entry consumed once.
+  lifetime: From result commit until out_valid&&out_ready&&!rst transfer.
+pipeline:
+- stage: s0_admission
+  responsibility: Accept input beat and reserve output slot only when in_valid&&in_ready&&!rst.
+  registered: true
+  valid_behavior: Accepted transaction captures values_flat and in_tag.
+  stall_behavior: If reserve unavailable or downstream backpressure propagates, in_ready
+    deasserts; producer must hold valid/payload stable until acceptance.
+- stage: s1_to_s6_compare_tree
+  responsibility: Registered pairwise signed comparisons across 64 lanes with low-index
+    tie preference propagated each level.
+  registered: true
+  valid_behavior: One winner tuple (max,index,tag) produced per accepted input after
+    internal pipeline latency.
+  stall_behavior: Elastic/credited internal flow prevents loss/duplication; no combinational
+    dependence on out_ready at admission in credit mode.
+- stage: s7_output_queue
+  responsibility: Present ordered output via ready/valid and hold fields stable during
+    stalls.
+  registered: true
+  valid_behavior: out_valid asserts when head entry valid.
+  stall_behavior: When out_valid&& !out_ready, out_max/out_index/out_tag/out_valid
+    remain stable; dequeue only on out_valid&&out_ready&&!rst.
+control:
+  strategy: Handshake-driven in-order flow control with credit reservation and ordered
+    retirement.
+  state_progression: RESET -> IDLE/STREAMING; each accepted input allocates one credit;
+    each output transfer frees one credit; pipeline valid bits track in-flight entries.
+  counters:
+  - 'inflight_count: 0..OUT_FIFO_DEPTH'
+  - optional_level_valid_shift registers
+  error_behavior: No explicit error port. Protocol assumption violation (input payload
+    change while stalled) is out-of-contract. Illegal internal states are cleared
+    by reset.
+  error_recovery: Synchronous reset flushes all in-flight and queued work; operation
+    resumes from empty state after reset deassertion.
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: 'On rst=1: in_ready may deassert, out_valid=0, all pipeline valid
+    bits and queue occupancy cleared, no transfer recognized. Reset aborts pending
+    stalled beat; after rst deassertion no pre-reset ghost outputs are allowed.'
+latency_model: 'Public contractual bound only: for any accepted input at cycle t0,
+  if rst remains 0 and out_ready is continuously 1 from t0 onward, corresponding output
+  transfer occurs by t0+16 rising edges. With output stalls, completion is delayed
+  by exactly the number of cycles where output head is valid and out_ready=0, plus
+  any reset-abort restart effects.'
+architectural_invariants:
+- Exactly one output transaction corresponds to each accepted input transaction that
+  is not aborted by reset.
+- Output order equals input acceptance order.
+- Comparison is signed INT16 over all 64 lanes; no lane omission.
+- Tie break is smallest lane index.
+- out_index is always 8-bit encoded index with value 0..63.
+- No output valid during rst=1; reset flushes prior work.
+open_assumptions:
+- Used catalog cp_argmax_tree because it exactly matches argmax semantics, throughput
+  target, tie policy, and tag passthrough.
+- No command/config channel is required; fixed-size operation only.
+- Functional dynamic simulation is intentionally NOT_RUN in this trajectory per STATIC_ONLY
+  instruction; contract still preserves full functional requirements for later independent
+  verification.

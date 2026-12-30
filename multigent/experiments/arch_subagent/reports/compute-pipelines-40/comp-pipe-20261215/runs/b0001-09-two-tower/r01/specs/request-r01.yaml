@@ -1,0 +1,637 @@
+user_request: 'Design b0001-09-two-tower: Independent user/item embedding projections
+
+
+  Motivation: User and item feature vectors use separate final linear projection matrices.
+  Resident weights are reused across requests; embedding lookup, earlier tower layers
+  and similarity scoring are external.
+
+
+  Physical engine parameters: [{"kind": "GEMV", "engines": 2, "rows": 128, "lanes":
+  16, "k": 512}]. All engines are concurrent.
+
+  GEMM dataflow: nearest-neighbor systolic forwarding. GEMM operand buffers per row/column:
+  1. GEMV has one resident weight buffer per row. Each invocation computes exactly
+  the fixed tile/vector panel described above; outer tiling is external.
+
+  Target: 225 MHz (4.444444444 ns), fixed clock constraint; closure is not an acceptance
+  requirement.
+
+  Analytical sizing: 4096 DSP48E2 (45.39% of full U280), about 1024 BRAM36 equivalents
+  for primary operands. These are planning estimates, not exact measured-resource
+  gates.
+
+
+  Hardware and experiment requirements:
+
+  1. Target Alveo U280, exact Vivado part xcu280-fsvh2892-2L-e, one clk and synchronous
+  active-high reset. This is a standalone OOC IP core, without a PCIe/HBM shell. All
+  dimensions below are fixed compile-time defaults for this measured build. Do not
+  add runtime shape negotiation, tails, DMA descriptors, AXI or a complete neural-network
+  application.
+
+  2. Signed INT16 runtime operands, exact signed INT32 products, and signed INT48
+  sums initialized per job. K<=2048 is safely inside 48-bit accumulation (absolute
+  sum <=2^41). No bias, saturation, quantization or activation. Complex beamforming
+  alone has final signed 49-bit real/imag addition/subtraction.
+
+  3. Instantiate every requested engine and every requested product lane physically;
+  all selected engines can compute concurrently. One INT16 product targets one DSP48E2.
+  GEMM PEs should infer a fused pipelined multiply-accumulate with 48-bit DSP P feedback,
+  rather than a second DSP for an unrelated add. GEMV uses pipelined products and
+  a balanced registered reduction tree; use LUT/carry logic for the standalone tree
+  and row-sum additions (USE_DSP=no there). Do not force all arithmetic into DSPs
+  indiscriminately. All operands are runtime inputs and every result is readable.
+  No dummy compute, hidden constant operands, reduced arrays, engine serialization,
+  KEEP or DONT_TOUCH to fake occupancy.
+
+  4. Use a simple full-word addressed loader with separate engine/operand/bank-or-group/address
+  fields and a 512-bit data bus. Do not pack control fields into the data word. GEMM
+  beats supply up to 32 A-row or B-column lane values at one common k, with explicit
+  group index; unused high lanes are ignored. GEMV beats supply one entire 16*LANES-bit
+  row-weight or vector word in the low data bits. There are no sub-word/per-lane write
+  masks. Loading is legal only while the target engine is idle; all used operands
+  are loaded before start. Keep normal addressing completely specified. Exhaustive
+  illegal-encoding/error behavior is outside this dataset scope.
+
+  5. Each logical operand bank must be declared INSIDE its own generate scope, with
+  one local address dimension and its own synchronous BRAM read/write process. Do
+  not aggregate the whole engine or all rows into one multi-megabit variable. GEMM
+  has independent 16-bit banks per row (A) and column (B), each depth K; the configured
+  count of operand buffers is below. If there are two buffers, start carries an explicit
+  selected bank for each engine. GEMV has one full-width weight bank per output row,
+  width 16*LANES and depth K/LANES, so each row needs ONE read per compute step. A
+  vector-word buffer is shared or replicated by engine with registered broadcast.
+  Never reset bulk operand memories; use RAM_STYLE=block where appropriate. Do not
+  depend on raising compiler variable/dissolve limits. Width/depth and ports must
+  actually support the requested schedule.
+
+  6. GEMM retains each PE accumulator in bank-local/per-PE registers or the DSP state,
+  with nearest-neighbor forwarding or the specified registered outer-product distribution.
+  GEMV retains one 48-bit accumulator per output row. Do not copy all PE outputs in
+  one clock into a monolithic inferred result RAM with hundreds of write ports. Read
+  retained sums directly through a hierarchical registered selector while the engine
+  is done/idle. One addressed 64-bit result response may contain one sign-extended
+  48-bit sum (49 bits for combined complex output); define row/column order and response-valid
+  latency. A scalar readout is a bring-up/control interface, not a sustained production-DMA
+  bandwidth claim.
+
+  7. A start mask starts selected idle engines concurrently. Define per-engine busy/done,
+  selected compute bank, sum clear, valid pipeline and drain. Counters must be able
+  to represent their sentinel: a counter that tests < K must represent K, or explicitly
+  finish at K-1. Specify a conservative finite no-stall compute bound and an unambiguous
+  result-read handshake; do not invent a strict minimum-latency cycle promise. Reset
+  clears control/valid state and invalidates results; operand contents are unreset.
+
+  8. Keep the module decomposition small: a top and reusable parameterized engine/PE/reduction
+  modules as needed, all with complete concrete port declarations. Every top port
+  matches the frozen interface. Freeze actual memory-port timing, arithmetic widths,
+  output ordering and necessary interconnect feedback so RTL does not need architectural
+  guesses.
+
+  9. This is an explicitly authorized STATIC_ONLY trajectory experiment. Generate
+  plausible complete synthesizable RTL, then lint/elaborate and run fresh native Vivado
+  synthesis/place/phys_opt/route/reports. Skip independent testbench generation, cocotb
+  simulation, randomized/protocol/coverage closure and automatic verifier-metadata
+  compilation. Functional verification is NOT_RUN; never claim functional PASS. Independent
+  contract review covers normal hardware implementability, not exhaustive invalid-command
+  behavior.
+
+  10. A baseline PPA evaluation plus AT MOST ONE additional PPA optimization iteration
+  is authorized. Failed build/lint repairs have their own bounded budget; they do
+  not consume the optimization iteration. Keep the fixed target clock. Timing failure
+  is a useful recorded result; never force closure through unlimited iterations or
+  shrink the requested hardware. Report PPA only from actual Vivado artifacts. A model/estimate
+  is not measured utilization, timing, power or sustained throughput.'
+project_constraints:
+  rtl_constraints:
+    language: SystemVerilog
+    synthesizable_only: true
+    forbidden_constructs:
+    - real
+    - shortreal
+    - delay_statements
+    - force_release
+    - classes
+  verification_policy:
+    exact_integer_match_when_applicable: true
+    randomized_transactions_minimum: 100
+    require_reset_tests: true
+    require_backpressure_tests_when_applicable: true
+    regression_wall_timeout_seconds_minimum: 120
+    require_completion_behavior_tests_when_defined: true
+    require_error_behavior_tests_when_defined: true
+  synthesis_policy:
+    provider: vivado
+    requires_verified_rtl: true
+    result_schema: multigent/schemas/synthesis_result.schema.json
+    authoritative_metrics_source: deterministic_tool_report
+    prohibit_metric_estimation: true
+architect_must_decide_when_unspecified:
+- design_name
+- operation_semantics
+- data_type_semantics
+- logical_data_objects
+- legal_runtime_bounds
+- compile_time_parameters
+- compute_organization
+- parallelism
+- scheduling
+- dataflow
+- storage_and_reuse
+- buffering
+- pipeline_structure
+- interface_protocol
+- interface_payload_mapping
+- framing_and_ordering
+- backpressure_behavior
+- reset_style
+- reset_polarity
+- control_strategy
+- error_recovery
+- latency_model
+- module_decomposition
+provenance:
+  user_supplied_fields:
+  - user_request
+  runtime_injected_fields:
+  - project_constraints
+  - architect_must_decide_when_unspecified
+  - comp_pipe_catalog
+comp_pipe_catalog:
+  catalog_sha256: ced156b8926664f6ede8b9b9964c184842c14a642e2ada15b52ed27c82179d24
+  components:
+  - module: cp_argmax_tree
+    path: comp_pipe/cp_argmax_tree.sv
+    description: Signed argmax with low-index ties and tag passthrough. Balanced registered
+      compare levels. USE_CREDITS=1 isolates ready at admission, 0 uses elastic levels.
+      FIFO depth must cover latency for sustained II=1.
+    parameters:
+      LANES: '64'
+      ELEM_BITS: '16'
+      TAG_BITS: '16'
+      INDEX_BITS: '(LANES > 1 ? $clog2(LANES) : 1)'
+      OUT_FIFO_DEPTH: '16'
+      USE_CREDITS: 1'b1
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: values_flat
+      direction: input
+      width: LANES*ELEM_BITS
+      signed: false
+      semantics: values flat
+    - name: in_tag
+      direction: input
+      width: TAG_BITS
+      signed: false
+      semantics: in tag
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_max
+      direction: output
+      width: ELEM_BITS
+      signed: true
+      semantics: out max
+    - name: out_index
+      direction: output
+      width: INDEX_BITS
+      signed: false
+      semantics: out index
+    - name: out_tag
+      direction: output
+      width: TAG_BITS
+      signed: false
+      semantics: out tag
+    requires:
+    - cp_credit_sink
+    - cp_elastic_stage
+    sha256: 24193cbcf852230e32aea2989c33adb8e93f9d332601ddeda678cf091be823f5
+    dependency_bindings:
+    - child: cp_credit_sink
+      instance: u_sink
+      parameter_overrides: .DATA_W(RESULT_W), .DEPTH(OUT_FIFO_DEPTH)
+    - child: cp_elastic_stage
+      instance: u_stage
+      parameter_overrides: .DATA_W(LEVEL_W)
+  - module: cp_compact_tree
+    path: comp_pipe/cp_compact_tree.sv
+    description: Stable keep-mask pack into one fixed-width beat and count, zero unused
+      lanes, rotate/merge ranks across registered levels. Exactly one output per input
+      including keep=0. Set FIFO depth for II=1 and latency for the original public
+      bound.
+    parameters:
+      LANES: '32'
+      LANE_W: '32'
+      TAG_W: '16'
+      COUNT_W: $clog2(LANES + 1)
+      FIFO_DEPTH: '32'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: in_data
+      direction: input
+      width: LANES*LANE_W
+      signed: false
+      semantics: in data
+    - name: in_keep
+      direction: input
+      width: LANES
+      signed: false
+      semantics: in keep
+    - name: in_tag
+      direction: input
+      width: TAG_W
+      signed: false
+      semantics: in tag
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_data
+      direction: output
+      width: LANES*LANE_W
+      signed: false
+      semantics: out data
+    - name: out_count
+      direction: output
+      width: COUNT_W
+      signed: false
+      semantics: out count
+    - name: out_tag
+      direction: output
+      width: TAG_W
+      signed: false
+      semantics: out tag
+    requires:
+    - cp_credit_sink
+    sha256: e54a37db7f26be44fbf044c6cd70f8ded91f13f607d18a319b5ef580bd69e704
+    dependency_bindings:
+    - child: cp_credit_sink
+      instance: output_queue
+      parameter_overrides: .DATA_W(WORD_W), .DEPTH(FIFO_DEPTH)
+  - module: cp_credit_sink
+    path: comp_pipe/cp_credit_sink.sv
+    description: Reserve one slot per accepted fixed-output transaction. A result
+      commits exactly once and in reservation order without a ready input. Return
+      credit on output transfer. Worst-case in-flight and queued results fit in DEPTH.
+    parameters:
+      DATA_W: '32'
+      DEPTH: '16'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: reserve_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: reserve valid
+    - name: reserve_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: reserve ready
+    - name: result_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: result valid
+    - name: result_data
+      direction: input
+      width: DATA_W
+      signed: false
+      semantics: result data
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_data
+      direction: output
+      width: DATA_W
+      signed: false
+      semantics: out data
+    requires: []
+    sha256: 41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d
+    dependency_bindings: []
+  - module: cp_elastic_stage
+    path: comp_pipe/cp_elastic_stage.sv
+    description: Two-slot ready/valid register boundary. Ready depends only on registered
+      occupancy. One beat per clock when continuously drained.
+    parameters:
+      DATA_W: '32'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: in_data
+      direction: input
+      width: DATA_W
+      signed: false
+      semantics: in data
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_data
+      direction: output
+      width: DATA_W
+      signed: false
+      semantics: out data
+    requires: []
+    sha256: 9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba
+    dependency_bindings: []
+  - module: cp_load_dispatch
+    path: comp_pipe/cp_load_dispatch.sv
+    description: One independent registered-ready queue per destination for opaque
+      address/data/write commands. Ordered within each destination. Outer driver must
+      gate commands by engine legality and order compute start behind all owed writes.
+    parameters:
+      CMD_W: '544'
+      DESTS: '4'
+      DEST_W: '(DESTS > 1) ? $clog2(DESTS) : 1'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: in_dest
+      direction: input
+      width: DEST_W
+      signed: false
+      semantics: in dest
+    - name: in_cmd
+      direction: input
+      width: CMD_W
+      signed: false
+      semantics: in cmd
+    - name: out_valid
+      direction: output
+      width: DESTS
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: DESTS
+      signed: false
+      semantics: out ready
+    - name: out_cmd
+      direction: output
+      width: DESTS*CMD_W
+      signed: false
+      semantics: out cmd
+    requires:
+    - cp_elastic_stage
+    sha256: 2204eee0a149f0c890382a0a17033150779d8cfc67376d743cbb658a27fce8a8
+    dependency_bindings:
+    - child: cp_elastic_stage
+      instance: u_queue
+      parameter_overrides: .DATA_W(CMD_W)
+  - module: cp_operand_broadcast
+    path: comp_pipe/cp_operand_broadcast.sv
+    description: One-cycle registered vector-operand distribution with distinct physical
+      groups. Pack data without truncation; align the other operands, local updates
+      and last/valid metadata. Place groups near their consumers and audit mapped
+      fanout.
+    parameters:
+      WORD_W: '256'
+      GROUPS: '8'
+    local_width_symbols: []
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_word
+      direction: input
+      width: WORD_W
+      signed: false
+      semantics: in word
+    - name: group_valid
+      direction: output
+      width: GROUPS
+      signed: false
+      semantics: group valid
+    - name: group_words
+      direction: output
+      width: GROUPS*WORD_W
+      signed: false
+      semantics: group words
+    requires: []
+    sha256: 8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591
+    dependency_bindings: []
+  - module: cp_window_sum3x3
+    path: comp_pipe/cp_window_sum3x3.sv
+    description: Row-major 3x3 unsigned window sum with dual line banks, interior
+      result credit, frame tag/coordinates, restart after final transfer. Supports
+      full pixel-per-clock admission with a ready sink.
+    parameters:
+      WIDTH: '32'
+      HEIGHT: '32'
+      PIXEL_W: '8'
+      TAG_W: '16'
+      FIFO_DEPTH: '16'
+    local_width_symbols:
+    - COL_W
+    - ROW_W
+    - SUM_W
+    ports:
+    - name: clk
+      direction: input
+      width: '1'
+      signed: false
+      semantics: clk
+    - name: rst
+      direction: input
+      width: '1'
+      signed: false
+      semantics: rst
+    - name: start_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: start valid
+    - name: start_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: start ready
+    - name: frame_tag
+      direction: input
+      width: TAG_W
+      signed: false
+      semantics: frame tag
+    - name: busy
+      direction: output
+      width: '1'
+      signed: false
+      semantics: busy
+    - name: in_valid
+      direction: input
+      width: '1'
+      signed: false
+      semantics: in valid
+    - name: in_ready
+      direction: output
+      width: '1'
+      signed: false
+      semantics: in ready
+    - name: in_pixel
+      direction: input
+      width: PIXEL_W
+      signed: false
+      semantics: in pixel
+    - name: out_valid
+      direction: output
+      width: '1'
+      signed: false
+      semantics: out valid
+    - name: out_ready
+      direction: input
+      width: '1'
+      signed: false
+      semantics: out ready
+    - name: out_sum
+      direction: output
+      width: SUM_W
+      signed: false
+      semantics: out sum
+    - name: out_row
+      direction: output
+      width: ROW_W
+      signed: false
+      semantics: out row
+    - name: out_col
+      direction: output
+      width: COL_W
+      signed: false
+      semantics: out col
+    - name: out_frame_tag
+      direction: output
+      width: TAG_W
+      signed: false
+      semantics: out frame tag
+    requires:
+    - cp_credit_sink
+    sha256: b77265f41dd82b5aeed97dc61ac114a8a0324e43722ef79620110c437d940f33
+    dependency_bindings:
+    - child: cp_credit_sink
+      instance: output_queue
+      parameter_overrides: .DATA_W(WORD_W), .DEPTH(FIFO_DEPTH)

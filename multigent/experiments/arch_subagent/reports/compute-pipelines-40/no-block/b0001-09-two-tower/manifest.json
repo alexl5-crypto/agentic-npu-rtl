@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "b0001_09_two_tower_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 4.444444444444445,
+    "dataset_scope": "FRESH_PROMPT_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": true,
+    "rtl_integrity_requirements": {
+      "minimum_dsp": 3277,
+      "modeled_dsp": 4096
+    },
+    "optimization_request": "At most ONE additional optimization proposal after the baseline; preserve all physical engines, arithmetic and outputs. Improve routed timing at the fixed clock. A timing-failing result is still a useful data point. No requirement to reach passing timing before stopping.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/b0001_09_two_tower_top.sv": "6619422bce6f49369e130494ca1f0b7d3cc840ee04f1b29996a5a8094472753b",
+    "rtl/gemv_projection_engine.sv": "e442ed174ef31beb44971791ca15f902798ea5de935e918bde61a658aae4d2c8",
+    "rtl/gemv_row_mac16.sv": "0413a1550ef134b68ece024a0317496b31020fe5cf3cd60d7f9c7448e4a4bcce",
+    "run.tcl": "3de14753a2a0325f2d2bacf2f54b4483398c98d155a44303e50ce6997180bedd"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "b0001_09_two_tower_top",
+    "architecture_version": 2,
+    "repair_iteration": 0,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "b0001_09_two_tower_top",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/b0001_09_two_tower_top.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/gemv_projection_engine.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/gemv_row_mac16.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/b0001_09_two_tower_top.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/gemv_projection_engine.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/gemv_row_mac16.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.123 MB sources in 4 modules, into 5.620 MB in 12 C++ files needing 0.000 MB\n- Verilator: Walltime 2.697 s (elab=0.028, cvt=2.459, bld=0.000); cpu 2.697 s on 1 threads; allocated 140.562 MB\n",
+      "stderr": "%Warning-WIDTHTRUNC: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/gemv_projection_engine.sv:151:40: Operator ASSIGNDLY expects 6 bits on the Assign RHS, but Assign RHS's VARREF 'K_WORDS' generates 32 bits.\n                                                                                                                              : ... note: In instance 'b0001_09_two_tower_top.gen_engines[1].u_engine'\n  151 |                         k_word_counter <= K_WORDS;\n      |                                        ^~\n                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=0.000\n                     ... Use \"/* verilator lint_off WIDTHTRUNC */\" and lint_on around source to disable this message.\n%Warning-WIDTHTRUNC: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/gemv_projection_engine.sv:152:40: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'COMPUTE_PIPE_STAGES' generates 32 bits.\n                                                                                                                              : ... note: In instance 'b0001_09_two_tower_top.gen_engines[1].u_engine'\n  152 |                         drain_counter  <= COMPUTE_PIPE_STAGES;\n      |                                        ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/gemv_projection_engine.sv:149:40: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'k_word_counter' generates 6 bits.\n                                                                                                                               : ... note: In instance 'b0001_09_two_tower_top.gen_engines[1].u_engine'\n  149 |                     if (k_word_counter == K_WORDS-1) begin\n      |                                        ^~\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/b0001_09_two_tower_top.sv:81:46: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_engine_id' generates 1 bits.\n                                                                                                                              : ... note: In instance 'b0001_09_two_tower_top'\n   81 |     assign load_id_valid   = (load_engine_id < NUM_ENGINES);\n      |                                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/b0001_09_two_tower_top.sv:90:43: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'req_engine' generates 1 bits.\n                                                                                                                              : ... note: In instance 'b0001_09_two_tower_top'\n   90 |     assign req_engine_valid = (req_engine < NUM_ENGINES);\n      |                                           ^\n%Warning-WIDTHTRUNC: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-09-two-tower/rtl/b0001_09_two_tower_top.sv:163:34: Operator ASSIGNDLY expects 2 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.\n                                                                                                                              : ... note: In instance 'b0001_09_two_tower_top'\n  163 |                     rd_delay_cnt <= READ_RESP_LATENCY - 1;\n      |                                  ^~\n",
+      "error_diagnostics": [],
+      "top_module": "b0001_09_two_tower_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 1200,
+      "regression_seconds": 1800,
+      "vivado_seconds": 28800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

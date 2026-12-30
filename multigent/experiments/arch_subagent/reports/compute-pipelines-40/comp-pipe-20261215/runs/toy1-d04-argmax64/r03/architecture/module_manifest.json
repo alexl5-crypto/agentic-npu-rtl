@@ -1,0 +1,338 @@
+{
+  "top": "compute_top",
+  "modules": [
+    {
+      "name": "compute_top",
+      "responsibility": "Top adapter exposing exact required ports and binding fixed parameters to cp_argmax_tree instance (LANES=64,ELEM_BITS=16,TAG_BITS=16,INDEX_BITS=8,OUT_FIFO_DEPTH=16,USE_CREDITS=1).",
+      "dependencies": [
+        "cp_argmax_tree"
+      ],
+      "parameters": [
+        "LANES",
+        "ELEM_BITS",
+        "TAG_BITS",
+        "INDEX_BITS",
+        "OUT_FIFO_DEPTH",
+        "USE_CREDITS"
+      ],
+      "stateful": false,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Top clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Top synchronous active-high reset."
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input valid."
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input ready."
+        },
+        {
+          "name": "values_flat",
+          "direction": "input",
+          "width": "1024",
+          "signed": false,
+          "semantics": "64x16 packed signed lanes."
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "16",
+          "signed": false,
+          "semantics": "Input tag."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output ready."
+        },
+        {
+          "name": "out_max",
+          "direction": "output",
+          "width": "16",
+          "signed": true,
+          "semantics": "Output max."
+        },
+        {
+          "name": "out_index",
+          "direction": "output",
+          "width": "8",
+          "signed": false,
+          "semantics": "Output argmax index (fixed 8 bits)."
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "16",
+          "signed": false,
+          "semantics": "Output tag."
+        }
+      ]
+    },
+    {
+      "name": "cp_argmax_tree",
+      "responsibility": "Catalog argmax engine with signed compare, lowest-index tie break, tag passthrough, registered levels, and ordered retirement via credit sink.",
+      "dependencies": [
+        "cp_credit_sink",
+        "cp_elastic_stage"
+      ],
+      "parameters": [
+        "LANES",
+        "ELEM_BITS",
+        "TAG_BITS",
+        "INDEX_BITS",
+        "OUT_FIFO_DEPTH",
+        "USE_CREDITS"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous reset flushes internal valids and queue reservations."
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input transaction valid."
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Admission ready based on credit/elastic capacity."
+        },
+        {
+          "name": "values_flat",
+          "direction": "input",
+          "width": "LANES*ELEM_BITS",
+          "signed": false,
+          "semantics": "Packed input lanes."
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "TAG_BITS",
+          "signed": false,
+          "semantics": "Tag sideband."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output transaction valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output sink ready."
+        },
+        {
+          "name": "out_max",
+          "direction": "output",
+          "width": "ELEM_BITS",
+          "signed": true,
+          "semantics": "Winning signed maximum."
+        },
+        {
+          "name": "out_index",
+          "direction": "output",
+          "width": "INDEX_BITS",
+          "signed": false,
+          "semantics": "Lowest winning index."
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "TAG_BITS",
+          "signed": false,
+          "semantics": "Tag passthrough."
+        }
+      ]
+    },
+    {
+      "name": "cp_credit_sink",
+      "responsibility": "Reservation-ordered bounded result queue; one reserve per admitted transaction, one dequeue per output handshake.",
+      "dependencies": [],
+      "parameters": [
+        "DATA_W",
+        "DEPTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Reset clears occupancy and credits."
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Request reservation for one future result."
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Reservation possible."
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Computed result commit pulse."
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "Committed result payload."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Queued output valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Downstream ready."
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "Queued payload in reservation order."
+        }
+      ]
+    },
+    {
+      "name": "cp_elastic_stage",
+      "responsibility": "Two-slot ready/valid elastic boundary used in cp_argmax_tree dependency graph.",
+      "dependencies": [],
+      "parameters": [
+        "DATA_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Reset clears stored beats."
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input valid."
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input ready."
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "Input payload."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output ready."
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "Output payload."
+        }
+      ]
+    }
+  ]
+}

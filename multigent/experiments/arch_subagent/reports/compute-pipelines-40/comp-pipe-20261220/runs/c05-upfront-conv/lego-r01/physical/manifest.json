@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.0,
+    "xdc": "constraints.xdc",
+    "ppa_requirements": {
+      "dsp": {
+        "max": 896
+      },
+      "lut": {
+        "max": 40000
+      },
+      "ff": {
+        "max": 80000
+      },
+      "bram_tiles": {
+        "max": 16
+      },
+      "uram": {
+        "max": 0
+      }
+    },
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "cc9e66ea18d4589135ff3d79c9f9accc957c6900723fec8128b2f5d157bb9980",
+    "run.tcl": "fa4c37677176fc6fb5cce01a6a8d938cffd3783b57c374c6d11978f5c57160f8",
+    "rtl/compute_top.sv": "0a633fc79876f2649e71f1ae9476929ca62122d07a58f2721cd49473cab46670",
+    "rtl/cp_p4_dot_core.sv": "f04fda21bf02bad1c5cdd5c56df41665f57a0feb8f0d9d22f1968b3d50a570be"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_fixed112.sv",
+    "testbench_sha256": "b613457753561a761f42c069b0f60ed07d19644c6c6bd0fb4026ddcdc7cfb1fa",
+    "rtl": {
+      "compute_top.sv": "0a633fc79876f2649e71f1ae9476929ca62122d07a58f2721cd49473cab46670",
+      "cp_p4_dot_core.sv": "f04fda21bf02bad1c5cdd5c56df41665f57a0feb8f0d9d22f1968b3d50a570be"
+    }
+  }
+}

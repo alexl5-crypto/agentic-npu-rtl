@@ -1,0 +1,1 @@
+{"case": "toy1-d04-argmax64", "expected": ["cp_argmax_tree"], "timing_evidence": "300 MHz. Both routes pass. Final winner or FIFO count drives a global tree clock enable with 1,160 loads. Comparator levels are already registered."}

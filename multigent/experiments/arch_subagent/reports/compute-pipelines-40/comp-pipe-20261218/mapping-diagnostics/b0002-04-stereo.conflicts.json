@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "Accumulator DSP output": 24741,
+    "Read selector": 1562,
+    "Other PE wire": 2528,
+    "Skew": 209,
+    "Memory or load": 5,
+    "Other": 10,
+    "Compute control": 4
+  },
+  "total": 29059,
+  "example": {
+    "Accumulator DSP output": "g_eng[1].u_engine/row[9].col[16].u_pe/acc_out_reg/P[9]",
+    "Read selector": "g_eng[1].u_engine/lookup/high_reg[0]_rep__0_n_0",
+    "Other PE wire": "g_eng[0].u_engine/row[22].col[43].u_pe/b_out_reg[15]_0[15]",
+    "Skew": "g_eng[0].u_engine/skew_b/b_feed[357]",
+    "Memory or load": "g_eng[1].u_engine/a_row[31].memory_reg_bram_0_ENBWREN_cooolgate_en_sig_119",
+    "Other": "g_eng[1].u_engine/reading_reg_n_0",
+    "Compute control": "g_eng[1].u_engine/clear_wave[44]"
+  },
+  "reported_conflicts": 29068,
+  "missing_names": 9,
+  "accumulator_percent": 85.1
+}

@@ -1,0 +1,71 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Mon Dec 14 04:46:50 2026
+| Host         : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 50 -file pre_route_high_fanout.rpt
+| Design       : b0001_05_tracking_top
+| Device       : xcu280
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++---------------------------------------------------------------------+--------+-------------+
+| Net Name                                                            | Fanout | Driver Type |
++---------------------------------------------------------------------+--------+-------------+
+| result_req_payload[7]                                               |  55296 | PORT        |
+| result_req_payload[8]                                               |  55296 | PORT        |
+| G_ENG[1].u_engine/G_PE_R[42].G_PE_C[22].u_pe/cmd_payload[4]_BUFG[0] |  41754 | BUFGCE      |
+| G_ENG[1].u_engine/G_PE_R[42].G_PE_C[22].u_pe/RSTP_0_BUFG            |  41610 | BUFGCE      |
+| result_req_payload[1]                                               |  27648 | PORT        |
+| result_req_payload[2]                                               |  13824 | PORT        |
+| G_ENG[1].u_engine/G_PE_R[35].G_PE_C[42].u_pe/SR[0]                  |   5121 | BUFGCE      |
+| G_ENG[0].u_engine/G_PE_R[35].G_PE_C[42].u_pe/SR[0]_bufg_place       |   2753 | LUT6        |
+| G_ENG[0].u_engine/G_PE_R[35].G_PE_C[42].u_pe/SR[0]                  |   2346 | BUFGCE      |
+| G_ENG[0].u_engine/G_PE_R[23].G_PE_C[11].u_pe/CEP                    |   1918 | BUFGCE      |
+| G_ENG[1].u_engine/G_PE_R[23].G_PE_C[11].u_pe/CEP                    |   1203 | BUFGCE      |
+| G_ENG[1].u_engine/G_PE_R[23].G_PE_C[11].u_pe/CEP_bufg_place         |   1105 | LUT2        |
+| rst                                                                 |    639 | PORT        |
+| G_ENG[0].u_engine/G_PE_R[23].G_PE_C[11].u_pe/CEP_bufg_place         |    390 | LUT2        |
+| G_ENG[1].u_engine/issue_t_d_reg_n_0_[7]                             |    220 | FDRE        |
+| G_ENG[1].u_engine/issue_t_reg[1]                                    |    199 | FDRE        |
+| G_ENG[0].u_engine/issue_valid_d_reg_rep__4_n_0                      |    196 | FDRE        |
+| G_ENG[0].u_engine/issue_t_reg[1]                                    |    195 | FDRE        |
+| G_ENG_r_48_rep__0_n_0                                               |    192 | FDRE        |
+| load_group_idx                                                      |    192 | PORT        |
+| load_k_addr[0]                                                      |    192 | PORT        |
+| load_k_addr[1]                                                      |    192 | PORT        |
+| load_k_addr[2]                                                      |    192 | PORT        |
+| load_k_addr[3]                                                      |    192 | PORT        |
+| load_k_addr[4]                                                      |    192 | PORT        |
+| load_k_addr[5]                                                      |    192 | PORT        |
+| G_ENG[1].u_engine/issue_t_reg[2]                                    |    189 | FDRE        |
+| G_ENG[1].u_engine/issue_t_reg[0]                                    |    188 | FDRE        |
+| G_ENG[1].u_engine/issue_t_reg[3]                                    |    186 | FDRE        |
+| G_ENG[1].u_engine/issue_t_reg[6]                                    |    184 | FDRE        |
+| G_ENG[0].u_engine/issue_t_reg[0]                                    |    181 | FDRE        |
+| G_ENG[0].u_engine/issue_t_reg[7]                                    |    181 | FDRE        |
+| G_ENG[1].u_engine/issue_t_reg[7]                                    |    181 | FDRE        |
+| G_ENG[0].u_engine/issue_t_reg[2]                                    |    180 | FDRE        |
+| G_ENG[0].u_engine/issue_t_reg[6]                                    |    177 | FDRE        |
+| G_ENG[0].u_engine/issue_t_reg[3]                                    |    174 | FDRE        |
+| G_ENG[0].u_engine/issue_valid_d_reg_rep_n_0                         |    174 | FDRE        |
+| G_ENG[1].u_engine/issue_valid_d                                     |    172 | FDRE        |
+| G_ENG[1].u_engine/issue_valid_d_reg_rep__0_n_0                      |    172 | FDRE        |
+| G_ENG[1].u_engine/issue_t_reg[5]                                    |    171 | FDRE        |
+| G_ENG[0].u_engine/issue_t_reg[5]                                    |    167 | FDRE        |
+| G_ENG[0].u_engine/issue_t_d_reg_n_0_[6]                             |    166 | FDRE        |
+| G_ENG[0].u_engine/issue_t_d_reg_n_0_[7]                             |    165 | FDRE        |
+| G_ENG[1].u_engine/issue_t_reg[4]                                    |    163 | FDRE        |
+| G_ENG[1].u_engine/issue_t_d_reg[5]_rep__1_n_0                       |    162 | FDRE        |
+| G_ENG[0].u_engine/issue_t_d_reg[6]_rep_n_0                          |    161 | FDRE        |
+| G_ENG[0].u_engine/issue_t_d_reg[5]_rep__1_n_0                       |    160 | FDRE        |
+| G_ENG[0].u_engine/issue_t_d_reg[7]_rep__2_n_0                       |    160 | FDRE        |
+| G_ENG_r_4_n_0                                                       |    159 | FDRE        |
+| G_ENG[0].u_engine/issue_t_reg[4]                                    |    155 | FDRE        |
++---------------------------------------------------------------------+--------+-------------+
+
+

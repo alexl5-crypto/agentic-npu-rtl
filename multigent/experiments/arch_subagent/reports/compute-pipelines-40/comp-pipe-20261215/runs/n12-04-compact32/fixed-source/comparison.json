@@ -1,0 +1,9 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/reports/novel-metadata-recovery-20261210/meta-r1-n12-04-compact32.zip",
+  "control_attempt": "synthesis/av1-r0-p0-v0-attempt5",
+  "historical_wns_ns": [
+    -0.839,
+    -2.423
+  ],
+  "treatment_manifest_sha256": "7635321b22057da3a23420af56e81820036fd053a518f4bfb864edb3797b5f87"
+}

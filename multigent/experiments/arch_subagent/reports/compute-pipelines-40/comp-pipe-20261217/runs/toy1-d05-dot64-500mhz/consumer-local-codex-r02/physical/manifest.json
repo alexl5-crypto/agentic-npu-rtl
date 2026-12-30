@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.0,
+    "xdc": "constraints.xdc",
+    "ppa_requirements": {
+      "dsp": {
+        "max": 128
+      },
+      "lut": {
+        "max": 20000
+      },
+      "ff": {
+        "max": 40000
+      },
+      "bram_tiles": {
+        "max": 16
+      }
+    },
+    "collect_one_optimization": true,
+    "dataset_scope": "FRESH_TOY_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": false,
+    "optimization_request": "Collect one concrete RTL optimization proposal from the baseline measured reports, even when baseline passes. Improve routed critical path at the identical frozen clock, I/O constraints and resource ceilings. Retain all operands, outputs and contract. No optimization guidance is supplied.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "cc9e66ea18d4589135ff3d79c9f9accc957c6900723fec8128b2f5d157bb9980",
+    "run.tcl": "cfcfa9bda220ffd6e6ae0e05b48e8c893088792369d1e16fcce675019f442def",
+    "rtl/compute_top.sv": "c60cb94f8511f1c327cf465a9ae828013c20a1745d87b2297759207d9e8586ca",
+    "rtl/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "rtl/cp_p2_dot_tree.sv": "7dcf2bb5cfc7ee0cdeddb10e1fb3950c2eb7ef4685b700b7a05ec82576bbf430"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p2_dot64_500.sv",
+    "testbench_sha256": "c305ed1cd329512571d33b03c7627bf5abcf5589231aa3a3f6c97a898c35d6ec",
+    "rtl": {
+      "compute_top.sv": "c60cb94f8511f1c327cf465a9ae828013c20a1745d87b2297759207d9e8586ca",
+      "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "cp_p2_dot_tree.sv": "7dcf2bb5cfc7ee0cdeddb10e1fb3950c2eb7ef4685b700b7a05ec82576bbf430"
+    }
+  }
+}

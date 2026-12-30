@@ -1,0 +1,174 @@
+protocol: ready_valid
+clock: clk
+reset: rst
+channels:
+- name: in_bytes
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Packet byte ingress.
+  data_objects:
+  - in_data_bytes
+  - in_byte_count
+  - in_last_flag
+  - in_packet_tag
+  metadata:
+  - in_byte_count
+  - in_last_flag
+  - in_packet_tag
+  framing: Each transfer carries one beat with 1..8 valid bytes (low lanes). in_last=1
+    marks final beat of packet.
+  ordering: Packets are non-interleaved; bytes are consumed in ascending lane order
+    then beat order.
+  backpressure: Consumer deasserts in_ready to stall; source must hold valid/payload
+    stable while stalled.
+- name: out_pairs_ch
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Encoded pair egress.
+  data_objects:
+  - out_pair_words
+  - out_pair_count
+  - out_last_flag
+  - out_packet_tag
+  metadata:
+  - out_pair_count
+  - out_last_flag
+  - out_packet_tag
+  framing: Each transfer carries 1..8 valid pairs; out_last=1 only on final beat of
+    packet.
+  ordering: Pairs emitted strictly in canonical source order.
+  backpressure: Sink may stall with out_ready=0 arbitrarily (finite); DUT holds out_valid
+    and payload stable until accepted.
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Primary synchronous clock.
+  reset_value: '0'
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset; suppresses transfers and aborts in-flight/pending
+    packet work.
+  reset_value: '0'
+- name: in_valid
+  role: valid
+  semantic_class: null
+  channel: in_bytes
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Ingress beat valid.
+  reset_value: '0'
+- name: in_ready
+  role: ready
+  semantic_class: null
+  channel: in_bytes
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Ingress acceptance readiness.
+  reset_value: '0'
+- name: in_data
+  role: payload
+  semantic_class: data
+  channel: in_bytes
+  direction: input
+  width: '64'
+  signed: false
+  semantic: Input bytes, byte i at bits [8*i +:8], lane0 first.
+  reset_value: '0'
+- name: in_count
+  role: metadata
+  semantic_class: length
+  channel: in_bytes
+  direction: input
+  width: '4'
+  signed: false
+  semantic: Number of valid input bytes in this beat; legal 1..8.
+  reset_value: '0'
+- name: in_last
+  role: last
+  semantic_class: framing
+  channel: in_bytes
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Final beat of current packet.
+  reset_value: '0'
+- name: in_tag
+  role: metadata
+  semantic_class: identifier
+  channel: in_bytes
+  direction: input
+  width: '16'
+  signed: false
+  semantic: Packet tag; constant within packet.
+  reset_value: '0'
+- name: out_valid
+  role: valid
+  semantic_class: null
+  channel: out_pairs_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Encoded output beat valid.
+  reset_value: '0'
+- name: out_ready
+  role: ready
+  semantic_class: null
+  channel: out_pairs_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Encoded output beat accept.
+  reset_value: '0'
+- name: out_pairs
+  role: payload
+  semantic_class: data
+  channel: out_pairs_ch
+  direction: output
+  width: '128'
+  signed: false
+  semantic: Packed pairs; pair i length at [16*i +:8], value at [16*i+8 +:8].
+  reset_value: '0'
+- name: out_count
+  role: metadata
+  semantic_class: length
+  channel: out_pairs_ch
+  direction: output
+  width: '4'
+  signed: false
+  semantic: Number of valid output pairs in this beat; legal 1..8 when out_valid=1.
+  reset_value: '0'
+- name: out_last
+  role: last
+  semantic_class: framing
+  channel: out_pairs_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Final output beat of packet.
+  reset_value: '0'
+- name: out_tag
+  role: metadata
+  semantic_class: identifier
+  channel: out_pairs_ch
+  direction: output
+  width: '16'
+  signed: false
+  semantic: Tag copied from corresponding input packet.
+  reset_value: '0'
+global_handshake_rules:
+  transfer_condition: A channel transfer occurs iff valid && ready && !rst.
+  stall_behavior: While valid=1 and ready=0, producer keeps payload/metadata/last
+    stable. rst=1 aborts any unaccepted beat and allows valid withdrawal; DUT outputs
+    are invalid during reset and resume from cleared state after reset.

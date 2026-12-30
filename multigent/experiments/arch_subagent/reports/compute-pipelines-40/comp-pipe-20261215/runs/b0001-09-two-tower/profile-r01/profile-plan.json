@@ -1,0 +1,30 @@
+{
+  "components": [
+    {
+      "module": "cp_operand_broadcast",
+      "boundary": "Per-engine vector-word buffer output -> row-product operand ingress for 128x16 INT16 MAC lanes",
+      "admission": "Always-on II=1 stream; register one 256-bit vector word per compute step with valid/last(step) metadata. No stall on this boundary during active compute; upstream must pre-stage vector words.",
+      "parameter_bindings": "WORD_W=256, GROUPS=16 (or floorplanned 8/16 by SLR region)."
+    },
+    {
+      "module": "cp_load_dispatch",
+      "boundary": "Top-level 512-bit loader command ingress -> internal destination write queues (weight-row banks, vector buffer, optional control destination)",
+      "admission": "ready/valid at ingress; one queued lane per destination preserves in-destination order. Start is admitted only after all owed writes for selected engines are drained.",
+      "parameter_bindings": "CMD_W=544, DESTS=6 (2 engines x {weight_bank_port, vector_buffer_port} + 2 optional control/readout paths), DEST_W=$clog2(DESTS)."
+    },
+    {
+      "module": "cp_indexed_readout",
+      "boundary": "Live GEMV accumulator array -> scalar result response channel",
+      "admission": "Issue edge samples addressed accumulator; supports II=1 issue when response space is pre-reserved. Legal index only.",
+      "parameter_bindings": "ROWS=128, COLS=1, WORD_W=48, TILE_ROWS=4, TILE_COLS=1, ROW_W=7, COL_W=1."
+    }
+  ],
+  "handoff": "Measured critical boundary is the vector BRAM-to-DSP operand fanout (reported 1,920 sinks, no logic). Insert cp_operand_broadcast directly at that boundary to carry 256-bit INT16x16 vector data plus step-valid/end-of-K metadata, creating a registered replication point per physical group and preserving 1 step/cycle public throughput. Consequence: +1 pipeline stage on operand distribution; conservative done bound increases by 1 cycle (plus existing reduction/drain). cp_load_dispatch isolates loader backpressure and keeps destination ordering explicit for fixed 512-bit writes. cp_indexed_readout gives deterministic addressed 48-bit signed sum readout (sign-extend to 64-bit at top).",
+  "selected": [
+    "cp_indexed_readout",
+    "cp_load_dispatch",
+    "cp_operand_broadcast"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

@@ -1,0 +1,13 @@
+{
+  "decision": "APPROVE",
+  "reviewer": "Independent exact-source comparison",
+  "rtl_sha256": {
+    "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+    "gemm_engine.sv": "9478d3d0c4aa386bc04cd2aa5d04f46a7098e59feae049ce282aee0bb4f5ed0c",
+    "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+    "result_selector.sv": "f9e83d5a78616928975aebc23d161b98980a67c4b139106937f8acf608c9b7c3"
+  },
+  "source_gate_resolution": "Identical to the routed source with focused verification",
+  "reference": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/review.json",
+  "at": "2026-12-14T10:52:35.796884+00:00"
+}

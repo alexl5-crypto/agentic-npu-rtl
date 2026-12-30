@@ -1,0 +1,32 @@
+{
+  "status": "REVISION_REQUIRED",
+  "summary": "Contract is close, but prebuilt comp_pipe interface usage is not fully exact/consistent with the provided catalog, which is a blocker under the stated review rules.",
+  "findings": [
+    {
+      "contract_path": "frozen_architecture.module_manifest.modules[name=cp_argmax_tree].parameters",
+      "issue": "Parameter interface does not match the cataloged cp_argmax_tree interface. Manifest uses INTERNAL_INDEX_BITS, while catalog defines INDEX_BITS. The same module responsibility text also references INDEX_BITS=6, creating an internal inconsistency.",
+      "requested_change": "Use the exact catalog parameter name/indexing interface for cp_argmax_tree across all artifacts (INDEX_BITS), or add an explicit normative adapter/alias rule that unambiguously maps INTERNAL_INDEX_BITS -> INDEX_BITS at instantiation."
+    },
+    {
+      "contract_path": "frozen_architecture.module_manifest.modules[name=cp_credit_sink].parameters",
+      "issue": "Manifest omits catalog parameters (DATA_W, DEPTH) for cp_credit_sink, so the declared interface is not exact relative to the selected prebuilt component.",
+      "requested_change": "Update cp_credit_sink manifest entry to include the exact catalog parameter interface (at least DATA_W and DEPTH) and state the bound values used by this architecture path."
+    },
+    {
+      "contract_path": "frozen_architecture.module_manifest.modules[name=cp_elastic_stage].parameters",
+      "issue": "Manifest omits catalog parameter DATA_W for cp_elastic_stage, so the declared interface is not exact relative to the selected prebuilt component.",
+      "requested_change": "Update cp_elastic_stage manifest entry to include the exact catalog parameter interface (DATA_W) and state how width is bound when instantiated in this architecture."
+    }
+  ],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "e1330c71e08783e7859bc70327a4a4b9f97a88e0399b700600d0df11dcd29cbb",
+    "architect_result.json": "c5cdfa7e209319168a2f91d6ee69f98417fd9cf18316c9901c1ab21e775c7ba3",
+    "architecture_contract.yaml": "492e0bd8039e86743a9a21cefb2b19a478f7e0dbd7dffc7b4a7542dc0ac6e051",
+    "comp_pipe/cp_argmax_tree.sv": "24193cbcf852230e32aea2989c33adb8e93f9d332601ddeda678cf091be823f5",
+    "comp_pipe/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "comp_pipe/cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+    "comp_pipe_selection.json": "4e297f90fa14db9178528bfafbb20892e824df8aa3a89309e5e12b053f475c24",
+    "interface_contract.yaml": "c7f28b0c716279d8e70cb3fae24759259542e1af7a4dc7a813b735b6fcc4eea2",
+    "module_manifest.json": "613493ec735f8ab05e0459b583c3e2862e49d1b9cab8cec076e2de4942dacb9f"
+  }
+}

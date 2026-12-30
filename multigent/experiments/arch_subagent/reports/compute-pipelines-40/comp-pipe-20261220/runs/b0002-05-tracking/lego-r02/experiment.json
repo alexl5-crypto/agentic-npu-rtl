@@ -1,0 +1,21 @@
+{
+  "case": "b0002-05-tracking",
+  "arm": "lego-r02",
+  "testbench": "tb_p4_tracking2",
+  "components": [
+    "cp_indexed_readout",
+    "cp_p4_tiled_readout",
+    "cp_p4_tracking_pair",
+    "cp_systolic_skew",
+    "cp_wave_mac",
+    "cp_wave_stereo_engine"
+  ],
+  "placement": "automatic",
+  "author": "Local comp_pipe timing repair",
+  "parent": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261220/runs/b0002-05-tracking/lego-r01",
+  "target_to_beat_ns": -0.195,
+  "compute_cycles": 196,
+  "read_latency_cycles": 12,
+  "expected_dsp": 4608,
+  "scope": "Full-size dual 48x48 grids, independent arithmetic and interface simulation, archived U280 clock"
+}

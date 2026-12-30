@@ -1,0 +1,11 @@
+{
+  "provider": "vivado",
+  "status": "IMPLEMENTATION_FAILED",
+  "metrics": null,
+  "manifest_sha256": "5da2b942724a368fb9bb38bf26af4629aa938244f2cc626ef0648525bfec6cb9",
+  "bundle": "/mnt/storage/alex/ppa-guidance-study-20261201/cohorts/c03-upfront-lookup/arms/control/candidate/synthesis",
+  "return_code": 1,
+  "reports": {},
+  "warnings": [],
+  "error": "ERROR: [Synth 8-4556] size of variable 'mem' is too large to handle; the size of the variable is 2097152, the limit is 1000000 [/mnt/storage/alex/ppa-guidance-study-20261201/cohorts/c03-upfront-lookup/arms/control/candidate/synthesis/rtl/feature_table_mem.sv:19]"
+}

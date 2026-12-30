@@ -1,0 +1,556 @@
+design:
+  name: b0002_10_hybrid
+  version: '1.0'
+  description: Concurrent fixed-size INT16 projection core with 2 GEMM tile engines
+    and 1 GEMV engine, shared loader and scalar readout.
+operations:
+- name: load_operands
+  kind: state_update
+  coverage_family: stateful_operand_load
+  coverage_family_source: novel
+  features:
+  - 512b load data channel
+  - separate load descriptor channel
+  - engine/operand/bank/group/address decode
+  feature_extensions: []
+  semantics: 'On paired load_descriptor and load_payload_word transfers, write selected
+    operand memory only if target engine is idle. GEMM lane mapping is deterministic:
+    target_index=group_idx*32+lane for lane 0..31 at addressed k. A-load writes row=target_index;
+    B-load writes col=target_index. At defaults, A legally uses group_idx=0 (rows
+    0..31), B uses group_idx=0 lanes 0..31 (cols 0..31) and group_idx=1 lanes 0..15
+    (cols 32..47); remaining high lanes/targets are ignored. GEMV loads use low 16*GEMV_LANES
+    bits: weight load writes selected row word at addr, vector load writes vector
+    word at addr.'
+  inputs:
+  - load_descriptor
+  - load_payload_word
+  outputs:
+  - gemm_a_state
+  - gemm_b_state
+  - gemv_w_state
+  - gemv_x_state
+- name: start_selected_engines
+  kind: control
+  coverage_family: engine_start_mask
+  coverage_family_source: novel
+  features:
+  - start mask
+  - per-engine bank select
+  - per-engine accumulator clear
+  feature_extensions: []
+  semantics: Handshake on start_descriptor launches all selected idle engines concurrently;
+    busy engines ignore start bit and set sticky error bit. If GEMM_BANKS=1, bank
+    select field is accepted but ignored.
+  inputs:
+  - start_descriptor
+  outputs:
+  - start_event
+- name: gemm_tile_compute
+  kind: integer_matrix_multiply
+  coverage_family: integer_matrix_multiply
+  coverage_family_source: novel
+  features:
+  - systolic nearest-neighbor forwarding
+  - fixed tile 32x48x96 per engine invocation
+  - 2 physical engines concurrent
+  feature_extensions:
+  - INT16*INT16=>INT32 product, accumulated in signed INT48
+  semantics: For each selected GEMM engine, compute C[r,c]=sum_{k=0..GEMM_K-1}(A[r,k]*B[k,c])
+    for r in [0,GEMM_ROWS-1], c in [0,GEMM_COLS-1]. Accumulators are cleared on start
+    when clear bit set, then updated over K steps.
+  inputs:
+  - start_event
+  - gemm_a_state
+  - gemm_b_state
+  outputs:
+  - gemm_accum_state
+  - gemm_done_state
+- name: gemv_panel_compute
+  kind: integer_matrix_vector_multiply
+  coverage_family: integer_matrix_vector_multiply
+  coverage_family_source: novel
+  features:
+  - 1 physical engine
+  - row-parallel lanes=8
+  - balanced registered reduction tree
+  feature_extensions:
+  - reduction tree in LUT/carry logic (USE_DSP=no)
+  - INT16*INT16=>INT32, accumulated in INT48
+  semantics: For selected GEMV engine, compute Y[r]=sum_{k=0..GEMV_K-1}(W[r,k]*X[k])
+    for r in [0,GEMV_ROWS-1]. Each step consumes one 8-lane vector word and one 8-lane
+    row-weight word per row.
+  inputs:
+  - start_event
+  - gemv_w_state
+  - gemv_x_state
+  outputs:
+  - gemv_accum_state
+  - gemv_done_state
+- name: read_result
+  kind: scalar_readout
+  coverage_family: addressed_scalar_read
+  coverage_family_source: novel
+  features:
+  - 64-bit response
+  - raw INT48 sign-extended read
+  - optional complex add/sub output INT49 in low bits
+  feature_extensions: []
+  semantics: On read_descriptor handshake, return one 64-bit response after fixed
+    2-cycle internal pipeline. Raw mode returns sign-extended selected INT48 accumulator.
+    Complex mode returns sign-extended INT49 add/sub of two selected GEMV INT48 sums
+    (real=I+Q or imag=I-Q per mode bit). If targeted result is not done, response
+    error bit is set.
+  inputs:
+  - read_descriptor
+  - gemm_accum_state
+  - gemv_accum_state
+  - gemm_done_state
+  - gemv_done_state
+  outputs:
+  - read_response_word
+data_types:
+- name: s16
+  role: runtime operand
+  width_bits: 16
+  signed: true
+  representation: two_complement
+  conversion_semantics: loaded as-is from lane bits
+  overflow_semantics: n/a
+  rounding_semantics: n/a
+- name: s32
+  role: exact product
+  width_bits: 32
+  signed: true
+  representation: two_complement
+  conversion_semantics: exact INT16 multiply result
+  overflow_semantics: no overflow for 16x16
+  rounding_semantics: n/a
+- name: s48
+  role: accumulator
+  width_bits: 48
+  signed: true
+  representation: two_complement
+  conversion_semantics: s32 products sign-extended before accumulate
+  overflow_semantics: for legal K<=2048 and INT16 operands, no overflow expected
+  rounding_semantics: n/a
+- name: s49
+  role: complex combine output
+  width_bits: 49
+  signed: true
+  representation: two_complement
+  conversion_semantics: from sign-extended s48 +/- s48
+  overflow_semantics: mathematically exact in 49 bits
+  rounding_semantics: n/a
+- name: u64
+  role: descriptor/response payload
+  width_bits: 64
+  signed: false
+  representation: unsigned
+  conversion_semantics: bitfield transport only
+  overflow_semantics: n/a
+  rounding_semantics: n/a
+- name: u512
+  role: load payload bus
+  width_bits: 512
+  signed: false
+  representation: unsigned
+  conversion_semantics: lane-packed transport only
+  overflow_semantics: n/a
+  rounding_semantics: n/a
+data_objects:
+- name: load_descriptor
+  role: load command fields
+  data_type: u64
+  dimensions: []
+  producer: external
+  consumers:
+  - load_operands
+  external: true
+- name: load_payload_word
+  role: operand payload beat
+  data_type: u512
+  dimensions: []
+  producer: external
+  consumers:
+  - load_operands
+  external: true
+- name: start_descriptor
+  role: start mask and control fields
+  data_type: u64
+  dimensions: []
+  producer: external
+  consumers:
+  - start_selected_engines
+  external: true
+- name: read_descriptor
+  role: read selector fields
+  data_type: u64
+  dimensions: []
+  producer: external
+  consumers:
+  - read_result
+  external: true
+- name: read_response_word
+  role: result response payload
+  data_type: u64
+  dimensions: []
+  producer: read_result
+  consumers:
+  - external
+  external: true
+- name: start_event
+  role: internal decoded start pulse/state
+  data_type: u64
+  dimensions: []
+  producer: start_selected_engines
+  consumers:
+  - gemm_tile_compute
+  - gemv_panel_compute
+  external: false
+- name: gemm_a_state
+  role: GEMM A operand memories
+  data_type: s16
+  dimensions:
+  - gemm_engine
+  - gemm_bank
+  - gemm_row
+  - gemm_k
+  producer: load_operands
+  consumers:
+  - gemm_tile_compute
+  external: false
+- name: gemm_b_state
+  role: GEMM B operand memories
+  data_type: s16
+  dimensions:
+  - gemm_engine
+  - gemm_bank
+  - gemm_col
+  - gemm_k
+  producer: load_operands
+  consumers:
+  - gemm_tile_compute
+  external: false
+- name: gemv_w_state
+  role: GEMV weight memories
+  data_type: s16
+  dimensions:
+  - gemv_row
+  - gemv_k_lane_group
+  - gemv_lane
+  producer: load_operands
+  consumers:
+  - gemv_panel_compute
+  external: false
+- name: gemv_x_state
+  role: GEMV vector memory
+  data_type: s16
+  dimensions:
+  - gemv_k_lane_group
+  - gemv_lane
+  producer: load_operands
+  consumers:
+  - gemv_panel_compute
+  external: false
+- name: gemm_accum_state
+  role: GEMM per-PE retained sums
+  data_type: s48
+  dimensions:
+  - gemm_engine
+  - gemm_row
+  - gemm_col
+  producer: gemm_tile_compute
+  consumers:
+  - read_result
+  external: false
+- name: gemv_accum_state
+  role: GEMV per-row retained sums
+  data_type: s48
+  dimensions:
+  - gemv_row
+  producer: gemv_panel_compute
+  consumers:
+  - read_result
+  external: false
+- name: gemm_done_state
+  role: GEMM done/busy bookkeeping
+  data_type: u64
+  dimensions:
+  - gemm_engine
+  producer: gemm_tile_compute
+  consumers:
+  - read_result
+  external: false
+- name: gemv_done_state
+  role: GEMV done/busy bookkeeping
+  data_type: u64
+  dimensions: []
+  producer: gemv_panel_compute
+  consumers:
+  - read_result
+  external: false
+dimensions:
+- name: gemm_engine
+  semantic: Number of instantiated GEMM engines; fixed by GEMM_ENGINE_COUNT at build
+    time (default 2).
+  minimum: 0
+  maximum: 2
+  runtime_configurable: false
+  bound_parameter: GEMM_ENGINE_COUNT
+- name: gemm_bank
+  semantic: Number of GEMM operand banks per engine; fixed by GEMM_BANKS at build
+    time (default 1).
+  minimum: 0
+  maximum: 1
+  runtime_configurable: false
+  bound_parameter: GEMM_BANKS
+- name: gemm_row
+  semantic: Number of rows per GEMM tile; fixed by GEMM_ROWS at build time (default
+    32).
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: GEMM_ROWS
+- name: gemm_col
+  semantic: Number of columns per GEMM tile; fixed by GEMM_COLS at build time (default
+    48).
+  minimum: 0
+  maximum: 48
+  runtime_configurable: false
+  bound_parameter: GEMM_COLS
+- name: gemm_k
+  semantic: GEMM reduction length per invocation; fixed by GEMM_K at build time (default
+    96), constrained by K_MAX_SUPPORTED.
+  minimum: 0
+  maximum: 96
+  runtime_configurable: false
+  bound_parameter: GEMM_K
+- name: gemv_row
+  semantic: Number of GEMV output rows per invocation; fixed by GEMV_ROWS at build
+    time (default 128).
+  minimum: 0
+  maximum: 128
+  runtime_configurable: false
+  bound_parameter: GEMV_ROWS
+- name: gemv_k_lane_group
+  semantic: Number of GEMV K-lane groups per invocation; fixed by GEMV_K_GROUPS at
+    build time (default 128).
+  minimum: 0
+  maximum: 128
+  runtime_configurable: false
+  bound_parameter: GEMV_K_GROUPS
+- name: gemv_lane
+  semantic: Number of lanes per GEMV word; fixed by GEMV_LANES at build time (default
+    8).
+  minimum: 0
+  maximum: 8
+  runtime_configurable: false
+  bound_parameter: GEMV_LANES
+parameters:
+- name: GEMM_ENGINE_COUNT
+  default_value: '2'
+  legality_constraint: integer >=1
+  description: Number of instantiated GEMM engines
+- name: GEMV_ENGINE_COUNT
+  default_value: '1'
+  legality_constraint: must equal 1 for this design
+  description: Number of instantiated GEMV engines
+- name: GEMM_ROWS
+  default_value: '32'
+  legality_constraint: integer >0
+  description: Rows per GEMM tile
+- name: GEMM_COLS
+  default_value: '48'
+  legality_constraint: integer >0
+  description: Columns per GEMM tile
+- name: GEMM_K
+  default_value: '96'
+  legality_constraint: integer >0 and <=K_MAX_SUPPORTED
+  description: Reduction length per GEMM invocation
+- name: GEMM_BANKS
+  default_value: '1'
+  legality_constraint: integer in {1,2}
+  description: Operand bank count per GEMM row/column
+- name: GEMV_ROWS
+  default_value: '128'
+  legality_constraint: integer >0
+  description: Rows per GEMV invocation
+- name: GEMV_LANES
+  default_value: '8'
+  legality_constraint: integer >0 and power-of-two
+  description: Parallel lanes per GEMV row-step
+- name: GEMV_K
+  default_value: '1024'
+  legality_constraint: integer >0, <=K_MAX_SUPPORTED, divisible by GEMV_LANES
+  description: Reduction length per GEMV invocation
+- name: K_MAX_SUPPORTED
+  default_value: '2048'
+  legality_constraint: integer >= GEMM_K and >= GEMV_K
+  description: Architectural safe maximum for INT48 accumulation guarantee
+- name: LOAD_DATA_W
+  default_value: '512'
+  legality_constraint: must equal 512
+  description: Loader payload width
+- name: CMD_W
+  default_value: '64'
+  legality_constraint: integer >=32
+  description: Command payload width
+- name: READ_RSP_W
+  default_value: '64'
+  legality_constraint: must equal 64
+  description: Read response payload width
+- name: GEMV_K_GROUPS
+  default_value: '128'
+  legality_constraint: must equal GEMV_K/GEMV_LANES
+  description: Number of GEMV lane-groups per invocation
+compute:
+  organization: 'Three independent compute engines under shared command decode: GEMM[0],
+    GEMM[1], GEMV[0].'
+  dataflow: GEMM uses nearest-neighbor systolic forwarding; GEMV uses row-parallel
+    products then balanced registered reduction tree and row accumulators.
+  parallelism: 'Simultaneous physical lanes: GEMM 2*(32*48)=3072 INT16 products/cycle,
+    GEMV 128*8=1024 INT16 products/cycle; all engines may run concurrently.'
+  scheduling: Host loads operands while engines idle, then issues start mask. Each
+    selected engine runs autonomously to done. Scalar reads are independent and may
+    occur while other engines run.
+storage:
+- name: gemm_a_banks
+  stored_objects:
+  - gemm_a_state
+  capacity_expression: GEMM_ENGINE_COUNT*GEMM_BANKS*GEMM_ROWS*GEMM_K*16 bits
+  capacity_at_default_parameters: 98304
+  access_pattern: loader writes addressed k for selected row-group lanes; compute
+    reads one value per row per k step
+  port_requirements: 'per row-bank true dual-port BRAM style: 1 write port (loader),
+    1 read port (compute)'
+  implementation_hint: declare each row bank memory inside row generate scope, RAM_STYLE=block
+  reuse_semantics: loaded once per invocation; reused across all columns during that
+    invocation
+  lifetime: persists across jobs until overwritten
+- name: gemm_b_banks
+  stored_objects:
+  - gemm_b_state
+  capacity_expression: GEMM_ENGINE_COUNT*GEMM_BANKS*GEMM_COLS*GEMM_K*16 bits
+  capacity_at_default_parameters: 147456
+  access_pattern: loader writes addressed k for selected column-group lanes; compute
+    reads one value per column per k step
+  port_requirements: 'per column-bank true dual-port BRAM style: 1 write port, 1 read
+    port'
+  implementation_hint: declare each column bank memory inside column generate scope,
+    RAM_STYLE=block
+  reuse_semantics: loaded once per invocation; reused across all rows during that
+    invocation
+  lifetime: persists across jobs until overwritten
+- name: gemv_weight_banks
+  stored_objects:
+  - gemv_w_state
+  capacity_expression: GEMV_ROWS*(GEMV_K/GEMV_LANES)*(16*GEMV_LANES) bits
+  capacity_at_default_parameters: 2097152
+  access_pattern: loader writes one row-word per address; compute reads one row-word
+    per row per step
+  port_requirements: one synchronous memory per row, 1 write + 1 read port
+  implementation_hint: declare each row memory in generate scope, RAM_STYLE=block
+  reuse_semantics: row weights reused across full reduction loop
+  lifetime: persists across jobs until overwritten
+- name: gemv_vector_buffer
+  stored_objects:
+  - gemv_x_state
+  capacity_expression: (GEMV_K/GEMV_LANES)*(16*GEMV_LANES) bits
+  capacity_at_default_parameters: 16384
+  access_pattern: loader writes sequential words; compute reads one word per step
+    and broadcasts registered word to all rows
+  port_requirements: 1 write + 1 read port
+  implementation_hint: block RAM plus one-cycle registered broadcast fanout
+  reuse_semantics: shared by all GEMV rows for one invocation
+  lifetime: persists across jobs until overwritten
+- name: gemm_accumulators
+  stored_objects:
+  - gemm_accum_state
+  capacity_expression: GEMM_ENGINE_COUNT*GEMM_ROWS*GEMM_COLS*48 bits
+  capacity_at_default_parameters: 147456
+  access_pattern: updated each k step by local PE datapath; addressed scalar readback
+    while done/idle
+  port_requirements: register/DSP-state write per PE, hierarchical registered selector
+    read path
+  implementation_hint: PE-local accumulators (register or DSP P)
+  reuse_semantics: retained result until clear/new start
+  lifetime: job-scoped retained state
+- name: gemv_accumulators
+  stored_objects:
+  - gemv_accum_state
+  capacity_expression: GEMV_ROWS*48 bits
+  capacity_at_default_parameters: 6144
+  access_pattern: updated each step after reduction; addressed scalar readback
+  port_requirements: 1 write/update per row per step, 1 selector read path
+  implementation_hint: row register array
+  reuse_semantics: retained result until clear/new start
+  lifetime: job-scoped retained state
+pipeline:
+- stage: ingress
+  responsibility: ready/valid accept load/start/read descriptors and load payload
+  registered: true
+  valid_behavior: transfer occurs on ready&&valid
+  stall_behavior: payload must remain stable while valid=1 and ready=0
+- stage: decode_dispatch
+  responsibility: decode descriptor fields, target engine selection, legality checks
+    against busy state
+  registered: true
+  valid_behavior: accepted command creates one-cycle internal micro-op pulse
+  stall_behavior: if target not ready, ready deasserted until command can be accepted
+- stage: engine_compute
+  responsibility: per-engine autonomous MAC/reduction and done generation
+  registered: true
+  valid_behavior: internal step counter advances each cycle while busy
+  stall_behavior: no external backpressure path; engine progression deterministic
+    once started
+- stage: read_select_pack
+  responsibility: select retained accumulator, optional complex add/sub, sign-extend
+    and pack 64-bit response
+  registered: true
+  valid_behavior: read request accepted then response valid asserted after fixed 2
+    cycles
+  stall_behavior: if response stalled (ready=0), response payload/valid held until
+    transfer
+control:
+  strategy: central command FSM with per-engine local FSM/counters
+  state_progression: idle -> load phase (optional repeated writes) -> start handshake
+    -> engine busy/countdown -> done/idle; read path independent request/response
+    pipeline
+  counters:
+  - gemm_k_counter per GEMM engine counts 0..GEMM_K and finishes when counter==GEMM_K
+  - gemv_step_counter counts 0..(GEMV_K/GEMV_LANES) and finishes at terminal count
+  - read_rsp_pipe_counter fixed 2-cycle latency
+  error_behavior: illegal start for busy engine or load-to-busy target sets per-engine
+    sticky error bit; read of not-done result sets response error flag
+  error_recovery: sticky error bits clear only on reset; command interface remains
+    operational
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: clear FSM state, busy/done flags, counters, valid pipelines, sticky
+    response state; invalidate retained-result-valid metadata; operand memories are
+    not reset and treated as undefined until loaded
+latency_model: 'No-stall conservative bounds from start acceptance to done: GEMM_done_bound
+  = GEMM_K + GEMM_ROWS + GEMM_COLS + 8 cycles (default 184), GEMV_done_bound = (GEMV_K/GEMV_LANES)
+  + 8 cycles (default 136). Bounds are per engine and independent under concurrency.
+  Read response latency is fixed 2 cycles from read_req transfer to read_rsp valid;
+  additional cycles equal downstream backpressure stall duration on read_rsp channel.'
+architectural_invariants:
+- Exactly 2 GEMM engines and 1 GEMV engine are physically instantiated at defaults.
+- All requested product lanes are physically present; no serialization across requested
+  engines.
+- INT16 operands, INT32 products, INT48 accumulators; no bias/saturation/quantization/activation.
+- Loader data bus is 512-bit; control fields are in descriptor channel, not packed
+  into load data word.
+- Operand writes are accepted only when addressed target engine is idle.
+- Each logical operand bank is declared in its own generate scope with local address
+  and synchronous process.
+- Result readout is scalar 64-bit addressed response; ordering is by explicit read
+  request sequence.
+open_assumptions:
+- 'STATIC_ONLY campaign: functional verification NOT_RUN; acceptance relies on schema/consistency,
+  lint/elaboration, and one real Vivado implementation run.'
+- Host software performs legal command sequencing and full operand preload before
+  start.
+- Illegal encoding exhaustiveness beyond specified busy/load/read checks is out of
+  scope for this dataset contract.

@@ -1,0 +1,111 @@
+slack,source,destination,family,slr,fanout,final_ns,route,logic,engine
+-0.253,GEN_ENGINE[0].u_engine/busy_reg_replica/C,GEN_ENGINE[0].u_engine/row[37].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,39,3.738,3.841,0.180,0
+-0.206,GEN_ENGINE[0].u_engine/clear_wave_reg[53]/C,GEN_ENGINE[0].u_engine/row[34].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.679,3.746,0.226,0
+-0.189,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[37].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,39,3.606,3.778,0.179,0
+-0.183,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[27].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,29,3.640,3.747,0.204,0
+-0.15,GEN_ENGINE[0].u_engine/clear_wave_reg[52]/C,GEN_ENGINE[0].u_engine/row[33].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.566,3.714,0.203,0
+-0.147,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[17].col[11].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,29,3.604,3.711,0.204,0
+-0.143,GEN_ENGINE[0].u_engine/clear_wave_reg[58]/C,GEN_ENGINE[0].u_engine/row[39].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,1,3.560,3.707,0.202,0
+-0.142,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[39].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.679,3.778,0.132,0
+-0.131,GEN_ENGINE[0].u_engine/busy_reg_replica/C,GEN_ENGINE[0].u_engine/row[39].col[17].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,39,3.616,3.719,0.180,0
+-0.13,GEN_ENGINE[0].u_engine/clear_wave_reg[57]/C,GEN_ENGINE[0].u_engine/row[38].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,38,3.594,3.696,0.202,0
+-0.13,GEN_ENGINE[0].u_engine/clear_wave_reg[65]/C,GEN_ENGINE[0].u_engine/row[39].col[26].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,30,3.553,3.694,0.203,0
+-0.124,GEN_ENGINE[0].u_engine/clear_wave_reg[49]/C,GEN_ENGINE[0].u_engine/row[30].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.521,3.761,0.130,0
+-0.122,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[7].col[21].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,29,3.579,3.686,0.204,0
+-0.107,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[32].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.548,3.704,0.171,0
+-0.107,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[17].col[10].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,28,3.562,3.672,0.203,0
+-0.104,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[39].col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.635,3.740,0.132,0
+-0.102,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[34].col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.563,3.702,0.169,0
+-0.101,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[27].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.574,3.737,0.132,0
+-0.099,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[24].col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,39,3.516,3.688,0.179,0
+-0.098,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[29].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.559,3.697,0.169,0
+-0.097,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[38].col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.570,3.733,0.132,0
+-0.095,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[19].col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,28,3.550,3.661,0.203,0
+-0.093,GEN_ENGINE[0].u_engine/clear_wave_reg[55]/C,GEN_ENGINE[0].u_engine/row[36].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.599,3.694,0.168,0
+-0.09,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[39].col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.551,3.689,0.169,0
+-0.085,GEN_ENGINE[0].u_engine/busy_reg_replica/C,GEN_ENGINE[0].u_engine/row[34].col[26].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,35,3.510,3.624,0.230,0
+-0.083,GEN_ENGINE[0].u_engine/busy_reg_replica_11/C,GEN_ENGINE[0].u_engine/row[34].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,36,3.577,3.682,0.169,0
+-0.081,GEN_ENGINE[0].u_engine/clear_wave_reg[53]/C,GEN_ENGINE[0].u_engine/row[39].col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.554,3.621,0.226,0
+-0.08,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[22].col[16].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,39,3.497,3.669,0.179,0
+-0.076,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[31].col[17].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.537,3.676,0.169,0
+-0.074,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[30].col[21].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.515,3.671,0.171,0
+-0.074,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[38].col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.605,3.710,0.132,0
+-0.07,GEN_ENGINE[0].u_engine/clear_wave_reg[50]/C,GEN_ENGINE[0].u_engine/row[31].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.534,3.634,0.204,0
+-0.068,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[31].col[20].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.509,3.665,0.171,0
+-0.067,GEN_ENGINE[0].u_engine/clear_wave_reg[57]/C,GEN_ENGINE[0].u_engine/row[35].col[22].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,38,3.531,3.633,0.202,0
+-0.066,GEN_ENGINE[0].u_engine/clear_wave_reg[52]/C,GEN_ENGINE[0].u_engine/row[38].col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.483,3.631,0.203,0
+-0.066,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[23].col[20].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.560,3.655,0.178,0
+-0.063,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[30].col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,39,3.480,3.652,0.179,0
+-0.062,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[33].col[42].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,20,3.216,3.618,0.212,0
+-0.059,GEN_ENGINE[0].u_engine/clear_wave_reg[57]/C,GEN_ENGINE[0].u_engine/row[39].col[18].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,38,3.524,3.626,0.202,0
+-0.059,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[25].col[48].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,22,3.221,3.624,0.202,0
+-0.058,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[23].col[50].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,22,3.220,3.623,0.202,0
+-0.057,GEN_ENGINE[0].u_engine/clear_wave_reg[37]/C,GEN_ENGINE[0].u_engine/row[36].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,38,3.562,3.656,0.169,0
+-0.055,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[9].col[25].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,35,2.593,3.600,0.228,1
+-0.054,GEN_ENGINE[0].u_engine/busy_reg_replica_10/C,GEN_ENGINE[0].u_engine/row[22].col[3].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,26,3.417,3.619,0.203,0
+-0.053,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[0].col[34].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,35,2.591,3.598,0.228,1
+-0.053,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[19].col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,29,3.510,3.617,0.204,0
+-0.052,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[17].col[12].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,30,3.512,3.616,0.205,0
+-0.051,GEN_ENGINE[0].u_engine/clear_wave_reg[37]/C,GEN_ENGINE[0].u_engine/row[26].col[11].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,38,3.556,3.651,0.169,0
+-0.049,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[26].col[22].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.510,3.648,0.169,0
+-0.047,GEN_ENGINE[0].u_engine/clear_wave_reg[49]/C,GEN_ENGINE[0].u_engine/row[32].col[17].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.444,3.684,0.130,0
+-0.047,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[0].col[53].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,40,3.092,3.617,0.202,1
+-0.047,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[17].col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,27,3.490,3.645,0.170,0
+-0.046,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[28].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.577,3.682,0.132,0
+-0.045,GEN_ENGINE[0].u_engine/clear_wave_reg[32]/C,GEN_ENGINE[0].u_engine/row[21].col[11].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,33,3.535,3.681,0.132,0
+-0.042,GEN_ENGINE[0].u_engine/clear_wave_reg[52]/C,GEN_ENGINE[0].u_engine/row[35].col[17].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.458,3.606,0.203,0
+-0.04,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[1].col[33].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,35,2.578,3.585,0.228,1
+-0.04,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[0].col[36].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,37,2.956,3.644,0.169,1
+-0.04,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[16].col[47].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,32,3.123,3.682,0.130,1
+-0.04,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[31].col[42].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,22,3.202,3.605,0.202,0
+-0.039,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[34].col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.532,3.628,0.178,0
+-0.037,GEN_ENGINE[0].u_engine/busy_reg_replica_11/C,GEN_ENGINE[0].u_engine/row[19].col[16].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,36,3.532,3.636,0.169,0
+-0.037,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[6].col[48].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.547,3.675,0.129,0
+-0.036,GEN_ENGINE[0].u_engine/clear_wave_reg[33]/C,GEN_ENGINE[0].u_engine/row[15].col[18].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,34,3.451,3.602,0.201,0
+-0.035,GEN_ENGINE_r_37/C,GEN_ENGINE[1].u_engine/row[13].col[8].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B[15],GEN_ENGINE_r_37 → PE B,local,4,0.599,3.597,0.168,1
+-0.035,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[23].col[16].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.445,3.623,0.180,0
+-0.035,GEN_ENGINE[0].u_engine/clear_wave_reg[33]/C,GEN_ENGINE[0].u_engine/row[19].col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,34,3.450,3.601,0.201,0
+-0.035,GEN_ENGINE[0].u_engine/clear_wave_reg[33]/C,GEN_ENGINE[0].u_engine/row[17].col[16].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,34,3.450,3.601,0.201,0
+-0.034,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[38].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.444,3.622,0.180,0
+-0.033,GEN_ENGINE[0].u_engine/clear_wave_reg[49]/C,GEN_ENGINE[0].u_engine/row[31].col[18].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.431,3.671,0.130,0
+-0.032,GEN_ENGINE[0].u_engine/clear_wave_reg[37]/C,GEN_ENGINE[0].u_engine/row[23].col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,38,3.537,3.631,0.169,0
+-0.032,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[21].col[22].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.525,3.621,0.178,0
+-0.031,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[22].col[33].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,40,2.874,3.673,0.130,1
+-0.031,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[29].col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,39,3.448,3.620,0.179,0
+-0.03,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[0].col[48].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,40,3.180,3.633,0.169,1
+-0.027,GEN_ENGINE[0].u_engine/busy_reg_lopt_replica/C,GEN_ENGINE[0].u_engine/busy_reg_lopt_replica/D,busy → busy D,1->0 0->1,16,1.790,3.749,0.257,0
+-0.027,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[26].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,28,3.482,3.592,0.203,0
+-0.026,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[9].col[6].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,16,3.312,3.663,0.130,0
+-0.025,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[13].col[51].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,31,3.057,3.621,0.177,1
+-0.024,GEN_ENGINE[0].u_engine/clear_wave_reg[49]/C,GEN_ENGINE[0].u_engine/row[35].col[14].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.422,3.662,0.130,0
+-0.024,GEN_ENGINE[0].u_engine/busy_reg_replica_10/C,GEN_ENGINE[0].u_engine/row[26].col[35].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,34,3.427,3.562,0.230,0
+-0.023,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[19].col[54].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,22,3.185,3.588,0.202,0
+-0.023,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[0].col[44].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,40,2.995,3.665,0.130,1
+-0.023,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[25].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,27,3.467,3.621,0.170,0
+-0.023,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[21].col[54].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,20,3.177,3.578,0.212,0
+-0.022,GEN_ENGINE[0].u_engine/busy_reg_replica/C,GEN_ENGINE[0].u_engine/row[36].col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.468,3.658,0.132,0
+-0.022,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[6].col[49].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,40,2.865,3.664,0.130,1
+-0.021,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[16].col[0].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,17,3.142,3.552,0.236,0
+-0.02,GEN_ENGINE[0].u_engine/busy_reg_replica_10/C,GEN_ENGINE[0].u_engine/row[36].col[25].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,34,3.424,3.559,0.230,0
+-0.02,GEN_ENGINE[0].u_engine/busy_reg_replica_11/C,GEN_ENGINE[0].u_engine/row[29].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,31,3.501,3.610,0.178,0
+-0.019,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[36].col[15].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.459,3.616,0.171,0
+-0.019,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[37].col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.492,3.655,0.132,0
+-0.018,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[0].col[38].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,39,3.044,3.661,0.130,1
+-0.018,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[19].col[7].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,27,3.461,3.616,0.170,0
+-0.017,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[38].col[16].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.527,3.656,0.129,0
+-0.016,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[30].col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.426,3.604,0.180,0
+-0.014,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[17].col[7].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,25,3.447,3.605,0.177,0
+-0.012,GEN_ENGINE[0].u_engine/busy_reg_replica_13/C,GEN_ENGINE[0].u_engine/row[23].col[24].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.543,3.648,0.132,0
+-0.011,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[27].col[18].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.466,3.648,0.132,0
+-0.011,GEN_ENGINE[0].u_engine/clear_wave_reg[52]/C,GEN_ENGINE[0].u_engine/row[5].col[47].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.427,3.575,0.203,0
+-0.007,GEN_ENGINE[0].u_engine/busy_reg_replica_11/C,GEN_ENGINE[0].u_engine/row[33].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,35,3.494,3.598,0.178,0
+-0.005,GEN_ENGINE[0].u_engine/clear_wave_reg[37]/C,GEN_ENGINE[0].u_engine/row[16].col[21].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,38,3.510,3.604,0.169,0
+-0.005,GEN_ENGINE[0].u_engine/busy_reg_replica_10/C,GEN_ENGINE[0].u_engine/row[36].col[26].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,33,3.453,3.643,0.130,0
+-0.004,GEN_ENGINE[0].u_engine/busy_reg/C,GEN_ENGINE[0].u_engine/row[34].col[32].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,29,3.383,3.568,0.203,0
+-0.004,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[0].col[47].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,40,2.896,3.545,0.231,1
+-0.003,GEN_ENGINE[0].u_engine/clear_wave_reg[33]/C,GEN_ENGINE[0].u_engine/row[23].col[10].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,34,3.418,3.570,0.201,0
+-0.003,GEN_ENGINE[0].u_engine/clear_wave_reg[53]/C,GEN_ENGINE[0].u_engine/row[36].col[17].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.476,3.543,0.226,0
+-0.003,GEN_ENGINE[0].u_engine/clear_wave_reg[52]/C,GEN_ENGINE[0].u_engine/row[6].col[46].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,40,3.419,3.567,0.203,0
+-0.002,GEN_ENGINE[0].u_engine/clear_wave_reg[37]/C,GEN_ENGINE[0].u_engine/row[29].col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,diagonal clear → PE RSTP,0->1,38,3.508,3.602,0.169,0
+-0.002,GEN_ENGINE[1].u_engine/busy_reg/C,GEN_ENGINE[1].u_engine/row[12].col[49].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,local,34,3.027,3.595,0.180,1
+-0.001,GEN_ENGINE[0].u_engine/busy_reg_replica_12/C,GEN_ENGINE[0].u_engine/row[34].col[17].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP,busy → PE RSTP,0->1,40,3.441,3.598,0.171,0

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "b0001_05_tracking_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 4.444444444444445,
+    "dataset_scope": "MANUALLY_REFINED_ACCUMULATOR_READOUT",
+    "recover_routing_timeouts": true,
+    "rtl_integrity_requirements": {
+      "minimum_dsp": 3687,
+      "modeled_dsp": 4608
+    },
+    "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+    "collect_one_optimization": false,
+    "allow_accumulator_readout_latency_change": true,
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/b0001_05_tracking_top.sv": "509715d8a3510067d2aff8bc556e20ccdf48e789825fe3a914342095b877f4b1",
+    "rtl/gemm_engine.sv": "3e593c10d75ef8ffd26124bb0c21226cd5bbc2e3d2230fd4059174f5f942353b",
+    "rtl/systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2",
+    "run.tcl": "59c590fbf139c4602044110122d817e7a0b25f2978cc02ceaa84c166ae67d575"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "b0001_05_tracking_top",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/b0001_05_tracking_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/systolic_pe_int16.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/b0001_05_tracking_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/systolic_pe_int16.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.167 MB sources in 4 modules, into 13.268 MB in 29 C++ files needing 0.000 MB\n- Verilator: Walltime 8.868 s (elab=0.309, cvt=8.139, bld=0.000); cpu 8.868 s on 1 threads; allocated 313.570 MB\n",
+      "stderr": "%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:136:40: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'result_req_row' generates 6 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  136 |     assign row_legal = (result_req_row < GEMM_ROWS);\n      |                                        ^\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:137:40: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'result_req_col' generates 6 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  137 |     assign col_legal = (result_req_col < GEMM_COLS);\n      |                                        ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:149:40: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'issue_t' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  149 |                 a_rd_addr[r] = issue_t - r;\n      |                                        ^\n%Warning-WIDTHTRUNC: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:149:30: Operator ASSIGN expects 6 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.\n                                                                                                                                                        : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  149 |                 a_rd_addr[r] = issue_t - r;\n      |                              ^\n                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=0.000\n                     ... Use \"/* verilator lint_off WIDTHTRUNC */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:148:26: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'issue_t' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  148 |             if ((issue_t >= r) && ((issue_t - r) < K_DEPTH)) begin\n      |                          ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:148:45: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'issue_t' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  148 |             if ((issue_t >= r) && ((issue_t - r) < K_DEPTH)) begin\n      |                                             ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:156:40: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'issue_t' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  156 |                 b_rd_addr[c] = issue_t - c;\n      |                                        ^\n%Warning-WIDTHTRUNC: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:156:30: Operator ASSIGN expects 6 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.\n                                                                                                                                                        : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  156 |                 b_rd_addr[c] = issue_t - c;\n      |                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:155:26: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'issue_t' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  155 |             if ((issue_t >= c) && ((issue_t - c) < K_DEPTH)) begin\n      |                          ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:155:45: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'issue_t' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  155 |             if ((issue_t >= c) && ((issue_t - c) < K_DEPTH)) begin\n      |                                             ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:166:45: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'issue_t_d' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  166 |             if (issue_valid_d && (issue_t_d >= r) && ((issue_t_d - r) < K_DEPTH)) begin\n      |                                             ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:166:66: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'issue_t_d' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  166 |             if (issue_valid_d && (issue_t_d >= r) && ((issue_t_d - r) < K_DEPTH)) begin\n      |                                                                  ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:178:45: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'issue_t_d' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  178 |             if (issue_valid_d && (issue_t_d >= c) && ((issue_t_d - c) < K_DEPTH)) begin\n      |                                             ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:178:66: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'issue_t_d' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  178 |             if (issue_valid_d && (issue_t_d >= c) && ((issue_t_d - c) < K_DEPTH)) begin\n      |                                                                  ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:336:38: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'step_counter' generates 8 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  336 |                     if (step_counter == TOTAL_STEPS-1) begin\n      |                                      ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:360:41: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'result_req_row' generates 6 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  360 |                     if ((result_req_row >= R_BASE) && (result_req_row < (R_BASE + TILE_ROWS)) &&\n      |                                         ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:360:71: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'result_req_row' generates 6 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  360 |                     if ((result_req_row >= R_BASE) && (result_req_row < (R_BASE + TILE_ROWS)) &&\n      |                                                                       ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:361:41: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'result_req_col' generates 6 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  361 |                         (result_req_col >= C_BASE) && (result_req_col < (C_BASE + TILE_COLS))) begin\n      |                                         ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:361:71: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'result_req_col' generates 6 bits.\n                                                                                                                                                         : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  361 |                         (result_req_col >= C_BASE) && (result_req_col < (C_BASE + TILE_COLS))) begin\n      |                                                                       ^\n%Warning-UNSIGNED: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:360:41: Comparison is constant due to unsigned arithmetic\n                                                                                                                                                      : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  360 |                     if ((result_req_row >= R_BASE) && (result_req_row < (R_BASE + TILE_ROWS)) &&\n      |                                         ^~\n                   ... For warning description see https://verilator.org/warn/UNSIGNED?v=0.000\n                   ... Use \"/* verilator lint_off UNSIGNED */\" and lint_on around source to disable this message.\n%Warning-UNSIGNED: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0001-05-tracking/r2/rtl/gemm_engine.sv:361:41: Comparison is constant due to unsigned arithmetic\n                                                                                                                                                      : ... note: In instance 'b0001_05_tracking_top.G_ENG[1].u_engine'\n  361 |                         (result_req_col >= C_BASE) && (result_req_col < (C_BASE + TILE_COLS))) begin\n      |                                         ^~\n",
+      "error_diagnostics": [],
+      "top_module": "b0001_05_tracking_top"
+    },
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN"
+      }
+    },
+    "independent_review": {
+      "decision": "APPROVE",
+      "reviewer": "Codex conversation agent, independent of GPT-5.3",
+      "rtl_sha256": {
+        "b0001_05_tracking_top.sv": "509715d8a3510067d2aff8bc556e20ccdf48e789825fe3a914342095b877f4b1",
+        "gemm_engine.sv": "3e593c10d75ef8ffd26124bb0c21226cd5bbc2e3d2230fd4059174f5f942353b",
+        "systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2"
+      },
+      "notes": "Reviewed initial generated engine and complete r1->r2 diff. Compute region is token-identical to original after replacing only old result_inflight name with new readout_active in readout-error qualification. PE and top byte-identical.144contiguous4x4 leaf nodes then registered neighbor column12->6->3->2->1 and row12->6->3->2->1. Leaf raw snapshot and valid captured at req_accept edge. Source uses separate unconditional payload always_ff with no reset/CE; valid-only resettable tree, one readout_active tracker, local held response and optional latency padding. No global ready/req payload CE. High-address leaf zeroing remains combinational control fanout, but bounded data cones now correct. Focused exact readout projection passedall2304coords changing rawpayload eachcycle, stalls, resetpending, odd-node stages. Full arithmetic not simulated.",
+      "latency": {
+        "accepted_edge_to_response_edge_intervals": 9,
+        "registered_data_stages_including_final_hold": 10,
+        "RESULT_RSP_LATENCY": "minimum padding at values above10; frozen default2 yields10 data registers"
+      },
+      "focused_readout_check": {
+        "status": "PASS",
+        "scope": "Exact emitted readout blocks projected from actual gemm_engine, full48x48 arbitrary accumulator input. Compute bypassed only in harness, actualRTL used physically.",
+        "received": 2304,
+        "projection_sha256": "24b128a76d99e78bbd10b4b7baee6421ca117468abef1671274c12aeca9cc4f5",
+        "tb_sha256": "d7a360349c47d2b3acd9bcf8213d083326f260fe60f02a1ff6aa75c029b412bd",
+        "simulation_sha256": "08898b96c2d0e1403b71bb00051985778c42be1e7570e0453c240d2ca72aa61d"
+      }
+    },
+    "focused_readout_check": {
+      "status": "PASS",
+      "scope": "Exact emitted readout blocks projected from actual gemm_engine, full48x48 arbitrary accumulator input. Compute bypassed only in harness, actualRTL used physically.",
+      "received": 2304,
+      "projection_sha256": "24b128a76d99e78bbd10b4b7baee6421ca117468abef1671274c12aeca9cc4f5",
+      "tb_sha256": "d7a360349c47d2b3acd9bcf8213d083326f260fe60f02a1ff6aa75c029b412bd",
+      "simulation_sha256": "08898b96c2d0e1403b71bb00051985778c42be1e7570e0453c240d2ca72aa61d"
+    }
+  }
+}

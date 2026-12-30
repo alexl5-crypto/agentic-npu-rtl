@@ -1,0 +1,37 @@
+{
+  "components": [
+    {
+      "module": "cp_indexed_readout",
+      "boundary": "Measured critical boundary: per-engine live accumulator fabric (32x48x48b) to scalar 64b result-read response path; replaces broad combinational global index mux with registered bounded merges.",
+      "admission": "Issue read only when response slot is available; maintain one in-flight reservation per accepted read request to preserve II=1 read issue without overruns.",
+      "parameter_bindings": "Instantiate 3 copies (one per GEMM engine): ROWS=32, COLS=48, WORD_W=48, TILE_ROWS=4, TILE_COLS=4, ROW_W=5, COL_W=6."
+    },
+    {
+      "module": "cp_systolic_skew",
+      "boundary": "Operand-ingress timing boundary into each systolic engine to enforce lane-aligned nearest-neighbor wavefront (fixes missing skew finding).",
+      "admission": "No extra backpressure path; continuous valid stream allowed. Bubbles shift as zeros, so loader/compute controller must account for fill/drain cycles.",
+      "parameter_bindings": "Per engine: A-path skew block LANES=32, DATA_W=16; B-path skew block LANES=48, DATA_W=16."
+    },
+    {
+      "module": "cp_operand_broadcast",
+      "boundary": "Shared activation distribution boundary from loader staging to all 3 concurrent Q/K/V engines.",
+      "admission": "One-cycle registered broadcast; requires staged source word each cycle to sustain public compute cadence after preload.",
+      "parameter_bindings": "WORD_W=512 (32 lanes x 16b activation word), GROUPS=3 (Q,K,V engines)."
+    },
+    {
+      "module": "cp_load_dispatch",
+      "boundary": "Top-level loader command ingress (engine/operand/group/address + 512b payload) to per-engine write-command streams.",
+      "admission": "Per-destination queued admission decouples host burstiness; start command must be gated until all owed writes are drained to target engine banks.",
+      "parameter_bindings": "CMD_W=544, DESTS=3, DEST_W=2."
+    }
+  ],
+  "handoff": "Schedule impact: systolic skew makes fill/drain explicit; steady compute remains 1 k-step/cycle per engine after fill when operands are preloaded. Readout path now has fixed registered response latency (set by indexed-readout merge depth) instead of a long combinational mux; preserve result ordering as engine-major then row-major then col-major. Crossing metadata: read request carries {engine_id,row_idx,col_idx}; response carries {engine_id,row_idx,col_idx,data48 sign-extended to 64,valid}.",
+  "selected": [
+    "cp_indexed_readout",
+    "cp_load_dispatch",
+    "cp_operand_broadcast",
+    "cp_systolic_skew"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

@@ -1,0 +1,41 @@
+{
+  "role": "best archived no-block",
+  "reference_ns": 0.467,
+  "selected": {
+    "omitted_reports": [],
+    "archive": "data/evidence/toy1-d01-dot64.zip",
+    "archive_sha256": "cf9b725a3ab664db646437043e3f305e6b0afc0be8208606338fc8fb6f8aae2d",
+    "prefix": "synthesis/av1-r0-p1-v0-attempt8/",
+    "status": "PASS",
+    "wns": 0.467,
+    "whs": 0.0,
+    "part": "xcu280-fsvh2892-2L-e",
+    "period": 3.3333333333333335
+  },
+  "history": [
+    {
+      "omitted_reports": [],
+      "archive": "data/evidence/toy1-d01-dot64.zip",
+      "archive_sha256": "cf9b725a3ab664db646437043e3f305e6b0afc0be8208606338fc8fb6f8aae2d",
+      "prefix": "synthesis/av1-r0-p0-v0-attempt4/",
+      "status": "PASS",
+      "wns": 0.362,
+      "whs": 0.0,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 3.3333333333333335
+    },
+    {
+      "omitted_reports": [],
+      "archive": "data/evidence/toy1-d01-dot64.zip",
+      "archive_sha256": "cf9b725a3ab664db646437043e3f305e6b0afc0be8208606338fc8fb6f8aae2d",
+      "prefix": "synthesis/av1-r0-p1-v0-attempt8/",
+      "status": "PASS",
+      "wns": 0.467,
+      "whs": 0.0,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 3.3333333333333335
+    }
+  ],
+  "top": "compute_top",
+  "request_sha256": "dba086e3d689eb777d91d6a2298d3014ffb8f6c7d9388f4cf9709c774cb824b4"
+}

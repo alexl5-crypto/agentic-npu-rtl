@@ -1,0 +1,980 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec  2 12:19:31 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file critical_paths.rpt
+| Design            : b0001_07_lstm_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -1.638ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.224ns  (logic 3.691ns (70.660%)  route 1.533ns (29.340%))
+  Logic Levels:           17  (CARRY8=6 DSP_ALU=3 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=3 DSP_PREADD_DATA=1 LUT2=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.656 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123938, unset)       0.060     0.060    g_engines[2].u_engine/p_0_out__19__0/CLK
+    DSP48E2_X7Y269       DSP_A_B_DATA                                 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X7Y269       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, routed)           0.000     0.272    g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA.B2_DATA<17>
+    DSP48E2_X7Y269       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, routed)           0.000     0.345    g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA.B2B1<17>
+    DSP48E2_X7Y269       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[17]_V[43])
+                                                      0.609     0.954 f  g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     0.954    g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X7Y269       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     1.000    g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X7Y269       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  g_engines[2].u_engine/p_0_out__19__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     1.571    g_engines[2].u_engine/p_0_out__19__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y269       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  g_engines[2].u_engine/p_0_out__19__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.073     1.766    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/PCIN[47]
+    DSP48E2_X7Y270       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.312 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     2.312    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y270       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.434 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     2.448    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/PCIN[47]
+    DSP48E2_X7Y271       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[1])
+                                                      0.546     2.994 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU_INST/ALU_OUT[1]
+                         net (fo=1, routed)           0.000     2.994    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU.ALU_OUT<1>
+    DSP48E2_X7Y271       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[1]_P[1])
+                                                      0.109     3.103 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_OUTPUT_INST/P[1]
+                         net (fo=2, routed)           0.763     3.866    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1_0[1]
+    SLICE_X57Y631        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.918 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout[7]_i_26__1/O
+                         net (fo=1, routed)           0.016     3.934    g_engines[2].u_engine_n_19818
+    SLICE_X57Y631        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.190     4.124 r  g_row_bank[27].u_reduce/dout_reg[7]_i_19__1/CO[7]
+                         net (fo=1, routed)           0.026     4.150    g_row_bank[27].u_reduce/dout_reg[7]_i_19__1_n_0
+    SLICE_X57Y632        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.266 r  g_row_bank[27].u_reduce/dout_reg[15]_i_19__1/O[7]
+                         net (fo=1, routed)           0.527     4.793    dout1__1__0_439[15]
+    SLICE_X78Y631        LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.150     4.943 r  g_row_bank[27].u_reduce/dout[15]_i_3__1/O
+                         net (fo=1, routed)           0.010     4.953    g_row_bank[27].u_reduce/dout[15]_i_3__1_n_0
+    SLICE_X78Y631        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     5.068 r  g_row_bank[27].u_reduce/dout_reg[15]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.094    g_row_bank[27].u_reduce/dout_reg[15]_i_1__1_n_0
+    SLICE_X78Y632        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.109 r  g_row_bank[27].u_reduce/dout_reg[23]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.135    g_row_bank[27].u_reduce/dout_reg[23]_i_1__1_n_0
+    SLICE_X78Y633        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.150 r  g_row_bank[27].u_reduce/dout_reg[31]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.176    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_1[0]
+    SLICE_X78Y634        CARRY8 (Prop_CARRY8_SLICEL_CI_O[3])
+                                                      0.082     5.258 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_i_1__1/O[3]
+                         net (fo=1, routed)           0.026     5.284    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_i_1__1_n_12
+    SLICE_X78Y634        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123938, unset)       0.020     3.656    g_engines[2].u_engine/g_row_bank[27].u_reduce/clk
+    SLICE_X78Y634        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]/C
+                         clock pessimism              0.000     3.656    
+                         clock uncertainty           -0.035     3.621    
+    SLICE_X78Y634        FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     3.646    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]
+  -------------------------------------------------------------------
+                         required time                          3.646    
+                         arrival time                          -5.284    
+  -------------------------------------------------------------------
+                         slack                                 -1.638    
+
+Slack (VIOLATED) :        -1.631ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 3.710ns (71.119%)  route 1.507ns (28.881%))
+  Logic Levels:           16  (CARRY8=5 DSP_ALU=3 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=3 DSP_PREADD_DATA=1 LUT2=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.656 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123938, unset)       0.060     0.060    g_engines[2].u_engine/p_0_out__19__0/CLK
+    DSP48E2_X7Y269       DSP_A_B_DATA                                 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X7Y269       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, routed)           0.000     0.272    g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA.B2_DATA<17>
+    DSP48E2_X7Y269       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, routed)           0.000     0.345    g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA.B2B1<17>
+    DSP48E2_X7Y269       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[17]_V[43])
+                                                      0.609     0.954 f  g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     0.954    g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X7Y269       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     1.000    g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X7Y269       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  g_engines[2].u_engine/p_0_out__19__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     1.571    g_engines[2].u_engine/p_0_out__19__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y269       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  g_engines[2].u_engine/p_0_out__19__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.073     1.766    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/PCIN[47]
+    DSP48E2_X7Y270       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.312 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     2.312    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y270       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.434 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     2.448    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/PCIN[47]
+    DSP48E2_X7Y271       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[1])
+                                                      0.546     2.994 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU_INST/ALU_OUT[1]
+                         net (fo=1, routed)           0.000     2.994    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU.ALU_OUT<1>
+    DSP48E2_X7Y271       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[1]_P[1])
+                                                      0.109     3.103 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_OUTPUT_INST/P[1]
+                         net (fo=2, routed)           0.763     3.866    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1_0[1]
+    SLICE_X57Y631        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.918 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout[7]_i_26__1/O
+                         net (fo=1, routed)           0.016     3.934    g_engines[2].u_engine_n_19818
+    SLICE_X57Y631        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.190     4.124 r  g_row_bank[27].u_reduce/dout_reg[7]_i_19__1/CO[7]
+                         net (fo=1, routed)           0.026     4.150    g_row_bank[27].u_reduce/dout_reg[7]_i_19__1_n_0
+    SLICE_X57Y632        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.266 r  g_row_bank[27].u_reduce/dout_reg[15]_i_19__1/O[7]
+                         net (fo=1, routed)           0.527     4.793    dout1__1__0_439[15]
+    SLICE_X78Y631        LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.150     4.943 r  g_row_bank[27].u_reduce/dout[15]_i_3__1/O
+                         net (fo=1, routed)           0.010     4.953    g_row_bank[27].u_reduce/dout[15]_i_3__1_n_0
+    SLICE_X78Y631        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     5.068 r  g_row_bank[27].u_reduce/dout_reg[15]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.094    g_row_bank[27].u_reduce/dout_reg[15]_i_1__1_n_0
+    SLICE_X78Y632        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.109 r  g_row_bank[27].u_reduce/dout_reg[23]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.135    g_row_bank[27].u_reduce/dout_reg[23]_i_1__1_n_0
+    SLICE_X78Y633        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     5.251 r  g_row_bank[27].u_reduce/dout_reg[31]_i_1__1/O[7]
+                         net (fo=1, routed)           0.026     5.277    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[31]_0[31]
+    SLICE_X78Y633        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123938, unset)       0.020     3.656    g_engines[2].u_engine/g_row_bank[27].u_reduce/clk
+    SLICE_X78Y633        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[31]/C
+                         clock pessimism              0.000     3.656    
+                         clock uncertainty           -0.035     3.621    
+    SLICE_X78Y633        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.025     3.646    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[31]
+  -------------------------------------------------------------------
+                         required time                          3.646    
+                         arrival time                          -5.277    
+  -------------------------------------------------------------------
+                         slack                                 -1.631    
+
+Slack (VIOLATED) :        -1.631ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[33]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.217ns  (logic 3.685ns (70.640%)  route 1.532ns (29.360%))
+  Logic Levels:           17  (CARRY8=6 DSP_ALU=3 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=3 DSP_PREADD_DATA=1 LUT2=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.656 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123938, unset)       0.060     0.060    g_engines[2].u_engine/p_0_out__19__0/CLK
+    DSP48E2_X7Y269       DSP_A_B_DATA                                 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X7Y269       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, routed)           0.000     0.272    g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA.B2_DATA<17>
+    DSP48E2_X7Y269       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, routed)           0.000     0.345    g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA.B2B1<17>
+    DSP48E2_X7Y269       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[17]_V[43])
+                                                      0.609     0.954 f  g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     0.954    g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X7Y269       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     1.000    g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X7Y269       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  g_engines[2].u_engine/p_0_out__19__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     1.571    g_engines[2].u_engine/p_0_out__19__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y269       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  g_engines[2].u_engine/p_0_out__19__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.073     1.766    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/PCIN[47]
+    DSP48E2_X7Y270       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.312 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     2.312    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y270       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.434 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     2.448    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/PCIN[47]
+    DSP48E2_X7Y271       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[1])
+                                                      0.546     2.994 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU_INST/ALU_OUT[1]
+                         net (fo=1, routed)           0.000     2.994    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU.ALU_OUT<1>
+    DSP48E2_X7Y271       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[1]_P[1])
+                                                      0.109     3.103 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_OUTPUT_INST/P[1]
+                         net (fo=2, routed)           0.763     3.866    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1_0[1]
+    SLICE_X57Y631        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.918 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout[7]_i_26__1/O
+                         net (fo=1, routed)           0.016     3.934    g_engines[2].u_engine_n_19818
+    SLICE_X57Y631        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.190     4.124 r  g_row_bank[27].u_reduce/dout_reg[7]_i_19__1/CO[7]
+                         net (fo=1, routed)           0.026     4.150    g_row_bank[27].u_reduce/dout_reg[7]_i_19__1_n_0
+    SLICE_X57Y632        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.266 r  g_row_bank[27].u_reduce/dout_reg[15]_i_19__1/O[7]
+                         net (fo=1, routed)           0.527     4.793    dout1__1__0_439[15]
+    SLICE_X78Y631        LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.150     4.943 r  g_row_bank[27].u_reduce/dout[15]_i_3__1/O
+                         net (fo=1, routed)           0.010     4.953    g_row_bank[27].u_reduce/dout[15]_i_3__1_n_0
+    SLICE_X78Y631        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     5.068 r  g_row_bank[27].u_reduce/dout_reg[15]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.094    g_row_bank[27].u_reduce/dout_reg[15]_i_1__1_n_0
+    SLICE_X78Y632        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.109 r  g_row_bank[27].u_reduce/dout_reg[23]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.135    g_row_bank[27].u_reduce/dout_reg[23]_i_1__1_n_0
+    SLICE_X78Y633        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.150 r  g_row_bank[27].u_reduce/dout_reg[31]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.176    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_1[0]
+    SLICE_X78Y634        CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     5.252 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_i_1__1/O[1]
+                         net (fo=1, routed)           0.025     5.277    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_i_1__1_n_14
+    SLICE_X78Y634        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[33]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123938, unset)       0.020     3.656    g_engines[2].u_engine/g_row_bank[27].u_reduce/clk
+    SLICE_X78Y634        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[33]/C
+                         clock pessimism              0.000     3.656    
+                         clock uncertainty           -0.035     3.621    
+    SLICE_X78Y634        FDRE (Setup_BFF_SLICEL_C_D)
+                                                      0.025     3.646    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[33]
+  -------------------------------------------------------------------
+                         required time                          3.646    
+                         arrival time                          -5.277    
+  -------------------------------------------------------------------
+                         slack                                 -1.631    
+
+Slack (VIOLATED) :        -1.630ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[29]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.216ns  (logic 3.710ns (71.132%)  route 1.506ns (28.868%))
+  Logic Levels:           16  (CARRY8=5 DSP_ALU=3 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=3 DSP_PREADD_DATA=1 LUT2=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.656 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123938, unset)       0.060     0.060    g_engines[2].u_engine/p_0_out__19__0/CLK
+    DSP48E2_X7Y269       DSP_A_B_DATA                                 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X7Y269       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, routed)           0.000     0.272    g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA.B2_DATA<17>
+    DSP48E2_X7Y269       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, routed)           0.000     0.345    g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA.B2B1<17>
+    DSP48E2_X7Y269       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[17]_V[43])
+                                                      0.609     0.954 f  g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     0.954    g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X7Y269       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     1.000    g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X7Y269       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  g_engines[2].u_engine/p_0_out__19__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     1.571    g_engines[2].u_engine/p_0_out__19__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y269       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  g_engines[2].u_engine/p_0_out__19__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.073     1.766    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/PCIN[47]
+    DSP48E2_X7Y270       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.312 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     2.312    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y270       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.434 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     2.448    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/PCIN[47]
+    DSP48E2_X7Y271       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[1])
+                                                      0.546     2.994 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU_INST/ALU_OUT[1]
+                         net (fo=1, routed)           0.000     2.994    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU.ALU_OUT<1>
+    DSP48E2_X7Y271       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[1]_P[1])
+                                                      0.109     3.103 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_OUTPUT_INST/P[1]
+                         net (fo=2, routed)           0.763     3.866    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1_0[1]
+    SLICE_X57Y631        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.918 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout[7]_i_26__1/O
+                         net (fo=1, routed)           0.016     3.934    g_engines[2].u_engine_n_19818
+    SLICE_X57Y631        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.190     4.124 r  g_row_bank[27].u_reduce/dout_reg[7]_i_19__1/CO[7]
+                         net (fo=1, routed)           0.026     4.150    g_row_bank[27].u_reduce/dout_reg[7]_i_19__1_n_0
+    SLICE_X57Y632        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.266 r  g_row_bank[27].u_reduce/dout_reg[15]_i_19__1/O[7]
+                         net (fo=1, routed)           0.527     4.793    dout1__1__0_439[15]
+    SLICE_X78Y631        LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.150     4.943 r  g_row_bank[27].u_reduce/dout[15]_i_3__1/O
+                         net (fo=1, routed)           0.010     4.953    g_row_bank[27].u_reduce/dout[15]_i_3__1_n_0
+    SLICE_X78Y631        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     5.068 r  g_row_bank[27].u_reduce/dout_reg[15]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.094    g_row_bank[27].u_reduce/dout_reg[15]_i_1__1_n_0
+    SLICE_X78Y632        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.109 r  g_row_bank[27].u_reduce/dout_reg[23]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.135    g_row_bank[27].u_reduce/dout_reg[23]_i_1__1_n_0
+    SLICE_X78Y633        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     5.251 r  g_row_bank[27].u_reduce/dout_reg[31]_i_1__1/O[5]
+                         net (fo=1, routed)           0.025     5.276    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[31]_0[29]
+    SLICE_X78Y633        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123938, unset)       0.020     3.656    g_engines[2].u_engine/g_row_bank[27].u_reduce/clk
+    SLICE_X78Y633        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[29]/C
+                         clock pessimism              0.000     3.656    
+                         clock uncertainty           -0.035     3.621    
+    SLICE_X78Y633        FDRE (Setup_FFF_SLICEL_C_D)
+                                                      0.025     3.646    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[29]
+  -------------------------------------------------------------------
+                         required time                          3.646    
+                         arrival time                          -5.276    
+  -------------------------------------------------------------------
+                         slack                                 -1.630    
+
+Slack (VIOLATED) :        -1.623ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[34]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.209ns  (logic 3.676ns (70.575%)  route 1.533ns (29.425%))
+  Logic Levels:           17  (CARRY8=6 DSP_ALU=3 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=3 DSP_PREADD_DATA=1 LUT2=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.656 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123938, unset)       0.060     0.060    g_engines[2].u_engine/p_0_out__19__0/CLK
+    DSP48E2_X7Y269       DSP_A_B_DATA                                 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X7Y269       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, routed)           0.000     0.272    g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA.B2_DATA<17>
+    DSP48E2_X7Y269       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, routed)           0.000     0.345    g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA.B2B1<17>
+    DSP48E2_X7Y269       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[17]_V[43])
+                                                      0.609     0.954 f  g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     0.954    g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X7Y269       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     1.000    g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X7Y269       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  g_engines[2].u_engine/p_0_out__19__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     1.571    g_engines[2].u_engine/p_0_out__19__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y269       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  g_engines[2].u_engine/p_0_out__19__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.073     1.766    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/PCIN[47]
+    DSP48E2_X7Y270       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.312 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     2.312    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y270       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.434 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     2.448    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/PCIN[47]
+    DSP48E2_X7Y271       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[1])
+                                                      0.546     2.994 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU_INST/ALU_OUT[1]
+                         net (fo=1, routed)           0.000     2.994    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU.ALU_OUT<1>
+    DSP48E2_X7Y271       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[1]_P[1])
+                                                      0.109     3.103 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_OUTPUT_INST/P[1]
+                         net (fo=2, routed)           0.763     3.866    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1_0[1]
+    SLICE_X57Y631        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.918 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout[7]_i_26__1/O
+                         net (fo=1, routed)           0.016     3.934    g_engines[2].u_engine_n_19818
+    SLICE_X57Y631        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.190     4.124 r  g_row_bank[27].u_reduce/dout_reg[7]_i_19__1/CO[7]
+                         net (fo=1, routed)           0.026     4.150    g_row_bank[27].u_reduce/dout_reg[7]_i_19__1_n_0
+    SLICE_X57Y632        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.266 r  g_row_bank[27].u_reduce/dout_reg[15]_i_19__1/O[7]
+                         net (fo=1, routed)           0.527     4.793    dout1__1__0_439[15]
+    SLICE_X78Y631        LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.150     4.943 r  g_row_bank[27].u_reduce/dout[15]_i_3__1/O
+                         net (fo=1, routed)           0.010     4.953    g_row_bank[27].u_reduce/dout[15]_i_3__1_n_0
+    SLICE_X78Y631        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     5.068 r  g_row_bank[27].u_reduce/dout_reg[15]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.094    g_row_bank[27].u_reduce/dout_reg[15]_i_1__1_n_0
+    SLICE_X78Y632        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.109 r  g_row_bank[27].u_reduce/dout_reg[23]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.135    g_row_bank[27].u_reduce/dout_reg[23]_i_1__1_n_0
+    SLICE_X78Y633        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.150 r  g_row_bank[27].u_reduce/dout_reg[31]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.176    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_1[0]
+    SLICE_X78Y634        CARRY8 (Prop_CARRY8_SLICEL_CI_O[2])
+                                                      0.067     5.243 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_i_1__1/O[2]
+                         net (fo=1, routed)           0.026     5.269    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_i_1__1_n_13
+    SLICE_X78Y634        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[34]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123938, unset)       0.020     3.656    g_engines[2].u_engine/g_row_bank[27].u_reduce/clk
+    SLICE_X78Y634        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[34]/C
+                         clock pessimism              0.000     3.656    
+                         clock uncertainty           -0.035     3.621    
+    SLICE_X78Y634        FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     3.646    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[34]
+  -------------------------------------------------------------------
+                         required time                          3.646    
+                         arrival time                          -5.269    
+  -------------------------------------------------------------------
+                         slack                                 -1.623    
+
+Slack (VIOLATED) :        -1.621ns  (required time - arrival time)
+  Source:                 g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[35]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.208ns  (logic 2.966ns (56.956%)  route 2.242ns (43.044%))
+  Logic Levels:           16  (CARRY8=8 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=3)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.657 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123938, unset)       0.060     0.060    g_engines[1].u_engine/p_0_out__69__3/CLK
+    DSP48E2_X22Y275      DSP_A_B_DATA                                 r  g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X22Y275      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_CLK_B2_DATA[1])
+                                                      0.212     0.272 r  g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA_INST/B2_DATA[1]
+                         net (fo=1, routed)           0.000     0.272    g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA.B2_DATA<1>
+    DSP48E2_X22Y275      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[1]_B2B1[1])
+                                                      0.073     0.345 r  g_engines[1].u_engine/p_0_out__69__3/DSP_PREADD_DATA_INST/B2B1[1]
+                         net (fo=1, routed)           0.000     0.345    g_engines[1].u_engine/p_0_out__69__3/DSP_PREADD_DATA.B2B1<1>
+    DSP48E2_X22Y275      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[1]_V[0])
+                                                      0.609     0.954 f  g_engines[1].u_engine/p_0_out__69__3/DSP_MULTIPLIER_INST/V[0]
+                         net (fo=1, routed)           0.000     0.954    g_engines[1].u_engine/p_0_out__69__3/DSP_MULTIPLIER.V<0>
+    DSP48E2_X22Y275      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[0]_V_DATA[0])
+                                                      0.046     1.000 r  g_engines[1].u_engine/p_0_out__69__3/DSP_M_DATA_INST/V_DATA[0]
+                         net (fo=1, routed)           0.000     1.000    g_engines[1].u_engine/p_0_out__69__3/DSP_M_DATA.V_DATA<0>
+    DSP48E2_X22Y275      DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[0]_ALU_OUT[0])
+                                                      0.571     1.571 f  g_engines[1].u_engine/p_0_out__69__3/DSP_ALU_INST/ALU_OUT[0]
+                         net (fo=1, routed)           0.000     1.571    g_engines[1].u_engine/p_0_out__69__3/DSP_ALU.ALU_OUT<0>
+    DSP48E2_X22Y275      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[0]_P[0])
+                                                      0.109     1.680 r  g_engines[1].u_engine/p_0_out__69__3/DSP_OUTPUT_INST/P[0]
+                         net (fo=2, routed)           0.277     1.957    g_engines[1].u_engine/g_row_bank[60].u_reduce/g_row_bank[60].u_reduce/dout_reg[31]_i_134__0[93]
+    SLICE_X159Y700       LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.047 r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout[7]_i_110__0/O
+                         net (fo=1, routed)           0.009     2.056    g_engines[1].u_engine_n_25688
+    SLICE_X159Y700       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     2.246 r  g_row_bank[60].u_reduce/dout_reg[7]_i_84__0/CO[7]
+                         net (fo=1, routed)           0.026     2.272    g_row_bank[60].u_reduce/dout_reg[7]_i_84__0_n_0
+    SLICE_X159Y701       CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     2.328 r  g_row_bank[60].u_reduce/dout_reg[15]_i_84__0/O[0]
+                         net (fo=1, routed)           0.188     2.516    g_row_bank[60].u_reduce/dout_reg[15]_i_84__0_n_15
+    SLICE_X160Y701       LUT2 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.124     2.640 r  g_row_bank[60].u_reduce/dout[15]_i_57__0/O
+                         net (fo=1, routed)           0.009     2.649    g_row_bank[60].u_reduce/dout[15]_i_57__0_n_0
+    SLICE_X160Y701       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     2.839 r  g_row_bank[60].u_reduce/dout_reg[15]_i_30__0/CO[7]
+                         net (fo=1, routed)           0.026     2.865    g_row_bank[60].u_reduce/dout_reg[15]_i_30__0_n_0
+    SLICE_X160Y702       CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     2.941 r  g_row_bank[60].u_reduce/dout_reg[23]_i_30__0/O[1]
+                         net (fo=1, routed)           0.401     3.342    dout2__4__3_317[17]
+    SLICE_X165Y689       LUT2 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.148     3.490 r  g_row_bank[60].u_reduce/dout[23]_i_18__0/O
+                         net (fo=1, routed)           0.009     3.499    g_row_bank[60].u_reduce/dout[23]_i_18__0_n_0
+    SLICE_X165Y689       CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     3.685 r  g_row_bank[60].u_reduce/dout_reg[23]_i_2__0/CO[7]
+                         net (fo=1, routed)           0.052     3.737    g_row_bank[60].u_reduce/dout_reg[23]_i_2__0_n_0
+    SLICE_X165Y690       CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.853 r  g_row_bank[60].u_reduce/dout_reg[31]_i_2__0/O[5]
+                         net (fo=2, routed)           1.192     5.046    dout10_in__4__3_318[29]
+    SLICE_X167Y594       CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     5.134 r  g_row_bank[60].u_reduce/dout_reg[31]_i_1__0/CO[7]
+                         net (fo=1, routed)           0.026     5.160    g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[35]_1[0]
+    SLICE_X167Y595       CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.242 r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[35]_i_1__0/O[3]
+                         net (fo=1, routed)           0.026     5.268    g_engines[1].u_engine/g_row_bank[60].u_reduce/p_0_in[35]
+    SLICE_X167Y595       FDRE                                         r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[35]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123938, unset)       0.021     3.657    g_engines[1].u_engine/g_row_bank[60].u_reduce/clk
+    SLICE_X167Y595       FDRE                                         r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[35]/C
+                         clock pessimism              0.000     3.657    
+                         clock uncertainty           -0.035     3.622    
+    SLICE_X167Y595       FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     3.647    g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[35]
+  -------------------------------------------------------------------
+                         required time                          3.647    
+                         arrival time                          -5.268    
+  -------------------------------------------------------------------
+                         slack                                 -1.621    
+
+Slack (VIOLATED) :        -1.618ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[30]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.204ns  (logic 3.697ns (71.047%)  route 1.507ns (28.953%))
+  Logic Levels:           16  (CARRY8=5 DSP_ALU=3 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=3 DSP_PREADD_DATA=1 LUT2=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.656 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123938, unset)       0.060     0.060    g_engines[2].u_engine/p_0_out__19__0/CLK
+    DSP48E2_X7Y269       DSP_A_B_DATA                                 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X7Y269       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, routed)           0.000     0.272    g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA.B2_DATA<17>
+    DSP48E2_X7Y269       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, routed)           0.000     0.345    g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA.B2B1<17>
+    DSP48E2_X7Y269       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[17]_V[43])
+                                                      0.609     0.954 f  g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     0.954    g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X7Y269       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     1.000    g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X7Y269       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  g_engines[2].u_engine/p_0_out__19__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     1.571    g_engines[2].u_engine/p_0_out__19__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y269       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  g_engines[2].u_engine/p_0_out__19__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.073     1.766    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/PCIN[47]
+    DSP48E2_X7Y270       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.312 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     2.312    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y270       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.434 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     2.448    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/PCIN[47]
+    DSP48E2_X7Y271       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[1])
+                                                      0.546     2.994 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU_INST/ALU_OUT[1]
+                         net (fo=1, routed)           0.000     2.994    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU.ALU_OUT<1>
+    DSP48E2_X7Y271       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[1]_P[1])
+                                                      0.109     3.103 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_OUTPUT_INST/P[1]
+                         net (fo=2, routed)           0.763     3.866    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1_0[1]
+    SLICE_X57Y631        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.918 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout[7]_i_26__1/O
+                         net (fo=1, routed)           0.016     3.934    g_engines[2].u_engine_n_19818
+    SLICE_X57Y631        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.190     4.124 r  g_row_bank[27].u_reduce/dout_reg[7]_i_19__1/CO[7]
+                         net (fo=1, routed)           0.026     4.150    g_row_bank[27].u_reduce/dout_reg[7]_i_19__1_n_0
+    SLICE_X57Y632        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.266 r  g_row_bank[27].u_reduce/dout_reg[15]_i_19__1/O[7]
+                         net (fo=1, routed)           0.527     4.793    dout1__1__0_439[15]
+    SLICE_X78Y631        LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.150     4.943 r  g_row_bank[27].u_reduce/dout[15]_i_3__1/O
+                         net (fo=1, routed)           0.010     4.953    g_row_bank[27].u_reduce/dout[15]_i_3__1_n_0
+    SLICE_X78Y631        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     5.068 r  g_row_bank[27].u_reduce/dout_reg[15]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.094    g_row_bank[27].u_reduce/dout_reg[15]_i_1__1_n_0
+    SLICE_X78Y632        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.109 r  g_row_bank[27].u_reduce/dout_reg[23]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.135    g_row_bank[27].u_reduce/dout_reg[23]_i_1__1_n_0
+    SLICE_X78Y633        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.103     5.238 r  g_row_bank[27].u_reduce/dout_reg[31]_i_1__1/O[6]
+                         net (fo=1, routed)           0.026     5.264    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[31]_0[30]
+    SLICE_X78Y633        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123938, unset)       0.020     3.656    g_engines[2].u_engine/g_row_bank[27].u_reduce/clk
+    SLICE_X78Y633        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[30]/C
+                         clock pessimism              0.000     3.656    
+                         clock uncertainty           -0.035     3.621    
+    SLICE_X78Y633        FDRE (Setup_GFF_SLICEL_C_D)
+                                                      0.025     3.646    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[30]
+  -------------------------------------------------------------------
+                         required time                          3.646    
+                         arrival time                          -5.264    
+  -------------------------------------------------------------------
+                         slack                                 -1.618    
+
+Slack (VIOLATED) :        -1.614ns  (required time - arrival time)
+  Source:                 g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[33]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.201ns  (logic 2.960ns (56.917%)  route 2.241ns (43.083%))
+  Logic Levels:           16  (CARRY8=8 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=3)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.657 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123938, unset)       0.060     0.060    g_engines[1].u_engine/p_0_out__69__3/CLK
+    DSP48E2_X22Y275      DSP_A_B_DATA                                 r  g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X22Y275      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_CLK_B2_DATA[1])
+                                                      0.212     0.272 r  g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA_INST/B2_DATA[1]
+                         net (fo=1, routed)           0.000     0.272    g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA.B2_DATA<1>
+    DSP48E2_X22Y275      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[1]_B2B1[1])
+                                                      0.073     0.345 r  g_engines[1].u_engine/p_0_out__69__3/DSP_PREADD_DATA_INST/B2B1[1]
+                         net (fo=1, routed)           0.000     0.345    g_engines[1].u_engine/p_0_out__69__3/DSP_PREADD_DATA.B2B1<1>
+    DSP48E2_X22Y275      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[1]_V[0])
+                                                      0.609     0.954 f  g_engines[1].u_engine/p_0_out__69__3/DSP_MULTIPLIER_INST/V[0]
+                         net (fo=1, routed)           0.000     0.954    g_engines[1].u_engine/p_0_out__69__3/DSP_MULTIPLIER.V<0>
+    DSP48E2_X22Y275      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[0]_V_DATA[0])
+                                                      0.046     1.000 r  g_engines[1].u_engine/p_0_out__69__3/DSP_M_DATA_INST/V_DATA[0]
+                         net (fo=1, routed)           0.000     1.000    g_engines[1].u_engine/p_0_out__69__3/DSP_M_DATA.V_DATA<0>
+    DSP48E2_X22Y275      DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[0]_ALU_OUT[0])
+                                                      0.571     1.571 f  g_engines[1].u_engine/p_0_out__69__3/DSP_ALU_INST/ALU_OUT[0]
+                         net (fo=1, routed)           0.000     1.571    g_engines[1].u_engine/p_0_out__69__3/DSP_ALU.ALU_OUT<0>
+    DSP48E2_X22Y275      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[0]_P[0])
+                                                      0.109     1.680 r  g_engines[1].u_engine/p_0_out__69__3/DSP_OUTPUT_INST/P[0]
+                         net (fo=2, routed)           0.277     1.957    g_engines[1].u_engine/g_row_bank[60].u_reduce/g_row_bank[60].u_reduce/dout_reg[31]_i_134__0[93]
+    SLICE_X159Y700       LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.047 r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout[7]_i_110__0/O
+                         net (fo=1, routed)           0.009     2.056    g_engines[1].u_engine_n_25688
+    SLICE_X159Y700       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     2.246 r  g_row_bank[60].u_reduce/dout_reg[7]_i_84__0/CO[7]
+                         net (fo=1, routed)           0.026     2.272    g_row_bank[60].u_reduce/dout_reg[7]_i_84__0_n_0
+    SLICE_X159Y701       CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     2.328 r  g_row_bank[60].u_reduce/dout_reg[15]_i_84__0/O[0]
+                         net (fo=1, routed)           0.188     2.516    g_row_bank[60].u_reduce/dout_reg[15]_i_84__0_n_15
+    SLICE_X160Y701       LUT2 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.124     2.640 r  g_row_bank[60].u_reduce/dout[15]_i_57__0/O
+                         net (fo=1, routed)           0.009     2.649    g_row_bank[60].u_reduce/dout[15]_i_57__0_n_0
+    SLICE_X160Y701       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     2.839 r  g_row_bank[60].u_reduce/dout_reg[15]_i_30__0/CO[7]
+                         net (fo=1, routed)           0.026     2.865    g_row_bank[60].u_reduce/dout_reg[15]_i_30__0_n_0
+    SLICE_X160Y702       CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     2.941 r  g_row_bank[60].u_reduce/dout_reg[23]_i_30__0/O[1]
+                         net (fo=1, routed)           0.401     3.342    dout2__4__3_317[17]
+    SLICE_X165Y689       LUT2 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.148     3.490 r  g_row_bank[60].u_reduce/dout[23]_i_18__0/O
+                         net (fo=1, routed)           0.009     3.499    g_row_bank[60].u_reduce/dout[23]_i_18__0_n_0
+    SLICE_X165Y689       CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     3.685 r  g_row_bank[60].u_reduce/dout_reg[23]_i_2__0/CO[7]
+                         net (fo=1, routed)           0.052     3.737    g_row_bank[60].u_reduce/dout_reg[23]_i_2__0_n_0
+    SLICE_X165Y690       CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.853 r  g_row_bank[60].u_reduce/dout_reg[31]_i_2__0/O[5]
+                         net (fo=2, routed)           1.192     5.046    dout10_in__4__3_318[29]
+    SLICE_X167Y594       CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     5.134 r  g_row_bank[60].u_reduce/dout_reg[31]_i_1__0/CO[7]
+                         net (fo=1, routed)           0.026     5.160    g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[35]_1[0]
+    SLICE_X167Y595       CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     5.236 r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[35]_i_1__0/O[1]
+                         net (fo=1, routed)           0.025     5.261    g_engines[1].u_engine/g_row_bank[60].u_reduce/p_0_in[33]
+    SLICE_X167Y595       FDRE                                         r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[33]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123938, unset)       0.021     3.657    g_engines[1].u_engine/g_row_bank[60].u_reduce/clk
+    SLICE_X167Y595       FDRE                                         r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[33]/C
+                         clock pessimism              0.000     3.657    
+                         clock uncertainty           -0.035     3.622    
+    SLICE_X167Y595       FDRE (Setup_BFF_SLICEM_C_D)
+                                                      0.025     3.647    g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[33]
+  -------------------------------------------------------------------
+                         required time                          3.647    
+                         arrival time                          -5.261    
+  -------------------------------------------------------------------
+                         slack                                 -1.614    
+
+Slack (VIOLATED) :        -1.611ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[32]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.197ns  (logic 3.665ns (70.527%)  route 1.532ns (29.473%))
+  Logic Levels:           17  (CARRY8=6 DSP_ALU=3 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=3 DSP_PREADD_DATA=1 LUT2=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 3.656 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123938, unset)       0.060     0.060    g_engines[2].u_engine/p_0_out__19__0/CLK
+    DSP48E2_X7Y269       DSP_A_B_DATA                                 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X7Y269       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, routed)           0.000     0.272    g_engines[2].u_engine/p_0_out__19__0/DSP_A_B_DATA.B2_DATA<17>
+    DSP48E2_X7Y269       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, routed)           0.000     0.345    g_engines[2].u_engine/p_0_out__19__0/DSP_PREADD_DATA.B2B1<17>
+    DSP48E2_X7Y269       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[17]_V[43])
+                                                      0.609     0.954 f  g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, routed)           0.000     0.954    g_engines[2].u_engine/p_0_out__19__0/DSP_MULTIPLIER.V<43>
+    DSP48E2_X7Y269       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, routed)           0.000     1.000    g_engines[2].u_engine/p_0_out__19__0/DSP_M_DATA.V_DATA<43>
+    DSP48E2_X7Y269       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  g_engines[2].u_engine/p_0_out__19__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     1.571    g_engines[2].u_engine/p_0_out__19__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y269       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  g_engines[2].u_engine/p_0_out__19__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.073     1.766    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/PCIN[47]
+    DSP48E2_X7Y270       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.312 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     2.312    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X7Y270       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.434 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__2/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     2.448    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/PCIN[47]
+    DSP48E2_X7Y271       DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[1])
+                                                      0.546     2.994 f  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU_INST/ALU_OUT[1]
+                         net (fo=1, routed)           0.000     2.994    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_ALU.ALU_OUT<1>
+    DSP48E2_X7Y271       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[1]_P[1])
+                                                      0.109     3.103 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1/DSP_OUTPUT_INST/P[1]
+                         net (fo=2, routed)           0.763     3.866    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout3__1_0[1]
+    SLICE_X57Y631        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.052     3.918 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout[7]_i_26__1/O
+                         net (fo=1, routed)           0.016     3.934    g_engines[2].u_engine_n_19818
+    SLICE_X57Y631        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.190     4.124 r  g_row_bank[27].u_reduce/dout_reg[7]_i_19__1/CO[7]
+                         net (fo=1, routed)           0.026     4.150    g_row_bank[27].u_reduce/dout_reg[7]_i_19__1_n_0
+    SLICE_X57Y632        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.266 r  g_row_bank[27].u_reduce/dout_reg[15]_i_19__1/O[7]
+                         net (fo=1, routed)           0.527     4.793    dout1__1__0_439[15]
+    SLICE_X78Y631        LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.150     4.943 r  g_row_bank[27].u_reduce/dout[15]_i_3__1/O
+                         net (fo=1, routed)           0.010     4.953    g_row_bank[27].u_reduce/dout[15]_i_3__1_n_0
+    SLICE_X78Y631        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     5.068 r  g_row_bank[27].u_reduce/dout_reg[15]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.094    g_row_bank[27].u_reduce/dout_reg[15]_i_1__1_n_0
+    SLICE_X78Y632        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.109 r  g_row_bank[27].u_reduce/dout_reg[23]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.135    g_row_bank[27].u_reduce/dout_reg[23]_i_1__1_n_0
+    SLICE_X78Y633        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.150 r  g_row_bank[27].u_reduce/dout_reg[31]_i_1__1/CO[7]
+                         net (fo=1, routed)           0.026     5.176    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_1[0]
+    SLICE_X78Y634        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     5.232 r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_i_1__1/O[0]
+                         net (fo=1, routed)           0.025     5.257    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[35]_i_1__1_n_15
+    SLICE_X78Y634        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[32]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123938, unset)       0.020     3.656    g_engines[2].u_engine/g_row_bank[27].u_reduce/clk
+    SLICE_X78Y634        FDRE                                         r  g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[32]/C
+                         clock pessimism              0.000     3.656    
+                         clock uncertainty           -0.035     3.621    
+    SLICE_X78Y634        FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     3.646    g_engines[2].u_engine/g_row_bank[27].u_reduce/dout_reg[32]
+  -------------------------------------------------------------------
+                         required time                          3.646    
+                         arrival time                          -5.257    
+  -------------------------------------------------------------------
+                         slack                                 -1.611    
+
+Slack (VIOLATED) :        -1.606ns  (required time - arrival time)
+  Source:                 g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[34]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.193ns  (logic 2.951ns (56.832%)  route 2.242ns (43.168%))
+  Logic Levels:           16  (CARRY8=8 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=3)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.657 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123938, unset)       0.060     0.060    g_engines[1].u_engine/p_0_out__69__3/CLK
+    DSP48E2_X22Y275      DSP_A_B_DATA                                 r  g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X22Y275      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_CLK_B2_DATA[1])
+                                                      0.212     0.272 r  g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA_INST/B2_DATA[1]
+                         net (fo=1, routed)           0.000     0.272    g_engines[1].u_engine/p_0_out__69__3/DSP_A_B_DATA.B2_DATA<1>
+    DSP48E2_X22Y275      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[1]_B2B1[1])
+                                                      0.073     0.345 r  g_engines[1].u_engine/p_0_out__69__3/DSP_PREADD_DATA_INST/B2B1[1]
+                         net (fo=1, routed)           0.000     0.345    g_engines[1].u_engine/p_0_out__69__3/DSP_PREADD_DATA.B2B1<1>
+    DSP48E2_X22Y275      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[1]_V[0])
+                                                      0.609     0.954 f  g_engines[1].u_engine/p_0_out__69__3/DSP_MULTIPLIER_INST/V[0]
+                         net (fo=1, routed)           0.000     0.954    g_engines[1].u_engine/p_0_out__69__3/DSP_MULTIPLIER.V<0>
+    DSP48E2_X22Y275      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[0]_V_DATA[0])
+                                                      0.046     1.000 r  g_engines[1].u_engine/p_0_out__69__3/DSP_M_DATA_INST/V_DATA[0]
+                         net (fo=1, routed)           0.000     1.000    g_engines[1].u_engine/p_0_out__69__3/DSP_M_DATA.V_DATA<0>
+    DSP48E2_X22Y275      DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[0]_ALU_OUT[0])
+                                                      0.571     1.571 f  g_engines[1].u_engine/p_0_out__69__3/DSP_ALU_INST/ALU_OUT[0]
+                         net (fo=1, routed)           0.000     1.571    g_engines[1].u_engine/p_0_out__69__3/DSP_ALU.ALU_OUT<0>
+    DSP48E2_X22Y275      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[0]_P[0])
+                                                      0.109     1.680 r  g_engines[1].u_engine/p_0_out__69__3/DSP_OUTPUT_INST/P[0]
+                         net (fo=2, routed)           0.277     1.957    g_engines[1].u_engine/g_row_bank[60].u_reduce/g_row_bank[60].u_reduce/dout_reg[31]_i_134__0[93]
+    SLICE_X159Y700       LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.047 r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout[7]_i_110__0/O
+                         net (fo=1, routed)           0.009     2.056    g_engines[1].u_engine_n_25688
+    SLICE_X159Y700       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     2.246 r  g_row_bank[60].u_reduce/dout_reg[7]_i_84__0/CO[7]
+                         net (fo=1, routed)           0.026     2.272    g_row_bank[60].u_reduce/dout_reg[7]_i_84__0_n_0
+    SLICE_X159Y701       CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     2.328 r  g_row_bank[60].u_reduce/dout_reg[15]_i_84__0/O[0]
+                         net (fo=1, routed)           0.188     2.516    g_row_bank[60].u_reduce/dout_reg[15]_i_84__0_n_15
+    SLICE_X160Y701       LUT2 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.124     2.640 r  g_row_bank[60].u_reduce/dout[15]_i_57__0/O
+                         net (fo=1, routed)           0.009     2.649    g_row_bank[60].u_reduce/dout[15]_i_57__0_n_0
+    SLICE_X160Y701       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     2.839 r  g_row_bank[60].u_reduce/dout_reg[15]_i_30__0/CO[7]
+                         net (fo=1, routed)           0.026     2.865    g_row_bank[60].u_reduce/dout_reg[15]_i_30__0_n_0
+    SLICE_X160Y702       CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     2.941 r  g_row_bank[60].u_reduce/dout_reg[23]_i_30__0/O[1]
+                         net (fo=1, routed)           0.401     3.342    dout2__4__3_317[17]
+    SLICE_X165Y689       LUT2 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.148     3.490 r  g_row_bank[60].u_reduce/dout[23]_i_18__0/O
+                         net (fo=1, routed)           0.009     3.499    g_row_bank[60].u_reduce/dout[23]_i_18__0_n_0
+    SLICE_X165Y689       CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     3.685 r  g_row_bank[60].u_reduce/dout_reg[23]_i_2__0/CO[7]
+                         net (fo=1, routed)           0.052     3.737    g_row_bank[60].u_reduce/dout_reg[23]_i_2__0_n_0
+    SLICE_X165Y690       CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.853 r  g_row_bank[60].u_reduce/dout_reg[31]_i_2__0/O[5]
+                         net (fo=2, routed)           1.192     5.046    dout10_in__4__3_318[29]
+    SLICE_X167Y594       CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     5.134 r  g_row_bank[60].u_reduce/dout_reg[31]_i_1__0/CO[7]
+                         net (fo=1, routed)           0.026     5.160    g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[35]_1[0]
+    SLICE_X167Y595       CARRY8 (Prop_CARRY8_SLICEM_CI_O[2])
+                                                      0.067     5.227 r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[35]_i_1__0/O[2]
+                         net (fo=1, routed)           0.026     5.253    g_engines[1].u_engine/g_row_bank[60].u_reduce/p_0_in[34]
+    SLICE_X167Y595       FDRE                                         r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[34]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123938, unset)       0.021     3.657    g_engines[1].u_engine/g_row_bank[60].u_reduce/clk
+    SLICE_X167Y595       FDRE                                         r  g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[34]/C
+                         clock pessimism              0.000     3.657    
+                         clock uncertainty           -0.035     3.622    
+    SLICE_X167Y595       FDRE (Setup_CFF_SLICEM_C_D)
+                                                      0.025     3.647    g_engines[1].u_engine/g_row_bank[60].u_reduce/dout_reg[34]
+  -------------------------------------------------------------------
+                         required time                          3.647    
+                         arrival time                          -5.253    
+  -------------------------------------------------------------------
+                         slack                                 -1.606    
+
+
+
+

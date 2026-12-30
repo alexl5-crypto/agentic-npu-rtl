@@ -1,0 +1,5 @@
+PASS histogram jobs=13 aborted=4 beats=13830 replies=7167 peak_count=65536 stalled_clocks=3077 max_ready_tail=585
+- /home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_histogram.sv:155: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 265us; walltime 0.070 s; speed 3.768 ms/s
+- Verilator: cpu 0.070 s on 1 threads; allocated 6 MB

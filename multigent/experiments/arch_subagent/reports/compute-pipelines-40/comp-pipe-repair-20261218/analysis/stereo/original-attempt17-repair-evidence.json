@@ -1,0 +1,24 @@
+{
+  "phase": "SYNTHESIS",
+  "status": "IMPLEMENTATION_FAILED",
+  "failure_class": "DATAPATH_INTEGRITY_FAILURE",
+  "bundle": "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-04-stereo/synthesis/av2-r2-p0-v0-attempt17",
+  "manifest_sha256": "d05a9a9df10146407a159f762f935b5d3a85833f3c6bb3a3c0becc70f82e97fd",
+  "reports": {
+    "vivado.log": "b2036d002619f2031d0e1b689375a18cbc4cc4691ef6eb49757bde6b24b6865c",
+    "stdout.log": "e55335a62eb6136fcba6f847d6df039cb6d740719a839c005ceef799da561101",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "synthesis_utilization.rpt": "04ec26914f16288c080981531b9196e3d8b262bf3db22b891cce189fea3fe876"
+  },
+  "rtl_hashes": {
+    "b0001_04_stereo_top.sv": "c6a5bb97a5a7e7044aae358216b26136a627d6812184c1fa58f857b282caee21",
+    "stereo_gemm_engine.sv": "962151a72732350d7bf1812faa080c726470bd4d763cf6f293cbf6ac1e1b9d1b",
+    "stereo_gemm_pe.sv": "78f72cd467fa9fe303c9888ff0ad9bbf442022fcf82c9ed0d728b324ee14b6dc"
+  },
+  "errors": [
+    "NPU_DATAPATH_INTEGRITY: synthesized DSP count 0 below required minimum 3584; repair real datapath observability/control"
+  ],
+  "repair_hint": "Inspect constant/unreachable compute, completion and output paths; counters testing < K must represent K, or terminate at K-1. Preserve real runtime operands and all requested physical engines. Do not add dummy DSPs, artificial keep attributes or disconnected arithmetic to pass the resource check.",
+  "integrity_violation": null,
+  "scope": "Compiler/implementation evidence, not a functional simulation result"
+}

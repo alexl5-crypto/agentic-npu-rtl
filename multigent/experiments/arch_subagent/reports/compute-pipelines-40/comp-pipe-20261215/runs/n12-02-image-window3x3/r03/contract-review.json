@@ -1,0 +1,15 @@
+{
+  "status": "APPROVED",
+  "summary": "Contract is internally consistent with the user request and global rules. Index-range semantics are correctly applied for range_kind=index ([0,count)), public port lists/signals/module ports align with the explicit user interface, and selected prebuilt comp_pipe interfaces/bindings match the supplied catalog with appropriate backpressure and ordering behavior.",
+  "findings": [],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "ab04832b6891b76cc08508e5bb914209aae20e04961410d0d3c62756445ba47e",
+    "architect_result.json": "fffcb0176c41d58d6ddf7c0689eabbde19a8b2a431e85c386511be55de15afb9",
+    "architecture_contract.yaml": "545b9261763644751e74eb97e9ec0ee9e70edf4e1e23f7e5262a5cc9aa99eaba",
+    "comp_pipe/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "comp_pipe/cp_window_sum3x3.sv": "b77265f41dd82b5aeed97dc61ac114a8a0324e43722ef79620110c437d940f33",
+    "comp_pipe_selection.json": "8c56ca51a9adca37e4bc52d4d1aa5e0d52049e17e1bf87e7b79cb2a3eef9ef07",
+    "interface_contract.yaml": "a618410f0b44923cd4129ca5c04a94f7a3fb4d5aadfb0d4fc0a4357926241a7c",
+    "module_manifest.json": "4d6c068f6a27bf709a05f47c95d0ddf6a675cea088429826058b880aafe948b7"
+  }
+}

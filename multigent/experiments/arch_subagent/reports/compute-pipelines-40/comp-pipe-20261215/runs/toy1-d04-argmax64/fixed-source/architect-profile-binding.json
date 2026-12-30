@@ -1,0 +1,20 @@
+{
+  "model": "gpt-5.3-codex",
+  "profile_plan": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/toy1-d04-argmax64/profile-r01/profile-plan.json",
+  "profile_sha256": "5ea5dec7013ea01e38d00fc15115b78e7ece27f5a5dcacc8cc9e21d30e6ba47a",
+  "selected": [
+    "cp_argmax_tree"
+  ],
+  "immutable_library_closure": [
+    "cp_argmax_tree",
+    "cp_credit_sink",
+    "cp_elastic_stage"
+  ],
+  "assembly": "Fixed-source adapter bound to the Architect-selected component profile",
+  "rtl": {
+    "compute_top.sv": "8ad1af04eff953f82cd5f9b0e3d0fc04a9f906a508bcedeb0984c3c10b1d1e0b",
+    "cp_argmax_tree.sv": "24193cbcf852230e32aea2989c33adb8e93f9d332601ddeda678cf091be823f5",
+    "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba"
+  }
+}

@@ -1,0 +1,134 @@
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3406] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[29] is mapped to DSP48E2_X8Y185.ACOUT_B29. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3408] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[28] is mapped to DSP48E2_X8Y185.ACOUT_B28. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3410] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[27] is mapped to DSP48E2_X8Y185.ACOUT_B27. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3412] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[26] is mapped to DSP48E2_X8Y185.ACOUT_B26. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3414] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[25] is mapped to DSP48E2_X8Y185.ACOUT_B25. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3416] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[24] is mapped to DSP48E2_X8Y185.ACOUT_B24. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3418] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[23] is mapped to DSP48E2_X8Y185.ACOUT_B23. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3420] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[22] is mapped to DSP48E2_X8Y185.ACOUT_B22. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3422] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[21] is mapped to DSP48E2_X8Y185.ACOUT_B21. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3424] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[20] is mapped to DSP48E2_X8Y185.ACOUT_B20. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3426] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[19] is mapped to DSP48E2_X8Y185.ACOUT_B19. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3428] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[18] is mapped to DSP48E2_X8Y185.ACOUT_B18. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3430] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[17] is mapped to DSP48E2_X8Y185.ACOUT_B17. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3432] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[16] is mapped to DSP48E2_X8Y185.ACOUT_B16. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3434] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[15] is mapped to DSP48E2_X8Y185.ACOUT_B15. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3436] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[14] is mapped to DSP48E2_X8Y185.ACOUT_B14. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3438] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[13] is mapped to DSP48E2_X8Y185.ACOUT_B13. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3440] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[12] is mapped to DSP48E2_X8Y185.ACOUT_B12. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3442] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[11] is mapped to DSP48E2_X8Y185.ACOUT_B11. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3444] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[10] is mapped to DSP48E2_X8Y185.ACOUT_B10. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3446] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[9] is mapped to DSP48E2_X8Y185.ACOUT_B9. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3448] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[8] is mapped to DSP48E2_X8Y185.ACOUT_B8. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3450] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[7] is mapped to DSP48E2_X8Y185.ACOUT_B7. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3452] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[6] is mapped to DSP48E2_X8Y185.ACOUT_B6. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3454] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[5] is mapped to DSP48E2_X8Y185.ACOUT_B5. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3456] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[4] is mapped to DSP48E2_X8Y185.ACOUT_B4. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3458] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[3] is mapped to DSP48E2_X8Y185.ACOUT_B3. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3460] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[2] is mapped to DSP48E2_X8Y185.ACOUT_B2. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3462] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[1] is mapped to DSP48E2_X8Y185.ACOUT_B1. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3464] G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[0] is mapped to DSP48E2_X8Y185.ACOUT_B0. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3992] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[29] is mapped to DSP48E2_X10Y185.ACOUT_B29. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3994] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[28] is mapped to DSP48E2_X10Y185.ACOUT_B28. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3996] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[27] is mapped to DSP48E2_X10Y185.ACOUT_B27. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [3998] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[26] is mapped to DSP48E2_X10Y185.ACOUT_B26. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4000] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[25] is mapped to DSP48E2_X10Y185.ACOUT_B25. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4002] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[24] is mapped to DSP48E2_X10Y185.ACOUT_B24. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4004] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[23] is mapped to DSP48E2_X10Y185.ACOUT_B23. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4006] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[22] is mapped to DSP48E2_X10Y185.ACOUT_B22. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4008] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[21] is mapped to DSP48E2_X10Y185.ACOUT_B21. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4010] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[20] is mapped to DSP48E2_X10Y185.ACOUT_B20. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4012] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[19] is mapped to DSP48E2_X10Y185.ACOUT_B19. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4014] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[18] is mapped to DSP48E2_X10Y185.ACOUT_B18. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4016] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[17] is mapped to DSP48E2_X10Y185.ACOUT_B17. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4018] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[16] is mapped to DSP48E2_X10Y185.ACOUT_B16. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4020] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[15] is mapped to DSP48E2_X10Y185.ACOUT_B15. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4022] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[14] is mapped to DSP48E2_X10Y185.ACOUT_B14. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4024] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[13] is mapped to DSP48E2_X10Y185.ACOUT_B13. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4026] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[12] is mapped to DSP48E2_X10Y185.ACOUT_B12. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4028] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[11] is mapped to DSP48E2_X10Y185.ACOUT_B11. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4030] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[10] is mapped to DSP48E2_X10Y185.ACOUT_B10. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4032] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[9] is mapped to DSP48E2_X10Y185.ACOUT_B9. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4034] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[8] is mapped to DSP48E2_X10Y185.ACOUT_B8. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4036] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[7] is mapped to DSP48E2_X10Y185.ACOUT_B7. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4038] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[6] is mapped to DSP48E2_X10Y185.ACOUT_B6. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4040] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[5] is mapped to DSP48E2_X10Y185.ACOUT_B5. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4042] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[4] is mapped to DSP48E2_X10Y185.ACOUT_B4. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4044] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[3] is mapped to DSP48E2_X10Y185.ACOUT_B3. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4046] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[2] is mapped to DSP48E2_X10Y185.ACOUT_B2. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4048] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[1] is mapped to DSP48E2_X10Y185.ACOUT_B1. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4050] G_GEMM[0].u_gemm_engine/G_PE_ROW[22].G_PE_COL[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/ACIN[0] is mapped to DSP48E2_X10Y185.ACOUT_B0. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4630] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[17] is mapped to DSP48E2_X11Y185.BCOUT_B17. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4632] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[16] is mapped to DSP48E2_X11Y185.BCOUT_B16. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4634] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[15] is mapped to DSP48E2_X11Y185.BCOUT_B15. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4636] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[14] is mapped to DSP48E2_X11Y185.BCOUT_B14. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4638] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[13] is mapped to DSP48E2_X11Y185.BCOUT_B13. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4640] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[12] is mapped to DSP48E2_X11Y185.BCOUT_B12. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4642] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[11] is mapped to DSP48E2_X11Y185.BCOUT_B11. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4644] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[10] is mapped to DSP48E2_X11Y185.BCOUT_B10. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4646] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[9] is mapped to DSP48E2_X11Y185.BCOUT_B9. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4648] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[8] is mapped to DSP48E2_X11Y185.BCOUT_B8. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4650] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[7] is mapped to DSP48E2_X11Y185.BCOUT_B7. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4652] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[6] is mapped to DSP48E2_X11Y185.BCOUT_B6. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4654] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[5] is mapped to DSP48E2_X11Y185.BCOUT_B5. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4656] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[4] is mapped to DSP48E2_X11Y185.BCOUT_B4. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4658] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[3] is mapped to DSP48E2_X11Y185.BCOUT_B3. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4660] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[2] is mapped to DSP48E2_X11Y185.BCOUT_B2. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4662] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[1] is mapped to DSP48E2_X11Y185.BCOUT_B1. The site pin has no connectivity in the device
+CRITICAL WARNING: [Route 35-278] Unroutable pin detected. Term [4664] G_GEMM[0].u_gemm_engine/G_PE_ROW[7].G_PE_COL[38].u_pe/accum_out_reg/DSP_A_B_DATA_INST/BCIN[0] is mapped to DSP48E2_X11Y185.BCOUT_B0. The site pin has no connectivity in the device
+ Number of Nodes with overlaps = 0
+  *Does not include unroutable nets such as driverless and loadless.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[29] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[28] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[27] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[26] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[25] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[24] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[23] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[22] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[21] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[20] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[19] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[18] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[17] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[16] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[15] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[14] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[13] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[12] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[11] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-54] Net: G_GEMM[0].u_gemm_engine/G_PE_ROW[14].G_PE_COL[30].u_pe/accum_out_reg/ACOUT[10] is not completely routed.
+Resolution: Run report_route_status for more information.
+CRITICAL WARNING: [Route 35-170] Too many nets were not completely routed. Further warnings disabled. Run 'report_route_status' for more information.
+Resolution: In order to see more information about the partially routed nets, run report_route_status with the -verbose option.
+CRITICAL WARNING: [Route 35-7] Design has 78 unroutable pins, potentially caused by placement issue or user provided physical constraints.
+Resolution: Please check if the unroute is caused by an incorrect physical constraint on the driver/load pair of the unrouted net. If so, please remove or modify the constraint and re-run placer.
+INFO: [Route 35-448] Estimated Global/Short routing congestion is level 5 (32x32). Congestion levels of 5 and greater can reduce routability and impact timing closure.
+INFO: [Route 35-581] Estimated Timing congestion is level 7 (128x128). Congestion levels of 5 and greater may impact timing closure.
+ERROR: [Route 35-4445] route_design is terminated due to errors/critical warnings issued before and during initial routing. The issues reported cannot be resolved later in route_design.
+Resolution: Please review previous errors/critical warnings messages to determine the reason for router exit during initial routing stage. To know the state of route database please run report_route_status.
+ERROR: [Common 17-39] 'route_design' failed due to earlier errors.

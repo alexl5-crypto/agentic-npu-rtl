@@ -1,0 +1,14 @@
+{
+  "case": "n12-08-trellis-acs64",
+  "arm": "repair-01",
+  "testbench": "tb_p3_trellis",
+  "components": [
+    "cp_credit_sink",
+    "cp_p3_trellis",
+    "cp_striped_credit_sink"
+  ],
+  "placement": "automatic",
+  "author": "Local comp_pipe timing repair",
+  "parent": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-08-trellis-acs64/consumer-local-codex-r01",
+  "target_to_beat_ns": 0.234
+}

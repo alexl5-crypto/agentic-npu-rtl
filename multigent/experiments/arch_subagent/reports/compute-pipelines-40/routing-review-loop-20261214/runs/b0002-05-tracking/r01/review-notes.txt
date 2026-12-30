@@ -1,0 +1,2 @@
+APPROVE. Candidate RTL is byte-identical to the archived legal reference. It has 144 contiguous 4x4 leaves, registered pairwise merges at each layer, and aligned odd tails. Prior focused source-bound checks apply to this identical RTL. Fresh lint and Vivado required.
+Selected-engine actual valid drives the read response; preserved SLR hints, PE and top. The reference checked wrong-engine valid, invalid requests, delayed responses and stalls.

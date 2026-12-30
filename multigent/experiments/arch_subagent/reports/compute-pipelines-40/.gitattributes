@@ -1,0 +1,7 @@
+# Preserve checksum-bearing inputs and receipts byte for byte on every platform.
+** -text
+**/*.rpt linguist-generated=true
+**/*.log linguist-generated=true
+**/physical/** linguist-generated=true
+**/rtl/** linguist-generated=true
+**/*.json linguist-generated=true

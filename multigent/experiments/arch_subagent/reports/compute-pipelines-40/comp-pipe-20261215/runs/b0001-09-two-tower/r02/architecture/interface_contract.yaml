@@ -1,0 +1,251 @@
+protocol: multi_channel_ready_valid_plus_status
+clock: clk
+reset: rst
+channels:
+- name: load_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Load weight/vector operand memories while engine idle.
+  data_objects:
+  - load_word
+  - weight_tensor
+  - input_vector
+  metadata:
+  - load_engine_id
+  - load_operand_sel
+  - load_group_idx
+  - load_addr
+  framing: One beat is one full-word load command+data; no multi-beat frame marker.
+  ordering: In acceptance order; effect is immediate write to addressed bank on transfer
+    cycle.
+  backpressure: DUT may deassert load_ready when targeted engine busy or internal
+    write port unavailable.
+- name: cmd_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Start selected idle engines concurrently using mask.
+  data_objects:
+  - start_mask
+  metadata: []
+  framing: One beat per start command.
+  ordering: Program order.
+  backpressure: cmd_ready low while command cannot be accepted (e.g., selected engine
+    busy).
+- name: read_req_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Request one scalar result by engine,row.
+  data_objects:
+  - read_request
+  metadata: []
+  framing: One beat per read request.
+  ordering: Program order.
+  backpressure: read_req_ready low when request illegal for current state or response
+    pipe full.
+- name: resp_ch
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Return one 64-bit sign-extended accumulator word per accepted read request.
+  data_objects:
+  - result_response
+  metadata: []
+  framing: One beat per read response.
+  ordering: Same order as accepted read_req transfers.
+  backpressure: Producer holds resp_valid and stable payload until resp_ready.
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Primary synchronous clock.
+  reset_value: '0'
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset. When high, transfers are suppressed and
+    protocol/control state resets.
+  reset_value: '1'
+- name: load_valid
+  role: valid
+  semantic_class: null
+  channel: load_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Load command/data valid.
+  reset_value: '0'
+- name: load_ready
+  role: ready
+  semantic_class: null
+  channel: load_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Load acceptance readiness.
+  reset_value: '0'
+- name: load_data
+  role: payload
+  semantic_class: data
+  channel: load_ch
+  direction: input
+  width: LOAD_DATA_WIDTH
+  signed: false
+  semantic: Load data word; GEMV consumes low 16*LANES bits.
+  reset_value: '0'
+- name: load_engine_id
+  role: metadata
+  semantic_class: identifier
+  channel: load_ch
+  direction: input
+  width: (NUM_ENGINES>1?$clog2(NUM_ENGINES):1)
+  signed: false
+  semantic: Target engine index.
+  reset_value: '0'
+- name: load_operand_sel
+  role: metadata
+  semantic_class: configuration
+  channel: load_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: 0=weight row word, 1=input vector word.
+  reset_value: '0'
+- name: load_group_idx
+  role: metadata
+  semantic_class: address
+  channel: load_ch
+  direction: input
+  width: (ROWS>1?$clog2(ROWS):1)
+  signed: false
+  semantic: Row index for weight load; ignored for vector load.
+  reset_value: '0'
+- name: load_addr
+  role: metadata
+  semantic_class: address
+  channel: load_ch
+  direction: input
+  width: (K_WORDS>1?$clog2(K_WORDS):1)
+  signed: false
+  semantic: Word address along K/LANES dimension.
+  reset_value: '0'
+- name: cmd_valid
+  role: valid
+  semantic_class: null
+  channel: cmd_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Start command valid.
+  reset_value: '0'
+- name: cmd_ready
+  role: ready
+  semantic_class: null
+  channel: cmd_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Start command ready.
+  reset_value: '0'
+- name: cmd_payload
+  role: payload
+  semantic_class: command
+  channel: cmd_ch
+  direction: input
+  width: NUM_ENGINES
+  signed: false
+  semantic: Start mask; bit i starts engine i if idle.
+  reset_value: '0'
+- name: read_req_valid
+  role: valid
+  semantic_class: null
+  channel: read_req_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Read request valid.
+  reset_value: '0'
+- name: read_req_ready
+  role: ready
+  semantic_class: null
+  channel: read_req_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Read request ready.
+  reset_value: '0'
+- name: read_req_payload
+  role: payload
+  semantic_class: address
+  channel: read_req_ch
+  direction: input
+  width: (NUM_ENGINES>1?$clog2(NUM_ENGINES):1)+(ROWS>1?$clog2(ROWS):1)
+  signed: false
+  semantic: Packed {engine_id,row_idx}.
+  reset_value: '0'
+- name: resp_valid
+  role: valid
+  semantic_class: null
+  channel: resp_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Response valid.
+  reset_value: '0'
+- name: resp_ready
+  role: ready
+  semantic_class: null
+  channel: resp_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Response sink ready.
+  reset_value: '0'
+- name: resp_payload
+  role: payload
+  semantic_class: data
+  channel: resp_ch
+  direction: output
+  width: RESULT_DATA_WIDTH
+  signed: false
+  semantic: Sign-extended accumulator word.
+  reset_value: '0'
+- name: busy_vec
+  role: busy
+  semantic_class: null
+  channel: null
+  direction: output
+  width: NUM_ENGINES
+  signed: false
+  semantic: Per-engine busy level.
+  reset_value: '0'
+- name: done_vec
+  role: completion
+  semantic_class: null
+  channel: null
+  direction: output
+  width: NUM_ENGINES
+  signed: false
+  semantic: Per-engine one-cycle completion pulse.
+  reset_value: '0'
+- name: error_sticky
+  role: error
+  semantic_class: null
+  channel: null
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Sticky protocol error flag until reset.
+  reset_value: '0'
+global_handshake_rules:
+  transfer_condition: A channel beat transfers only on rising clock edge with rst==0
+    and valid==1 and ready==1.
+  stall_behavior: For ready_valid channels, producer holds payload and metadata stable
+    while valid==1 and ready==0; if rst asserts, pending beat is aborted and producer
+    may drop valid next cycle.

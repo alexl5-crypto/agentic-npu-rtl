@@ -1,0 +1,44 @@
+functional:
+- Functional simulation status is recorded as NOT_RUN for this STATIC_ONLY collection
+  profile; no PASS claim is permitted without deterministic evidence.
+- For every legal packet (1..1024 bytes), concatenated emitted (length,value) pairs
+  decode exactly to original packet bytes.
+- Runs are maximal within a packet; adjacent equal-byte runs cannot remain unsplit.
+- Any run length >255 is split into consecutive 255-length pairs plus one remainder
+  in 1..254; zero-length pairs never appear.
+- Input beat boundary crossing does not break run matching; packet boundary always
+  breaks runs even if byte value repeats.
+- 'Output beat packing: lanes 0..out_count-1 contain ordered pairs; lanes out_count..7
+  are zero.'
+- Exactly one out_last transfer per legal packet; out_tag equals packet input tag.
+verification:
+- 'Protocol checks: transfers occur only on valid&&ready&&!rst; source stall stability
+  and output stall stability are enforced.'
+- 'Boundary tests: in_count=1 and 8, packet length=1 and 1024, alternating-byte worst-case
+  (1024 pairs, 128 output beats), all-equal-byte case (5 pairs for 1024 bytes).'
+- 'Illegal representable encodings: accepted in_count=0 or >8, mid-packet tag change,
+  and byte total overflow >1024 trigger malformed-packet drop/recovery behavior.'
+- 'Reset tests: reset during active packet and during output stall aborts pending
+  work; no stale out_valid/output payload after reset.'
+- Backpressure tests with arbitrary finite out_ready stalls and input bubbles show
+  no loss/duplication and stable stalled output fields.
+- 'Randomized regression: at least 100 randomized legal packets with randomized stalls/bubbles;
+  compare against independent canonical byte-RLE oracle.'
+- 'Latency bound check: with out_ready continuously high after final input beat acceptance,
+  final out_last transfer occurs within 64 cycles; with stalls, additional delay equals
+  counted out_valid&&!out_ready stall cycles.'
+rtl:
+- SystemVerilog synthesizable-only RTL; no forbidden constructs (real/shortreal/delay/force-release/classes).
+- Top module name is compute_top; public ports exactly clk,rst and listed in/out signals
+  only.
+- Single-clock synchronous active-high reset behavior matches contract; no output
+  valid while rst=1.
+- No dropped bytes, no duplicate bytes, no serialized substitute that violates required
+  per-beat lane capability or sustained full-input-beat rate with ready sink.
+fpga_handoff:
+- Vivado deterministic reports only (no estimated/fabricated metrics) for xcu280-fsvh2892-2L-e
+  OOC at 350 MHz target, 0.10 ns uncertainty, 0.25 ns I/O delays.
+- 'Resource ceilings must be checked against reported utilization limits: LUT<=200000,
+  FF<=350000, DSP<=32, BRAM36<=128.'
+- Collection flow permits baseline plus at most one evidence-backed optimization iteration
+  at unchanged constraints; retain artifact provenance for both runs.

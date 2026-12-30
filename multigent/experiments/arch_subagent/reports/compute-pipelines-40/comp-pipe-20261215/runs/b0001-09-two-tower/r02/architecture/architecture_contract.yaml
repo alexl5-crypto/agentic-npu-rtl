@@ -1,0 +1,362 @@
+design:
+  name: b0001_09_two_tower
+  version: '1.0'
+  description: Dual-engine INT16 GEMV projection core with resident per-row weights
+    and scalar readout.
+operations:
+- name: gemv_projection
+  kind: matrix_multiply
+  coverage_family: matrix_multiply
+  coverage_family_source: catalog
+  features:
+  - dimensions
+  - operand_values
+  - accumulation
+  - post_processing
+  feature_extensions:
+  - fixed_compile_time_shape
+  - gemv_matrix_vector_form
+  - per_engine_concurrent_start_mask
+  semantics: 'For each started engine e and each row r in [0,ROWS), acc[r] is initialized
+    to 0 at job start, then updated for k=0..K-1: acc[r] += signed48(signed16(W[e][r][k])
+    * signed16(X[e][k])). No bias/activation/quantization/saturation. Arithmetic is
+    exact two''s-complement INT16*INT16->INT32, accumulated in INT48.'
+  inputs:
+  - weight_tensor
+  - input_vector
+  - start_mask
+  - load_word
+  outputs:
+  - accumulator_matrix
+- name: result_readout
+  kind: indexed_read
+  coverage_family: novel_indexed_read
+  coverage_family_source: novel
+  features:
+  - single_addressed_result_read
+  - sign_extended_scalar_response
+  feature_extensions: []
+  semantics: When target engine is idle and result_valid=1, a read request returns
+    one 64-bit word containing sign-extended INT48 accumulator for requested row.
+    Response latency is READ_RESP_LATENCY cycles plus any resp channel backpressure
+    hold.
+  inputs:
+  - accumulator_matrix
+  - read_request
+  outputs:
+  - result_response
+data_types:
+- name: sint16
+  role: runtime_operand_element
+  width_bits: 16
+  signed: true
+  representation: two_complement
+  conversion_semantics: Loaded as raw 16-bit signed lane value.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: sint32
+  role: product
+  width_bits: 32
+  signed: true
+  representation: two_complement
+  conversion_semantics: Exact signed multiply result.
+  overflow_semantics: No overflow for 16x16 product in 32 bits.
+  rounding_semantics: N/A
+- name: sint48
+  role: accumulator
+  width_bits: 48
+  signed: true
+  representation: two_complement
+  conversion_semantics: Products sign-extended to 48 before accumulation.
+  overflow_semantics: Wrap modulo 2^48 if overflow outside declared safe K/values.
+  rounding_semantics: N/A
+- name: uint64
+  role: response_word
+  width_bits: 64
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: Bits[47:0]=accumulator, bits[63:48]=sign extension of bit47.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: uint512
+  role: load_bus
+  width_bits: 512
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: Low bits consumed per operand type; unused high bits ignored.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: start_mask_t
+  role: command_mask
+  width_bits: 2
+  signed: false
+  representation: bitmask
+  conversion_semantics: Bit i=1 requests engine i start.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: read_req_t
+  role: read_index
+  width_bits: 8
+  signed: false
+  representation: packed_fields
+  conversion_semantics: '{engine_id,row_idx}.'
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+data_objects:
+- name: weight_tensor
+  role: resident_weights_per_engine_row_k
+  data_type: sint16
+  dimensions:
+  - engine_idx
+  - row_idx
+  - k_idx
+  producer: external
+  consumers:
+  - gemv_projection
+  external: true
+- name: input_vector
+  role: runtime_vector_per_engine_k
+  data_type: sint16
+  dimensions:
+  - engine_idx
+  - k_idx
+  producer: external
+  consumers:
+  - gemv_projection
+  external: true
+- name: start_mask
+  role: job_start_selection
+  data_type: start_mask_t
+  dimensions: []
+  producer: external
+  consumers:
+  - gemv_projection
+  external: true
+- name: accumulator_matrix
+  role: retained_row_results
+  data_type: sint48
+  dimensions:
+  - engine_idx
+  - row_idx
+  producer: gemv_projection
+  consumers:
+  - result_readout
+  external: false
+- name: read_request
+  role: engine_row_selector
+  data_type: read_req_t
+  dimensions: []
+  producer: external
+  consumers:
+  - result_readout
+  external: true
+- name: result_response
+  role: scalar_result_word
+  data_type: uint64
+  dimensions: []
+  producer: result_readout
+  consumers:
+  - external
+  external: true
+- name: load_word
+  role: loader_data_word
+  data_type: uint512
+  dimensions: []
+  producer: external
+  consumers:
+  - gemv_projection
+  external: true
+dimensions:
+- name: engine_idx
+  semantic: Engine index, legal 0 <= idx < NUM_ENGINES. Default max exclusive 2.
+  minimum: 0
+  maximum: 2
+  runtime_configurable: false
+  bound_parameter: NUM_ENGINES
+  range_kind: index
+- name: row_idx
+  semantic: Output row index, legal 0 <= idx < ROWS. Default max exclusive 128.
+  minimum: 0
+  maximum: 128
+  runtime_configurable: false
+  bound_parameter: ROWS
+  range_kind: index
+- name: k_idx
+  semantic: Inner-product element index, legal 0 <= idx < K. Default max exclusive
+    512.
+  minimum: 0
+  maximum: 512
+  runtime_configurable: false
+  bound_parameter: K
+  range_kind: index
+- name: k_word_idx
+  semantic: Vector/weight word index where one word has LANES elements, legal 0 <=
+    idx < K_WORDS. Default max exclusive 32.
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: K_WORDS
+  range_kind: index
+parameters:
+- name: NUM_ENGINES
+  default_value: '2'
+  legality_constraint: integer >=1
+  description: Number of physically instantiated GEMV engines.
+- name: ROWS
+  default_value: '128'
+  legality_constraint: integer >=1
+  description: Rows per projection matrix per engine.
+- name: LANES
+  default_value: '16'
+  legality_constraint: integer >=1
+  description: INT16 lanes per loaded word and per compute step.
+- name: K
+  default_value: '512'
+  legality_constraint: integer >=1 and (K % LANES)==0
+  description: Dot-product length.
+- name: K_WORDS
+  default_value: '32'
+  legality_constraint: integer >=1 and K_WORDS == (K/LANES)
+  description: Words per row/vector.
+- name: LOAD_DATA_WIDTH
+  default_value: '512'
+  legality_constraint: integer >= (16*LANES)
+  description: Loader data bus width.
+- name: RESULT_DATA_WIDTH
+  default_value: '64'
+  legality_constraint: integer == 64
+  description: Read response bus width.
+- name: ACC_WIDTH
+  default_value: '48'
+  legality_constraint: integer == 48
+  description: Accumulator width.
+- name: COMPUTE_PIPE_STAGES
+  default_value: '6'
+  legality_constraint: integer >=1
+  description: Pipeline depth from first accepted operand step to final accumulation
+    visibility.
+- name: READ_RESP_LATENCY
+  default_value: '2'
+  legality_constraint: integer >=1
+  description: Registered read-response pipeline latency.
+compute:
+  organization: Two independent identical GEMV engines; each engine processes all
+    ROWS in parallel per k-word step.
+  dataflow: 'For each engine: synchronous BRAM read of one vector word and one word
+    from every row weight bank each step; vector word is registered and broadcast
+    through cp_operand_broadcast groups to row reducers.'
+  parallelism: Engine-level parallelism NUM_ENGINES concurrent; per engine row parallelism
+    ROWS; per row lane parallelism LANES.
+  scheduling: 'Non-overlapped per-engine job FSM: load phase while idle, start, K_WORDS
+    compute steps at II=1, fixed drain, done/idle readout. No in-engine multi-job
+    queue.'
+storage:
+- name: weight_banks
+  stored_objects:
+  - weight_tensor
+  capacity_expression: NUM_ENGINES * ROWS * K_WORDS * (16*LANES) bits
+  capacity_at_default_parameters: 8388608
+  access_pattern: 'Per engine and per cycle during compute: read all ROWS banks at
+    current k_word_idx; during idle load: single addressed write to selected row bank.'
+  port_requirements: Each row bank true dual-port behavior not required; one synchronous
+    port supporting either write (idle load) or read (compute).
+  implementation_hint: Generate-scoped per-row block RAM arrays, RAM_STYLE=block,
+    one always_ff process per bank.
+  reuse_semantics: Resident across jobs until overwritten.
+  lifetime: Persistent, unreset.
+- name: vector_bank
+  stored_objects:
+  - input_vector
+  capacity_expression: NUM_ENGINES * K_WORDS * (16*LANES) bits
+  capacity_at_default_parameters: 262144
+  access_pattern: Per engine compute step one synchronous read at k_word_idx; idle
+    load writes addressed word.
+  port_requirements: One synchronous read/write port per engine bank with mutually
+    exclusive read/idle-write by phase.
+  implementation_hint: Block RAM per engine.
+  reuse_semantics: Used for one or many jobs until overwritten.
+  lifetime: Persistent, unreset.
+- name: accumulator_regs
+  stored_objects:
+  - accumulator_matrix
+  capacity_expression: NUM_ENGINES * ROWS * ACC_WIDTH bits
+  capacity_at_default_parameters: 12288
+  access_pattern: All rows updated each compute step; addressed read through hierarchical
+    mux when idle.
+  port_requirements: Register array; one write/update path per row each cycle.
+  implementation_hint: Per-row registers/DSP P feedback state; no monolithic multiwrite
+    RAM.
+  reuse_semantics: Cleared on start of that engine job; read while idle.
+  lifetime: Valid after done until next start or reset invalidation.
+pipeline:
+- stage: S0_load_read_addr
+  responsibility: Issue k_word_idx reads for vector and all row weight banks.
+  registered: true
+  valid_behavior: Active when engine busy and step counter in range.
+  stall_behavior: No internal stall; step advances each cycle while busy.
+- stage: S1_vector_broadcast
+  responsibility: Register vector word and distribute via cp_operand_broadcast groups
+    to row clusters.
+  registered: true
+  valid_behavior: Broadcast valid follows compute valid.
+  stall_behavior: No stall path; fixed-rate internal pipeline.
+- stage: S2_products
+  responsibility: Per row, LANES signed multipliers produce INT32 products.
+  registered: true
+  valid_behavior: Products valid on compute valid.
+  stall_behavior: No stall path.
+- stage: S3_reduction
+  responsibility: Balanced registered tree sums LANES products to one INT48 row increment.
+  registered: true
+  valid_behavior: One increment per row per valid step.
+  stall_behavior: No stall path.
+- stage: S4_accumulate
+  responsibility: Add row increment into row accumulator state.
+  registered: true
+  valid_behavior: For each row, acc<=acc+inc.
+  stall_behavior: No stall path.
+- stage: S5_read_response
+  responsibility: Handle read_req acceptance, capture selected accumulator, emit resp
+    after READ_RESP_LATENCY and hold under resp backpressure.
+  registered: true
+  valid_behavior: Transfer only when resp_valid&&resp_ready.
+  stall_behavior: Payload stable while resp_valid&& !resp_ready.
+control:
+  strategy: Top-level decoupled ready/valid ingress with per-engine FSM (IDLE,RUN,DRAIN,DONE_PULSE).
+  state_progression: 'IDLE accepts load/read and start inclusion. On accepted cmd
+    with mask bit=1 and engine idle: clear accumulators, set busy, step=0. RUN advances
+    step until K_WORDS-1 issued, then DRAIN counts COMPUTE_PIPE_STAGES, then busy
+    deassert and one-cycle done pulse.'
+  counters:
+  - per_engine_step_counter width clog2(K_WORDS+1)
+  - per_engine_drain_counter width clog2(COMPUTE_PIPE_STAGES+1)
+  error_behavior: error_sticky sets high on accepted illegal transfer (load to busy
+    engine, read while busy, cmd_valid with zero mask). Illegal transfer does not
+    mutate operand memories or accumulators.
+  error_recovery: Synchronous reset clears error_sticky and control state; no separate
+    clear command.
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: Reset clears FSM state, busy/done/valid/error and result-valid flags;
+    pending handshakes are aborted; operand BRAM contents unchanged.
+latency_model: 'Compute completion (done pulse) for one started engine with no reset
+  and no ingress stalls: K_WORDS + COMPUTE_PIPE_STAGES cycles after cmd transfer cycle
+  (cmd acceptance edge is cycle 0). Read response: READ_RESP_LATENCY cycles from accepted
+  read_req to resp_valid assertion, plus any downstream backpressure hold time.'
+architectural_invariants:
+- All NUM_ENGINES are physically instantiated and may run concurrently.
+- Each engine uses exactly ROWS row accumulators and LANES products per row-step.
+- load and compute are mutually exclusive per engine (load legal only when engine
+  idle).
+- ready/valid transfer condition is ready && valid on rising clock when rst=0.
+- During stall, channel payload/metadata/last remain stable until transfer or reset.
+- Reset suppresses transfers in that cycle and may withdraw pending valid outputs.
+open_assumptions:
+- Only GEMV path is implemented from the request; no GEMM matrix-matrix path exposed
+  in this top interface.
+- Complex 49-bit beamforming combine is out of scope for this interface revision and
+  not emitted on resp_payload.
+- No exhaustive illegal-encoding taxonomy beyond defined illegal classes (busy-load,
+  busy-read, zero-mask cmd).
+- K, ROWS, LANES are compile-time constants for this build; no runtime shape programming.

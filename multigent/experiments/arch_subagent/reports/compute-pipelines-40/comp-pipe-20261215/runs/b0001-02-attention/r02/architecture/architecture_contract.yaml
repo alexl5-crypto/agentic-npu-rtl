@@ -1,0 +1,455 @@
+design:
+  name: b0001_02_attention_top
+  version: '1.0'
+  description: Four concurrent fixed-tile INT16xINT16->INT48 score GEMM engines for
+    attention Q*K^T tiles (32x32x64 per engine).
+operations:
+- name: gemm_score_compute
+  kind: compute
+  coverage_family: matrix_multiply
+  coverage_family_source: catalog
+  features:
+  - dimensions
+  - operand_values
+  - accumulation
+  - post_processing
+  feature_extensions:
+  - fixed_compile_time_shape
+  - nearest_neighbor_systolic_forwarding
+  - per_engine_concurrent_execution
+  - explicit_start_mask
+  - int16_int16_int48_mac
+  semantics: For each selected engine e and each output coordinate (m,n), compute
+    S[e,m,n]=Init[e,m,n]+sum_{k=0..TILE_K-1}(A[e,m,k]*B[e,n,k]) where A and B are
+    signed INT16, product is exact signed INT32, accumulation is signed INT48. No
+    bias, scaling, masking, softmax, activation, quantization, or saturation.
+  inputs:
+  - a_operand_tensor
+  - b_operand_tensor
+  - start_command
+  outputs:
+  - engine_accumulators
+  - engine_done_flags
+  - engine_busy_flags
+- name: result_readout
+  kind: read
+  coverage_family: novel_indexed_result_read
+  coverage_family_source: novel
+  features:
+  - indexed_single_value_read
+  - sign_extended_response
+  - idle_done_read_window
+  feature_extensions: []
+  semantics: Accept addressed read request (engine,row,col); return one 64-bit response
+    containing sign-extended selected INT48 accumulator. Requests for busy engines
+    are illegal and ignored with sticky_error set.
+  inputs:
+  - result_read_request
+  - engine_accumulators
+  - sticky_error_flags
+  outputs:
+  - result_read_response
+- name: operand_load
+  kind: write
+  coverage_family: novel_operand_loader
+  coverage_family_source: novel
+  features:
+  - dual_channel_atomic_load
+  - separate_control_and_data
+  - full_word_writes_only
+  - idle_only_loading
+  feature_extensions: []
+  semantics: One load beat is accepted only when load_ctrl and load_data transfer
+    atomically in same cycle. Control selects engine/operand/bank/group/address; data
+    carries up to 32 signed INT16 lanes. Writes are legal only when target engine
+    idle.
+  inputs:
+  - load_ctrl_word
+  - load_data_word
+  - engine_busy_flags
+  outputs:
+  - a_operand_tensor
+  - b_operand_tensor
+  - sticky_error_flags
+data_types:
+- name: sint16
+  role: operand_element
+  width_bits: 16
+  signed: true
+  representation: two_complement
+  conversion_semantics: Loaded lanes interpreted as signed 16-bit.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: sint32
+  role: product
+  width_bits: 32
+  signed: true
+  representation: two_complement
+  conversion_semantics: Exact multiply result from two sint16 operands.
+  overflow_semantics: No overflow for 16x16 multiply in 32 bits.
+  rounding_semantics: N/A
+- name: sint48
+  role: accumulator
+  width_bits: 48
+  signed: true
+  representation: two_complement
+  conversion_semantics: Products sign-extended to 48 before add.
+  overflow_semantics: Wrap if exceeded; legal TILE_K=64 and stated bound avoid overflow
+    in intended use.
+  rounding_semantics: N/A
+- name: uint20
+  role: load_control
+  width_bits: 20
+  signed: false
+  representation: unsigned
+  conversion_semantics: Bitfield decode only.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: uint512
+  role: load_data
+  width_bits: 512
+  signed: false
+  representation: packed_lanes
+  conversion_semantics: 32 lanes x 16 bits; unused high lanes ignored by group-lane
+    legality.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: uint12
+  role: start_or_read_req
+  width_bits: 12
+  signed: false
+  representation: unsigned
+  conversion_semantics: Bitfield decode only.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: uint64
+  role: result_response
+  width_bits: 64
+  signed: false
+  representation: packed_scalar
+  conversion_semantics: bits[47:0]=sint48 value, bits[63:48]=sign extension.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+- name: bitvec4
+  role: per_engine_status
+  width_bits: 4
+  signed: false
+  representation: bit_vector
+  conversion_semantics: Bit i corresponds to engine i.
+  overflow_semantics: N/A
+  rounding_semantics: N/A
+data_objects:
+- name: load_ctrl_word
+  role: external_load_control
+  data_type: uint20
+  dimensions: []
+  producer: external
+  consumers:
+  - operand_load
+  external: true
+- name: load_data_word
+  role: external_load_data
+  data_type: uint512
+  dimensions: []
+  producer: external
+  consumers:
+  - operand_load
+  external: true
+- name: start_command
+  role: start_mask_and_bank_select
+  data_type: uint12
+  dimensions: []
+  producer: external
+  consumers:
+  - gemm_score_compute
+  external: true
+- name: result_read_request
+  role: external_result_address
+  data_type: uint12
+  dimensions: []
+  producer: external
+  consumers:
+  - result_readout
+  external: true
+- name: result_read_response
+  role: external_result_value
+  data_type: uint64
+  dimensions: []
+  producer: result_readout
+  consumers:
+  - external
+  external: true
+- name: engine_busy_flags
+  role: per_engine_busy
+  data_type: bitvec4
+  dimensions:
+  - engine_idx
+  producer: gemm_score_compute
+  consumers:
+  - external
+  - operand_load
+  external: true
+- name: engine_done_flags
+  role: per_engine_done_pulse
+  data_type: bitvec4
+  dimensions:
+  - engine_idx
+  producer: gemm_score_compute
+  consumers:
+  - external
+  external: true
+- name: sticky_error_flags
+  role: per_engine_sticky_error
+  data_type: bitvec4
+  dimensions:
+  - engine_idx
+  producer: operand_load
+  consumers:
+  - external
+  - result_readout
+  external: true
+- name: a_operand_tensor
+  role: engine_local_A_rows
+  data_type: sint16
+  dimensions:
+  - engine_idx
+  - buffer_idx
+  - row_idx
+  - k_idx
+  producer: operand_load
+  consumers:
+  - gemm_score_compute
+  external: false
+- name: b_operand_tensor
+  role: engine_local_B_cols_transposed_k
+  data_type: sint16
+  dimensions:
+  - engine_idx
+  - buffer_idx
+  - col_idx
+  - k_idx
+  producer: operand_load
+  consumers:
+  - gemm_score_compute
+  external: false
+- name: engine_accumulators
+  role: engine_local_results
+  data_type: sint48
+  dimensions:
+  - engine_idx
+  - row_idx
+  - col_idx
+  producer: gemm_score_compute
+  consumers:
+  - result_readout
+  external: false
+dimensions:
+- name: engine_idx
+  semantic: Engine index, legal 0<=idx<NUM_ENGINES (default NUM_ENGINES=4).
+  minimum: 0
+  maximum: 4
+  runtime_configurable: false
+  bound_parameter: NUM_ENGINES
+  range_kind: index
+- name: row_idx
+  semantic: Row index within fixed tile, legal 0<=idx<TILE_M (default TILE_M=32).
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: TILE_M
+  range_kind: index
+- name: col_idx
+  semantic: Column index within fixed tile, legal 0<=idx<TILE_N (default TILE_N=32).
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: TILE_N
+  range_kind: index
+- name: k_idx
+  semantic: Reduction index, legal 0<=idx<TILE_K (default TILE_K=64).
+  minimum: 0
+  maximum: 64
+  runtime_configurable: false
+  bound_parameter: TILE_K
+  range_kind: index
+- name: buffer_idx
+  semantic: Operand buffer bank index, legal 0<=idx<OPERAND_BUFFERS (default 1).
+  minimum: 0
+  maximum: 1
+  runtime_configurable: false
+  bound_parameter: OPERAND_BUFFERS
+  range_kind: index
+parameters:
+- name: NUM_ENGINES
+  default_value: '4'
+  legality_constraint: NUM_ENGINES==4 for frozen measured build
+  description: Number of physically instantiated concurrent engines.
+- name: TILE_M
+  default_value: '32'
+  legality_constraint: TILE_M==32 for frozen measured build
+  description: Rows per engine tile.
+- name: TILE_N
+  default_value: '32'
+  legality_constraint: TILE_N==32 for frozen measured build
+  description: Columns per engine tile.
+- name: TILE_K
+  default_value: '64'
+  legality_constraint: 1<=TILE_K<=2048; frozen build uses 64
+  description: Reduction length.
+- name: OPERAND_W
+  default_value: '16'
+  legality_constraint: OPERAND_W==16
+  description: Operand lane width.
+- name: ACCUM_W
+  default_value: '48'
+  legality_constraint: ACCUM_W==48
+  description: Accumulator width.
+- name: LOAD_BUS_W
+  default_value: '512'
+  legality_constraint: LOAD_BUS_W==512
+  description: Load data payload width.
+- name: OPERAND_BUFFERS
+  default_value: '1'
+  legality_constraint: OPERAND_BUFFERS in {1,2}
+  description: A/B operand bank count per engine.
+- name: MAC_PIPE_STAGES
+  default_value: '1'
+  legality_constraint: MAC_PIPE_STAGES>=1
+  description: PE MAC pipeline depth parameter.
+compute:
+  organization: 4 independent engines, each a 32x32 systolic INT16 MAC grid
+  dataflow: nearest-neighbor systolic forwarding with one k-step per cycle after start
+  parallelism: All engines can run concurrently; each engine computes full 32x32 tile
+    in parallel PE fabric
+  scheduling: Per-engine single in-flight job; load while idle, then start, run-to-done,
+    then readout while idle/done.
+storage:
+- name: A_row_banks
+  stored_objects:
+  - a_operand_tensor
+  capacity_expression: NUM_ENGINES*OPERAND_BUFFERS*TILE_M*TILE_K*OPERAND_W bits
+  capacity_at_default_parameters: 131072
+  access_pattern: 'Per engine compute cycle: read TILE_M words at k_idx (one from
+    each row bank). Load phase: write one row/group address per accepted A load beat.'
+  port_requirements: Each row bank synchronous 1R/1W process; no load/compute overlap
+    on same engine so one physical BRAM port pair is sufficient.
+  implementation_hint: Declare each logical bank inside generate scope; RAM_STYLE=block.
+  reuse_semantics: Loaded once per job, reused across all TILE_N outputs for that
+    engine.
+  lifetime: From load acceptance until overwritten by later idle load.
+- name: B_col_banks
+  stored_objects:
+  - b_operand_tensor
+  capacity_expression: NUM_ENGINES*OPERAND_BUFFERS*TILE_N*TILE_K*OPERAND_W bits
+  capacity_at_default_parameters: 131072
+  access_pattern: 'Per engine compute cycle: read TILE_N words at k_idx (one from
+    each col bank). Load phase writes by selected column/group.'
+  port_requirements: Each col bank synchronous 1R/1W process; no same-engine load
+    during busy.
+  implementation_hint: Declare each logical bank inside generate scope; RAM_STYLE=block.
+  reuse_semantics: Loaded once per job, reused across all TILE_M outputs for that
+    engine.
+  lifetime: From load acceptance until overwritten.
+- name: Accumulator_registers
+  stored_objects:
+  - engine_accumulators
+  capacity_expression: NUM_ENGINES*TILE_M*TILE_N*ACCUM_W bits
+  capacity_at_default_parameters: 196608
+  access_pattern: Updated in compute path each cycle; addressed scalar read via registered
+    hierarchical mux in readout path.
+  port_requirements: Distributed register state; write-enable per PE accumulation
+    stage; one scalar sampled read per accepted result request.
+  implementation_hint: Per-PE regs or DSP P feedback state; no monolithic multiwrite
+    RAM.
+  reuse_semantics: Retained after done until next start with clear enabled.
+  lifetime: Valid between job completion and next clear/start or reset invalidation.
+- name: Load_dispatch_queues
+  stored_objects:
+  - load_ctrl_word
+  - load_data_word
+  capacity_expression: NUM_ENGINES*2*532 bits data plus handshake state (via cp_load_dispatch
+    with CMD_W=532, DESTS=NUM_ENGINES)
+  capacity_at_default_parameters: 4256
+  access_pattern: Top accepts atomic load packet then dispatches to per-engine queue.
+  port_requirements: Ready/valid elastic staging per destination.
+  implementation_hint: Use cp_load_dispatch (includes per-destination cp_elastic_stage).
+  reuse_semantics: Transient transport decoupling only.
+  lifetime: Until consumed by target engine local loader.
+pipeline:
+- stage: S0_load_admission
+  responsibility: Atomic acceptance of load_ctrl+load_data into 532-bit packet and
+    dispatch enqueue.
+  registered: true
+  valid_behavior: Transfer only when both channels satisfy ready&&valid same cycle.
+  stall_behavior: If any target queue not ready, both load channels backpressure;
+    payloads must remain stable while stalled.
+- stage: S1_engine_load_decode_write
+  responsibility: Decode packet fields and perform synchronous BRAM write to selected
+    engine/buffer/operand/group/address.
+  registered: true
+  valid_behavior: One accepted packet triggers one write transaction.
+  stall_behavior: Engine local loader may deassert queue ready; upstream holds packet.
+- stage: S2_compute
+  responsibility: Iterate k counter, feed systolic fabric, update accumulators, track
+    fill/drain and done pulse.
+  registered: true
+  valid_behavior: Runs only for started engines with busy=1.
+  stall_behavior: No external stall input; internal progression each clock unless
+    reset.
+- stage: S3_result_read_mux
+  responsibility: Capture read request, sample addressed accumulator, register sign-extended
+    response.
+  registered: true
+  valid_behavior: Req accepted only when target engine idle/done and response channel
+    can be serviced.
+  stall_behavior: If result_rsp_ready=0 with valid=1, hold result_rsp_payload stable
+    until transfer.
+control:
+  strategy: Per-engine FSM (IDLE, RUN, DRAIN, DONE) plus top-level transport arbitration.
+  state_progression: IDLE accepts loads and optional start selection. start transfer
+    with bit set and engine idle enters RUN (k=0). After k loop and drain latency,
+    pulse done and enter DONE/IDLE-busy=0. Next legal start may begin same or later
+    cycle per handshake readiness.
+  counters:
+  - per_engine_k_counter (0..TILE_K) sentinel-representable
+  - per_engine_fill_drain_counter
+  - result_req_engine,row,col decoded indices
+  error_behavior: Illegal load/start/read addressing or busy-state violation sets
+    sticky_error[engine]; command is ignored (no state mutation except error bit).
+  error_recovery: Reset clears sticky_error and control state; no dedicated clear
+    command.
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: 'On rst=1: FSM->IDLE, busy=0, done=0, response valid=0, load/start/result
+    ready deasserted for that cycle, sticky_error=0, result validity invalidated.
+    Operand memories and accumulator data bits are not bulk-cleared; validity is cleared.'
+latency_model: No strict minimum guarantee. For each selected engine with no reset
+  and no load/read traffic interference, completion occurs within finite bound B =
+  TILE_K + TILE_M + TILE_N + MAC_PIPE_STAGES + 8 cycles after accepted start. result_read_response
+  appears after accepted request in bounded 1..3 cycles depending on pipeline occupancy
+  and output backpressure.
+architectural_invariants:
+- Exactly NUM_ENGINES physical engines instantiated.
+- Each engine has TILE_M*TILE_N physical product lanes (one INT16 multiply per lane
+  mapped to one DSP48E2 MAC datapath).
+- Load accepted only when target engine busy=0.
+- A and B operand banks are independent per row/column and declared within generate
+  scopes.
+- At most one active compute job per engine.
+- done pulse is one-cycle per completed start event per engine.
+- result_rsp_payload is stable while result_rsp_valid=1 and result_rsp_ready=0.
+- Reset aborts pending handshakes and invalidates pre-reset partial work visibility.
+open_assumptions:
+- Design implements only GEMM score engines; GEMV notes in request are treated as
+  non-applicable template text.
+- 'load_ctrl_payload[19:0] encoding frozen as: [19:18]=engine_id, [17]=operand_sel(0:A,1:B),
+  [16]=buffer_idx, [15:11]=group_idx(row or col), [10:5]=k_addr, [4:0]=reserved_zero.'
+- 'start_payload[11:0] encoding frozen as: [3:0]=engine_start_mask, [4]=a_buffer_select,
+  [5]=b_buffer_select, [6]=sum_clear_enable, [11:7]=reserved_zero.'
+- 'result_req_payload[11:0] encoding frozen as: [11:10]=engine_id, [9:5]=row_idx,
+  [4:0]=col_idx.'
+- For OPERAND_BUFFERS=1, buffer select bits must be zero; nonzero is illegal and sets
+  sticky_error.
+- STATIC_ONLY trajectory overrides randomized functional verification requirement;
+  functional simulation status is NOT_RUN by contract trajectory.

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checkpoint": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/fixed-source/physical/synthesized.dcp",
+  "checkpoint_sha256": "f34e24f68d9ce31c958bfbe3cfc311fb7d8a673c9158d75265c0a53e822e1ea5",
+  "placement_tcl_sha256": "4a4f56db0afcf95eec39883b5ce64a272440530f4656529ca7cb1f85b3ee178d",
+  "log_sha256": "3a231e6e72b719d4d90dbb82a0f7ac80a877338fa6c64db5857f3a7ec5893b3d",
+  "bindings": [
+    {
+      "engine": "g_eng[0].u_engine",
+      "slr": "SLR0",
+      "slr_sites": 85579,
+      "dsp_sites": 2880
+    },
+    {
+      "engine": "g_eng[1].u_engine",
+      "slr": "SLR1",
+      "slr_sites": 88565,
+      "dsp_sites": 3072
+    },
+    {
+      "engine": "g_eng[2].u_engine",
+      "slr": "SLR2",
+      "slr_sites": 84735,
+      "dsp_sites": 3072
+    }
+  ],
+  "vivado_warnings": [
+    "WARNING: [Vivado 12-4775] Pblock ranges need to include all sites of a tile. The following ranges will be automatically aligned to a tile boundary: LAGUNA_X0Y118:LAGUNA_X0Y118, LAGUNA_X0Y119:LAGUNA_X0Y119, LAGUNA_X1Y118:LAGUNA_X1Y118, LAGUNA_X1Y119:LAGUNA_X1Y119, LAGUNA_X2Y118:LAGUNA_X2Y118, LAGUNA_X2Y119:LAGUNA_X2Y119, LAGUNA_X3Y118:LAGUNA...",
+    "WARNING: [Vivado 12-4775] Pblock ranges need to include all sites of a tile. The following ranges will be automatically aligned to a tile boundary: LAGUNA_X0Y358:LAGUNA_X0Y358, LAGUNA_X0Y359:LAGUNA_X0Y359, LAGUNA_X1Y358:LAGUNA_X1Y358, LAGUNA_X1Y359:LAGUNA_X1Y359, LAGUNA_X2Y358:LAGUNA_X2Y358, LAGUNA_X2Y359:LAGUNA_X2Y359, LAGUNA_X3Y358:LAGUNA...",
+    "WARNING: [Vivado 12-4775] Pblock ranges need to include all sites of a tile. The following ranges will be automatically aligned to a tile boundary: DSP48E2_X0Y280:DSP48E2_X0Y280, DSP48E2_X0Y281:DSP48E2_X0Y281, RAMB18_X0Y287:RAMB18_X0Y287, RAMB18_X0Y286:RAMB18_X0Y286, RAMB18_X1Y287:RAMB18_X1Y287, RAMB18_X1Y286:RAMB18_X1Y286, DSP48E2_X1Y280:D..."
+  ]
+}

@@ -1,0 +1,5 @@
+PASS stereo K=96 4480 lanes, 4491 replies, 309 stall cycles, 192 compute clocks, overlap, reset and accumulation
+- /home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p3_stereo2.sv:160: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 244ns; walltime 2.968 s; speed 82.074 ns/s
+- Verilator: cpu 2.968 s on 1 threads; allocated 9 MB

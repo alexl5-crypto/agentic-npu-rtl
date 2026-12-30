@@ -1,0 +1,23 @@
+{
+  "components": [
+    {
+      "module": "cp_indexed_readout",
+      "boundary": "Measured critical boundary is the broad combinational accumulator-index mux into a central result register. Replace that boundary with hierarchical registered selection from live per-PE/per-row accumulators to scalar readout.",
+      "admission": "Admit a read issue only when the top-level result-response slot is available (ready/credit equivalent) so each issued index returns exactly one ordered response. Compute datapath remains unchanged; readout is sideband during done/idle.",
+      "parameter_bindings": "ROWS=32, COLS=48, WORD_W=48, TILE_ROWS=4, TILE_COLS=4, ROW_W=5, COL_W=6"
+    },
+    {
+      "module": "cp_systolic_skew",
+      "boundary": "Correctness boundary is GEMM ingress alignment: directed evidence showed missing lane skew. Insert per-lane fixed delay (lane i delayed by i cycles) on 16-bit lane streams before systolic forwarding.",
+      "admission": "No extra buffering contract beyond existing valid propagation; bubbles shift as zeros. Start/done bound must include skew fill/drain latency term.",
+      "parameter_bindings": "LANES=32, DATA_W=16"
+    }
+  ],
+  "handoff": "Smallest measured intervention: keep existing operand banks, loader, engine concurrency, and result storage semantics; add only registered readout collection and required lane skew repair. Boundary crossings: cp_indexed_readout carries row_idx[4:0], col_idx[5:0], and returns sign-extended result payload from 48-bit accumulator selection with aligned valid; cp_systolic_skew carries 32x16-bit lane vectors plus valid/bubble timing. Throughput impact: compute II unchanged; scalar readout remains one addressed word per accepted issue (not DMA). Latency impact: read-response latency becomes deterministic cp_indexed_readout latency; no-stall done bound must explicitly include skew fill/drain (max lane delay 31 cycles on skewed ingress).",
+  "selected": [
+    "cp_indexed_readout",
+    "cp_systolic_skew"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

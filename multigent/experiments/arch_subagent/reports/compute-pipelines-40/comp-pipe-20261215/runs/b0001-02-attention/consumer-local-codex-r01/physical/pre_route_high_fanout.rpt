@@ -1,0 +1,85 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Wed Dec 16 14:13:03 2026
+| Host         : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 64 -timing -file pre_route_high_fanout.rpt
+| Design       : b0001_02_attention_top
+| Device       : xcu280
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++------------------------------------------------------------------+--------+-------------+-----------------+-----------------+
+| Net Name                                                         | Fanout | Driver Type | Worst Slack(ns) | Worst Delay(ns) |
++------------------------------------------------------------------+--------+-------------+-----------------+-----------------+
+| rst                                                              | 133486 | PORT        |             inf |           0.000 |
+| result_req_payload[0]                                            |  49152 | PORT        |             inf |           0.000 |
+| result_req_payload[1]                                            |  49152 | PORT        |             inf |           0.000 |
+| result_req_payload[5]                                            |  24576 | PORT        |             inf |           0.000 |
+| result_req_payload[6]                                            |  12288 | PORT        |             inf |           0.000 |
+| u_load_queue/local_queue[1].u_queue/start_payload[10]            |   2443 | LUT4        |           0.088 |           1.496 |
+| u_load_queue/local_queue[1].u_queue/start_payload[11]            |   2443 | LUT4        |           0.102 |           1.755 |
+| u_load_queue/local_queue[1].u_queue/start_payload[8]             |   2443 | LUT4        |           0.156 |           1.672 |
+| u_load_queue/local_queue[1].u_queue/start_payload[9]             |   2443 | LUT4        |           0.080 |           1.848 |
+| gen_eng[0].u_engine/gen_control_row[0].gen_control_col[0].step_q |   2368 | FDRE        |           0.778 |           2.057 |
+| gen_eng[0].u_engine/gen_control_row[0].gen_control_col[1].step_q |   2368 | FDRE        |           0.515 |           2.367 |
+| gen_eng[0].u_engine/gen_control_row[0].gen_control_col[2].step_q |   2368 | FDRE        |           0.553 |           2.332 |
+| gen_eng[0].u_engine/gen_control_row[1].gen_control_col[0].step_q |   2368 | FDRE        |           0.539 |           2.284 |
+| gen_eng[0].u_engine/gen_control_row[1].gen_control_col[1].step_q |   2368 | FDRE        |           0.399 |           2.421 |
+| gen_eng[0].u_engine/gen_control_row[1].gen_control_col[2].step_q |   2368 | FDRE        |           0.563 |           2.323 |
+| gen_eng[0].u_engine/gen_control_row[2].gen_control_col[0].step_q |   2368 | FDRE        |           0.468 |           2.407 |
+| gen_eng[0].u_engine/gen_control_row[2].gen_control_col[1].step_q |   2368 | FDRE        |           0.363 |           2.465 |
+| gen_eng[0].u_engine/gen_control_row[2].gen_control_col[2].step_q |   2368 | FDRE        |           0.410 |           2.467 |
+| gen_eng[1].u_engine/gen_control_row[0].gen_control_col[0].step_q |   2368 | FDRE        |           1.199 |           1.708 |
+| gen_eng[1].u_engine/gen_control_row[0].gen_control_col[1].step_q |   2368 | FDRE        |           0.717 |           2.166 |
+| gen_eng[1].u_engine/gen_control_row[0].gen_control_col[2].step_q |   2368 | FDRE        |           0.666 |           2.197 |
+| gen_eng[1].u_engine/gen_control_row[1].gen_control_col[0].step_q |   2368 | FDRE        |           0.812 |           2.055 |
+| gen_eng[1].u_engine/gen_control_row[1].gen_control_col[1].step_q |   2368 | FDRE        |           0.807 |           2.089 |
+| gen_eng[1].u_engine/gen_control_row[1].gen_control_col[2].step_q |   2368 | FDRE        |           0.462 |           2.413 |
+| gen_eng[1].u_engine/gen_control_row[2].gen_control_col[0].step_q |   2368 | FDRE        |           0.419 |           2.473 |
+| gen_eng[1].u_engine/gen_control_row[2].gen_control_col[1].step_q |   2368 | FDRE        |           0.748 |           2.206 |
+| gen_eng[1].u_engine/gen_control_row[2].gen_control_col[2].step_q |   2368 | FDRE        |           0.518 |           2.352 |
+| gen_eng[2].u_engine/gen_control_row[0].gen_control_col[0].step_q |   2368 | FDRE        |           0.886 |           2.003 |
+| gen_eng[2].u_engine/gen_control_row[0].gen_control_col[1].step_q |   2368 | FDRE        |           0.698 |           2.196 |
+| gen_eng[2].u_engine/gen_control_row[0].gen_control_col[2].step_q |   2368 | FDRE        |           0.859 |           2.023 |
+| gen_eng[2].u_engine/gen_control_row[1].gen_control_col[0].step_q |   2368 | FDRE        |           0.620 |           2.256 |
+| gen_eng[2].u_engine/gen_control_row[1].gen_control_col[1].step_q |   2368 | FDRE        |           0.730 |           2.149 |
+| gen_eng[2].u_engine/gen_control_row[1].gen_control_col[2].step_q |   2368 | FDRE        |           0.732 |           2.142 |
+| gen_eng[2].u_engine/gen_control_row[2].gen_control_col[0].step_q |   2368 | FDRE        |           0.992 |           1.965 |
+| gen_eng[2].u_engine/gen_control_row[2].gen_control_col[1].step_q |   2368 | FDRE        |           0.652 |           2.228 |
+| gen_eng[2].u_engine/gen_control_row[2].gen_control_col[2].step_q |   2368 | FDRE        |           0.318 |           2.556 |
+| gen_eng[3].u_engine/gen_control_row[0].gen_control_col[0].step_q |   2368 | FDRE        |           0.832 |           2.056 |
+| gen_eng[3].u_engine/gen_control_row[0].gen_control_col[1].step_q |   2368 | FDRE        |           0.680 |           2.180 |
+| gen_eng[3].u_engine/gen_control_row[0].gen_control_col[2].step_q |   2368 | FDRE        |           0.812 |           2.030 |
+| gen_eng[3].u_engine/gen_control_row[1].gen_control_col[0].step_q |   2368 | FDRE        |           0.780 |           2.040 |
+| gen_eng[3].u_engine/gen_control_row[1].gen_control_col[1].step_q |   2368 | FDRE        |           0.623 |           2.236 |
+| gen_eng[3].u_engine/gen_control_row[1].gen_control_col[2].step_q |   2368 | FDRE        |           0.780 |           2.103 |
+| gen_eng[3].u_engine/gen_control_row[2].gen_control_col[0].step_q |   2368 | FDRE        |           0.928 |           1.900 |
+| gen_eng[3].u_engine/gen_control_row[2].gen_control_col[1].step_q |   2368 | FDRE        |           0.708 |           2.181 |
+| gen_eng[3].u_engine/gen_control_row[2].gen_control_col[2].step_q |   2368 | FDRE        |           0.622 |           2.261 |
+| gen_eng[0].u_engine/gen_control_row[0].gen_control_col[3].step_q |   1960 | FDRE        |           0.387 |           2.504 |
+| gen_eng[0].u_engine/gen_control_row[1].gen_control_col[3].step_q |   1960 | FDRE        |           0.093 |           2.794 |
+| gen_eng[0].u_engine/gen_control_row[2].gen_control_col[3].step_q |   1960 | FDRE        |           0.065 |           2.758 |
+| gen_eng[0].u_engine/gen_control_row[3].gen_control_col[0].step_q |   1960 | FDRE        |           0.455 |           2.412 |
+| gen_eng[0].u_engine/gen_control_row[3].gen_control_col[1].step_q |   1960 | FDRE        |           0.699 |           2.129 |
+| gen_eng[0].u_engine/gen_control_row[3].gen_control_col[2].step_q |   1960 | FDRE        |           0.583 |           2.278 |
+| gen_eng[1].u_engine/gen_control_row[0].gen_control_col[3].step_q |   1960 | FDRE        |           0.613 |           2.276 |
+| gen_eng[1].u_engine/gen_control_row[1].gen_control_col[3].step_q |   1960 | FDRE        |           0.306 |           2.572 |
+| gen_eng[1].u_engine/gen_control_row[2].gen_control_col[3].step_q |   1960 | FDRE        |           0.458 |           2.363 |
+| gen_eng[1].u_engine/gen_control_row[3].gen_control_col[0].step_q |   1960 | FDRE        |           0.512 |           2.326 |
+| gen_eng[1].u_engine/gen_control_row[3].gen_control_col[1].step_q |   1960 | FDRE        |           0.338 |           2.539 |
+| gen_eng[1].u_engine/gen_control_row[3].gen_control_col[2].step_q |   1960 | FDRE        |           0.079 |           2.791 |
+| gen_eng[2].u_engine/gen_control_row[0].gen_control_col[3].step_q |   1960 | FDRE        |           0.475 |           2.350 |
+| gen_eng[2].u_engine/gen_control_row[1].gen_control_col[3].step_q |   1960 | FDRE        |           0.413 |           2.460 |
+| gen_eng[2].u_engine/gen_control_row[2].gen_control_col[3].step_q |   1960 | FDRE        |           0.133 |           2.668 |
+| gen_eng[2].u_engine/gen_control_row[3].gen_control_col[0].step_q |   1960 | FDRE        |           0.580 |           2.293 |
+| gen_eng[2].u_engine/gen_control_row[3].gen_control_col[1].step_q |   1960 | FDRE        |           0.210 |           2.621 |
+| gen_eng[2].u_engine/gen_control_row[3].gen_control_col[2].step_q |   1960 | FDRE        |           0.148 |           2.665 |
+| gen_eng[3].u_engine/gen_control_row[0].gen_control_col[3].step_q |   1960 | FDRE        |           0.808 |           2.047 |
++------------------------------------------------------------------+--------+-------------+-----------------+-----------------+
+
+

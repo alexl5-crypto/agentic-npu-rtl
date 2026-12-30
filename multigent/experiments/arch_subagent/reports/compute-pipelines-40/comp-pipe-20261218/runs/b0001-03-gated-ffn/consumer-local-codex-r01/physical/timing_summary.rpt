@@ -1,0 +1,581 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Fri Dec 18 05:22:38 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing_summary -report_unconstrained -file timing_summary.rpt
+| Design            : b0001_03_gated_ffn_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (546)
+6. checking no_output_delay (71)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (546)
+--------------------------------
+ There are 546 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (71)
+--------------------------------
+ There are 71 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     -0.268      -14.930                    282               488583        0.019        0.000                      0               488583        1.276        0.000                       0                101367  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock    Waveform(ns)         Period(ns)      Frequency(MHz)
+-----    ------------         ----------      --------------
+primary  {0.000 1.818}        3.636           275.028         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+primary            -0.268      -14.930                    282               488583        0.019        0.000                      0               488583        1.276        0.000                       0                101367  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)                                    
+(none)        primary                     
+(none)                      primary       
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  primary
+  To Clock:  primary
+
+Setup :          282  Failing Endpoints,  Worst Slack       -0.268ns,  Total Violation      -14.930ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.019ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        1.276ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.268ns  (required time - arrival time)
+  Source:                 GEN_ENG[0].u_engine/clear_wave_reg[35]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            GEN_ENG[0].u_engine/GEN_PE_ROW[4].GEN_PE_COL[31].u_pe/acc_q_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        3.677ns  (logic 0.116ns (3.155%)  route 3.561ns (96.845%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=118034, unset)       0.030     0.030    GEN_ENG[0].u_engine/clk
+    SLICE_X37Y341        FDRE                                         r  GEN_ENG[0].u_engine/clear_wave_reg[35]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y341        FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.079     0.109 r  GEN_ENG[0].u_engine/clear_wave_reg[35]/Q
+                         net (fo=2, routed)           0.050     0.159    GEN_ENG[0].u_engine/GEN_PE_ROW[30].GEN_PE_COL[5].u_pe/Q[0]
+    SLICE_X37Y341        LUT2 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.037     0.196 r  GEN_ENG[0].u_engine/GEN_PE_ROW[30].GEN_PE_COL[5].u_pe/acc_q_reg_i_1__76/O
+                         net (fo=32, routed)          3.511     3.707    GEN_ENG[0].u_engine/GEN_PE_ROW[4].GEN_PE_COL[31].u_pe/acc_q_reg/RSTP
+    DSP48E2_X26Y162      DSP_OUTPUT                                   r  GEN_ENG[0].u_engine/GEN_PE_ROW[4].GEN_PE_COL[31].u_pe/acc_q_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=118034, unset)       0.043     3.679    GEN_ENG[0].u_engine/GEN_PE_ROW[4].GEN_PE_COL[31].u_pe/acc_q_reg/CLK
+    DSP48E2_X26Y162      DSP_OUTPUT                                   r  GEN_ENG[0].u_engine/GEN_PE_ROW[4].GEN_PE_COL[31].u_pe/acc_q_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     3.679    
+                         clock uncertainty           -0.035     3.644    
+    DSP48E2_X26Y162      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.439    GEN_ENG[0].u_engine/GEN_PE_ROW[4].GEN_PE_COL[31].u_pe/acc_q_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.439    
+                         arrival time                          -3.707    
+  -------------------------------------------------------------------
+                         slack                                 -0.268    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.019ns  (arrival time - required time)
+  Source:                 GEN_ENG[0].u_engine/GEN_PE_ROW[12].GEN_PE_COL[29].u_pe/b_out_reg[11]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            GEN_ENG[0].u_engine/GEN_PE_ROW[13].GEN_PE_COL[29].u_pe/b_out_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (primary rise@0.000ns - primary rise@0.000ns)
+  Data Path Delay:        0.072ns  (logic 0.039ns (54.167%)  route 0.033ns (45.833%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=118034, unset)       0.012     0.012    GEN_ENG[0].u_engine/GEN_PE_ROW[12].GEN_PE_COL[29].u_pe/clk
+    SLICE_X117Y405       FDRE                                         r  GEN_ENG[0].u_engine/GEN_PE_ROW[12].GEN_PE_COL[29].u_pe/b_out_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X117Y405       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.039     0.051 r  GEN_ENG[0].u_engine/GEN_PE_ROW[12].GEN_PE_COL[29].u_pe/b_out_reg[11]/Q
+                         net (fo=1, routed)           0.033     0.084    GEN_ENG[0].u_engine/GEN_PE_ROW[13].GEN_PE_COL[29].u_pe/D[11]
+    SLICE_X117Y405       FDRE                                         r  GEN_ENG[0].u_engine/GEN_PE_ROW[13].GEN_PE_COL[29].u_pe/b_out_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=118034, unset)       0.018     0.018    GEN_ENG[0].u_engine/GEN_PE_ROW[13].GEN_PE_COL[29].u_pe/clk
+    SLICE_X117Y405       FDRE                                         r  GEN_ENG[0].u_engine/GEN_PE_ROW[13].GEN_PE_COL[29].u_pe/b_out_reg[11]/C
+                         clock pessimism              0.000     0.018    
+    SLICE_X117Y405       FDRE (Hold_CFF2_SLICEL_C_D)
+                                                      0.047     0.065    GEN_ENG[0].u_engine/GEN_PE_ROW[13].GEN_PE_COL[29].u_pe/b_out_reg[11]
+  -------------------------------------------------------------------
+                         required time                         -0.065    
+                         arrival time                           0.084    
+  -------------------------------------------------------------------
+                         slack                                  0.019    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         primary
+Waveform(ns):       { 0.000 1.818 }
+Period(ns):         3.636
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     RAMB18E2/CLKBWRCLK  n/a            1.569         3.636       2.067      RAMB18_X4Y147  GEN_ENG[0].u_engine/GEN_A_ROW[0].GEN_A_BANK[0].a_mem_reg_bram_0/CLKBWRCLK
+Low Pulse Width   Slow    RAMB18E2/CLKARDCLK  n/a            0.542         1.818       1.276      RAMB18_X4Y147  GEN_ENG[0].u_engine/GEN_A_ROW[0].GEN_A_BANK[0].a_mem_reg_bram_0/CLKARDCLK
+High Pulse Width  Slow    RAMB18E2/CLKARDCLK  n/a            0.542         1.818       1.276      RAMB18_X4Y147  GEN_ENG[0].u_engine/GEN_A_ROW[0].GEN_A_BANK[0].a_mem_reg_bram_0/CLKARDCLK
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 cmd_start_mask[1]
+                            (input port)
+  Destination:            cmd_ready
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        0.840ns  (logic 0.222ns (26.430%)  route 0.618ns (73.570%))
+  Logic Levels:           2  (LUT4=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  cmd_start_mask[1] (IN)
+                         net (fo=4, unset)            0.000     0.000    GEN_ENG[1].u_engine/cmd_start_mask[1]
+    SLICE_X115Y623       LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     0.099 f  GEN_ENG[1].u_engine/cmd_ready_INST_0_i_1/O
+                         net (fo=2, routed)           0.618     0.717    GEN_ENG[1].u_engine/cmd_ready_INST_0_i_1_n_0
+    SLICE_X111Y592       LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.123     0.840 r  GEN_ENG[1].u_engine/cmd_ready_INST_0/O
+                         net (fo=0)                   0.000     0.840    cmd_ready
+                                                                      r  cmd_ready (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 cmd_opcode[0]
+                            (input port)
+  Destination:            cmd_ready
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.014ns  (logic 0.014ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  cmd_opcode[0] (IN)
+                         net (fo=8, unset)            0.000     0.000    GEN_ENG[1].u_engine/cmd_opcode[0]
+    SLICE_X111Y592       LUT6 (Prop_F6LUT_SLICEM_I5_O)
+                                                      0.014     0.014 r  GEN_ENG[1].u_engine/cmd_ready_INST_0/O
+                         net (fo=0)                   0.000     0.014    cmd_ready
+                                                                      r  cmd_ready (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  primary
+  To Clock:  
+
+Max Delay            71 Endpoints
+Min Delay            71 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 result_valid_mask_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            cmd_ready
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        3.050ns  (logic 0.419ns (13.739%)  route 2.631ns (86.261%))
+  Logic Levels:           3  (LUT5=2 LUT6=1)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=118034, unset)       0.028     0.028    clk
+    SLICE_X110Y377       FDRE                                         r  result_valid_mask_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X110Y377       FDRE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.080     0.108 r  result_valid_mask_reg[0]/Q
+                         net (fo=3, routed)           2.210     2.318    GEN_ENG[1].u_engine/result_valid_mask[0]
+    SLR Crossing[1->2]   
+    SLICE_X111Y592       LUT5 (Prop_C6LUT_SLICEM_I3_O)
+                                                      0.123     2.441 r  GEN_ENG[1].u_engine/cmd_ready_INST_0_i_4/O
+                         net (fo=2, routed)           0.143     2.585    GEN_ENG[1].u_engine/cmd_ready_INST_0_i_4_n_0
+    SLICE_X111Y591       LUT5 (Prop_C5LUT_SLICEM_I4_O)
+                                                      0.068     2.653 r  GEN_ENG[1].u_engine/cmd_ready_INST_0_i_2/O
+                         net (fo=1, routed)           0.277     2.930    GEN_ENG[1].u_engine/cmd_ready_INST_0_i_2_n_0
+    SLICE_X111Y592       LUT6 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.148     3.078 r  GEN_ENG[1].u_engine/cmd_ready_INST_0/O
+                         net (fo=0)                   0.000     3.078    cmd_ready
+                                                                      r  cmd_ready (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 rsp_data_q_reg[25]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            rsp_data[25]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.037ns  (logic 0.037ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=118034, unset)       0.013     0.013    clk
+    SLICE_X85Y540        FDRE                                         r  rsp_data_q_reg[25]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X85Y540        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.037     0.050 r  rsp_data_q_reg[25]/Q
+                         net (fo=0)                   0.000     0.050    rsp_data[25]
+                                                                      r  rsp_data[25] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  primary
+
+Max Delay         79240 Endpoints
+Min Delay         79240 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 rst
+                            (input port)
+  Destination:            GEN_ENG[1].u_engine/GEN_B_COL[18].GEN_B_BANK[0].b_mem_reg_bram_0/ENBWREN
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        7.371ns  (logic 0.341ns (4.626%)  route 7.030ns (95.374%))
+  Logic Levels:           3  (LUT2=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        0.041ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.041ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  rst (IN)
+                         net (fo=70237, unset)        0.000     0.000    GEN_ENG[0].u_engine/u_result_selector/rst
+    SLICE_X110Y377       LUT2 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.049     0.049 f  GEN_ENG[0].u_engine/u_result_selector/g_level[2].g_later.stage_valid_reg_srl3___GEN_ENG_r_1_i_2/O
+                         net (fo=6, routed)           4.417     4.466    GEN_ENG[1].u_engine/g_level[3].g_later.stage_valid_reg_GEN_ENG_r_2
+    SLR Crossing[1->2]   
+    SLICE_X120Y635       LUT6 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.146     4.612 r  GEN_ENG[1].u_engine/GEN_A_ROW[0].GEN_A_BANK[0].a_mem_reg_bram_0_i_9__0/O
+                         net (fo=96, routed)          1.015     5.627    GEN_ENG[1].u_engine/load_pulse[1]
+    SLICE_X113Y686       LUT5 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.146     5.773 r  GEN_ENG[1].u_engine/GEN_B_COL[18].GEN_B_BANK[0].b_mem_reg_bram_0_ENBWREN_cooolgate_en_gate_355_LOPT_REMAP/O
+                         net (fo=1, routed)           1.598     7.371    GEN_ENG[1].u_engine/GEN_B_COL[18].GEN_B_BANK[0].b_mem_reg_bram_0_ENBWREN_cooolgate_en_sig_178
+    RAMB18_X11Y274       RAMB18E2                                     r  GEN_ENG[1].u_engine/GEN_B_COL[18].GEN_B_BANK[0].b_mem_reg_bram_0/ENBWREN
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=118034, unset)       0.041     0.041    GEN_ENG[1].u_engine/clk
+    RAMB18_X11Y274       RAMB18E2                                     r  GEN_ENG[1].u_engine/GEN_B_COL[18].GEN_B_BANK[0].b_mem_reg_bram_0/CLKBWRCLK
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 cmd_addr[0]
+                            (input port)
+  Destination:            GEN_ENG[0].u_engine/GEN_A_ROW[0].GEN_A_BANK[0].a_mem_reg_bram_0/ADDRBWRADDR[4]
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Slow Process Corner)
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.074ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.074ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  cmd_addr[0] (IN)
+                         net (fo=191, unset)          0.000     0.000    GEN_ENG[0].u_engine/cmd_addr[0]
+    RAMB18_X4Y147        RAMB18E2                                     r  GEN_ENG[0].u_engine/GEN_A_ROW[0].GEN_A_BANK[0].a_mem_reg_bram_0/ADDRBWRADDR[4]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=118034, unset)       0.074     0.074    GEN_ENG[0].u_engine/clk
+    RAMB18_X4Y147        RAMB18E2                                     r  GEN_ENG[0].u_engine/GEN_A_ROW[0].GEN_A_BANK[0].a_mem_reg_bram_0/CLKBWRCLK
+
+
+
+
+

@@ -1,0 +1,151 @@
+protocol: ready_valid
+clock: clk
+reset: rst
+channels:
+- name: in_packet
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Atomic input packet beat carrying payload lanes, keep mask, and tag.
+  data_objects:
+  - in_data_words
+  - in_keep_mask
+  - in_tag_value
+  metadata:
+  - in_keep lane mask
+  - in_tag transaction tag
+  framing: Single-beat transaction; one transfer contains full 1024-bit payload +
+    32-bit keep + 16-bit tag.
+  ordering: Accepted in_packet transfers define global processing order.
+  backpressure: DUT drives in_ready; source may hold valid until accepted.
+- name: out_packet
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Atomic output packet beat carrying compacted payload, count, and tag.
+  data_objects:
+  - out_data_words
+  - out_count_value
+  - out_tag_value
+  metadata:
+  - out_count compacted lane count
+  - out_tag passthrough tag
+  framing: Single-beat transaction; one transfer contains full 1024-bit output + 6-bit
+    count + 16-bit tag.
+  ordering: Output order exactly matches accepted input order (FIFO).
+  backpressure: Sink drives out_ready; DUT holds out_valid and payload stable while
+    stalled.
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Primary synchronous clock.
+  reset_value: '0'
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset. When 1, transfers are suppressed, out_valid=0,
+    in-flight work aborted.
+  reset_value: '0'
+- name: in_valid
+  role: valid
+  semantic_class: null
+  channel: in_packet
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Input beat valid.
+  reset_value: '0'
+- name: in_ready
+  role: ready
+  semantic_class: null
+  channel: in_packet
+  direction: output
+  width: '1'
+  signed: false
+  semantic: DUT ready to accept input beat.
+  reset_value: '0'
+- name: in_data
+  role: payload
+  semantic_class: data
+  channel: in_packet
+  direction: input
+  width: '1024'
+  signed: false
+  semantic: 'Packed 32 lanes, lane i at bits [32*i +: 32].'
+  reset_value: '0'
+- name: in_keep
+  role: keep
+  semantic_class: byte_enable
+  channel: in_packet
+  direction: input
+  width: '32'
+  signed: false
+  semantic: Lane-activity mask; bit i selects input lane i.
+  reset_value: '0'
+- name: in_tag
+  role: metadata
+  semantic_class: identifier
+  channel: in_packet
+  direction: input
+  width: '16'
+  signed: false
+  semantic: Opaque per-beat tag to pass through with corresponding output.
+  reset_value: '0'
+- name: out_valid
+  role: valid
+  semantic_class: null
+  channel: out_packet
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Output beat valid.
+  reset_value: '0'
+- name: out_ready
+  role: ready
+  semantic_class: null
+  channel: out_packet
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Sink ready for output beat.
+  reset_value: '0'
+- name: out_data
+  role: payload
+  semantic_class: data
+  channel: out_packet
+  direction: output
+  width: '1024'
+  signed: false
+  semantic: Compacted packed lanes; lanes >= out_count are zero.
+  reset_value: '0'
+- name: out_count
+  role: metadata
+  semantic_class: length
+  channel: out_packet
+  direction: output
+  width: '6'
+  signed: false
+  semantic: Popcount(in_keep) for corresponding accepted input beat.
+  reset_value: '0'
+- name: out_tag
+  role: metadata
+  semantic_class: identifier
+  channel: out_packet
+  direction: output
+  width: '16'
+  signed: false
+  semantic: Tag from corresponding accepted input beat.
+  reset_value: '0'
+global_handshake_rules:
+  transfer_condition: A channel transfer occurs iff valid && ready && !rst for that
+    channel in that cycle.
+  stall_behavior: While valid=1 and ready=0 on a channel, payload/metadata/keep for
+    that channel remain stable until transfer or rst=1. If rst asserts during stall,
+    pending beat is aborted and may be withdrawn.

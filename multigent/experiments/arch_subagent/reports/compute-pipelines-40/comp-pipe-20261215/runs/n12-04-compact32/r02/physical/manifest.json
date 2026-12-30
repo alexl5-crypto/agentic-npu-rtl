@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.5,
+    "xdc": "constraints.xdc",
+    "dataset_scope": "novel-metadata-recovery-20261210",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "ppa_requirements": {
+      "lut": {
+        "max": 200000
+      },
+      "ff": {
+        "max": 300000
+      },
+      "dsp": {
+        "max": 64
+      },
+      "bram_tiles": {
+        "max": 64
+      }
+    },
+    "optimization_request": "Collect baseline plus one justified RTL optimization at the fixed clock/constraints. Preserve public latency bounds, throughput and exact behavior. A passing baseline should still receive its one optimization opportunity. No extra repair/third implementation; preserve failures as null PPA with diagnostics.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
+    "run.tcl": "a2a95fa2bf28dfb9bd5c40c1686c21e319eeb01f50fc0d2c6d95f5aa37a95439",
+    "rtl/compute_top.sv": "9c7662f43695f2052e0c0fba9746e3a58677a1f6b68d736dab4f246ef8eb728a",
+    "rtl/comp_pipe/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "rtl/comp_pipe/cp_compact_tree.sv": "e54a37db7f26be44fbf044c6cd70f8ded91f13f607d18a319b5ef580bd69e704"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_compact32.sv",
+    "testbench_sha256": "46d0245a23f1bc5397b0cca1c608822ab16d9196591e79d24ef20b57162f28b6",
+    "rtl": {
+      "comp_pipe/cp_compact_tree.sv": "e54a37db7f26be44fbf044c6cd70f8ded91f13f607d18a319b5ef580bd69e704",
+      "comp_pipe/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "compute_top.sv": "9c7662f43695f2052e0c0fba9746e3a58677a1f6b68d736dab4f246ef8eb728a"
+    }
+  }
+}

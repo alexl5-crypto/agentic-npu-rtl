@@ -1,0 +1,11 @@
+{
+  "case": "b0001-06-gru",
+  "arm": "fixed-source registered loader following vector broadcast",
+  "parent": "../fixed-source",
+  "components": [
+    "cp_operand_broadcast",
+    "cp_load_dispatch",
+    "cp_elastic_stage"
+  ],
+  "testbench": "tb_gru_registered_load"
+}

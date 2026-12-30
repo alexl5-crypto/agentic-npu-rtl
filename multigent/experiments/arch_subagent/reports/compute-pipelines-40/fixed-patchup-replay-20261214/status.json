@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-14T08:53:04.443400-06:00",
+  "cases": {
+    "b0001-03-gated-ffn": [
+      {
+        "attempt": "r01",
+        "generation": "RTL_GENERATED",
+        "review": "APPROVE",
+        "lint": "PASS",
+        "queue": "FINISHED",
+        "physical": "TIMING_FAILED",
+        "wns_ns": -0.446,
+        "whs_ns": 0.028,
+        "legal_route": true
+      }
+    ],
+    "b0002-10-hybrid": [
+      {
+        "attempt": "r01",
+        "generation": "RTL_GENERATED",
+        "review": "APPROVE",
+        "lint": "PASS",
+        "queue": "FINISHED",
+        "physical": "TIMING_FAILED",
+        "wns_ns": -2.044,
+        "whs_ns": 0.019,
+        "legal_route": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "b0002_10_hybrid_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 4.0,
+    "dataset_scope": "MANUALLY_REFINED_ACCUMULATOR_READOUT",
+    "recover_routing_timeouts": true,
+    "rtl_integrity_requirements": {
+      "minimum_dsp": 3277,
+      "modeled_dsp": 4096
+    },
+    "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+    "collect_one_optimization": false,
+    "allow_accumulator_readout_latency_change": true,
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "run.tcl": "1ecf8e9b586630b1e105309f9690bd8d3099681fbfea158afaeb33d7dcfffe2d",
+    "rtl/b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+    "rtl/gemv_reduce8.sv": "6a3d38559fc499a016a51cd5a167ec6eaf222f93b913a3f19cc9a6f1205f7f96",
+    "rtl/gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+    "rtl/gemm_engine.sv": "428e37156c4fa01f633c85396111409f3defba79f34b11d4f8a9d65f17ab8c51",
+    "rtl/gemv_operand_bank.sv": "651a248e9821d75f5566c16cdfc9f18daa5bee989cdebf440137858d01a5a237",
+    "rtl/gemv_engine.sv": "3404c32233756e0e65ec030cfb1edcdc32f9abe989b1c8cf75ef3323e712b2a5"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_hybrid.sv",
+    "testbench_sha256": "bff4f5deb57afd92320fb8df6340232a082bd39450f29eb9b7f2f6fce39409a1",
+    "rtl": {
+      "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+      "gemm_engine.sv": "428e37156c4fa01f633c85396111409f3defba79f34b11d4f8a9d65f17ab8c51",
+      "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+      "gemv_engine.sv": "3404c32233756e0e65ec030cfb1edcdc32f9abe989b1c8cf75ef3323e712b2a5",
+      "gemv_operand_bank.sv": "651a248e9821d75f5566c16cdfc9f18daa5bee989cdebf440137858d01a5a237",
+      "gemv_reduce8.sv": "6a3d38559fc499a016a51cd5a167ec6eaf222f93b913a3f19cc9a6f1205f7f96"
+    }
+  },
+  "diagnostic_additions": {
+    "scope": "Read-only pre-route reports and checkpoint; implementation commands unchanged",
+    "original_adapter_tcl_sha256": "6de52ca3e7ccd3a4e48271e17293fe719b665fecbbd81c84a78bd0e2e9fcd032"
+  }
+}

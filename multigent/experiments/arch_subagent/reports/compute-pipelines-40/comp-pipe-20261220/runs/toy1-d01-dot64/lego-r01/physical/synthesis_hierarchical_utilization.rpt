@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Sun Dec 20 20:54:19 2026
+| Host         : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file synthesis_hierarchical_utilization.rpt
+| Design       : compute_top
+| Device       : xcu280-fsvh2892-2L-e
+| Speed File   : -2L
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------+----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|     Instance    |     Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------------+----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| compute_top     |          (top) |       2206 |       2158 |      36 |   12 | 4355 |      0 |      0 |    0 |         64 |
+|   (compute_top) |          (top) |         12 |          0 |       0 |   12 |   38 |      0 |      0 |    0 |          0 |
+|   pipe          | cp_p4_dot_core |       2073 |       2073 |       0 |    0 | 4234 |      0 |      0 |    0 |         64 |
+|   sink          | cp_credit_sink |        121 |         85 |      36 |    0 |   83 |      0 |      0 |    0 |          0 |
++-----------------+----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+
+

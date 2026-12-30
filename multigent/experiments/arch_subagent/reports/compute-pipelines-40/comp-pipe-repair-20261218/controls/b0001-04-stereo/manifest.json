@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "b0001_04_stereo_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 4.0,
+    "dataset_scope": "ACCUMULATOR_READOUT_PATCHUP_ROUTING_ONLY",
+    "recover_routing_timeouts": true,
+    "rtl_integrity_requirements": {
+      "minimum_dsp": 3584,
+      "modeled_dsp": 4480
+    },
+    "optimization_request": "Collect baseline plus exactly one justified native PPA optimization proposal at the fixed original clock. A passing baseline does not skip that one proposal. The pre-synthesis patch-up handles accumulator readout only. Extra readout latency is explicitly permitted for this routing-only experiment; preserve every other property.",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/b0001_04_stereo_top.sv": "070e35f2a866b82ea02c6c48c0bb8decec84bef0f461ef0253f3dd1bc1a434d1",
+    "rtl/stereo_gemm_engine.sv": "c665615516da37c6d420d9154f4c91a21e7e6ab3916b7daaeb516534bf6798e9",
+    "rtl/stereo_gemm_pe.sv": "78f72cd467fa9fe303c9888ff0ad9bbf442022fcf82c9ed0d728b324ee14b6dc",
+    "run.tcl": "82b83c9155db8b996a8ac2de48f3525633c302ec28cfd406c840a19cd88e1b4c"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "b0001_04_stereo_top",
+    "architecture_version": 2,
+    "repair_iteration": 1,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "b0001_04_stereo_top",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-04-stereo/rtl/b0001_04_stereo_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-04-stereo/rtl/stereo_gemm_engine.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-04-stereo/rtl/stereo_gemm_pe.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-04-stereo/rtl/b0001_04_stereo_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-04-stereo/rtl/stereo_gemm_engine.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-04-stereo/rtl/stereo_gemm_pe.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.136 MB sources in 4 modules, into 20.244 MB in 49 C++ files needing 0.000 MB\n- Verilator: Walltime 14.936 s (elab=0.230, cvt=13.973, bld=0.000); cpu 14.935 s on 1 threads; allocated 401.117 MB\n",
+      "stderr": "%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-04-stereo/rtl/stereo_gemm_engine.sv:112:49: Operator LT expects 32 bits on the LHS, but LHS's UNSIGNED generates 6 bits.\n                                                                                                                                                        : ... note: In instance 'b0001_04_stereo_top.GEN_ENGINE[1].u_engine'\n  112 |   assign load_k_legal = ($unsigned(load_k_addr) < $unsigned(GEMM_K));\n      |                                                 ^\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-04-stereo/rtl/b0001_04_stereo_top.sv:70:52: Operator LT expects 32 bits on the LHS, but LHS's UNSIGNED generates 1 bits.\n                                                                                                                                                        : ... note: In instance 'b0001_04_stereo_top'\n   70 |     load_engine_valid = ($unsigned(in_load_engine) < $unsigned(NUM_ENGINES));\n      |                                                    ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-patchup-20261203/runs/b0001-04-stereo/rtl/b0001_04_stereo_top.sv:91:56: Operator LT expects 32 bits on the LHS, but LHS's UNSIGNED generates 1 bits.\n                                                                                                                                                        : ... note: In instance 'b0001_04_stereo_top'\n   91 |     resreq_engine_valid = ($unsigned(in_resreq_engine) < $unsigned(NUM_ENGINES));\n      |                                                        ^\n",
+      "error_diagnostics": [],
+      "top_module": "b0001_04_stereo_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 1200,
+      "regression_seconds": 1800,
+      "vivado_seconds": 28800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

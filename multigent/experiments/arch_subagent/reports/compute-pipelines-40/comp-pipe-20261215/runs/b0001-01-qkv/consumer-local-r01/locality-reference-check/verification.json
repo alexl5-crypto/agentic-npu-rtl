@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "kind": "reference",
+  "source_guard": false,
+  "testbench": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/consumer-local-r01/tb_qkv_read_locality.sv",
+  "testbench_sha256": "bfec68a5b7d2fa74ee58c3b06bd90bf0d70bd8f5be5a7f1aa89caceb45724b0e",
+  "rtl": {
+    "b0001_01_qkv_top.sv": "b6aef70dea180cc5a4492adc266a692172293a02217e1dbd855cd0274547d21f",
+    "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+    "cp_systolic_skew.sv": "d608e5529c1c675d0a8ede3fddce41f2db3020209a2b9c89c88414c88cb0dd99",
+    "qkv_gemm_engine.sv": "8a10f4645c9f9fafcba1f8811118436d5fcaf12d75abb6b94d5bb4351bc107fa",
+    "readout_arbiter.sv": "4a5864f51e4e7d523deaedf48a75141231f34cf29ab4c4aed790b575e63cee76",
+    "systolic_int16_pe.sv": "0e04713c4079105d8efeecec7005fc20dede2be30f582b04492bc4f025c4420e"
+  }
+}

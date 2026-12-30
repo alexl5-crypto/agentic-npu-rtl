@@ -1,0 +1,30 @@
+{
+  "components": [
+    {
+      "module": "cp_load_dispatch",
+      "boundary": "Top-level load ingress (`load_valid/load_ready` + control fields + `load_data[511:0]`) to per-engine operand-bank write domains.",
+      "admission": "Use one registered-ready destination queue per engine (`DESTS=4`) so public ingress can sustain 1 accepted load beat/clk when destination queues are not full; preserves in-engine write order and decouples long BRAM-write-enable fanout on the measured critical path.",
+      "parameter_bindings": "CMD_W=544 (512b data + 32b packed loader control: operand/bank-group/address/write intent), DESTS=4, DEST_W=2"
+    },
+    {
+      "module": "cp_systolic_skew",
+      "boundary": "Per-engine GEMM compute ingress between bank read outputs and 32x32 PE array edge lanes.",
+      "admission": "Pure pipeline alignment stage; no external backpressure. One lane-word admitted per cycle per active k-step after local staging is valid.",
+      "parameter_bindings": "LANES=32, DATA_W=16"
+    },
+    {
+      "module": "cp_indexed_readout",
+      "boundary": "Engine-local live accumulator matrix to scalar control/readout response path.",
+      "admission": "Read requests are accepted at issue edge only when engine is done/idle per top control; module samples addressed accumulator and returns aligned valid after bounded registered merge latency.",
+      "parameter_bindings": "ROWS=32, COLS=32, WORD_W=48, TILE_ROWS=4, TILE_COLS=4, ROW_W=5, COL_W=5"
+    }
+  ],
+  "handoff": "Measured critical boundary is loader acceptance -> distant BRAM write enables. Keep loader control+data atomic into `cp_load_dispatch`; fanout/placement pressure is absorbed by per-engine queues, then local decode/write near each bank generate scope. Data crossing this boundary: destination engine id, operand selector, bank/group index, local address, and `load_data[511:0]` payload. Metadata crossing: ordered write intent per destination. Throughput consequence: public loader can remain 1 beat/clk under queue space; compute start must remain ordered behind all owed writes (as required by `cp_load_dispatch`). Readout consequence: `cp_indexed_readout` adds fixed registered-merge response latency (implementation-bounded, not a strict minimum-cycle claim) and outputs 48-bit sums; top-level must sign-extend to required 64-bit response word format.",
+  "selected": [
+    "cp_indexed_readout",
+    "cp_load_dispatch",
+    "cp_systolic_skew"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

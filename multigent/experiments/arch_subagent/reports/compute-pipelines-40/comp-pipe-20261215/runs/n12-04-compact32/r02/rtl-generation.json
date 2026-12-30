@@ -1,0 +1,39 @@
+{
+  "status": "RTL_GENERATED",
+  "task_type": "INITIAL_GENERATION",
+  "summary": "Implemented top-level compute_top wrapper with fixed public interface and bound it to selected catalog cp_compact_tree using frozen parameter values and port contract.",
+  "contract_checks": [
+    {
+      "requirement": "Top module must be compute_top with only requested public ports plus clk/rst.",
+      "satisfied": true,
+      "evidence": "compute_top.sv defines exactly clk, rst, in_valid/in_ready/in_data/in_keep/in_tag and out_valid/out_ready/out_data/out_count/out_tag."
+    },
+    {
+      "requirement": "Instantiate selected comp_pipe cp_compact_tree with declared bindings; do not emit selected comp_pipe sources.",
+      "satisfied": true,
+      "evidence": "compute_top instantiates cp_compact_tree as u_compact with LANES/LANE_W/TAG_W/COUNT_W/FIFO_DEPTH bindings; no cp_compact_tree.sv or cp_credit_sink.sv emitted."
+    },
+    {
+      "requirement": "Preserve fixed interface widths (in_data 1024, in_keep 32, in_tag 16, out_data 1024, out_count 6, out_tag 16).",
+      "satisfied": true,
+      "evidence": "Port declarations use [1023:0], [31:0], [15:0], [1023:0], [5:0], [15:0] respectively."
+    },
+    {
+      "requirement": "No forbidden constructs; synthesizable SystemVerilog only.",
+      "satisfied": true,
+      "evidence": "RTL uses module/parameter/logic/instance wiring only; no real/shortreal/delay/force-release/classes."
+    }
+  ],
+  "changed_modules": [
+    "compute_top"
+  ],
+  "architecture_conflict": null,
+  "blocked_reason": "",
+  "architecture_changed": false,
+  "interface_changed": false,
+  "latency_changed": false,
+  "known_risks": [
+    "cp_compact_tree and cp_credit_sink behavior/latency compliance depends on immutable catalog sources materialized by runtime."
+  ],
+  "regression_required": "FULL"
+}

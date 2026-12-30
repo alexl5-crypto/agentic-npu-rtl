@@ -1,0 +1,339 @@
+{
+  "top": "compute_top",
+  "modules": [
+    {
+      "name": "compute_top",
+      "responsibility": "Top-level adapter exposing requested ports and instantiating cp_argmax_tree with fixed bindings for 64xINT16 argmax and 8-bit index output.",
+      "dependencies": [
+        "cp_argmax_tree"
+      ],
+      "parameters": [
+        "LANES",
+        "ELEM_BITS",
+        "TAG_BITS",
+        "INDEX_BITS",
+        "OUT_FIFO_DEPTH",
+        "USE_CREDITS",
+        "RETIRE_BOUND_CYCLES"
+      ],
+      "stateful": false,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Top clock forwarded to submodule."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous active-high reset forwarded to submodule."
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input valid."
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input ready from argmax pipeline reservation logic."
+        },
+        {
+          "name": "values_flat",
+          "direction": "input",
+          "width": "LANES*ELEM_BITS",
+          "signed": false,
+          "semantics": "Packed 64x16-bit lane vector; lane i at [16*i+:16]."
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "TAG_BITS",
+          "signed": false,
+          "semantics": "Input row tag."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output ready."
+        },
+        {
+          "name": "out_max",
+          "direction": "output",
+          "width": "ELEM_BITS",
+          "signed": true,
+          "semantics": "Signed maximum value."
+        },
+        {
+          "name": "out_index",
+          "direction": "output",
+          "width": "INDEX_BITS",
+          "signed": false,
+          "semantics": "Argmax index (0..63, low bits meaningful)."
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "TAG_BITS",
+          "signed": false,
+          "semantics": "Output tag corresponding to retired input."
+        }
+      ]
+    },
+    {
+      "name": "cp_argmax_tree",
+      "responsibility": "Catalog component implementing signed argmax with low-index tie-break and tag passthrough using registered compare levels and output queueing. Parent binds INDEX_BITS=8 and USE_CREDITS=1.",
+      "dependencies": [
+        "cp_credit_sink",
+        "cp_elastic_stage"
+      ],
+      "parameters": [
+        "LANES",
+        "ELEM_BITS",
+        "TAG_BITS",
+        "INDEX_BITS",
+        "OUT_FIFO_DEPTH",
+        "USE_CREDITS"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous reset flushes internal valids/queue."
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input row valid."
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Ready for input row; deassert when reservation unavailable."
+        },
+        {
+          "name": "values_flat",
+          "direction": "input",
+          "width": "LANES*ELEM_BITS",
+          "signed": false,
+          "semantics": "Packed input lanes."
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "TAG_BITS",
+          "signed": false,
+          "semantics": "Input tag."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output ready."
+        },
+        {
+          "name": "out_max",
+          "direction": "output",
+          "width": "ELEM_BITS",
+          "signed": true,
+          "semantics": "Signed max value."
+        },
+        {
+          "name": "out_index",
+          "direction": "output",
+          "width": "INDEX_BITS",
+          "signed": false,
+          "semantics": "Argmax index with low-index tie policy."
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "TAG_BITS",
+          "signed": false,
+          "semantics": "Tag passthrough."
+        }
+      ]
+    },
+    {
+      "name": "cp_credit_sink",
+      "responsibility": "Catalog ordered reservation FIFO used by cp_argmax_tree credit mode; one reserve per accepted input and one dequeue per retired output.",
+      "dependencies": [],
+      "parameters": [
+        "DATA_W",
+        "DEPTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous reset clears occupancy/credits."
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Reservation request for future output slot."
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Reservation acceptance availability."
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Computed result commit valid."
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "Committed packed result payload."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output queue valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output queue consumer ready."
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "Packed payload in reservation order."
+        }
+      ]
+    },
+    {
+      "name": "cp_elastic_stage",
+      "responsibility": "Catalog two-slot ready/valid elastic buffer required dependency for cp_argmax_tree source tree; available for non-credit path and timing isolation.",
+      "dependencies": [],
+      "parameters": [
+        "DATA_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock."
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous reset clears two-slot storage valid bits."
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input valid."
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input ready from occupancy."
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "Input payload."
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output valid."
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output ready."
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "Output payload."
+        }
+      ]
+    }
+  ]
+}

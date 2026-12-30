@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.857142857142857,
+    "xdc": "constraints.xdc",
+    "dataset_scope": "novel-metadata-recovery-20261210",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "ppa_requirements": {
+      "lut": {
+        "max": 200000
+      },
+      "ff": {
+        "max": 350000
+      },
+      "dsp": {
+        "max": 256
+      },
+      "bram_tiles": {
+        "max": 256
+      }
+    },
+    "optimization_request": "Collect baseline plus one justified RTL optimization at the fixed clock/constraints. Preserve public latency bounds, throughput and exact behavior. A passing baseline should still receive its one optimization opportunity. No extra repair/third implementation; preserve failures as null PPA with diagnostics.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c",
+    "run.tcl": "3450d7d24024b6b891a8999a8bc55031625c9ae3a1fd3498e9385fab384d841e",
+    "rtl/cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+    "rtl/compute_top.sv": "fe80059c4dba5e0533e1003677a288e46a104e94dce441f4f0c248b64840e2da",
+    "rtl/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "rtl/cp_p2_outer_product.sv": "c9a2fed3251062eb176b9843d2b95de60317ca557f74097841051b83d9ca4b04"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p2_affine8x8.sv",
+    "testbench_sha256": "2ccd463b59e5c57c0eefb51d9d8141fca69e58f2aa73972285fd9411d09b070f",
+    "rtl": {
+      "compute_top.sv": "fe80059c4dba5e0533e1003677a288e46a104e94dce441f4f0c248b64840e2da",
+      "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+      "cp_p2_outer_product.sv": "c9a2fed3251062eb176b9843d2b95de60317ca557f74097841051b83d9ca4b04"
+    }
+  }
+}

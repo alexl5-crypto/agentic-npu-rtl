@@ -1,0 +1,257 @@
+protocol: mixed_ready_valid_custom
+clock: clk
+reset: rst
+channels:
+- name: load_ctrl_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Loader control word for destination decode.
+  data_objects:
+  - load_ctrl_word
+  metadata: []
+  framing: One control beat corresponds to one data beat; no last marker.
+  ordering: In-order as accepted.
+  backpressure: DUT may deassert ready when target engine busy or unmatched data beat.
+- name: load_data_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Loader data beat paired with load_ctrl_ch same cycle.
+  data_objects:
+  - load_data_word
+  - weight_matrix
+  - hidden_vector
+  metadata: []
+  framing: Single beat writes one 256-bit operand word from payload[255:0].
+  ordering: In-order as accepted.
+  backpressure: DUT may deassert ready to enforce control/data pairing and legality.
+- name: start_cmd_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Start selected idle engines concurrently.
+  data_objects:
+  - start_command
+  metadata: []
+  framing: One beat per launch command.
+  ordering: In-order; no queueing inside DUT.
+  backpressure: Ready low when any engine selected by mask is busy.
+- name: result_req_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Indexed result read request.
+  data_objects:
+  - result_request
+  metadata: []
+  framing: One beat per requested engine,row accumulator.
+  ordering: Requests accepted in-order.
+  backpressure: Ready low when response holding register occupied.
+- name: result_resp_ch
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Signed scalar result response.
+  data_objects:
+  - result_response
+  metadata: []
+  framing: One response beat per accepted result request.
+  ordering: Matches accepted result request order.
+  backpressure: Producer holds valid/payload stable until ready.
+- name: engine_status
+  direction: output
+  protocol_profile: custom
+  purpose: Independent engine_done and resp_error status pins
+  data_objects:
+  - engine_done_flags
+  - resp_error_flag
+  metadata: []
+  framing: These pins report status independently of the result packet.
+  ordering: One bit per engine where applicable.
+  backpressure: Status has no handshake.
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Rising-edge system clock.
+  reset_value: '0'
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset; suppresses transfers on asserted edge and
+    clears control/valid state.
+  reset_value: '0'
+- name: load_ctrl_valid
+  role: valid
+  semantic_class: null
+  channel: load_ctrl_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Control beat valid.
+  reset_value: '0'
+- name: load_ctrl_ready
+  role: ready
+  semantic_class: null
+  channel: load_ctrl_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Control beat acceptance ready.
+  reset_value: '0'
+- name: load_ctrl_payload
+  role: payload
+  semantic_class: command
+  channel: load_ctrl_ch
+  direction: input
+  width: '16'
+  signed: false
+  semantic: 'Bitfields: [15:14] engine_id, [13] operand_sel(0=weight,1=vector), [12]
+    bank_sel(reserved, must be 0), [11:6] row_idx(for weight)/0(for vector), [5:0]
+    k_word_addr.'
+  reset_value: '0'
+- name: load_data_valid
+  role: valid
+  semantic_class: null
+  channel: load_data_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Loader data valid.
+  reset_value: '0'
+- name: load_data_ready
+  role: ready
+  semantic_class: null
+  channel: load_data_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Loader data acceptance ready; asserted only when matching control also
+    valid and legal.
+  reset_value: '0'
+- name: load_data_payload
+  role: payload
+  semantic_class: data
+  channel: load_data_ch
+  direction: input
+  width: LOAD_DATA_WIDTH
+  signed: false
+  semantic: Payload[255:0]=one 16*LANES-bit operand word; payload[511:256] ignored.
+  reset_value: '0'
+- name: start_cmd_valid
+  role: valid
+  semantic_class: null
+  channel: start_cmd_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Start command valid.
+  reset_value: '0'
+- name: start_cmd_ready
+  role: ready
+  semantic_class: null
+  channel: start_cmd_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Ready when every mask-selected engine is idle.
+  reset_value: '0'
+- name: start_cmd_payload
+  role: payload
+  semantic_class: command
+  channel: start_cmd_ch
+  direction: input
+  width: '5'
+  signed: false
+  semantic: '[3:0] start_mask; [4] sum_clear (1 required for this contract).'
+  reset_value: '0'
+- name: result_req_valid
+  role: valid
+  semantic_class: null
+  channel: result_req_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Result request valid.
+  reset_value: '0'
+- name: result_req_ready
+  role: ready
+  semantic_class: null
+  channel: result_req_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Request accepted when response slot free.
+  reset_value: '0'
+- name: result_req_payload
+  role: payload
+  semantic_class: address
+  channel: result_req_ch
+  direction: input
+  width: '8'
+  signed: false
+  semantic: '[7:6] engine_id, [5:0] row_idx.'
+  reset_value: '0'
+- name: result_resp_valid
+  role: valid
+  semantic_class: null
+  channel: result_resp_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Response valid.
+  reset_value: '0'
+- name: result_resp_ready
+  role: ready
+  semantic_class: null
+  channel: result_resp_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Consumer ready.
+  reset_value: '0'
+- name: result_resp_payload
+  role: payload
+  semantic_class: data
+  channel: result_resp_ch
+  direction: output
+  width: RESULT_WIDTH
+  signed: true
+  semantic: Sign-extended selected accumulator value.
+  reset_value: '0'
+- name: engine_busy
+  role: busy
+  semantic_class: null
+  channel: null
+  direction: output
+  width: NUM_ENGINES
+  signed: false
+  semantic: Per-engine busy level high from accepted start until done pulse edge.
+  reset_value: '0'
+- name: engine_done
+  role: completion
+  semantic_class: null
+  channel: null
+  direction: output
+  width: NUM_ENGINES
+  signed: false
+  semantic: Per-engine one-cycle pulse on compute completion.
+  reset_value: '0'
+- name: resp_error
+  role: error
+  semantic_class: null
+  channel: null
+  direction: output
+  width: '1'
+  signed: false
+  semantic: One-cycle pulse when accepted result request targets engine not done/idle.
+  reset_value: '0'
+global_handshake_rules:
+  transfer_condition: A channel transfer occurs iff ready && valid on rising clk.
+  stall_behavior: 'While valid=1 and ready=0, all payload/metadata/last signals for
+    that channel remain stable; exception: rst=1 aborts pending stalled beat and clears
+    DUT valids.'

@@ -1,0 +1,404 @@
+{
+  "top": "b0002_07_lstm_top",
+  "modules": [
+    {
+      "name": "b0002_07_lstm_top",
+      "responsibility": "Top-level interface decode, loader pairing, per-engine dispatch, start control, result request/response arbitration, busy/done/error outputs.",
+      "dependencies": [
+        "b0002_07_gemv_engine"
+      ],
+      "parameters": [
+        "NUM_ENGINES",
+        "ROWS",
+        "LANES",
+        "K_DEPTH",
+        "K_WORDS",
+        "ACC_WIDTH",
+        "LOAD_DATA_WIDTH",
+        "RESULT_WIDTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous active-high reset"
+        },
+        {
+          "name": "load_ctrl_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Loader control valid"
+        },
+        {
+          "name": "load_ctrl_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Loader control ready"
+        },
+        {
+          "name": "load_ctrl_payload",
+          "direction": "input",
+          "width": "16",
+          "signed": false,
+          "semantics": "Loader control fields"
+        },
+        {
+          "name": "load_data_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Loader data valid"
+        },
+        {
+          "name": "load_data_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Loader data ready"
+        },
+        {
+          "name": "load_data_payload",
+          "direction": "input",
+          "width": "LOAD_DATA_WIDTH",
+          "signed": false,
+          "semantics": "Loader data payload"
+        },
+        {
+          "name": "start_cmd_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Start command valid"
+        },
+        {
+          "name": "start_cmd_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Start command ready"
+        },
+        {
+          "name": "start_cmd_payload",
+          "direction": "input",
+          "width": "5",
+          "signed": false,
+          "semantics": "Start mask and sum_clear"
+        },
+        {
+          "name": "result_req_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Result request valid"
+        },
+        {
+          "name": "result_req_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Result request ready"
+        },
+        {
+          "name": "result_req_payload",
+          "direction": "input",
+          "width": "8",
+          "signed": false,
+          "semantics": "Result request engine,row"
+        },
+        {
+          "name": "result_resp_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Result response valid"
+        },
+        {
+          "name": "result_resp_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Result response ready"
+        },
+        {
+          "name": "result_resp_payload",
+          "direction": "output",
+          "width": "RESULT_WIDTH",
+          "signed": true,
+          "semantics": "Result response data"
+        },
+        {
+          "name": "engine_busy",
+          "direction": "output",
+          "width": "NUM_ENGINES",
+          "signed": false,
+          "semantics": "Per-engine busy"
+        },
+        {
+          "name": "engine_done",
+          "direction": "output",
+          "width": "NUM_ENGINES",
+          "signed": false,
+          "semantics": "Per-engine done pulse"
+        },
+        {
+          "name": "resp_error",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Protocol error pulse"
+        }
+      ]
+    },
+    {
+      "name": "b0002_07_gemv_engine",
+      "responsibility": "Single engine operand memories, compute pipeline, accumulator retention, indexed row readout.",
+      "dependencies": [
+        "cp_operand_broadcast",
+        "b0002_07_row_reduction16"
+      ],
+      "parameters": [
+        "ROWS",
+        "LANES",
+        "K_DEPTH",
+        "K_WORDS",
+        "ACC_WIDTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous reset"
+        },
+        {
+          "name": "load_we",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Qualified load write enable"
+        },
+        {
+          "name": "load_operand_sel",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "0 weight,1 vector"
+        },
+        {
+          "name": "load_row_idx",
+          "direction": "input",
+          "width": "(ROWS>1?$clog2(ROWS):1)",
+          "signed": false,
+          "semantics": "Weight row index"
+        },
+        {
+          "name": "load_k_word_addr",
+          "direction": "input",
+          "width": "(K_WORDS>1?$clog2(K_WORDS):1)",
+          "signed": false,
+          "semantics": "Word address"
+        },
+        {
+          "name": "load_word",
+          "direction": "input",
+          "width": "16*LANES",
+          "signed": false,
+          "semantics": "Operand word write data"
+        },
+        {
+          "name": "start_pulse",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Start accepted for this engine"
+        },
+        {
+          "name": "sum_clear",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clear accumulators at start"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Engine busy"
+        },
+        {
+          "name": "done_pulse",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Engine completion pulse"
+        },
+        {
+          "name": "result_row_sel_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Row read request valid"
+        },
+        {
+          "name": "result_row_sel",
+          "direction": "input",
+          "width": "(ROWS>1?$clog2(ROWS):1)",
+          "signed": false,
+          "semantics": "Requested row"
+        },
+        {
+          "name": "result_row_data_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Row read response valid, 1-cycle after request"
+        },
+        {
+          "name": "result_row_data",
+          "direction": "output",
+          "width": "ACC_WIDTH",
+          "signed": true,
+          "semantics": "Selected accumulator"
+        },
+        {
+          "name": "result_valid_state",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "High when accumulators contain completed job result"
+        }
+      ]
+    },
+    {
+      "name": "b0002_07_row_reduction16",
+      "responsibility": "Balanced registered adder tree reducing 16 signed INT32 lane products to one signed partial sum.",
+      "dependencies": [],
+      "parameters": [
+        "IN_LANES",
+        "IN_W",
+        "OUT_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Synchronous reset for valid pipeline"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "Input valid"
+        },
+        {
+          "name": "in_products",
+          "direction": "input",
+          "width": "IN_LANES*IN_W",
+          "signed": true,
+          "semantics": "Flattened lane products"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "Output valid"
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "OUT_W",
+          "signed": true,
+          "semantics": "Reduced partial sum"
+        }
+      ]
+    },
+    {
+      "name": "cp_operand_broadcast",
+      "responsibility": "Registered vector-word distribution into 8 physical row groups inside each GEMV engine.",
+      "dependencies": [],
+      "parameters": [
+        "WORD_W",
+        "GROUPS"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_word",
+          "direction": "input",
+          "width": "WORD_W",
+          "signed": false,
+          "semantics": "in word"
+        },
+        {
+          "name": "group_valid",
+          "direction": "output",
+          "width": "GROUPS",
+          "signed": false,
+          "semantics": "group valid"
+        },
+        {
+          "name": "group_words",
+          "direction": "output",
+          "width": "GROUPS*WORD_W",
+          "signed": false,
+          "semantics": "group words"
+        }
+      ]
+    }
+  ]
+}

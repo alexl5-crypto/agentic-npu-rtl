@@ -1,0 +1,5 @@
+PASS image_window3x3 frames=3 outputs=2700 reset_abort=16 full_rate_frame_cycles=1031
+- /home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_image_window3x3.sv:159: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 51ns; walltime 0.005 s; speed 10.723 us/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 6 MB

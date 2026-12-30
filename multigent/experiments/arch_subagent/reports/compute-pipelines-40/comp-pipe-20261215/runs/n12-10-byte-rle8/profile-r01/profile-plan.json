@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "module": "cp_byte_rle",
+      "boundary": "Use as the top application datapath boundary between public ingress (in_valid/in_ready/in_data[63:0]/in_count[3:0]/in_last/in_tag[15:0]) and public egress (out_valid/out_ready/out_pairs[127:0]/out_count[3:0]/out_last/out_tag[15:0]). Measured critical boundary is ingress-to-internal enqueue: byte-count + carried-run transition logic feeding pair packing/FIFO write.",
+      "admission": "Use built-in per-input reservation/token admission (one private queue token per accepted input beat) with FIFO_DEPTH buffering to decouple ingress from egress stalls. Keep standard ready/valid semantics: transfer on valid&&ready, payload stable while stalled. This preserves 1 input beat/clk for continuous full 8-byte beats with ready sink and bounded buffering under finite stalls.",
+      "parameter_bindings": "LANES=8, TAG_W=16, MAX_RUN_LENGTH=255, FIFO_DEPTH=16"
+    }
+  ],
+  "handoff": "Selected component natively matches required canonical byte RLE semantics, widths, run split rules, cross-beat run continuation, packet-boundary run break, and 1..8 pair output packing on 128-bit out_pairs. Schedule consequence: steady-state II=1 ingress for full beats (ready sink); internal finalization may emit an ordered extra tail beat when a final token is split, with stable stalled outputs. Verify packet-end latency bound (<=64 cycles after last input with ready sink) at integration signoff.",
+  "selected": [
+    "cp_byte_rle"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

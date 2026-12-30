@@ -1,0 +1,5 @@
+PASS 4 x 112 checked 990 bundles, 3960 scores, flushed 15, latency=9
+- /home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_fixed112_reference.sv:60: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 11ns; walltime 0.021 s; speed 522.589 ns/s
+- Verilator: cpu 0.022 s on 1 threads; allocated 6 MB

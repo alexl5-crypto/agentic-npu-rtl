@@ -1,0 +1,1 @@
+{"case": "n12-04-compact32", "expected": ["cp_compact_tree"], "timing_evidence": "400 MHz. All ten worst paths run from the input keep mask through local rank and global dynamic placement to the packed data register."}

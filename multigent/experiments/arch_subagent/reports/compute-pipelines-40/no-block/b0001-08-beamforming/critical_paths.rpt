@@ -1,0 +1,701 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Thu Dec  3 01:22:27 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file critical_paths.rpt
+| Design            : b0001_08_beamforming_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.814ns  (required time - arrival time)
+  Source:                 gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.129ns  (logic 1.964ns (47.567%)  route 2.165ns (52.433%))
+  Logic Levels:           11  (CARRY8=4 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=254942, unset)       0.029     0.029    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X110Y526       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X110Y526       FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 f  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/Q
+                         net (fo=1, routed)           1.009     1.117    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/B[3]
+    DSP48E2_X16Y194      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[3]_B2_DATA[3])
+                                                      0.151     1.268 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA_INST/B2_DATA[3]
+                         net (fo=1, routed)           0.000     1.268    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA.B2_DATA<3>
+    DSP48E2_X16Y194      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[3]_B2B1[3])
+                                                      0.073     1.341 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA_INST/B2B1[3]
+                         net (fo=1, routed)           0.000     1.341    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA.B2B1<3>
+    DSP48E2_X16Y194      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[3]_U[3])
+                                                      0.574     1.915 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER_INST/U[3]
+                         net (fo=1, routed)           0.000     1.915    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER.U<3>
+    DSP48E2_X16Y194      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[3]_U_DATA[3])
+                                                      0.047     1.962 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA_INST/U_DATA[3]
+                         net (fo=1, routed)           0.000     1.962    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA.U_DATA<3>
+    DSP48E2_X16Y194      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[3]_ALU_OUT[3])
+                                                      0.585     2.547 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU_INST/ALU_OUT[3]
+                         net (fo=1, routed)           0.000     2.547    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU.ALU_OUT<3>
+    DSP48E2_X16Y194      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[3]_P[3])
+                                                      0.109     2.656 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_OUTPUT_INST/P[3]
+                         net (fo=2, routed)           1.027     3.683    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_0[3]
+    SLICE_X100Y500       LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.037     3.720 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107/O
+                         net (fo=1, routed)           0.025     3.745    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107_n_0
+    SLICE_X100Y500       CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     3.908 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.934    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107_n_0
+    SLICE_X100Y501       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.949 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.975    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107_n_0
+    SLICE_X100Y502       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.990 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     4.016    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107_n_0
+    SLICE_X100Y503       CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.132 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107/O[7]
+                         net (fo=1, routed)           0.026     4.158    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107_n_8
+    SLICE_X100Y503       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=254942, unset)       0.021     3.354    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X100Y503       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.035     3.319    
+    SLICE_X100Y503       FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     3.344    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]
+  -------------------------------------------------------------------
+                         required time                          3.344    
+                         arrival time                          -4.158    
+  -------------------------------------------------------------------
+                         slack                                 -0.814    
+
+Slack (VIOLATED) :        -0.813ns  (required time - arrival time)
+  Source:                 gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[29]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.128ns  (logic 1.964ns (47.578%)  route 2.164ns (52.422%))
+  Logic Levels:           11  (CARRY8=4 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=254942, unset)       0.029     0.029    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X110Y526       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X110Y526       FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 f  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/Q
+                         net (fo=1, routed)           1.009     1.117    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/B[3]
+    DSP48E2_X16Y194      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[3]_B2_DATA[3])
+                                                      0.151     1.268 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA_INST/B2_DATA[3]
+                         net (fo=1, routed)           0.000     1.268    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA.B2_DATA<3>
+    DSP48E2_X16Y194      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[3]_B2B1[3])
+                                                      0.073     1.341 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA_INST/B2B1[3]
+                         net (fo=1, routed)           0.000     1.341    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA.B2B1<3>
+    DSP48E2_X16Y194      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[3]_U[3])
+                                                      0.574     1.915 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER_INST/U[3]
+                         net (fo=1, routed)           0.000     1.915    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER.U<3>
+    DSP48E2_X16Y194      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[3]_U_DATA[3])
+                                                      0.047     1.962 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA_INST/U_DATA[3]
+                         net (fo=1, routed)           0.000     1.962    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA.U_DATA<3>
+    DSP48E2_X16Y194      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[3]_ALU_OUT[3])
+                                                      0.585     2.547 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU_INST/ALU_OUT[3]
+                         net (fo=1, routed)           0.000     2.547    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU.ALU_OUT<3>
+    DSP48E2_X16Y194      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[3]_P[3])
+                                                      0.109     2.656 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_OUTPUT_INST/P[3]
+                         net (fo=2, routed)           1.027     3.683    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_0[3]
+    SLICE_X100Y500       LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.037     3.720 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107/O
+                         net (fo=1, routed)           0.025     3.745    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107_n_0
+    SLICE_X100Y500       CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     3.908 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.934    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107_n_0
+    SLICE_X100Y501       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.949 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.975    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107_n_0
+    SLICE_X100Y502       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.990 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     4.016    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107_n_0
+    SLICE_X100Y503       CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     4.132 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107/O[5]
+                         net (fo=1, routed)           0.025     4.157    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107_n_10
+    SLICE_X100Y503       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=254942, unset)       0.021     3.354    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X100Y503       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[29]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.035     3.319    
+    SLICE_X100Y503       FDRE (Setup_FFF_SLICEM_C_D)
+                                                      0.025     3.344    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[29]
+  -------------------------------------------------------------------
+                         required time                          3.344    
+                         arrival time                          -4.157    
+  -------------------------------------------------------------------
+                         slack                                 -0.813    
+
+Slack (VIOLATED) :        -0.801ns  (required time - arrival time)
+  Source:                 gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[30]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.116ns  (logic 1.951ns (47.401%)  route 2.165ns (52.599%))
+  Logic Levels:           11  (CARRY8=4 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=254942, unset)       0.029     0.029    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X110Y526       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X110Y526       FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 f  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/Q
+                         net (fo=1, routed)           1.009     1.117    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/B[3]
+    DSP48E2_X16Y194      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[3]_B2_DATA[3])
+                                                      0.151     1.268 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA_INST/B2_DATA[3]
+                         net (fo=1, routed)           0.000     1.268    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA.B2_DATA<3>
+    DSP48E2_X16Y194      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[3]_B2B1[3])
+                                                      0.073     1.341 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA_INST/B2B1[3]
+                         net (fo=1, routed)           0.000     1.341    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA.B2B1<3>
+    DSP48E2_X16Y194      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[3]_U[3])
+                                                      0.574     1.915 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER_INST/U[3]
+                         net (fo=1, routed)           0.000     1.915    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER.U<3>
+    DSP48E2_X16Y194      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[3]_U_DATA[3])
+                                                      0.047     1.962 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA_INST/U_DATA[3]
+                         net (fo=1, routed)           0.000     1.962    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA.U_DATA<3>
+    DSP48E2_X16Y194      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[3]_ALU_OUT[3])
+                                                      0.585     2.547 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU_INST/ALU_OUT[3]
+                         net (fo=1, routed)           0.000     2.547    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU.ALU_OUT<3>
+    DSP48E2_X16Y194      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[3]_P[3])
+                                                      0.109     2.656 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_OUTPUT_INST/P[3]
+                         net (fo=2, routed)           1.027     3.683    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_0[3]
+    SLICE_X100Y500       LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.037     3.720 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107/O
+                         net (fo=1, routed)           0.025     3.745    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107_n_0
+    SLICE_X100Y500       CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     3.908 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.934    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107_n_0
+    SLICE_X100Y501       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.949 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.975    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107_n_0
+    SLICE_X100Y502       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.990 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     4.016    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107_n_0
+    SLICE_X100Y503       CARRY8 (Prop_CARRY8_SLICEM_CI_O[6])
+                                                      0.103     4.119 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107/O[6]
+                         net (fo=1, routed)           0.026     4.145    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107_n_9
+    SLICE_X100Y503       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=254942, unset)       0.021     3.354    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X100Y503       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[30]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.035     3.319    
+    SLICE_X100Y503       FDRE (Setup_GFF_SLICEM_C_D)
+                                                      0.025     3.344    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[30]
+  -------------------------------------------------------------------
+                         required time                          3.344    
+                         arrival time                          -4.145    
+  -------------------------------------------------------------------
+                         slack                                 -0.801    
+
+Slack (VIOLATED) :        -0.794ns  (required time - arrival time)
+  Source:                 gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[32]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.109ns  (logic 1.919ns (46.703%)  route 2.190ns (53.297%))
+  Logic Levels:           12  (CARRY8=5 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=254942, unset)       0.029     0.029    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X110Y526       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X110Y526       FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 f  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/Q
+                         net (fo=1, routed)           1.009     1.117    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/B[3]
+    DSP48E2_X16Y194      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[3]_B2_DATA[3])
+                                                      0.151     1.268 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA_INST/B2_DATA[3]
+                         net (fo=1, routed)           0.000     1.268    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA.B2_DATA<3>
+    DSP48E2_X16Y194      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[3]_B2B1[3])
+                                                      0.073     1.341 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA_INST/B2B1[3]
+                         net (fo=1, routed)           0.000     1.341    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA.B2B1<3>
+    DSP48E2_X16Y194      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[3]_U[3])
+                                                      0.574     1.915 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER_INST/U[3]
+                         net (fo=1, routed)           0.000     1.915    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER.U<3>
+    DSP48E2_X16Y194      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[3]_U_DATA[3])
+                                                      0.047     1.962 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA_INST/U_DATA[3]
+                         net (fo=1, routed)           0.000     1.962    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA.U_DATA<3>
+    DSP48E2_X16Y194      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[3]_ALU_OUT[3])
+                                                      0.585     2.547 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU_INST/ALU_OUT[3]
+                         net (fo=1, routed)           0.000     2.547    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU.ALU_OUT<3>
+    DSP48E2_X16Y194      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[3]_P[3])
+                                                      0.109     2.656 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_OUTPUT_INST/P[3]
+                         net (fo=2, routed)           1.027     3.683    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_0[3]
+    SLICE_X100Y500       LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.037     3.720 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107/O
+                         net (fo=1, routed)           0.025     3.745    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107_n_0
+    SLICE_X100Y500       CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     3.908 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.934    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107_n_0
+    SLICE_X100Y501       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.949 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.975    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107_n_0
+    SLICE_X100Y502       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.990 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     4.016    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107_n_0
+    SLICE_X100Y503       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.031 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     4.057    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107_n_0
+    SLICE_X100Y504       CARRY8 (Prop_CARRY8_SLICEM_CI_O[0])
+                                                      0.056     4.113 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[32]_i_1__107/O[0]
+                         net (fo=1, routed)           0.025     4.138    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[32]_i_1__107_n_15
+    SLICE_X100Y504       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[32]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=254942, unset)       0.021     3.354    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X100Y504       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[32]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.035     3.319    
+    SLICE_X100Y504       FDRE (Setup_AFF_SLICEM_C_D)
+                                                      0.025     3.344    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[32]
+  -------------------------------------------------------------------
+                         required time                          3.344    
+                         arrival time                          -4.138    
+  -------------------------------------------------------------------
+                         slack                                 -0.794    
+
+Slack (VIOLATED) :        -0.790ns  (required time - arrival time)
+  Source:                 gen_engines[3].u_engine/busy_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_engines[3].u_engine/gen_weight_banks[27].gen_lane_mul[14].p_lane/DSP_A_B_DATA_INST/CEA2
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        3.943ns  (logic 0.115ns (2.917%)  route 3.828ns (97.083%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=254942, unset)       0.029     0.029    gen_engines[3].u_engine/clk
+    SLICE_X123Y429       FDRE                                         r  gen_engines[3].u_engine/busy_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X123Y429       FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  gen_engines[3].u_engine/busy_reg/Q
+                         net (fo=12, routed)          1.153     1.261    gen_engines[3].u_engine/busy_reg_1
+    SLICE_X105Y376       LUT2 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.036     1.297 r  gen_engines[3].u_engine/gen_weight_banks[0].gen_lane_mul[0].p_lane_i_1__2/O
+                         net (fo=2048, routed)        2.675     3.972    gen_engines[3].u_engine/gen_weight_banks[27].gen_lane_mul[14].p_lane/CEA2
+    DSP48E2_X2Y94        DSP_A_B_DATA                                 r  gen_engines[3].u_engine/gen_weight_banks[27].gen_lane_mul[14].p_lane/DSP_A_B_DATA_INST/CEA2
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=254942, unset)       0.043     3.376    gen_engines[3].u_engine/gen_weight_banks[27].gen_lane_mul[14].p_lane/CLK
+    DSP48E2_X2Y94        DSP_A_B_DATA                                 r  gen_engines[3].u_engine/gen_weight_banks[27].gen_lane_mul[14].p_lane/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         clock uncertainty           -0.035     3.341    
+    DSP48E2_X2Y94        DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_CEA2)
+                                                     -0.159     3.182    gen_engines[3].u_engine/gen_weight_banks[27].gen_lane_mul[14].p_lane/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          3.182    
+                         arrival time                          -3.972    
+  -------------------------------------------------------------------
+                         slack                                 -0.790    
+
+Slack (VIOLATED) :        -0.784ns  (required time - arrival time)
+  Source:                 gen_engines[1].u_engine/issue_count_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_engines[1].u_engine/gen_weight_banks[32].gen_lane_mul[8].p_lane/DSP_A_B_DATA_INST/B[10]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        3.806ns  (logic 0.213ns (5.596%)  route 3.593ns (94.404%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=254942, unset)       0.030     0.030    gen_engines[1].u_engine/clk
+    SLICE_X61Y525        FDRE                                         r  gen_engines[1].u_engine/issue_count_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y525        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  gen_engines[1].u_engine/issue_count_reg[1]/Q
+                         net (fo=16775, routed)       1.469     1.575    gen_engines[1].u_engine/vector_mem_reg_0_31_126_139/ADDRG1
+    SLICE_X37Y596        RAMD32 (Prop_G5LUT_SLICEM_RADR1_O)
+                                                      0.137     1.712 r  gen_engines[1].u_engine/vector_mem_reg_0_31_126_139/RAMG/O
+                         net (fo=64, routed)          2.124     3.836    gen_engines[1].u_engine/gen_weight_banks[32].gen_lane_mul[8].p_lane/B[10]
+    DSP48E2_X13Y188      DSP_A_B_DATA                                 r  gen_engines[1].u_engine/gen_weight_banks[32].gen_lane_mul[8].p_lane/DSP_A_B_DATA_INST/B[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=254942, unset)       0.043     3.376    gen_engines[1].u_engine/gen_weight_banks[32].gen_lane_mul[8].p_lane/CLK
+    DSP48E2_X13Y188      DSP_A_B_DATA                                 r  gen_engines[1].u_engine/gen_weight_banks[32].gen_lane_mul[8].p_lane/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         clock uncertainty           -0.035     3.341    
+    DSP48E2_X13Y188      DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[10])
+                                                     -0.288     3.053    gen_engines[1].u_engine/gen_weight_banks[32].gen_lane_mul[8].p_lane/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          3.053    
+                         arrival time                          -3.836    
+  -------------------------------------------------------------------
+                         slack                                 -0.784    
+
+Slack (VIOLATED) :        -0.783ns  (required time - arrival time)
+  Source:                 gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[28]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.098ns  (logic 1.934ns (47.195%)  route 2.164ns (52.805%))
+  Logic Levels:           11  (CARRY8=4 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=254942, unset)       0.029     0.029    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X110Y526       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X110Y526       FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 f  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/Q
+                         net (fo=1, routed)           1.009     1.117    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/B[3]
+    DSP48E2_X16Y194      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[3]_B2_DATA[3])
+                                                      0.151     1.268 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA_INST/B2_DATA[3]
+                         net (fo=1, routed)           0.000     1.268    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA.B2_DATA<3>
+    DSP48E2_X16Y194      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[3]_B2B1[3])
+                                                      0.073     1.341 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA_INST/B2B1[3]
+                         net (fo=1, routed)           0.000     1.341    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA.B2B1<3>
+    DSP48E2_X16Y194      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[3]_U[3])
+                                                      0.574     1.915 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER_INST/U[3]
+                         net (fo=1, routed)           0.000     1.915    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER.U<3>
+    DSP48E2_X16Y194      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[3]_U_DATA[3])
+                                                      0.047     1.962 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA_INST/U_DATA[3]
+                         net (fo=1, routed)           0.000     1.962    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA.U_DATA<3>
+    DSP48E2_X16Y194      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[3]_ALU_OUT[3])
+                                                      0.585     2.547 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU_INST/ALU_OUT[3]
+                         net (fo=1, routed)           0.000     2.547    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU.ALU_OUT<3>
+    DSP48E2_X16Y194      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[3]_P[3])
+                                                      0.109     2.656 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_OUTPUT_INST/P[3]
+                         net (fo=2, routed)           1.027     3.683    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_0[3]
+    SLICE_X100Y500       LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.037     3.720 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107/O
+                         net (fo=1, routed)           0.025     3.745    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107_n_0
+    SLICE_X100Y500       CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     3.908 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.934    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107_n_0
+    SLICE_X100Y501       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.949 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.975    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107_n_0
+    SLICE_X100Y502       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.990 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     4.016    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107_n_0
+    SLICE_X100Y503       CARRY8 (Prop_CARRY8_SLICEM_CI_O[4])
+                                                      0.086     4.102 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107/O[4]
+                         net (fo=1, routed)           0.025     4.127    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107_n_11
+    SLICE_X100Y503       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=254942, unset)       0.021     3.354    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X100Y503       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[28]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.035     3.319    
+    SLICE_X100Y503       FDRE (Setup_EFF_SLICEM_C_D)
+                                                      0.025     3.344    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[28]
+  -------------------------------------------------------------------
+                         required time                          3.344    
+                         arrival time                          -4.127    
+  -------------------------------------------------------------------
+                         slack                                 -0.783    
+
+Slack (VIOLATED) :        -0.783ns  (required time - arrival time)
+  Source:                 gen_engines[3].u_engine/busy_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_engines[3].u_engine/gen_weight_banks[28].gen_lane_mul[14].p_lane/DSP_A_B_DATA_INST/CEA2
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        3.936ns  (logic 0.115ns (2.922%)  route 3.821ns (97.078%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=254942, unset)       0.029     0.029    gen_engines[3].u_engine/clk
+    SLICE_X123Y429       FDRE                                         r  gen_engines[3].u_engine/busy_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X123Y429       FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  gen_engines[3].u_engine/busy_reg/Q
+                         net (fo=12, routed)          1.153     1.261    gen_engines[3].u_engine/busy_reg_1
+    SLICE_X105Y376       LUT2 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.036     1.297 r  gen_engines[3].u_engine/gen_weight_banks[0].gen_lane_mul[0].p_lane_i_1__2/O
+                         net (fo=2048, routed)        2.668     3.965    gen_engines[3].u_engine/gen_weight_banks[28].gen_lane_mul[14].p_lane/CEA2
+    DSP48E2_X1Y102       DSP_A_B_DATA                                 r  gen_engines[3].u_engine/gen_weight_banks[28].gen_lane_mul[14].p_lane/DSP_A_B_DATA_INST/CEA2
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=254942, unset)       0.043     3.376    gen_engines[3].u_engine/gen_weight_banks[28].gen_lane_mul[14].p_lane/CLK
+    DSP48E2_X1Y102       DSP_A_B_DATA                                 r  gen_engines[3].u_engine/gen_weight_banks[28].gen_lane_mul[14].p_lane/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         clock uncertainty           -0.035     3.341    
+    DSP48E2_X1Y102       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_CEA2)
+                                                     -0.159     3.182    gen_engines[3].u_engine/gen_weight_banks[28].gen_lane_mul[14].p_lane/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          3.182    
+                         arrival time                          -3.965    
+  -------------------------------------------------------------------
+                         slack                                 -0.783    
+
+Slack (VIOLATED) :        -0.781ns  (required time - arrival time)
+  Source:                 gen_engines[1].u_engine/issue_count_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[1].p_lane/DSP_A_B_DATA_INST/B[8]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        3.816ns  (logic 0.245ns (6.420%)  route 3.571ns (93.580%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.376 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=254942, unset)       0.029     0.029    gen_engines[1].u_engine/clk
+    SLICE_X82Y545        FDRE                                         r  gen_engines[1].u_engine/issue_count_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X82Y545        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  gen_engines[1].u_engine/issue_count_reg[0]/Q
+                         net (fo=16776, routed)       1.288     1.396    gen_engines[1].u_engine/vector_mem_reg_0_31_14_27/ADDRF0
+    SLICE_X44Y586        RAMD32 (Prop_F5LUT_SLICEM_RADR0_O)
+                                                      0.166     1.562 r  gen_engines[1].u_engine/vector_mem_reg_0_31_14_27/RAMF/O
+                         net (fo=64, routed)          2.283     3.845    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[1].p_lane/B[8]
+    DSP48E2_X16Y201      DSP_A_B_DATA                                 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[1].p_lane/DSP_A_B_DATA_INST/B[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=254942, unset)       0.043     3.376    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[1].p_lane/CLK
+    DSP48E2_X16Y201      DSP_A_B_DATA                                 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[1].p_lane/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     3.376    
+                         clock uncertainty           -0.035     3.341    
+    DSP48E2_X16Y201      DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[8])
+                                                     -0.276     3.065    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[1].p_lane/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          3.065    
+                         arrival time                          -3.845    
+  -------------------------------------------------------------------
+                         slack                                 -0.781    
+
+Slack (VIOLATED) :        -0.780ns  (required time - arrival time)
+  Source:                 gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[27]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (primary rise@3.333ns - primary rise@0.000ns)
+  Data Path Delay:        4.095ns  (logic 1.930ns (47.132%)  route 2.165ns (52.868%))
+  Logic Levels:           11  (CARRY8=4 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 3.354 - 3.333 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=254942, unset)       0.029     0.029    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X110Y526       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X110Y526       FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     0.108 f  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/i___7_psdsp_12/Q
+                         net (fo=1, routed)           1.009     1.117    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/B[3]
+    DSP48E2_X16Y194      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[3]_B2_DATA[3])
+                                                      0.151     1.268 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA_INST/B2_DATA[3]
+                         net (fo=1, routed)           0.000     1.268    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_A_B_DATA.B2_DATA<3>
+    DSP48E2_X16Y194      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[3]_B2B1[3])
+                                                      0.073     1.341 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA_INST/B2B1[3]
+                         net (fo=1, routed)           0.000     1.341    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_PREADD_DATA.B2B1<3>
+    DSP48E2_X16Y194      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[3]_U[3])
+                                                      0.574     1.915 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER_INST/U[3]
+                         net (fo=1, routed)           0.000     1.915    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_MULTIPLIER.U<3>
+    DSP48E2_X16Y194      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[3]_U_DATA[3])
+                                                      0.047     1.962 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA_INST/U_DATA[3]
+                         net (fo=1, routed)           0.000     1.962    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_M_DATA.U_DATA<3>
+    DSP48E2_X16Y194      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[3]_ALU_OUT[3])
+                                                      0.585     2.547 f  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU_INST/ALU_OUT[3]
+                         net (fo=1, routed)           0.000     2.547    gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_ALU.ALU_OUT<3>
+    DSP48E2_X16Y194      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[3]_P[3])
+                                                      0.109     2.656 r  gen_engines[1].u_engine/gen_weight_banks[44].gen_lane_mul[4].p_lane/DSP_OUTPUT_INST/P[3]
+                         net (fo=2, routed)           1.027     3.683    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_0[3]
+    SLICE_X100Y500       LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.037     3.720 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107/O
+                         net (fo=1, routed)           0.025     3.745    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2[7]_i_6__107_n_0
+    SLICE_X100Y500       CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     3.908 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.934    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[7]_i_1__107_n_0
+    SLICE_X100Y501       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.949 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     3.975    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[15]_i_1__107_n_0
+    SLICE_X100Y502       CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.990 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107/CO[7]
+                         net (fo=1, routed)           0.026     4.016    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[23]_i_1__107_n_0
+    SLICE_X100Y503       CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     4.098 r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107/O[3]
+                         net (fo=1, routed)           0.026     4.124    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[31]_i_1__107_n_12
+    SLICE_X100Y503       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.333     3.333 r  
+                                                      0.000     3.333 r  clk (IN)
+                         net (fo=254942, unset)       0.021     3.354    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/clk
+    SLICE_X100Y503       FDRE                                         r  gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[27]/C
+                         clock pessimism              0.000     3.354    
+                         clock uncertainty           -0.035     3.319    
+    SLICE_X100Y503       FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     3.344    gen_engines[1].u_engine/gen_weight_banks[44].u_reduce/s1_2_reg[27]
+  -------------------------------------------------------------------
+                         required time                          3.344    
+                         arrival time                          -4.124    
+  -------------------------------------------------------------------
+                         slack                                 -0.780    
+
+
+
+

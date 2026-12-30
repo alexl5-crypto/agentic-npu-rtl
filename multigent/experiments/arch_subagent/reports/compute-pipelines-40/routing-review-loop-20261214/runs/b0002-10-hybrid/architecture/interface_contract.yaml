@@ -1,0 +1,281 @@
+protocol: custom_ready_valid_scalar_control
+clock: single clock domain
+reset: synchronous active-high reset
+channels:
+- name: load_cmd
+  direction: input
+  protocol_profile: ready_valid
+  purpose: operand load descriptor transfer
+  data_objects:
+  - load_descriptor
+  metadata:
+  - 'CMD_W=64 mapping: [0]=engine_kind (0=GEMM,1=GEMV); [2:1]=engine_idx; [3]=operand_kind
+    (GEMM:0=A,1=B; GEMV:0=W,1=X); [4]=bank_sel (GEMM only; ignored when GEMM_BANKS==1);
+    [11:5]=group_idx; [23:12]=addr; [63:24]=reserved_zero'
+  - Reserved bits [63:24] must be driven 0 by producer and are ignored by consumer.
+  - GEMM lane mapping uses target_index=group_idx*32+lane (lane 0..31); any lane with
+    target_index outside implemented row/column range is ignored.
+  framing: one descriptor per transfer
+  ordering: program order
+  backpressure: core deasserts ready when descriptor cannot be accepted
+- name: load_data
+  direction: input
+  protocol_profile: ready_valid
+  purpose: operand data beat transfer
+  data_objects:
+  - load_payload_word
+  metadata:
+  - 512-bit payload; GEMM uses 32x16b lanes; GEMV uses low 16*GEMV_LANES bits
+  framing: one payload beat paired with one accepted load_cmd
+  ordering: must follow corresponding load_cmd order
+  backpressure: core deasserts ready when no matching accepted load_cmd slot
+- name: start_cmd
+  direction: input
+  protocol_profile: ready_valid
+  purpose: start selected engines concurrently
+  data_objects:
+  - start_descriptor
+  metadata:
+  - 'CMD_W=64 mapping: [2:0]=start_mask (bit0 GEMM0, bit1 GEMM1, bit2 GEMV0); [3]=gemm0_bank_sel;
+    [4]=gemm1_bank_sel; [7:5]=clear_accum_mask (same bit order as start_mask); [63:8]=reserved_zero'
+  - When GEMM_BANKS==1, gemm0_bank_sel and gemm1_bank_sel are accepted but ignored.
+  - Reserved bits [63:8] must be driven 0 by producer and are ignored by consumer.
+  framing: one command per transfer
+  ordering: program order
+  backpressure: ready low while start FSM busy for one-cycle dispatch
+- name: read_req
+  direction: input
+  protocol_profile: ready_valid
+  purpose: request one scalar result
+  data_objects:
+  - read_descriptor
+  metadata:
+  - 'CMD_W=64 mapping: [0]=engine_kind (0=GEMM,1=GEMV); [2:1]=engine_idx; [4:3]=mode
+    (2''b00 raw, 2''b01 complex add I+Q, 2''b10 complex sub I-Q, 2''b11 reserved);
+    [11:5]=row_idx_a; [18:12]=col_or_row_idx_b; [63:19]=reserved_zero'
+  - GEMM raw read uses row_idx_a as row and col_or_row_idx_b as column; GEMM complex
+    modes return error.
+  - GEMV raw read uses row_idx_a as row and ignores col_or_row_idx_b; GEMV complex
+    modes use row_idx_a and col_or_row_idx_b as the two source rows.
+  - Reserved bits [63:19] must be driven 0 by producer and are ignored by consumer.
+  framing: one request per transfer
+  ordering: program order
+  backpressure: ready low when response pipeline full
+- name: read_rsp
+  direction: output
+  protocol_profile: ready_valid
+  purpose: return one scalar result response
+  data_objects:
+  - read_response_word
+  metadata:
+  - '[63]=error, [62:49]=reserved/sign extension, [48:0]=data (raw uses [47:0] sign-extended;
+    complex uses [48:0])'
+  framing: one response per accepted read_req
+  ordering: in-order to read_req acceptance
+  backpressure: holds valid and stable payload until ready
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: primary clock, target period 4.0ns
+  reset_value: '0'
+  address_domain: null
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: synchronous active-high reset
+  reset_value: '0'
+  address_domain: null
+- name: load_cmd_valid
+  role: valid
+  semantic_class: null
+  channel: load_cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: load descriptor valid
+  reset_value: '0'
+  address_domain: null
+- name: load_cmd_ready
+  role: ready
+  semantic_class: null
+  channel: load_cmd
+  direction: output
+  width: '1'
+  signed: false
+  semantic: load descriptor ready
+  reset_value: '0'
+  address_domain: null
+- name: load_cmd_payload
+  role: payload
+  semantic_class: command
+  channel: load_cmd
+  direction: input
+  width: CMD_W
+  signed: false
+  semantic: packed load descriptor bitfields
+  reset_value: '0'
+  address_domain: null
+- name: load_data_valid
+  role: valid
+  semantic_class: null
+  channel: load_data
+  direction: input
+  width: '1'
+  signed: false
+  semantic: load payload valid
+  reset_value: '0'
+  address_domain: null
+- name: load_data_ready
+  role: ready
+  semantic_class: null
+  channel: load_data
+  direction: output
+  width: '1'
+  signed: false
+  semantic: load payload ready
+  reset_value: '0'
+  address_domain: null
+- name: load_data_payload
+  role: payload
+  semantic_class: operand_data
+  channel: load_data
+  direction: input
+  width: LOAD_DATA_W
+  signed: false
+  semantic: packed operand lanes
+  reset_value: '0'
+  address_domain: null
+- name: start_cmd_valid
+  role: valid
+  semantic_class: null
+  channel: start_cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: start command valid
+  reset_value: '0'
+  address_domain: null
+- name: start_cmd_ready
+  role: ready
+  semantic_class: null
+  channel: start_cmd
+  direction: output
+  width: '1'
+  signed: false
+  semantic: start command ready
+  reset_value: '0'
+  address_domain: null
+- name: start_cmd_payload
+  role: payload
+  semantic_class: command
+  channel: start_cmd
+  direction: input
+  width: CMD_W
+  signed: false
+  semantic: packed start mask/bank/clear fields
+  reset_value: '0'
+  address_domain: null
+- name: read_req_valid
+  role: valid
+  semantic_class: null
+  channel: read_req
+  direction: input
+  width: '1'
+  signed: false
+  semantic: read request valid
+  reset_value: '0'
+  address_domain: null
+- name: read_req_ready
+  role: ready
+  semantic_class: null
+  channel: read_req
+  direction: output
+  width: '1'
+  signed: false
+  semantic: read request ready
+  reset_value: '0'
+  address_domain: null
+- name: read_req_payload
+  role: payload
+  semantic_class: command
+  channel: read_req
+  direction: input
+  width: CMD_W
+  signed: false
+  semantic: packed read selection fields
+  reset_value: '0'
+  address_domain: null
+- name: read_rsp_valid
+  role: valid
+  semantic_class: null
+  channel: read_rsp
+  direction: output
+  width: '1'
+  signed: false
+  semantic: read response valid
+  reset_value: '0'
+  address_domain: null
+- name: read_rsp_ready
+  role: ready
+  semantic_class: null
+  channel: read_rsp
+  direction: input
+  width: '1'
+  signed: false
+  semantic: read response ready
+  reset_value: '0'
+  address_domain: null
+- name: read_rsp_payload
+  role: payload
+  semantic_class: result_data
+  channel: read_rsp
+  direction: output
+  width: READ_RSP_W
+  signed: false
+  semantic: packed result and error bit
+  reset_value: '0'
+  address_domain: null
+- name: busy_vec
+  role: busy
+  semantic_class: status
+  channel: null
+  direction: output
+  width: '3'
+  signed: false
+  semantic: bit0 GEMM0 busy, bit1 GEMM1 busy, bit2 GEMV0 busy
+  reset_value: '0'
+  address_domain: null
+- name: done_vec
+  role: completion
+  semantic_class: status
+  channel: null
+  direction: output
+  width: '3'
+  signed: false
+  semantic: one-cycle done pulses per engine
+  reset_value: '0'
+  address_domain: null
+- name: error_vec
+  role: error
+  semantic_class: status
+  channel: null
+  direction: output
+  width: '3'
+  signed: false
+  semantic: sticky per-engine command error bits
+  reset_value: '0'
+  address_domain: null
+global_handshake_rules:
+  transfer_condition: For every ready_valid channel, transfer occurs iff ready &&
+    valid on rising clk edge.
+  stall_behavior: Producer must hold payload stable while valid=1 and ready=0; consumer
+    state must not advance without transfer.

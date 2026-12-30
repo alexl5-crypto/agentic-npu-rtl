@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "b0002_07_lstm_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.6363636363636362,
+    "dataset_scope": "FRESH_PROMPT_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": true,
+    "rtl_integrity_requirements": {
+      "minimum_dsp": 3277,
+      "modeled_dsp": 4096
+    },
+    "optimization_request": "At most ONE additional optimization proposal after the baseline; preserve all physical engines, arithmetic and outputs. Improve routed timing at the fixed clock. A timing-failing result is still a useful data point. No requirement to reach passing timing before stopping.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/b0002_07_lstm_top.sv": "297325706f92e0b154cfa94f272d5f4c7ce84c5a2d2057b28b550b7a826bd49e",
+    "rtl/dot16_reduce_tree.sv": "c6f324a33924f8ab554f9af5682495bd1baa6e32f684ba50ef98b022938a62e4",
+    "rtl/gemv_engine.sv": "cb39e1fd1de930e720b7bc946828ce0b78cd82286e58107e5066d14dd1a7eb77",
+    "run.tcl": "11f8f1ea3338f6fdd0f89b92e570cf3d53fbd35b88369ad9e8ce1c8b3dce5ad0"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "b0002_07_lstm_top",
+    "architecture_version": 2,
+    "repair_iteration": 0,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "b0002_07_lstm_top",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/b0002_07_lstm_top.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/dot16_reduce_tree.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/gemv_engine.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/b0002_07_lstm_top.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/dot16_reduce_tree.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/gemv_engine.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.116 MB sources in 4 modules, into 6.909 MB in 14 C++ files needing 0.000 MB\n- Verilator: Walltime 1.908 s (elab=0.013, cvt=1.680, bld=0.000); cpu 1.908 s on 1 threads; allocated 106.891 MB\n",
+      "stderr": "%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/gemv_engine.sv:61:55: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'issue_count' generates 7 bits.\n                                                                                                              : ... note: In instance 'b0002_07_lstm_top.g_engines[3].u_engine'\n   61 |   assign rd_issue = (state == ST_RUN) && (issue_count < K_WORDS);\n      |                                                       ^\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/gemv_engine.sv:68:24: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'accum_read_row' generates 6 bits.\n                                                                                                              : ... note: In instance 'b0002_07_lstm_top.g_engines[3].u_engine'\n   68 |     if (accum_read_row < ROWS) begin\n      |                        ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/gemv_engine.sv:94:57: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'load_row_idx' generates 6 bits.\n                                                                                                              : ... note: In instance 'b0002_07_lstm_top.g_engines[3].u_engine'\n   94 |       if (load_we && load_operand_sel && ((load_row_idx >= ROWS) || (load_addr >= K_WORDS))) begin\n      |                                                         ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/gemv_engine.sv:94:80: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 6 bits.\n                                                                                                              : ... note: In instance 'b0002_07_lstm_top.g_engines[3].u_engine'\n   94 |       if (load_we && load_operand_sel && ((load_row_idx >= ROWS) || (load_addr >= K_WORDS))) begin\n      |                                                                                ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/gemv_engine.sv:121:31: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'issue_count' generates 7 bits.\n                                                                                                               : ... note: In instance 'b0002_07_lstm_top.g_engines[3].u_engine'\n  121 |               if (issue_count == K_WORDS-1) begin\n      |                               ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/gemv_engine.sv:172:90: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 6 bits.\n                                                                                                               : ... note: In instance 'b0002_07_lstm_top.g_engines[3].u_engine'\n  172 |       if (load_we && load_operand_sel && !busy && (load_row_idx == r[5:0]) && (load_addr < K_WORDS)) begin\n      |                                                                                          ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/b0002_07_lstm_top.sv:95:46: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_engine_id' generates 2 bits.\n                                                                                                                    : ... note: In instance 'b0002_07_lstm_top'\n   95 |   assign load_engine_legal = (load_engine_id < NUM_ENGINES);\n      |                                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/b0002_07_lstm_top.sv:96:50: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_word_addr_raw' generates 7 bits.\n                                                                                                                    : ... note: In instance 'b0002_07_lstm_top'\n   96 |   assign load_addr_legal   = (load_word_addr_raw < K_WORDS);\n      |                                                  ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/b0002_07_lstm_top.sv:97:46: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_group_idx' generates 6 bits.\n                                                                                                                    : ... note: In instance 'b0002_07_lstm_top'\n   97 |   assign load_row_legal    = (load_group_idx < ROWS);\n      |                                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/b0002_07_lstm_top.sv:133:44: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'req_engine_id' generates 2 bits.\n                                                                                                                     : ... note: In instance 'b0002_07_lstm_top'\n  133 |   assign req_engine_legal = (req_engine_id < NUM_ENGINES);\n      |                                            ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0002-07-lstm/rtl/b0002_07_lstm_top.sv:134:42: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'req_row_idx' generates 6 bits.\n                                                                                                                     : ... note: In instance 'b0002_07_lstm_top'\n  134 |   assign req_row_legal    = (req_row_idx < ROWS);\n      |                                          ^\n",
+      "error_diagnostics": [],
+      "top_module": "b0002_07_lstm_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 1200,
+      "regression_seconds": 1800,
+      "vivado_seconds": 28800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

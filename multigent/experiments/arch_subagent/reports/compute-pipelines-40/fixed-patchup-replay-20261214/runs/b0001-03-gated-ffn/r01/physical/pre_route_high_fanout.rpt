@@ -1,0 +1,121 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Mon Dec 14 08:03:26 2026
+| Host         : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 100 -file pre_route_high_fanout.rpt
+| Design       : b0001_03_gated_ffn_top
+| Device       : xcu280
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++-----------------------------------------------------------------------+--------+-------------+
+| Net Name                                                              | Fanout | Driver Type |
++-----------------------------------------------------------------------+--------+-------------+
+| rst                                                                   |  74730 | PORT        |
+| GEN_ENG[0].u_engine/GEN_PE_ROW[2].GEN_PE_COL[26].u_pe/RSTP            |   2048 | LUT2        |
+| GEN_ENG[0].u_engine/busy_repN                                         |   1307 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]                                    |   1270 | FDRE        |
+| GEN_ENG[1].u_engine/GEN_PE_ROW[2].GEN_PE_COL[26].u_pe/RSTP            |   1097 | BUFGCE      |
+| GEN_ENG[1].u_engine/GEN_PE_ROW[2].GEN_PE_COL[26].u_pe/RSTP_bufg_place |    952 | LUT2        |
+| GEN_ENG[0].u_engine/read_row_q0_reg[3]_rep__15_n_0                    |    624 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_1                             |    486 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_60                            |    486 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_1                             |    486 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_60                            |    486 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_61                            |    486 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_55                            |    486 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_50                            |    480 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_46                            |    480 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_33                            |    476 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_33                            |    476 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN                               |    472 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN                               |    472 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_14                            |    470 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_16                            |    470 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_67                            |    468 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_66                            |    468 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_35                            |    466 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_34                            |    466 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_40                            |    466 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_32                            |    466 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_2                             |    460 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_2                             |    460 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_61                            |    454 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_61                            |    454 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_7                             |    452 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_8                             |    452 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_21                            |    450 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_67                            |    450 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_21                            |    450 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_67                            |    450 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_22                            |    448 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_25                            |    448 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_13                            |    448 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_17                            |    448 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_14                            |    448 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_19                            |    448 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_75                            |    436 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_16                            |    434 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_17                            |    434 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_46                            |    432 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_46                            |    432 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_51                            |    430 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_53                            |    430 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_44                            |    428 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_44                            |    428 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_13                            |    426 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_13                            |    426 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_48                            |    426 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_41                            |    426 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_41                            |    422 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_44                            |    422 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_18                            |    418 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_36                            |    418 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_21                            |    418 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_40                            |    418 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_66                            |    414 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_66                            |    414 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0_reg[4]_rep__10_n_0                    |    413 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_45                            |    412 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_45                            |    412 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_62                            |    406 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_59                            |    406 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_64                            |    402 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_64                            |    402 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_55                            |    402 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_52                            |    402 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_48                            |    400 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_48                            |    400 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_6                             |    398 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_6                             |    398 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_58                            |    398 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_57                            |    398 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_30                            |    394 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_33                            |    394 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_31                            |    392 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_34                            |    392 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_39                            |    390 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_35                            |    390 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_46                            |    388 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_52                            |    388 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_50                            |    388 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_51                            |    388 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_53                            |    384 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_52                            |    384 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_54                            |    382 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_56                            |    382 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_44                            |    376 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[0]_repN_64                            |    376 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_49                            |    376 | FDRE        |
+| GEN_ENG[1].u_engine/read_row_q0[1]_repN_62                            |    376 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_26                            |    372 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[1]_repN_22                            |    372 | FDRE        |
+| GEN_ENG[0].u_engine/read_row_q0[0]_repN_23                            |    368 | FDRE        |
++-----------------------------------------------------------------------+--------+-------------+
+
+

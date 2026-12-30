@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "Independent top-level arithmetic and transport simulation",
+  "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p2_gru_1024.sv",
+  "testbench_sha256": "936c7d47019de11eb73d37d313f14d1c0d6c32eb1e707ab923556fef10973bc0",
+  "rtl": {
+    "b0002_06_gru_top.sv": "cf4e7d782b8995d00f2b9811e8882b43a64a0905c5bf6fe2d129c4a8e3b7d89d",
+    "cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+    "cp_p2_gru_dot16.sv": "a271e26e4fe3312bcbba04463edd64c9a657e8e2e242f711d3fbf7e1f1035293",
+    "gru_gemv_engine.sv": "873b06d2bbd6337536ba340a37c8a32fb92b748438831ee009f8f8b985137492",
+    "gru_loader_ctrl.sv": "05af47405d33adcb0a42c819124d8e59a168540e8ac9511aacaeeed4ab24365b"
+  }
+}

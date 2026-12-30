@@ -1,0 +1,22 @@
+--- rtl/histogram_core.sv
++++ rtl/histogram_core.sv
+@@ -53,7 +53,7 @@
+     end
+ 
+     always_comb begin
+-        if (rd_addr < NUM_BINS[BIN_WIDTH-1:0]) begin
++        if (int'(rd_addr) < NUM_BINS) begin
+             rd_count = hist_count[rd_addr];
+         end else begin
+             rd_count = '0;
+--- rtl/output_streamer.sv
++++ rtl/output_streamer.sv
+@@ -28,7 +28,7 @@
+     logic                 is_last_bin;
+     logic [BIN_WIDTH-1:0] bin_inc;
+ 
+-    assign out_valid    = active_q;
++    assign out_valid    = !rst && active_q;
+     assign active       = active_q;
+ 
+     assign out_bin      = bin_q;

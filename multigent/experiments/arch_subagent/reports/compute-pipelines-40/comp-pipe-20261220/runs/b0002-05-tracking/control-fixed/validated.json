@@ -1,0 +1,22 @@
+{
+  "status": "TIMING_FAILED",
+  "metrics": {
+    "wns_ns": -0.242,
+    "whs_ns": 0.019,
+    "critical_path_delay_ns": 4.667,
+    "lut": 137208.0,
+    "ff": 134884.0,
+    "dsp": 4608.0,
+    "bram_tiles": 96.0,
+    "estimated_power_w": 18.892,
+    "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+    "area_basis": "FPGA resource counts, not silicon area",
+    "vivado_version": "2023.2",
+    "clock_count": 1,
+    "critical_drc_count": 0,
+    "fmax_mhz": null,
+    "fmax_note": "Not measured; no frequency sweep performed"
+  },
+  "area_ok": true,
+  "finished": "2026-12-21T00:07:45-06:00"
+}

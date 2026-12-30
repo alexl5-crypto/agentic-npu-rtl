@@ -1,0 +1,11 @@
+{
+  "local": [
+    "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/consumer-local-codex-r01",
+    "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-02-attention/consumer-local-codex-r01",
+    "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-06-gru/consumer-local-codex-r01"
+  ],
+  "gpt_5_3": "Awaiting explicit external payload authorization after automatic approval rejection",
+  "physical_observer": "Placed consumer register and high-fanout reports before route",
+  "physical_workers": 3,
+  "poll_interval_seconds": 3600
+}

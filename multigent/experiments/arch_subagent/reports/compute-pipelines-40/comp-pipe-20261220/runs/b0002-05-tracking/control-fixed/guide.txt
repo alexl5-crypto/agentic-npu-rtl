@@ -1,0 +1,7 @@
+Matched no-block control for batch 2 tracking
+
+The archived engine issues a common k to every bank. Its valid wave takes r+c clocks to reach PE (r,c). A moves only c clocks in the grid and B moves only r, so the original operands meet different k indices. Delay A by r and B by c at the edges using plain local shift registers. Keep the original bank declarations, issue bandwidth, PE code, accumulator CE and clear, 4x4 result leaves, registered selection tree, external ports and controller.
+
+An accepted result read and a new clearing start can coincide. The registered request arrives at the engine at T+1 and the readout leaf samples at T+2. The old clear applied at T+1 would destroy the previous word before the leaf samples it. Delay clear and the first RAM issue one cycle on clearing launches. The leaf now samples the old word on the same edge that clears the accumulator. The first product follows one cycle later. The final product of the most distant PE arrives at T+192, before the original T+196 completion. Non-clearing launches keep their old schedule. The external read latency remains 12 cycles.
+
+For automatic placement remove the two USER_SLR_ASSIGNMENT values only. Keep all hierarchy directives and the same U280 part and period. No reusable compute or result block is instantiated. See control-fix.diff for the exact change against controls/b0002-05-tracking and diagnostics/b0002-05-tracking for the original check. The independent testbench is identical to the Lego trial.

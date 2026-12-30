@@ -1,0 +1,12 @@
+{
+  "case": "b0001-02-attention",
+  "arm": "fixed-source staged accumulator readout follow-up",
+  "parent": "../fixed-source",
+  "components": [
+    "cp_load_dispatch",
+    "cp_elastic_stage",
+    "cp_indexed_readout"
+  ],
+  "latency_cycles_after_request_acceptance": 4,
+  "testbench": "tb_attention_staged_readout"
+}

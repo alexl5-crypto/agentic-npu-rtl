@@ -1,0 +1,575 @@
+{
+  "top": "b0001_02_attention_top",
+  "modules": [
+    {
+      "name": "b0001_02_attention_top",
+      "responsibility": "External interface, atomic load pairing, dispatch, start broadcast, result request/response routing, status exposure.",
+      "dependencies": [
+        "cp_load_dispatch",
+        "attention_score_engine"
+      ],
+      "parameters": [
+        "NUM_ENGINES",
+        "TILE_M",
+        "TILE_N",
+        "TILE_K",
+        "OPERAND_W",
+        "ACCUM_W",
+        "LOAD_BUS_W",
+        "OPERAND_BUFFERS",
+        "MAC_PIPE_STAGES"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "synchronous active-high reset"
+        },
+        {
+          "name": "load_ctrl_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "load control valid"
+        },
+        {
+          "name": "load_ctrl_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "load control ready"
+        },
+        {
+          "name": "load_ctrl_payload",
+          "direction": "input",
+          "width": "20",
+          "signed": false,
+          "semantics": "load control payload"
+        },
+        {
+          "name": "load_data_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "load data valid"
+        },
+        {
+          "name": "load_data_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "load data ready"
+        },
+        {
+          "name": "load_data_payload",
+          "direction": "input",
+          "width": "LOAD_BUS_W",
+          "signed": false,
+          "semantics": "load data payload"
+        },
+        {
+          "name": "start_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start valid"
+        },
+        {
+          "name": "start_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "start ready"
+        },
+        {
+          "name": "start_payload",
+          "direction": "input",
+          "width": "12",
+          "signed": false,
+          "semantics": "start payload"
+        },
+        {
+          "name": "result_req_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result request valid"
+        },
+        {
+          "name": "result_req_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "result request ready"
+        },
+        {
+          "name": "result_req_payload",
+          "direction": "input",
+          "width": "12",
+          "signed": false,
+          "semantics": "result request payload"
+        },
+        {
+          "name": "result_rsp_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "result response valid"
+        },
+        {
+          "name": "result_rsp_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result response ready"
+        },
+        {
+          "name": "result_rsp_payload",
+          "direction": "output",
+          "width": "64",
+          "signed": false,
+          "semantics": "result response payload"
+        },
+        {
+          "name": "engine_busy",
+          "direction": "output",
+          "width": "NUM_ENGINES",
+          "signed": false,
+          "semantics": "per-engine busy"
+        },
+        {
+          "name": "engine_done",
+          "direction": "output",
+          "width": "NUM_ENGINES",
+          "signed": false,
+          "semantics": "per-engine done pulse"
+        },
+        {
+          "name": "sticky_error",
+          "direction": "output",
+          "width": "NUM_ENGINES",
+          "signed": false,
+          "semantics": "per-engine sticky error"
+        }
+      ]
+    },
+    {
+      "name": "attention_score_engine",
+      "responsibility": "Per-engine operand BRAM banks, systolic compute control, accumulators, done/error, indexed result read.",
+      "dependencies": [
+        "systolic_pe_cell"
+      ],
+      "parameters": [
+        "TILE_M",
+        "TILE_N",
+        "TILE_K",
+        "OPERAND_W",
+        "ACCUM_W",
+        "OPERAND_BUFFERS",
+        "MAC_PIPE_STAGES"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reset"
+        },
+        {
+          "name": "load_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine-local load valid"
+        },
+        {
+          "name": "load_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine-local load ready"
+        },
+        {
+          "name": "load_operand_sel",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "0=A 1=B"
+        },
+        {
+          "name": "load_buffer_idx",
+          "direction": "input",
+          "width": "(OPERAND_BUFFERS>1)?$clog2(OPERAND_BUFFERS):1",
+          "signed": false,
+          "semantics": "target buffer"
+        },
+        {
+          "name": "load_group_idx",
+          "direction": "input",
+          "width": "5",
+          "signed": false,
+          "semantics": "row or column index"
+        },
+        {
+          "name": "load_k_addr",
+          "direction": "input",
+          "width": "(TILE_K>1)?$clog2(TILE_K):1",
+          "signed": false,
+          "semantics": "k address"
+        },
+        {
+          "name": "load_lanes",
+          "direction": "input",
+          "width": "512",
+          "signed": false,
+          "semantics": "32 packed lanes"
+        },
+        {
+          "name": "start_pulse",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start this engine"
+        },
+        {
+          "name": "start_a_buffer",
+          "direction": "input",
+          "width": "(OPERAND_BUFFERS>1)?$clog2(OPERAND_BUFFERS):1",
+          "signed": false,
+          "semantics": "selected A buffer"
+        },
+        {
+          "name": "start_b_buffer",
+          "direction": "input",
+          "width": "(OPERAND_BUFFERS>1)?$clog2(OPERAND_BUFFERS):1",
+          "signed": false,
+          "semantics": "selected B buffer"
+        },
+        {
+          "name": "sum_clear_enable",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clear accumulators on start"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine busy"
+        },
+        {
+          "name": "done_pulse",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine done pulse"
+        },
+        {
+          "name": "sticky_error",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "sticky error"
+        },
+        {
+          "name": "read_req_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read request valid"
+        },
+        {
+          "name": "read_req_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read request ready"
+        },
+        {
+          "name": "read_row",
+          "direction": "input",
+          "width": "5",
+          "signed": false,
+          "semantics": "read row index"
+        },
+        {
+          "name": "read_col",
+          "direction": "input",
+          "width": "5",
+          "signed": false,
+          "semantics": "read col index"
+        },
+        {
+          "name": "read_rsp_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read response valid"
+        },
+        {
+          "name": "read_rsp_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read response ready"
+        },
+        {
+          "name": "read_rsp_data",
+          "direction": "output",
+          "width": "64",
+          "signed": false,
+          "semantics": "sign-extended read value"
+        }
+      ]
+    },
+    {
+      "name": "systolic_pe_cell",
+      "responsibility": "One PE multiply-accumulate cell with registered forwarding.",
+      "dependencies": [],
+      "parameters": [
+        "OPERAND_W",
+        "ACCUM_W",
+        "MAC_PIPE_STAGES"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reset valid/control only"
+        },
+        {
+          "name": "valid_in",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "input valid"
+        },
+        {
+          "name": "a_in",
+          "direction": "input",
+          "width": "OPERAND_W",
+          "signed": true,
+          "semantics": "A operand forward in"
+        },
+        {
+          "name": "b_in",
+          "direction": "input",
+          "width": "OPERAND_W",
+          "signed": true,
+          "semantics": "B operand forward in"
+        },
+        {
+          "name": "acc_in",
+          "direction": "input",
+          "width": "ACCUM_W",
+          "signed": true,
+          "semantics": "accumulator feedback"
+        },
+        {
+          "name": "valid_out",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "output valid"
+        },
+        {
+          "name": "a_out",
+          "direction": "output",
+          "width": "OPERAND_W",
+          "signed": true,
+          "semantics": "A forward out"
+        },
+        {
+          "name": "b_out",
+          "direction": "output",
+          "width": "OPERAND_W",
+          "signed": true,
+          "semantics": "B forward out"
+        },
+        {
+          "name": "acc_out",
+          "direction": "output",
+          "width": "ACCUM_W",
+          "signed": true,
+          "semantics": "updated accumulator"
+        }
+      ]
+    },
+    {
+      "name": "cp_load_dispatch",
+      "responsibility": "Catalog per-destination registered-ready load skid queues.",
+      "dependencies": [
+        "cp_elastic_stage"
+      ],
+      "parameters": [
+        "CMD_W",
+        "DESTS",
+        "DEST_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_dest",
+          "direction": "input",
+          "width": "DEST_W",
+          "signed": false,
+          "semantics": "in dest"
+        },
+        {
+          "name": "in_cmd",
+          "direction": "input",
+          "width": "CMD_W",
+          "signed": false,
+          "semantics": "in cmd"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "DESTS",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "DESTS",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_cmd",
+          "direction": "output",
+          "width": "DESTS*CMD_W",
+          "signed": false,
+          "semantics": "out cmd"
+        }
+      ]
+    },
+    {
+      "name": "cp_elastic_stage",
+      "responsibility": "Catalog two-slot ready/valid stage used by cp_load_dispatch.",
+      "dependencies": [],
+      "parameters": [
+        "DATA_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ]
+    }
+  ]
+}

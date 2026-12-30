@@ -1,0 +1,41 @@
+functional:
+- For every accepted input row, output max equals exact mathematical signed max across
+  all 64 INT16 lanes.
+- For ties at max value, output index equals smallest lane index among tied lanes.
+- 'Tag accounting: output tag matches corresponding accepted input tag exactly, one-to-one,
+  no loss/duplication, strict acceptance order.'
+- 'Lane mapping is exact: lane i decoded from values_flat[16*i +: 16] as signed two''s
+  complement, including negatives/extrema.'
+- 'Reset behavior: asserting rst flushes all in-flight/queued work, forces out_valid
+  low during reset, and produces no ghost outputs after reset release.'
+- 'Protocol behavior: valid output fields are stable while out_valid=1&&out_ready=0&&rst=0;
+  input acceptance only on in_valid&&in_ready&&rst=0.'
+- 'Throughput/liveness: with out_ready held high after fill, sustain one accepted
+  input and one retired output per cycle; each accepted input retires within 16 rising
+  edges in that no-stall interval.'
+verification:
+- 'STATIC_ONLY trajectory execution: run deterministic static checks (parse/elaboration/lint/CDC-reset-sanity
+  as available) and record dynamic functional regression status as NOT_RUN.'
+- 'Deferred dynamic regression definition (when enabled): include all-negative/all-positive
+  rows, signed extrema, ties at every lane, unique winner at each lane, >=100 randomized
+  full-width rows, input bubbles, prolonged output backpressure, order/tag accounting,
+  reset during stall with in-flight work, and recovery.'
+- Backpressure and reset tests must verify stall stability, flush semantics, and no
+  post-reset ghost output.
+- Latency/throughput checks must verify no-stall <=16-cycle bound and II=1 steady-state
+  under continuously ready sink.
+rtl:
+- SystemVerilog synthesizable RTL only; no forbidden constructs (real/shortreal/delay/force-release/classes).
+- No approximate compare logic, no sign interpretation errors, and no truncation of
+  required externally visible fields.
+- Bounded storage implementation only; no unbounded queues or dynamic memory.
+fpga_handoff:
+- 'Target device and constraints are fixed: U280 xcu280-fsvh2892-2L-e, 300 MHz clock
+  (3.333333333333333 ns), 0.10 ns clock uncertainty, 0.25 ns I/O delays, no timing
+  exceptions/clock relaxation.'
+- 'Resource ceilings from deterministic Vivado reports: DSP=0, LUT<=20000, FF<=40000,
+  RAMB36<=16.'
+- Use deterministic tool reports as sole authoritative metrics; do not estimate/fabricate
+  PPA.
+- 'PPA trajectory policy: baseline measurement plus at most one optimization proposal
+  and one re-measurement, with unchanged functionality/constraints/workload.'

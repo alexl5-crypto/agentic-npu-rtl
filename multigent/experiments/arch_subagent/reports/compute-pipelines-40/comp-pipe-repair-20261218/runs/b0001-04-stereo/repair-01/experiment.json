@@ -1,0 +1,16 @@
+{
+  "case": "b0001-04-stereo",
+  "arm": "repair-01",
+  "testbench": "tb_p3_stereo1_spatial",
+  "components": [
+    "cp_indexed_readout",
+    "cp_p3_stereo_spatial_readout",
+    "cp_systolic_skew",
+    "cp_wave_mac",
+    "cp_wave_stereo_engine"
+  ],
+  "placement": "automatic",
+  "author": "Local comp_pipe timing repair",
+  "parent": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-04-stereo/consumer-local-codex-r03",
+  "target_to_beat_ns": 0.022
+}

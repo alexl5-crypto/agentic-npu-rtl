@@ -1,0 +1,7 @@
+{
+ "case":"b0002-09-two-tower","author":"Codex local","arm":"consumer-local-codex-r02",
+ "components":["cp_operand_broadcast","cp_p2_row_dot16"],"testbench":"tb_p2_two_tower",
+ "placement":"automatic",
+ "controls":{"first_wns_ns":-11.098,"round_one_wns_ns":-2.731},
+ "schedule":"64 synchronous reads + 7 drain edges. Independent row weights, 16 products per row per edge, 4 registered pairwise reductions. One outstanding scalar snapshot, held to retirement."
+}

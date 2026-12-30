@@ -1,0 +1,17 @@
+{
+  "case": "n12-06-ternary-classifier128",
+  "author": "Codex local",
+  "arm": "consumer-local-codex-r02",
+  "components": [
+    "cp_operand_broadcast",
+    "cp_credit_sink",
+    "cp_p2_first_match_tree"
+  ],
+  "testbench": "tb_p2_ternary128",
+  "archived_reference_wns_ns": [
+    -1.914,
+    -1.105
+  ],
+  "placement": "Archived timing recipe, no added physical constraints",
+  "scope": "Independent local follow-up with arithmetic and protocol simulation. Archived STATIC_ONLY evidence is unchanged."
+}

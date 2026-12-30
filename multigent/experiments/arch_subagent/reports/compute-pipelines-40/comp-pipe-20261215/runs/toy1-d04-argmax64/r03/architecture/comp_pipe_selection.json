@@ -1,0 +1,263 @@
+{
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "components": [
+    {
+      "module": "cp_argmax_tree",
+      "path": "comp_pipe/cp_argmax_tree.sv",
+      "description": "Signed argmax with low-index ties and tag passthrough. Balanced registered compare levels. USE_CREDITS=1 isolates ready at admission, 0 uses elastic levels. FIFO depth must cover latency for sustained II=1.",
+      "parameters": {
+        "LANES": "64",
+        "ELEM_BITS": "16",
+        "TAG_BITS": "16",
+        "INDEX_BITS": "(LANES > 1 ? $clog2(LANES) : 1)",
+        "OUT_FIFO_DEPTH": "16",
+        "USE_CREDITS": "1'b1"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "values_flat",
+          "direction": "input",
+          "width": "LANES*ELEM_BITS",
+          "signed": false,
+          "semantics": "values flat"
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "TAG_BITS",
+          "signed": false,
+          "semantics": "in tag"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_max",
+          "direction": "output",
+          "width": "ELEM_BITS",
+          "signed": true,
+          "semantics": "out max"
+        },
+        {
+          "name": "out_index",
+          "direction": "output",
+          "width": "INDEX_BITS",
+          "signed": false,
+          "semantics": "out index"
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "TAG_BITS",
+          "signed": false,
+          "semantics": "out tag"
+        }
+      ],
+      "requires": [
+        "cp_credit_sink",
+        "cp_elastic_stage"
+      ],
+      "sha256": "24193cbcf852230e32aea2989c33adb8e93f9d332601ddeda678cf091be823f5",
+      "dependency_bindings": [
+        {
+          "child": "cp_credit_sink",
+          "instance": "u_sink",
+          "parameter_overrides": ".DATA_W(RESULT_W), .DEPTH(OUT_FIFO_DEPTH)"
+        },
+        {
+          "child": "cp_elastic_stage",
+          "instance": "u_stage",
+          "parameter_overrides": ".DATA_W(LEVEL_W)"
+        }
+      ]
+    },
+    {
+      "module": "cp_credit_sink",
+      "path": "comp_pipe/cp_credit_sink.sv",
+      "description": "Reserve one slot per accepted fixed-output transaction. A result commits exactly once and in reservation order without a ready input. Return credit on output transfer. Worst-case in-flight and queued results fit in DEPTH.",
+      "parameters": {
+        "DATA_W": "32",
+        "DEPTH": "16"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve valid"
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve ready"
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result valid"
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "result data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": [],
+      "sha256": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "dependency_bindings": []
+    },
+    {
+      "module": "cp_elastic_stage",
+      "path": "comp_pipe/cp_elastic_stage.sv",
+      "description": "Two-slot ready/valid register boundary. Ready depends only on registered occupancy. One beat per clock when continuously drained.",
+      "parameters": {
+        "DATA_W": "32"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": [],
+      "sha256": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+      "dependency_bindings": []
+    }
+  ]
+}

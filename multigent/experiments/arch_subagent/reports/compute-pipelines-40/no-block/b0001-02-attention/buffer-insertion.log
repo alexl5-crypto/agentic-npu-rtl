@@ -1,0 +1,8 @@
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-1077] Phase BUFG optimization inserted 0 global clock buffer(s) for CLOCK_LOW_FANOUT.
+INFO: [Opt 31-129] Inserted BUFG to drive high-fanout reset|set|enable net. BUFG cell: gen_eng[3].u_engine/busy_reg_0_BUFG_inst, Net: gen_eng[3].u_engine/busy_reg_0
+INFO: [Opt 31-129] Inserted BUFG to drive high-fanout reset|set|enable net. BUFG cell: gen_eng[2].u_engine/busy_reg_0_BUFG_inst, Net: gen_eng[2].u_engine/busy_reg_0
+INFO: [Opt 31-129] Inserted BUFG to drive high-fanout reset|set|enable net. BUFG cell: gen_eng[1].u_engine/busy_reg_0_BUFG_inst, Net: gen_eng[1].u_engine/busy_reg_0
+INFO: [Opt 31-129] Inserted BUFG to drive high-fanout reset|set|enable net. BUFG cell: gen_eng[0].u_engine/busy_reg_0_BUFG_inst, Net: gen_eng[0].u_engine/busy_reg_0
+Phase 6 BUFG optimization | Checksum: 1780eecda

@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "module": "cp_compact_tree",
+      "boundary": "Measured critical boundary is inside the compactor datapath: accepted in_keep[31:0] (rank generation + dynamic lane placement control) to packed out_data[1023:0] register. Data/metadata crossing top boundary: {in_data[1023:0], in_keep[31:0], in_tag[15:0], in_valid/in_ready} -> {out_data[1023:0], out_count[5:0], out_tag[15:0], out_valid/out_ready}.",
+      "admission": "Use built-in credit-backed fixed-output admission (via required cp_credit_sink dependency) so one input reservation is taken per accepted beat and one output is committed in order per reservation. Keep FIFO/credit depth sufficient for II=1 under finite stalls; choose FIFO_DEPTH=32 to cover pipeline latency and bounded buffering without changing public protocol.",
+      "parameter_bindings": "LANES=32, LANE_W=32, TAG_W=16, COUNT_W=$clog2(32+1)=6, FIFO_DEPTH=32"
+    }
+  ],
+  "handoff": "Select only cp_compact_tree (application-facing exact semantic match). It natively provides stable compaction, one output per input including keep=0, zero-fill of unused lanes, preserved lane order, and count width 6. Schedule consequence: sustained 1 beat/clk with ready sink; output latency is fixed by internal registered tree plus queueing from downstream backpressure, while no-reset valid is suppressed and payload/metadata hold stability under stalls.",
+  "selected": [
+    "cp_compact_tree"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

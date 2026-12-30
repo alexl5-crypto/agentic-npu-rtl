@@ -1,0 +1,8 @@
+{
+  "case": "b0001-03-gated-ffn",
+  "arm": "consumer-local-codex-r01",
+  "author": "Codex local",
+  "testbench": "tb_p3_ffn_dual",
+  "components": ["cp_p3_ffn_wave_ingress", "cp_indexed_readout"],
+  "scope": "Exact public-interface dual 32x64 GEMM, 64 K beats per engine, fixed U280 275 MHz target and automatic placement. Registered memory ingress and accumulator readout with independent full-size arithmetic and stalled protocol checks."
+}

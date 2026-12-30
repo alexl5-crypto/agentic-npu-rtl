@@ -1,0 +1,1 @@
+Retain all 16384 x 128 bits in sixteen separate 1024x128 synchronous BRAM banks. Delay write data and bank strobe together, never drop a prior accepted load on reset. Align valid and tag with a registered 4-by-4 return mux and pre-reserve one of sixteen slots. Check stalled output, load priority, collision ordering, saturation of reservations and every location after a reset.

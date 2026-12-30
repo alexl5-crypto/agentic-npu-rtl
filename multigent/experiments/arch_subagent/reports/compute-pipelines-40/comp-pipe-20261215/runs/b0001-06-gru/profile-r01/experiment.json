@@ -1,0 +1,1 @@
+{"case": "b0001-06-gru", "expected": ["cp_operand_broadcast"], "timing_evidence": "250 MHz. Routed BRAM-to-product input net crosses SLRs and drives 1,440 sinks. Row products and partial-sum tree already exist."}

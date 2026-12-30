@@ -1,0 +1,35 @@
+{
+  "status": "REVISION_REQUIRED",
+  "summary": "Contract is close, but has a few cross-artifact consistency/behavior blockers that can lead to divergent implementations.",
+  "findings": [
+    {
+      "contract_path": "frozen_architecture/architecture_contract/data_objects/engine_done_flags/data_type",
+      "issue": "`engine_done_flags` is typed as `result_req_t` (8-bit bitfield), but interface/module ports define `engine_done` as `NUM_ENGINES` status bits. This is a width/meaning mismatch across artifacts.",
+      "requested_change": "Define a dedicated status type for done flags (or equivalent) matching `engine_done` port width/semantics, and update this data object accordingly."
+    },
+    {
+      "contract_path": "frozen_architecture/architecture_contract/data_objects/resp_error_flag/data_type",
+      "issue": "`resp_error_flag` is typed as `result_req_t` (8-bit), but the interface/module define `resp_error` as a 1-bit pulse. This inconsistency makes external behavior ambiguous.",
+      "requested_change": "Change `resp_error_flag` to a 1-bit error-pulse type consistent with `resp_error` signal and status semantics."
+    },
+    {
+      "contract_path": "frozen_architecture/architecture_contract/parameters/NUM_ENGINES + frozen_architecture/architecture_contract/interface_contract/signals/{start_cmd_payload,load_ctrl_payload,result_req_payload}",
+      "issue": "`NUM_ENGINES` is legal for values `>=1`, but multiple command fields hard-code 2-bit engine IDs / 4-bit start mask (supports up to 4 engines only). This creates invalid \u201clegal\u201d parameterizations and conflicts with index-bound derivation for non-default counts.",
+      "requested_change": "Either constrain `NUM_ENGINES` legality to `NUM_ENGINES == 4` for this frozen design, or parameterize command field widths/mask width from `NUM_ENGINES` and update payload mappings consistently."
+    },
+    {
+      "contract_path": "frozen_architecture/architecture_contract/control/error_behavior + acceptance_criteria/functional[2] + interface_contract/channels/result_req_ch",
+      "issue": "Illegal result requests are defined as accepted handshakes that emit `resp_error`, while acceptance criteria require one response per accepted request and preserved request order. The contract does not state whether an accepted illegal request produces a response beat, causing protocol ambiguity.",
+      "requested_change": "Make behavior explicit and consistent: either (A) prevent acceptance of illegal requests (`result_req_ready=0` unless done/idle), or (B) keep acceptance and define mandatory response behavior for illegal requests (including payload/error encoding and ordering impact)."
+    }
+  ],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "532e1f376374688a2e699ead8d69d1668f088f32d25537910f1dfcc48668a6b9",
+    "architect_result.json": "1984395316daf95b03d6c0fa1b9354a48520dc3737690ff5f484ee06de89d9c9",
+    "architecture_contract.yaml": "dc78f8efe6096b23481fbdb6e0f102d31cc73d59c379117b2f528050163973f9",
+    "comp_pipe/cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+    "comp_pipe_selection.json": "7a23c25f4d84ff416f4314e5bd8c4f9a2c1774912a027995c2d4d967c6775f0f",
+    "interface_contract.yaml": "d262d4c01dbf9ae1ab788033f625bf7a49e8f03da0d6a9a33ce8e4c24c1dd048",
+    "module_manifest.json": "ee7a39b35461dd421187ace0c21701cd996c67bcc989e1ed6b73bc4aae6ac6fc"
+  }
+}

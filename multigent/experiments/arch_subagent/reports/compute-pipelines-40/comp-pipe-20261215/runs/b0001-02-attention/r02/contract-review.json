@@ -1,0 +1,46 @@
+{
+  "status": "REVISION_REQUIRED",
+  "summary": "Contract has key behavioral ambiguities/conflicts that could lead compliant implementers to different external behavior, mainly around command legality handling, load-to-start ordering with queued dispatch, and parameter/address consistency.",
+  "findings": [
+    {
+      "contract_path": "architecture/architecture_contract.yaml :: data_objects[sticky_error_flags].producer vs control.error_behavior and operations[result_readout].semantics",
+      "issue": "`sticky_error_flags` is declared as produced by `operand_load`, but control semantics also require sticky_error updates for illegal start/read commands. Producer ownership is inconsistent with required behavior.",
+      "requested_change": "Make sticky_error production semantics consistent across artifacts (e.g., produced per engine control path covering load/start/read violations), and update data_objects/operation text accordingly."
+    },
+    {
+      "contract_path": "architecture/architecture_contract.yaml :: operations[result_readout].semantics + pipeline[S3_result_read_mux].valid_behavior + interface_contract.channels[result_req].backpressure",
+      "issue": "Busy-engine result requests are simultaneously described as illegal-and-ignored-with-error and as not accepted unless readable. These are different externally observable handshakes.",
+      "requested_change": "Specify one normative behavior for busy-engine read requests (stall-until-legal vs accept-and-flag-error/drop), including `result_req_ready` behavior and whether sticky_error is set."
+    },
+    {
+      "contract_path": "architecture/architecture_contract.yaml :: control.error_behavior + control/state progression for start_command",
+      "issue": "For a start mask containing both idle and busy engines, behavior is not explicit enough: text could be read as whole-command ignore or per-bit partial start.",
+      "requested_change": "Define per-engine start semantics for mixed masks explicitly (which engines start, which bits set sticky_error, and whether command acceptance is atomic at word level with partial per-bit effects)."
+    },
+    {
+      "contract_path": "architecture/architecture_contract.yaml :: storage[Load_dispatch_queues], compute.scheduling, control.state_progression, and use of cp_load_dispatch",
+      "issue": "Queued load dispatch introduces possible in-flight writes; contract does not explicitly require that an engine start is blocked until all previously accepted loads for that engine are committed. This can violate 'load only while idle' and produce race-dependent operand images.",
+      "requested_change": "Add an explicit rule that start acceptance for engine e requires no pending queued/undrained load packets targeting e (and define the observable condition used to guarantee ordering)."
+    },
+    {
+      "contract_path": "architecture/architecture_contract.yaml :: parameters[TILE_K].legality_constraint vs open_assumptions.load_ctrl_payload encoding [10:5]=k_addr",
+      "issue": "`TILE_K` is declared legal up to 2048, but load control allocates only 6 bits for `k_addr` (max 64 entries). This parameter domain is not representable by the frozen interface.",
+      "requested_change": "Either constrain `TILE_K` legality to interface-representable range for this contract (<=64), or widen/redefine load control encoding and related widths consistently."
+    },
+    {
+      "contract_path": "architecture/architecture_contract.yaml :: open_assumptions.load_ctrl_payload/group_idx semantics + operand_load semantics",
+      "issue": "Mapping of 32 load-data lanes to A-row/B-column banks and exact role/legal range of `group_idx` is underspecified (row/col index vs row/col group). Different mappings can produce different loaded tensors.",
+      "requested_change": "Define normative lane-to-bank mapping and `group_idx` meaning/legality (including behavior for out-of-range group and unused high lanes) so loading is unambiguous."
+    }
+  ],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "af86bee7df2fd416298fd9841250f4b0792166a3f9300ad7274c35f98df15321",
+    "architect_result.json": "cae371dfd6231fca5758b352eeba76acc18e28663d73ebecb11e2fb27f8e15ce",
+    "architecture_contract.yaml": "e48068d12f367564b5359ec6499222a46a8b3ef6049e05bd245369db09afe4ec",
+    "comp_pipe/cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+    "comp_pipe/cp_load_dispatch.sv": "2204eee0a149f0c890382a0a17033150779d8cfc67376d743cbb658a27fce8a8",
+    "comp_pipe_selection.json": "42b3a194e756731690111ee438e39b8947bc7aeec149579fb282ad4a97011af3",
+    "interface_contract.yaml": "0e2d28c87eb41f87e1910d3e212271a0d8a93e3ddb79ff81db55fd4a38b2a4eb",
+    "module_manifest.json": "e9cd91318a03b6c5d0296bf3f975f7baf07fe228e128f6c160c7fa777f85973d"
+  }
+}

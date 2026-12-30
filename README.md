@@ -1,5 +1,9 @@
 # agentic-npu-rtl
 
+[Compute pipeline experiments and evidence for all 40 designs](multigent/experiments/arch_subagent/reports/compute-pipelines-40/README.md) · [RTL and tests](multigent/comp_pipe/README.md) · [Combined results CSV](multigent/experiments/arch_subagent/reports/compute-pipelines-40/updated-40.csv)
+
+The best measured builds improved setup slack on 38 designs and recovered two further designs without a valid numeric baseline. Of those 40 builds, 34 met timing. The comparison includes local Codex work, corrected controls and multiple attempts. The study report explains the limitations.
+
 Collaborators can start with [howto.md](howto.md) to add novel prompts and collect one-round RTL/PPA results on the experiment branch.
 
 [Project state as of December 13, 2026](PROJECT_STATE_20261213.md) covers datasets, implemented rules, results, parked workers, known failures and remaining work.

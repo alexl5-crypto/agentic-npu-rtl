@@ -1,0 +1,27 @@
+operand source gen_eng[0].u_engine/gen_row[22].gen_col[31].u_pe/b_out_reg[8]/Q branch gen_eng[0].u_engine/gen_row[25].gen_col[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/B[8] sinks 2
+gen_eng[0].u_engine/gen_row[22].gen_col[31].u_pe/b_out_reg[8]/Q SLICE_X160Y343 X5Y5 SLR1
+gen_eng[0].u_engine/gen_row[25].gen_col[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/B[8] DSP48E2_X21Y142 X5Y6 SLR1
+sinks gen_eng[0].u_engine/gen_row[25].gen_col[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/B[8] gen_eng[0].u_engine/gen_row[23].gen_col[31].u_pe/b_out_reg[8]/D
+route node count 19
+node INT_X100Y371/IMUX_E16
+node INT_X101Y371/WW2_E_BEG0
+node INT_X102Y371/SDQNODE_E_2_FT1
+node INT_X102Y371/WW2_E_BEG0
+node INT_X100Y370/INODE_E_62_FT0
+node INT_X101Y370/SDQNODE_E_95_FT0
+node INT_X102Y359/NN12_BEG1
+node INT_X100Y347/BYPASS_W4
+node INT_X100Y347/INT_NODE_IMUX_35_INT_OUT0
+node INT_X101Y347/INT_INT_SDQ_32_INT_OUT1
+node INT_X101Y347/INT_NODE_SDQ_3_INT_OUT1
+node INT_X101Y347/INT_NODE_SDQ_55_INT_OUT1
+node INT_X101Y347/WW2_W_BEG2
+node INT_X102Y347/NN12_BEG1
+node INT_X102Y347/INT_NODE_SDQ_44_INT_OUT1
+node INT_X102Y347/WW2_E_BEG1
+node INT_X102Y343/INT_NODE_SDQ_44_INT_OUT1
+node INT_X102Y343/NN4_E_BEG0
+node CLEL_R_X102Y343/CLE_CLE_L_SITE_0_FQ2
+enable source gen_eng[1].u_engine/busy_reg_0_BUFG_inst/O branch gen_eng[1].u_engine/gen_row[27].gen_col[16].u_pe/accum_out_reg/DSP_A_B_DATA_INST/CEA1 sinks 39393
+gen_eng[1].u_engine/busy_reg_0_BUFG_inst/O BUFGCE_X0Y24 X4Y1 SLR0
+gen_eng[1].u_engine/gen_row[27].gen_col[16].u_pe/accum_out_reg/DSP_A_B_DATA_INST/CEA1 DSP48E2_X25Y30 X6Y1 SLR0

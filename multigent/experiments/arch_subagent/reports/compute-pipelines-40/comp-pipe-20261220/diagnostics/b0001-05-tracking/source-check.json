@@ -1,0 +1,23 @@
+{
+  "origin": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261220/controls/b0001-05-tracking",
+  "archive": {
+    "omitted_reports": [],
+    "archive": "reports/accum-readout-refinement-20261208/b0001-05-tracking.zip",
+    "archive_sha256": "dca56d466e13b80edcada0c749c7e0a75566ed0732e04d9205a797205777e279",
+    "prefix": "r2/physical/",
+    "status": "TIMING_FAILED",
+    "wns": -0.572,
+    "whs": 0.019,
+    "part": "xcu280-fsvh2892-2L-e",
+    "period": 4.444444444444445
+  },
+  "manifest_sha256": "3d166e04310be9251b996cf86e3b9807421ce4a2ba214261aba32aec693a07bf",
+  "rtl_sha256": {
+    "b0001_05_tracking_top.sv": "509715d8a3510067d2aff8bc556e20ccdf48e789825fe3a914342095b877f4b1",
+    "gemm_engine.sv": "3e593c10d75ef8ffd26124bb0c21226cd5bbc2e3d2230fd4059174f5f942353b",
+    "systolic_pe_int16.sv": "560354d5d541e89732534818489544e7a1aa8bdc7cd4394f1c4111aa7ea960a2"
+  },
+  "testbench": "/home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_tracking1.sv",
+  "testbench_sha256": "905a819131af4326c8b316f04b321d293e702025de2dff2d8a439de27e9ee783",
+  "same_bench_as": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261220/runs/b0001-05-tracking/lego-r01"
+}

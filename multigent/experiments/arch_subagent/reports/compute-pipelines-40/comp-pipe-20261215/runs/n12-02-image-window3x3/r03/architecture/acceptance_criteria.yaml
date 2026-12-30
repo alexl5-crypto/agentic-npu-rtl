@@ -1,0 +1,36 @@
+functional:
+- On each accepted start, exactly 1024 accepted input pixels are consumed in row-major
+  order and exactly 900 outputs are produced.
+- For every emitted (out_row,out_col), out_sum equals exact sum of the corresponding
+  nine input pixels from that frame; no border outputs.
+- Output order is row-major center order over rows 1..30 and cols 1..30; out_frame_tag
+  equals accepted frame_tag for that frame.
+- busy asserts on accepted start and remains high through the final output transfer;
+  no new frame start accepted while busy.
+- Reset at any time aborts current frame, clears pending outputs, forces out_valid=0
+  during reset, and no stale pre-reset output appears after reset deassertion.
+- Under continuous input valid and out_ready=1 with no reset, final output transfer
+  occurs within 1100 clocks of accepted start.
+verification:
+- 'Functional simulation status for this architecture stage: NOT_RUN (STATIC_ONLY
+  policy).'
+- When executed later, include reset tests, input-bubble tests, arbitrary finite output-backpressure
+  tests, and randomized transactions >=100 frames with integer-exact oracle checking.
+- 'Protocol checks: transfer only on valid&&ready&&!rst; payload stability on stalled
+  output; source-stability assumption on stalled inputs.'
+- 'Boundary checks: sums at 0 and 2295, coordinate range exactly inclusive 1..30,
+  exact transfer counts 1024 in / 900 out per legal frame.'
+rtl:
+- SystemVerilog synthesizable-only RTL; no forbidden constructs (real/shortreal/#delay/force-release/classes).
+- Top module name compute_top with only declared public ports plus clk/rst; synchronous
+  active-high reset behavior matches contract.
+- No serialized substitute or dropped data; sustain one accepted input pixel per cycle
+  when offered and ready path allows.
+fpga_handoff:
+- Vivado OOC target xcu280-fsvh2892-2L-e at 400 MHz with 0.10 ns uncertainty and 0.25
+  ns I/O delays.
+- Report deterministic tool metrics only from Vivado outputs; no estimated/fabricated
+  PPA.
+- 'Resource ceilings to satisfy: LUT<=100000, FF<=200000, DSP<=64, BRAM36<=128.'
+- Keep fixed public latency bound (<=1100 clocks in no-stall condition) across baseline
+  and at most one evidence-backed optimization run.

@@ -1,0 +1,1 @@
+Preserve fully stallable tag and score. Reserve a slot on admission. Register operands and both DSP stages, then grow the sum by one bit per registered level. Use 4 extra intermediate links to hold full-rate latency to 15 edges with 16 reservations. Never stall multipliers from downstream. Check the original clock and resource ceilings.

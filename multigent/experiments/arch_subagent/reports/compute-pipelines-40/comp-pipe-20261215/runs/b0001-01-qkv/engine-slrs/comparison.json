@@ -1,0 +1,12 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0001-01-qkv.zip",
+  "control_attempt": "synthesis/av2-r1-p0-v0-attempt10",
+  "historical_wns_ns": [
+    -0.523,
+    -0.49
+  ],
+  "first_unaided_wns_ns": -0.523,
+  "treatment_manifest_sha256": "d1baa4b224699a1e3b2cd37ca457857a83d1bea4981dd0436a58a954ff48e05f",
+  "same_rtl_unconstrained_manifest_sha256": "38dda651cb3923c23ad5e644a997f83e25a05f75071586c06b85eb211a92669e",
+  "placement_constraint_sha256": "4a4f56db0afcf95eec39883b5ce64a272440530f4656529ca7cb1f85b3ee178d"
+}

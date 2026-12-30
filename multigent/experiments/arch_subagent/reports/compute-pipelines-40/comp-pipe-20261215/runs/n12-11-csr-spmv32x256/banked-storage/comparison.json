@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/reports/novel-discovery-20261210/n12-11-csr-spmv32x256.zip",
+  "control_attempt": "synthesis/av1-r1-p0-v0-attempt10",
+  "historical_wns_ns": [
+    -2.785,
+    -2.721
+  ],
+  "first_unaided_wns_ns": -2.785,
+  "treatment_manifest_sha256": "c8a8ac8957e9201cddf18f2280cc68ea7006ad202b4b2bc93f8df5616319664f"
+}

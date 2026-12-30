@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.3333333333333335,
+    "xdc": "constraints.xdc",
+    "ppa_requirements": {
+      "dsp": {
+        "max": 128
+      },
+      "lut": {
+        "max": 20000
+      },
+      "ff": {
+        "max": 40000
+      },
+      "bram_tiles": {
+        "max": 16
+      }
+    },
+    "collect_one_optimization": true,
+    "dataset_scope": "FRESH_TOY_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": false,
+    "optimization_request": "Collect one concrete RTL optimization proposal from the baseline measured reports, even when baseline passes. Improve routed critical path at the identical frozen clock, I/O constraints and resource ceilings. Retain all operands, outputs and contract. No optimization guidance is supplied.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "72389731d5d964c5b788c6fcbc5caf58cbc13f61e58b136c545bef1538412b01",
+    "run.tcl": "a70488179cdd1df56859a2fc7a5c8d159c3bd35256fdbbdc4d4dd2ba34f13c5b",
+    "rtl/compute_top.sv": "91f37688f96984be1720db0372322906ed2e276e6f0ce32f52fadff9e035173c",
+    "rtl/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "rtl/cp_p4_dot_core.sv": "f04fda21bf02bad1c5cdd5c56df41665f57a0feb8f0d9d22f1968b3d50a570be"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_dot64.sv",
+    "testbench_sha256": "0107fa0e7f700d138f03b73935f387e1b58caa4123360d99bdbefce686af4194",
+    "rtl": {
+      "compute_top.sv": "91f37688f96984be1720db0372322906ed2e276e6f0ce32f52fadff9e035173c",
+      "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "cp_p4_dot_core.sv": "f04fda21bf02bad1c5cdd5c56df41665f57a0feb8f0d9d22f1968b3d50a570be"
+    }
+  }
+}

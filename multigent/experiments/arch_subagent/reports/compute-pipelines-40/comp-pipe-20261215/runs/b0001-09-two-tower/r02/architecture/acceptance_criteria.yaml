@@ -1,0 +1,40 @@
+functional:
+- For each accepted start bit i, engine i computes exactly ROWS outputs with acc[r]=sum_{k=0..K-1}(W[r][k]*X[k])
+  in signed arithmetic and accumulator cleared exactly once at job start.
+- Compute update recurrence uses all and only k indices 0..K-1; K=1 performs one multiply-add
+  per row with no double count.
+- Only engines selected by cmd_payload bits start on a command transfer.
+- Load writes apply only when targeted engine idle; writes during busy are rejected
+  and must not alter operand memories.
+- Read requests accepted only when target engine idle and results valid; accepted
+  read returns sign-extended 48-bit row sum in 64-bit payload.
+- Output ordering for read responses equals accepted read_req order.
+verification:
+- 'STATIC_ONLY profile: functional simulation/regression marked NOT_RUN and never
+  reported PASS.'
+- Run synthesizable lint and elaboration checks; no forbidden constructs (real/shortreal/delay/force/classes).
+- 'Protocol checks for ready/valid: transfer=ready&&valid with payload stability under
+  stall; reset suppresses transfer.'
+- Backpressure test on resp channel verifies stable resp_payload while resp_valid
+  && !resp_ready.
+- 'Reset tests: reset during stall aborts pending beat, clears busy/done/error/result-valid,
+  and prevents ghost post-reset responses.'
+- 'Completion behavior tests: done_vec pulse once per completed started engine; busy
+  deasserts same cycle as done pulse.'
+- Randomized transactions minimum 100 across legal load/start/read interleavings with
+  independent software oracle.
+rtl:
+- SystemVerilog synthesizable-only RTL with explicit generate-scoped per-row operand
+  banks and synchronous BRAM processes.
+- No bulk operand-memory reset; control/state reset only.
+- Per-engine counters sized to represent sentinel values (can represent K_WORDS and
+  drain terminal count).
+- Top module ports exactly match frozen interface declaration.
+fpga_handoff:
+- Vivado target part fixed to xcu280-fsvh2892-2L-e with one clock constraint at 4.444444444
+  ns.
+- Report utilization/timing/power only from deterministic Vivado reports; no estimated
+  metrics accepted.
+- Baseline PPA run plus at most one additional optimization iteration; timing failure
+  is allowed recorded outcome.
+- No fabricated closure or functional-pass claims without deterministic tool evidence.

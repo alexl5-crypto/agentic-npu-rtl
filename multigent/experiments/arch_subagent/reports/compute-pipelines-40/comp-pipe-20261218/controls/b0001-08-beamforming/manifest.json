@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "b0001_08_beamforming_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.3333333333333335,
+    "dataset_scope": "FRESH_PROMPT_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": true,
+    "rtl_integrity_requirements": {
+      "minimum_dsp": 3277,
+      "modeled_dsp": 4096
+    },
+    "optimization_request": "At most ONE additional optimization proposal after the baseline; preserve all physical engines, arithmetic and outputs. Improve routed timing at the fixed clock. A timing-failing result is still a useful data point. No requirement to reach passing timing before stopping.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/b0001_08_beamforming_top.sv": "4398f3ac9707ca26665577cf635a8e5d0aa56ef0b838e59549f03a4b0b3cd88e",
+    "rtl/bf_complex_combiner.sv": "f044e62075dcaa7f5ed41afe71680ea223eaacea34b523bf231f39ed9668e634",
+    "rtl/bf_gemv_engine.sv": "153b9694bf085cbb2367126a71a786b6973d3ffc97f417c26ef0beb6c91f60c8",
+    "rtl/bf_reduce16_int32_to_int48.sv": "4aedd6c063cde0237c4b4b1e96d394da0f69b5c08098ecc9cd77568c4239a02d",
+    "rtl/bf_result_read_mux.sv": "6bad7edbbd5f621443ac950f6d8a4bd65e6999cfa66eff99b8f34f0835cdd89e",
+    "run.tcl": "3f5f6093cb5f39a9ed3bc0257290437f8f5fe041fc87938ba348ec3432eb3210"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "b0001_08_beamforming_top",
+    "architecture_version": 2,
+    "repair_iteration": 1,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "b0001_08_beamforming_top",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/b0001_08_beamforming_top.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_complex_combiner.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_gemv_engine.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_reduce16_int32_to_int48.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/b0001_08_beamforming_top.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_complex_combiner.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_gemv_engine.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_reduce16_int32_to_int48.sv",
+        "/mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.207 MB sources in 6 modules, into 3.203 MB in 9 C++ files needing 0.000 MB\n- Verilator: Walltime 1.915 s (elab=0.095, cvt=1.745, bld=0.000); cpu 1.915 s on 1 threads; allocated 124.645 MB\n",
+      "stderr": "%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv:39:50: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'row' generates 6 bits.\n                                                                                                                            : ... note: In instance 'b0001_08_beamforming_top.u_read_mux'\n   39 |       ((src == 3'b000) && (eng <= 2'b11) && (row < ROWS) && (hi == 5'b00000)) ||\n      |                                                  ^\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv:40:50: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'row' generates 6 bits.\n                                                                                                                            : ... note: In instance 'b0001_08_beamforming_top.u_read_mux'\n   40 |       ((src == 3'b100) && (eng == 2'b00) && (row < ROWS) && (hi == 5'b00000)) ||\n      |                                                  ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv:41:50: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'row' generates 6 bits.\n                                                                                                                            : ... note: In instance 'b0001_08_beamforming_top.u_read_mux'\n   41 |       ((src == 3'b101) && (eng == 2'b00) && (row < ROWS) && (hi == 5'b00000))\n      |                                                  ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv:72:28: Operator ASSIGN expects 64 bits on the Assign RHS, but Assign RHS's SIGNED generates 48 bits.\n                                                                                                                            : ... note: In instance 'b0001_08_beamforming_top.u_read_mux'\n   72 |               2'b00: sel64 = $signed(eng0_row);\n      |                            ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv:73:28: Operator ASSIGN expects 64 bits on the Assign RHS, but Assign RHS's SIGNED generates 48 bits.\n                                                                                                                            : ... note: In instance 'b0001_08_beamforming_top.u_read_mux'\n   73 |               2'b01: sel64 = $signed(eng1_row);\n      |                            ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv:74:28: Operator ASSIGN expects 64 bits on the Assign RHS, but Assign RHS's SIGNED generates 48 bits.\n                                                                                                                            : ... note: In instance 'b0001_08_beamforming_top.u_read_mux'\n   74 |               2'b10: sel64 = $signed(eng2_row);\n      |                            ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv:75:28: Operator ASSIGN expects 64 bits on the Assign RHS, but Assign RHS's SIGNED generates 48 bits.\n                                                                                                                            : ... note: In instance 'b0001_08_beamforming_top.u_read_mux'\n   75 |               2'b11: sel64 = $signed(eng3_row);\n      |                            ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv:79:25: Operator ASSIGN expects 64 bits on the Assign RHS, but Assign RHS's SIGNED generates 49 bits.\n                                                                                                                            : ... note: In instance 'b0001_08_beamforming_top.u_read_mux'\n   79 |           3'b100: sel64 = $signed(real_row);\n      |                         ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv:80:25: Operator ASSIGN expects 64 bits on the Assign RHS, but Assign RHS's SIGNED generates 49 bits.\n                                                                                                                            : ... note: In instance 'b0001_08_beamforming_top.u_read_mux'\n   80 |           3'b101: sel64 = $signed(imag_row);\n      |                         ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_gemv_engine.sv:42:45: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'issue_count' generates 6 bits.\n                                                                                                                        : ... note: In instance 'b0001_08_beamforming_top.gen_engines[3].u_engine'\n   42 |   assign run_read_en = busy && (issue_count < K_WORDS);\n      |                                             ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_gemv_engine.sv:51:91: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 5 bits.\n                                                                                                                        : ... note: In instance 'b0001_08_beamforming_top.gen_engines[3].u_engine'\n   51 |         if (load_valid && (load_operand == 2'b00) && (load_group == r[5:0]) && (load_addr < K_WORDS)) begin\n      |                                                                                           ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_gemv_engine.sv:83:85: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 5 bits.\n                                                                                                                        : ... note: In instance 'b0001_08_beamforming_top.gen_engines[3].u_engine'\n   83 |     if (load_valid && (load_operand == 2'b01) && (load_group == 6'd0) && (load_addr < K_WORDS)) begin\n      |                                                                                     ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_gemv_engine.sv:128:27: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'write_count' generates 6 bits.\n                                                                                                                         : ... note: In instance 'b0001_08_beamforming_top.gen_engines[3].u_engine'\n  128 |           if (write_count == K_WORDS-1) begin\n      |                           ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_complex_combiner.sv:62:22: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'wr_idx' generates 6 bits.\n                                                                                                                             : ... note: In instance 'b0001_08_beamforming_top.u_combiner'\n   62 |           if (wr_idx == ROWS-1) begin\n      |                      ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/b0001_08_beamforming_top.sv:86:71: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'rq_engine' generates 2 bits.\n                                                                                                                                  : ... note: In instance 'b0001_08_beamforming_top'\n   86 |   assign rq_engine_field_legal = ((rq_source == 3'b000) && (rq_engine < ENGINES)) ||\n      |                                                                       ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/b0001_08_beamforming_top.sv:88:33: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'rq_row' generates 6 bits.\n                                                                                                                                  : ... note: In instance 'b0001_08_beamforming_top'\n   88 |   assign rq_row_legal = (rq_row < ROWS);\n      |                                 ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/b0001_08_beamforming_top.sv:112:46: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_engine' generates 2 bits.\n                                                                                                                                   : ... note: In instance 'b0001_08_beamforming_top'\n  112 |   assign load_engine_in_range = (load_engine < ENGINES);\n      |                                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/b0001_08_beamforming_top.sv:120:70: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_group' generates 6 bits.\n                                                                                                                                   : ... note: In instance 'b0001_08_beamforming_top'\n  120 |   assign load_legal_fields = ((load_operand == 2'b00) && (load_group < ROWS) && (load_addr < K_WORDS)) ||\n      |                                                                      ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/b0001_08_beamforming_top.sv:120:92: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 5 bits.\n                                                                                                                                   : ... note: In instance 'b0001_08_beamforming_top'\n  120 |   assign load_legal_fields = ((load_operand == 2'b00) && (load_group < ROWS) && (load_addr < K_WORDS)) ||\n      |                                                                                            ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/b0001_08_beamforming_top.sv:121:93: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 5 bits.\n                                                                                                                                   : ... note: In instance 'b0001_08_beamforming_top'\n  121 |                              ((load_operand == 2'b01) && (load_group == 6'd0) && (load_addr < K_WORDS));\n      |                                                                                             ^\n%Warning-CMPCONST: /mnt/storage/alex/gemm-trajectories-20261201/runs/b0001-08-beamforming/rtl/bf_result_read_mux.sv:39:32: Comparison is constant due to limited range\n                                                                                                                         : ... note: In instance 'b0001_08_beamforming_top.u_read_mux'\n   39 |       ((src == 3'b000) && (eng <= 2'b11) && (row < ROWS) && (hi == 5'b00000)) ||\n      |                                ^~\n                   ... For warning description see https://verilator.org/warn/CMPCONST?v=0.000\n                   ... Use \"/* verilator lint_off CMPCONST */\" and lint_on around source to disable this message.\n",
+      "error_diagnostics": [],
+      "top_module": "b0001_08_beamforming_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 1200,
+      "regression_seconds": 1800,
+      "vivado_seconds": 28800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

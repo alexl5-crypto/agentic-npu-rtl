@@ -1,0 +1,71 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Sun Dec 20 21:55:05 2026
+| Host         : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_high_fanout_nets -max_nets 50 -file pre_route_high_fanout.rpt
+| Design       : b0002_10_hybrid_top
+| Device       : xcu280
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++--------------------------------------------------------------------------------------------------------+--------+-------------+
+| Net Name                                                                                               | Fanout | Driver Type |
++--------------------------------------------------------------------------------------------------------+--------+-------------+
+| rst                                                                                                    |   4127 | PORT        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]                                                           |   1357 | FDRE        |
+| u_gemv_engine/group[1].valid_pipe[4]                                                                   |   1200 | BUFGCE      |
+| u_gemv_engine/select_row/g_level[0].g_row_index.g_first.bits_left_reg_n_0_[0]                          |    768 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/G_GEMM[0].load_to_this                                                    |    537 | LUT6        |
+| G_GEMM[1].u_gemm_engine/tile/G_GEMM[1].load_to_this                                                    |    537 | LUT6        |
+| u_gemv_engine/select_row/g_level[1].g_row_index.g_later.bits_left_reg[0]                               |    384 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/spatial/g_level[0].g_col_index.g_first.bits_left_reg[0]_rep__1_n_0 |    365 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_68                                                   |    365 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_66                                                   |    365 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/col_q[0]_repN_15                                                   |    364 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/row_q[0]_repN_17                                                   |    364 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/col_q[0]_repN_47                                                   |    363 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/row_q[0]_repN_48                                                   |    363 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/col_q[0]_repN_74                                                   |    361 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/row_q[0]_repN_72                                                   |    361 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_30                                                   |    359 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_30                                                   |    359 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_58                                                   |    358 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_51                                                   |    358 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_56                                                   |    339 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_56                                                   |    339 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_64                                                   |    337 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_74                                                   |    337 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_63                                                   |    337 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_70                                                   |    337 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/col_q[0]_repN_25                                                   |    336 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/row_q[0]_repN_18                                                   |    336 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_11                                                   |    336 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_12                                                   |    336 | FDRE        |
+| u_gemv_engine/group[1].valid_pipe[4]_bufg_place_replica                                                |    336 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/col_q[0]_repN_19                                                   |    328 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/row_q[0]_repN_23                                                   |    328 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_36                                                   |    324 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_33                                                   |    324 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_10                                                   |    321 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_10                                                   |    321 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/col_q[0]_repN_52                                                   |    320 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/row_q[0]_repN_51                                                   |    320 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_57                                                   |    319 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_58                                                   |    319 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/col_q[0]_repN_77                                                   |    316 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/row_q[0]_repN_78                                                   |    316 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/col_q[0]_repN_53                                                   |    315 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/row_q[0]_repN_53                                                   |    315 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/col_q[0]_repN_70                                                   |    314 | FDRE        |
+| G_GEMM[0].u_gemm_engine/tile/lookup/row_q[0]_repN_71                                                   |    314 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_63                                                   |    314 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/row_q[0]_repN_65                                                   |    314 | FDRE        |
+| G_GEMM[1].u_gemm_engine/tile/lookup/col_q[0]_repN_49                                                   |    312 | FDRE        |
++--------------------------------------------------------------------------------------------------------+--------+-------------+
+
+

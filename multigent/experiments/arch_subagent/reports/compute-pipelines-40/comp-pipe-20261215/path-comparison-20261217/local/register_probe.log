@@ -1,0 +1,70 @@
+#-----------------------------------------------------------
+# Vivado v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Thu Dec 17 13:28:05 2026
+# Process ID: 44
+# Current directory: /tmp/attention-local-control-audit.ueSkUo
+# Command line: vivado -mode batch -notrace -source trace.tcl -log trace.log -journal trace.jou -tclargs /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-02-attention/consumer-local-codex-r01/physical/implemented.dcp
+# Log file: /tmp/attention-local-control-audit.ueSkUo/trace.log
+# Journal file: /tmp/attention-local-control-audit.ueSkUo/trace.jou
+# Running On: HACC-SB1, OS: Linux, CPU Frequency: 3564.062 MHz, CPU Physical cores: 16, Host memory: 269036 MB
+#-----------------------------------------------------------
+source trace.tcl -notrace
+Command: open_checkpoint /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-02-attention/consumer-local-codex-r01/physical/implemented.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1337.137 ; gain = 0.000 ; free physical = 52556 ; free virtual = 99749
+INFO: [Device 21-403] Loading part xcu280-fsvh2892-2L-e
+Netlist sorting complete. Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 3327.027 ; gain = 14.000 ; free physical = 50625 ; free virtual = 97753
+INFO: [Netlist 29-17] Analyzing 40960 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 26 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.53 ; elapsed = 00:00:00.54 . Memory (MB): peak = 4640.832 ; gain = 47.180 ; free physical = 48739 ; free virtual = 95758
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.62 ; elapsed = 00:00:00.67 . Memory (MB): peak = 8827.559 ; gain = 0.000 ; free physical = 42718 ; free virtual = 89903
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 8827.559 ; gain = 0.000 ; free physical = 42718 ; free virtual = 89903
+Read PlaceDB: Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 9137.707 ; gain = 310.148 ; free physical = 42382 ; free virtual = 89568
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9137.707 ; gain = 0.000 ; free physical = 42382 ; free virtual = 89568
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 9283.145 ; gain = 145.438 ; free physical = 42222 ; free virtual = 89409
+Read Physdb Files: Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 9283.145 ; gain = 455.586 ; free physical = 42222 ; free virtual = 89409
+Restored from archive | CPU: 30.810000 secs | Memory: 744.852646 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 9283.145 ; gain = 455.586 ; free physical = 42222 ; free virtual = 89409
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 9483.051 ; gain = 0.000 ; free physical = 41996 ; free virtual = 89218
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 4096 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4096 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2023.2 (64-bit) build 4029153
+open_checkpoint: Time (s): cpu = 00:04:14 ; elapsed = 00:03:02 . Memory (MB): peak = 9483.086 ; gain = 8145.949 ; free physical = 41995 ; free virtual = 89217
+LOCAL_CONTROL_CHECK clear_regs=960 step_regs=64 global_state=172 DSP_sinks=12288
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 120 -nworst 1 -delay_type max -sort_by slack.
+report_timing: Time (s): cpu = 00:06:20 ; elapsed = 00:02:15 . Memory (MB): peak = 11269.516 ; gain = 1706.465 ; free physical = 40311 ; free virtual = 87538
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 6 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 6 -nworst 1 -delay_type max -sort_by slack.
+report_timing: Time (s): cpu = 00:00:33 ; elapsed = 00:00:09 . Memory (MB): peak = 11269.516 ; gain = 0.000 ; free physical = 40281 ; free virtual = 87508
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 6 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-72] No paths found.
+report_timing: Time (s): cpu = 00:00:33 ; elapsed = 00:00:09 . Memory (MB): peak = 11269.516 ; gain = 0.000 ; free physical = 40308 ; free virtual = 87520
+LOCAL_CONTROL_CHECK done
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 17 13:33:46 2026...

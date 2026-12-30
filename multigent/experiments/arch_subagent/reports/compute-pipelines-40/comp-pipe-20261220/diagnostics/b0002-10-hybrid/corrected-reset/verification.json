@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "Independent top-level arithmetic and transport simulation",
+  "testbench": "/home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_hybrid.sv",
+  "testbench_sha256": "bff4f5deb57afd92320fb8df6340232a082bd39450f29eb9b7f2f6fce39409a1",
+  "rtl": {
+    "b0002_10_hybrid_top.sv": "476cc492af3eb5b53563373b399a00d2a4e0c8ab56d62f8bf3d2bc6d965fe720",
+    "gemm_engine.sv": "428e37156c4fa01f633c85396111409f3defba79f34b11d4f8a9d65f17ab8c51",
+    "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+    "gemv_engine.sv": "3404c32233756e0e65ec030cfb1edcdc32f9abe989b1c8cf75ef3323e712b2a5",
+    "gemv_operand_bank.sv": "651a248e9821d75f5566c16cdfc9f18daa5bee989cdebf440137858d01a5a237",
+    "gemv_reduce8.sv": "6a3d38559fc499a016a51cd5a167ec6eaf222f93b913a3f19cc9a6f1205f7f96"
+  }
+}

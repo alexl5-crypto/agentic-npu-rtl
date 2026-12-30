@@ -1,0 +1,23 @@
+{
+  "components": [
+    {
+      "module": "cp_csr_gather_sum",
+      "boundary": "Critical boundary is the gather-issue to reduction interface: {nz_addr[8:0], row_ptr-derived lane enables, row metadata} crosses into internal registered address/operand/product/sum pipeline. This directly cuts the measured path (row end -> nz column lookup -> x lookup -> multiply -> accumulate).",
+      "admission": "Admit exactly one lane-group issue per cycle only when all operand stores are loaded and engine busy=1. Use fixed LANES=4 groups; no over-issue. Keep load/start mutually exclusive at top-level (loads only when idle, load wins over simultaneous start).",
+      "parameter_bindings": "LANES=4, NZ_ADDR_W=9, COL_W=8, DATA_W=16, ACC_W=48, META_W=22 (row_idx[4:0] + row_done + job_tag[15:0])."
+    },
+    {
+      "module": "cp_indexed_readout",
+      "boundary": "Boundary is accumulator-bank to output formatter: {row_idx[4:0], col_idx=0} request crosses to registered readout return {out_value[47:0]} aligned with row index/job_tag metadata.",
+      "admission": "Issue readout only in ordered drain phase row 0..31, one request per cycle when output slot is available; hold out_valid/payload stable on out_ready stalls per public interface contract.",
+      "parameter_bindings": "ROWS=32, COLS=1, WORD_W=48, TILE_ROWS=4, TILE_COLS=1, ROW_W=5, COL_W=1."
+    }
+  ],
+  "handoff": "Throughput/latency impact: cp_csr_gather_sum provides 4 products/cycle, so worst-case 512 NNZ consumes 128 issue cycles plus fixed internal pipe latency; ordered 32-row emission adds up to 32 transfer cycles when out_ready=1. This remains within the 512-cycle completion bound with margin, even for skewed/empty rows, provided row finalization and readout are overlapped with ongoing gather where possible. Exact operating widths at public boundary remain: load_kind[1:0], load_addr[8:0], load_data[31:0], job_tag[15:0], out_row[4:0], out_value[47:0], out_job_tag[15:0].",
+  "selected": [
+    "cp_csr_gather_sum",
+    "cp_indexed_readout"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

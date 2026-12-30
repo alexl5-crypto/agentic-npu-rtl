@@ -1,0 +1,56 @@
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source ../../final_query.tcl -notrace
+Command: open_checkpoint /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-repair-20261218/runs/b0001-04-stereo/repair-01/physical/implemented.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1340.949 ; gain = 0.000 ; free physical = 175656 ; free virtual = 248499
+INFO: [Device 21-403] Loading part xcu280-fsvh2892-2L-e
+Netlist sorting complete. Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 3425.379 ; gain = 25.828 ; free physical = 171477 ; free virtual = 244322
+INFO: [Netlist 29-17] Analyzing 4488 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 27 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.65 ; elapsed = 00:00:00.66 . Memory (MB): peak = 4880.027 ; gain = 62.945 ; free physical = 168933 ; free virtual = 241779
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.7 ; elapsed = 00:00:00.71 . Memory (MB): peak = 8559.457 ; gain = 0.000 ; free physical = 160516 ; free virtual = 233363
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 8559.457 ; gain = 0.000 ; free physical = 160516 ; free virtual = 233363
+Read PlaceDB: Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 8759.934 ; gain = 200.477 ; free physical = 160290 ; free virtual = 233137
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8759.934 ; gain = 0.000 ; free physical = 160290 ; free virtual = 233137
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 8915.371 ; gain = 155.438 ; free physical = 160142 ; free virtual = 232990
+Read Physdb Files: Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 8915.371 ; gain = 355.914 ; free physical = 160142 ; free virtual = 232990
+Restored from archive | CPU: 29.300000 secs | Memory: 757.415207 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 8915.371 ; gain = 355.914 ; free physical = 160141 ; free virtual = 232989
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 9030.402 ; gain = 0.000 ; free physical = 159877 ; free virtual = 232725
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 5120 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4480 instances
+  SRLC32E => SRL16E: 640 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2023.2 (64-bit) build 4029153
+open_checkpoint: Time (s): cpu = 00:04:08 ; elapsed = 00:02:44 . Memory (MB): peak = 9030.438 ; gain = 7689.488 ; free physical = 159860 ; free virtual = 232708
+Groups: 147990 regs, 13440 DSP parts, 72894 readout, 2 controls, 1480 clears, 192 RAMs
+FAMILY clear 0.152 GEN_ENGINE[1].u_engine/clear_wave_reg[40]_rep__3/C GEN_ENGINE[1].u_engine/row[39].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+FAMILY readout 0.046 GEN_ENGINE[1].u_engine/lookup/linear.col_q_reg[1]/C GEN_ENGINE[1].u_engine/lookup/spatial/g_level[0].g_col_index.g_first.bits_left_reg[0]_replica_3/D
+FAMILY control 0.144 GEN_ENGINE[0].u_engine/busy_reg/C GEN_ENGINE[0].u_engine/a_row[39].memory_reg_bram_0/ENBWREN
+FAMILY to_memory 0.097 GEN_ENGINE[0].u_engine/k_reg[0]/C GEN_ENGINE[0].u_engine/b_col[45].memory_reg_bram_0/ADDRARDADDR[4]
+FAMILY rstp 0.152 GEN_ENGINE[1].u_engine/clear_wave_reg[40]_rep__3/C GEN_ENGINE[1].u_engine/row[39].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+No timed paths for cep
+No timed paths for opmode
+FAMILY data 0.240 GEN_ENGINE[1].u_engine/row[4].col[1].u_pe/a_out_reg[1]/C GEN_ENGINE[1].u_engine/row[4].col[4].u_pe/acc_out_reg/DSP_A_B_DATA_INST/A[1]
+close_design: Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 10922.977 ; gain = 0.000 ; free physical = 155748 ; free virtual = 228596
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 18:11:04 2026...

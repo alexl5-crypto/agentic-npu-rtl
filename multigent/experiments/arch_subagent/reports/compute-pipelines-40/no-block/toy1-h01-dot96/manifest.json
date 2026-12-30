@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.3333333333333335,
+    "xdc": "constraints.xdc",
+    "ppa_requirements": {
+      "dsp": {
+        "max": 192
+      },
+      "lut": {
+        "max": 20000
+      },
+      "ff": {
+        "max": 40000
+      },
+      "bram_tiles": {
+        "max": 16
+      }
+    },
+    "collect_one_optimization": true,
+    "dataset_scope": "FRESH_TOY_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": false,
+    "optimization_request": "Collect one concrete RTL optimization proposal from the baseline measured reports, even when baseline passes. Improve routed critical path at the identical frozen clock, I/O constraints and resource ceilings. Retain all operands, outputs and contract. No optimization guidance is supplied.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/compute_top.sv": "ff9d9e159884022dd7c18393bfbc79892af9167acf0ce6844ec9fb3eb5cff232",
+    "rtl/dot96_pipeline_core.sv": "f651c5b3a10fff357078ea7fe1379f22f222b0ef0068b73fcf7273305101243c",
+    "run.tcl": "8c94b16b9713bf33d8b73313ca4f10b2c3be7df945552ff9e2643c9b1cef3162",
+    "constraints.xdc": "72389731d5d964c5b788c6fcbc5caf58cbc13f61e58b136c545bef1538412b01"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "compute_top",
+    "architecture_version": 2,
+    "repair_iteration": 0,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "compute_top",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/compute_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/compute_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.068 MB sources in 3 modules, into 0.113 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.024 s (elab=0.002, cvt=0.016, bld=0.000); cpu 0.024 s on 1 threads; allocated 21.305 MB\n",
+      "stderr": "%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:220:27: Operator ASSIGNDLY expects 48 bits on the Assign RHS, but Assign RHS's VARREF 'prod' generates 32 bits.\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n  220 |                 sum_s0[i] <= prod;\n      |                           ^~\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:93:26: Variable written to in always_comb also written by other process (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:93:26: \n   93 |                     for (i = 0; i < N0; i = i + 1) acc = acc + sum_s0[i];\n      |                          ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:68:29: ... Location of other write\n   68 |         for (i = 0; i < N0; i = i + 1) begin\n      |                             ^\n                      ... For warning description see https://verilator.org/warn/MULTIDRIVEN?v=0.000\n                      ... Use \"/* verilator lint_off MULTIDRIVEN */\" and lint_on around source to disable this message.\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:173:18: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:173:18: \n  173 |             for (i = 0; i < EXTRA_ARR; i = i + 1) begin\n      |                  ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:128:41: ... Location of always_comb write\n  128 |                     for (i = 0; i < N5; i = i + 1) acc = acc + sum_s5[i];\n      |                                         ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:173:40: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:173:40: \n  173 |             for (i = 0; i < EXTRA_ARR; i = i + 1) begin\n      |                                        ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:173:18: ... Location of always_comb write\n  173 |             for (i = 0; i < EXTRA_ARR; i = i + 1) begin\n      |                  ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:197:18: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:197:18: \n  197 |             for (i = 0; i < N1; i = i + 1) begin\n      |                  ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:173:40: ... Location of always_comb write\n  173 |             for (i = 0; i < EXTRA_ARR; i = i + 1) begin\n      |                                        ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:197:33: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:197:33: \n  197 |             for (i = 0; i < N1; i = i + 1) begin\n      |                                 ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:197:18: ... Location of always_comb write\n  197 |             for (i = 0; i < N1; i = i + 1) begin\n      |                  ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:200:18: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:200:18: \n  200 |             for (i = 0; i < N2; i = i + 1) begin\n      |                  ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:197:33: ... Location of always_comb write\n  197 |             for (i = 0; i < N1; i = i + 1) begin\n      |                                 ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:200:33: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:200:33: \n  200 |             for (i = 0; i < N2; i = i + 1) begin\n      |                                 ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:200:18: ... Location of always_comb write\n  200 |             for (i = 0; i < N2; i = i + 1) begin\n      |                  ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:203:18: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:203:18: \n  203 |             for (i = 0; i < N3; i = i + 1) begin\n      |                  ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:200:33: ... Location of always_comb write\n  200 |             for (i = 0; i < N2; i = i + 1) begin\n      |                                 ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:203:33: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:203:33: \n  203 |             for (i = 0; i < N3; i = i + 1) begin\n      |                                 ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:203:18: ... Location of always_comb write\n  203 |             for (i = 0; i < N3; i = i + 1) begin\n      |                  ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:206:18: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:206:18: \n  206 |             for (i = 0; i < N4; i = i + 1) begin\n      |                  ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:203:33: ... Location of always_comb write\n  203 |             for (i = 0; i < N3; i = i + 1) begin\n      |                                 ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:206:33: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:206:33: \n  206 |             for (i = 0; i < N4; i = i + 1) begin\n      |                                 ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:206:18: ... Location of always_comb write\n  206 |             for (i = 0; i < N4; i = i + 1) begin\n      |                  ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:209:18: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:209:18: \n  209 |             for (i = 0; i < N5; i = i + 1) begin\n      |                  ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:206:33: ... Location of always_comb write\n  206 |             for (i = 0; i < N4; i = i + 1) begin\n      |                                 ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:209:33: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:209:33: \n  209 |             for (i = 0; i < N5; i = i + 1) begin\n      |                                 ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:209:18: ... Location of always_comb write\n  209 |             for (i = 0; i < N5; i = i + 1) begin\n      |                  ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:217:18: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:217:18: \n  217 |             for (i = 0; i < N0; i = i + 1) begin\n      |                  ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:209:33: ... Location of always_comb write\n  209 |             for (i = 0; i < N5; i = i + 1) begin\n      |                                 ^\n%Warning-MULTIDRIVEN: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:217:33: Variable also written to in always_comb (IEEE 1800-2023 9.2.2.2): 'i'\n                                                                                                                                                 : ... note: In instance 'compute_top.u_core'\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:217:33: \n  217 |             for (i = 0; i < N0; i = i + 1) begin\n      |                                 ^\n                      /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-h01-dot96/rtl/dot96_pipeline_core.sv:217:18: ... Location of always_comb write\n  217 |             for (i = 0; i < N0; i = i + 1) begin\n      |                  ^\n",
+      "error_diagnostics": [],
+      "top_module": "compute_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 1200,
+      "regression_seconds": 1800,
+      "vivado_seconds": 10800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

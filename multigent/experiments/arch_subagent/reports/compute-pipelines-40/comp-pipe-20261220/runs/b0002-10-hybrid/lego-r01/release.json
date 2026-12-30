@@ -1,0 +1,41 @@
+{
+  "time": "2026-12-20T21:07:02-06:00",
+  "placement": "automatic",
+  "manifest": "7f07f1eb5c73ed244d2a5e19ac7e1812f00203932f12dfdf8ff2d6313e895629",
+  "source": {
+    "role": "later inspector replay",
+    "reference_ns": -2.044,
+    "selected": {
+      "omitted_reports": [
+        "timing.tsv"
+      ],
+      "archive": "reports/hybrid-physical-followup-20261209/evidence.zip",
+      "archive_sha256": "c62cb6127e85cfd46ed3015d6dadcb0afc71e5d40c2993fc2337ba99cfb9a3e7",
+      "prefix": "lab/runs/b0002-10-hybrid/r1/physical/",
+      "status": "TIMING_FAILED",
+      "wns": -2.044,
+      "whs": 0.019,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 4.0
+    },
+    "history": [
+      {
+        "omitted_reports": [
+          "timing.tsv"
+        ],
+        "archive": "reports/hybrid-physical-followup-20261209/evidence.zip",
+        "archive_sha256": "c62cb6127e85cfd46ed3015d6dadcb0afc71e5d40c2993fc2337ba99cfb9a3e7",
+        "prefix": "lab/runs/b0002-10-hybrid/r1/physical/",
+        "status": "TIMING_FAILED",
+        "wns": -2.044,
+        "whs": 0.019,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 4.0
+      }
+    ],
+    "top": "b0002_10_hybrid_top",
+    "request_sha256": "301bb867d81481062d12a4bdeb6694f3e80c776755030413d662634bd8dce459"
+  },
+  "guide": "795e0f56c97330b6a6394ea3269b54ffa35a92bf9c5963bae8943497516aa211",
+  "experiment": "86c9f3fdad56d2678383d3897ad513a7cd448cc43f988bcec4d1fa10352a8ee1"
+}

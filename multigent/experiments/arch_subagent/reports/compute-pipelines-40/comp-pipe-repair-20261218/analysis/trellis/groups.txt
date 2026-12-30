@@ -1,0 +1,10 @@
+regs 4299 core/accepted_reg[0] core/accepted_reg[1] core/accepted_reg[2] core/accepted_reg[3] core/accepted_reg[4]
+states 1536 core/state[0].state_q_reg[0] core/state[0].state_q_reg[10] core/state[0].state_q_reg[11] core/state[0].state_q_reg[12] core/state[0].state_q_reg[13]
+decisions 64 core/state[0].decision_q_reg[0] core/state[10].decision_q_reg[10] core/state[11].decision_q_reg[11] core/state[12].decision_q_reg[12] core/state[13].decision_q_reg[13]
+costs 1024 core/costs_reg[0] core/costs_reg[1000] core/costs_reg[1001] core/costs_reg[1002] core/costs_reg[1003]
+inputctl 38 core/accepted_reg[0] core/accepted_reg[1] core/accepted_reg[2] core/accepted_reg[3] core/accepted_reg[4]
+tail 1972 core/replies/tail_reg_0_7_0_13 core/replies/tail_reg_0_7_1008_1021 core/replies/tail_reg_0_7_1022_1035 core/replies/tail_reg_0_7_1036_1049 core/replies/tail_reg_0_7_1050_1063
+fifoctl 15 core/replies/head_valid_reg core/replies/outstanding_reg[0] core/replies/outstanding_reg[1] core/replies/outstanding_reg[2] core/replies/outstanding_reg[3]
+wr 3 core/replies/wr_ptr_reg[0] core/replies/wr_ptr_reg[1] core/replies/wr_ptr_reg[2]
+rd 3 core/replies/rd_ptr_reg[0] core/replies/rd_ptr_reg[1] core/replies/rd_ptr_reg[2]
+head 1622 core/replies/head_reg[0] core/replies/head_reg[1000] core/replies/head_reg[1001] core/replies/head_reg[1002] core/replies/head_reg[1003]

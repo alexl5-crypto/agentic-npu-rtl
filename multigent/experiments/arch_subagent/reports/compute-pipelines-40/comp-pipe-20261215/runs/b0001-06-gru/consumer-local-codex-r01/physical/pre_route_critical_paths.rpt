@@ -1,0 +1,608 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec 16 14:09:02 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file pre_route_critical_paths.rpt
+| Design            : b0001_06_gru_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Physopt postPlace
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.137ns  (required time - arrival time)
+  Source:                 start_pending_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_engine[2].u_engine/row_accum_reg[88][20]/R
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.017ns  (logic 0.167ns (4.157%)  route 3.850ns (95.843%))
+  Logic Levels:           2  (LUT2=1 LUT4=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.020ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253509, unset)       0.028     0.028    clk
+    SLICE_X123Y343       FDRE                                         r  start_pending_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X123Y343       FDRE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.080     0.108 r  start_pending_reg/Q
+                         net (fo=18, estimated)       0.754     0.862    g_engine[2].u_engine/start_pending
+    SLICE_X123Y269       LUT2 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.051     0.913 r  g_engine[2].u_engine/issue_cnt[5]_i_4__1/O
+                         net (fo=101, estimated)      1.249     2.162    g_engine[2].u_engine/eng_start_2
+    SLR Crossing[1->0]   
+    SLICE_X120Y194       LUT4 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.036     2.198 r  g_engine[2].u_engine/row_accum[15][0]_i_1/O
+                         net (fo=4608, estimated)     1.847     4.045    g_engine[2].u_engine/row_accum[15][0]_i_1_n_0
+    SLICE_X92Y113        FDRE                                         r  g_engine[2].u_engine/row_accum_reg[88][20]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=253509, unset)       0.020     4.020    g_engine[2].u_engine/clk
+    SLICE_X92Y113        FDRE                                         r  g_engine[2].u_engine/row_accum_reg[88][20]/C
+                         clock pessimism              0.000     4.020    
+                         inter-SLR compensation      -0.003     4.017    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X92Y113        FDRE (Setup_EFF_SLICEL_C_R)
+                                                     -0.074     3.908    g_engine[2].u_engine/row_accum_reg[88][20]
+  -------------------------------------------------------------------
+                         required time                          3.908    
+                         arrival time                          -4.045    
+  -------------------------------------------------------------------
+                         slack                                 -0.137    
+
+Slack (VIOLATED) :        -0.137ns  (required time - arrival time)
+  Source:                 start_pending_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_engine[2].u_engine/row_accum_reg[88][21]/R
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.017ns  (logic 0.167ns (4.157%)  route 3.850ns (95.843%))
+  Logic Levels:           2  (LUT2=1 LUT4=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.020ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253509, unset)       0.028     0.028    clk
+    SLICE_X123Y343       FDRE                                         r  start_pending_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X123Y343       FDRE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.080     0.108 r  start_pending_reg/Q
+                         net (fo=18, estimated)       0.754     0.862    g_engine[2].u_engine/start_pending
+    SLICE_X123Y269       LUT2 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.051     0.913 r  g_engine[2].u_engine/issue_cnt[5]_i_4__1/O
+                         net (fo=101, estimated)      1.249     2.162    g_engine[2].u_engine/eng_start_2
+    SLR Crossing[1->0]   
+    SLICE_X120Y194       LUT4 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.036     2.198 r  g_engine[2].u_engine/row_accum[15][0]_i_1/O
+                         net (fo=4608, estimated)     1.847     4.045    g_engine[2].u_engine/row_accum[15][0]_i_1_n_0
+    SLICE_X92Y113        FDRE                                         r  g_engine[2].u_engine/row_accum_reg[88][21]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=253509, unset)       0.020     4.020    g_engine[2].u_engine/clk
+    SLICE_X92Y113        FDRE                                         r  g_engine[2].u_engine/row_accum_reg[88][21]/C
+                         clock pessimism              0.000     4.020    
+                         inter-SLR compensation      -0.003     4.017    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X92Y113        FDRE (Setup_FFF_SLICEL_C_R)
+                                                     -0.074     3.908    g_engine[2].u_engine/row_accum_reg[88][21]
+  -------------------------------------------------------------------
+                         required time                          3.908    
+                         arrival time                          -4.045    
+  -------------------------------------------------------------------
+                         slack                                 -0.137    
+
+Slack (VIOLATED) :        -0.137ns  (required time - arrival time)
+  Source:                 start_pending_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_engine[2].u_engine/row_accum_reg[88][22]/R
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.017ns  (logic 0.167ns (4.157%)  route 3.850ns (95.843%))
+  Logic Levels:           2  (LUT2=1 LUT4=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.020ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253509, unset)       0.028     0.028    clk
+    SLICE_X123Y343       FDRE                                         r  start_pending_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X123Y343       FDRE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.080     0.108 r  start_pending_reg/Q
+                         net (fo=18, estimated)       0.754     0.862    g_engine[2].u_engine/start_pending
+    SLICE_X123Y269       LUT2 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.051     0.913 r  g_engine[2].u_engine/issue_cnt[5]_i_4__1/O
+                         net (fo=101, estimated)      1.249     2.162    g_engine[2].u_engine/eng_start_2
+    SLR Crossing[1->0]   
+    SLICE_X120Y194       LUT4 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.036     2.198 r  g_engine[2].u_engine/row_accum[15][0]_i_1/O
+                         net (fo=4608, estimated)     1.847     4.045    g_engine[2].u_engine/row_accum[15][0]_i_1_n_0
+    SLICE_X92Y113        FDRE                                         r  g_engine[2].u_engine/row_accum_reg[88][22]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=253509, unset)       0.020     4.020    g_engine[2].u_engine/clk
+    SLICE_X92Y113        FDRE                                         r  g_engine[2].u_engine/row_accum_reg[88][22]/C
+                         clock pessimism              0.000     4.020    
+                         inter-SLR compensation      -0.003     4.017    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X92Y113        FDRE (Setup_GFF_SLICEL_C_R)
+                                                     -0.074     3.908    g_engine[2].u_engine/row_accum_reg[88][22]
+  -------------------------------------------------------------------
+                         required time                          3.908    
+                         arrival time                          -4.045    
+  -------------------------------------------------------------------
+                         slack                                 -0.137    
+
+Slack (VIOLATED) :        -0.137ns  (required time - arrival time)
+  Source:                 start_pending_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_engine[2].u_engine/row_accum_reg[88][23]/R
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.017ns  (logic 0.167ns (4.157%)  route 3.850ns (95.843%))
+  Logic Levels:           2  (LUT2=1 LUT4=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.020ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253509, unset)       0.028     0.028    clk
+    SLICE_X123Y343       FDRE                                         r  start_pending_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X123Y343       FDRE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.080     0.108 r  start_pending_reg/Q
+                         net (fo=18, estimated)       0.754     0.862    g_engine[2].u_engine/start_pending
+    SLICE_X123Y269       LUT2 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.051     0.913 r  g_engine[2].u_engine/issue_cnt[5]_i_4__1/O
+                         net (fo=101, estimated)      1.249     2.162    g_engine[2].u_engine/eng_start_2
+    SLR Crossing[1->0]   
+    SLICE_X120Y194       LUT4 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.036     2.198 r  g_engine[2].u_engine/row_accum[15][0]_i_1/O
+                         net (fo=4608, estimated)     1.847     4.045    g_engine[2].u_engine/row_accum[15][0]_i_1_n_0
+    SLICE_X92Y113        FDRE                                         r  g_engine[2].u_engine/row_accum_reg[88][23]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=253509, unset)       0.020     4.020    g_engine[2].u_engine/clk
+    SLICE_X92Y113        FDRE                                         r  g_engine[2].u_engine/row_accum_reg[88][23]/C
+                         clock pessimism              0.000     4.020    
+                         inter-SLR compensation      -0.003     4.017    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X92Y113        FDRE (Setup_HFF_SLICEL_C_R)
+                                                     -0.074     3.908    g_engine[2].u_engine/row_accum_reg[88][23]
+  -------------------------------------------------------------------
+                         required time                          3.908    
+                         arrival time                          -4.045    
+  -------------------------------------------------------------------
+                         slack                                 -0.137    
+
+Slack (VIOLATED) :        -0.137ns  (required time - arrival time)
+  Source:                 g_engine[0].u_engine/busy_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            vector_load_data_reg[104]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.028ns  (logic 0.267ns (6.629%)  route 3.761ns (93.371%))
+  Logic Levels:           3  (LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.021ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253509, unset)       0.030     0.030    g_engine[0].u_engine/clk
+    SLICE_X122Y454       FDRE                                         r  g_engine[0].u_engine/busy_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y454       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  g_engine[0].u_engine/busy_reg/Q
+                         net (fo=226, estimated)      0.990     1.096    g_engine[0].u_engine/engine_busy[0]
+    SLICE_X123Y353       LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     1.186 f  g_engine[0].u_engine/busy[0]_INST_0/O
+                         net (fo=3, estimated)        1.568     2.754    g_engine[2].u_engine/b0_reg[0]
+    SLR Crossing[1->0]   
+    SLICE_X123Y223       LUT6 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.051     2.805 f  g_engine[2].u_engine/protocol_error_i_3/O
+                         net (fo=2, estimated)        0.093     2.898    g_engine[2].u_engine/load_payload[525]
+    SLICE_X123Y223       LUT5 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.050     2.948 r  g_engine[2].u_engine/vector_load_commit_i_1/O
+                         net (fo=262, estimated)      1.110     4.058    vector_load_commit0
+    SLR Crossing[0->1]   
+    SLICE_X122Y283       FDRE                                         r  vector_load_data_reg[104]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=253509, unset)       0.021     4.021    clk
+    SLICE_X122Y283       FDRE                                         r  vector_load_data_reg[104]/C
+                         clock pessimism              0.000     4.021    
+                         inter-SLR compensation      -0.003     4.018    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X122Y283       FDRE (Setup_EFF_SLICEM_C_CE)
+                                                     -0.061     3.921    vector_load_data_reg[104]
+  -------------------------------------------------------------------
+                         required time                          3.921    
+                         arrival time                          -4.058    
+  -------------------------------------------------------------------
+                         slack                                 -0.137    
+
+Slack (VIOLATED) :        -0.137ns  (required time - arrival time)
+  Source:                 g_engine[0].u_engine/busy_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            vector_load_data_reg[118]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.028ns  (logic 0.267ns (6.629%)  route 3.761ns (93.371%))
+  Logic Levels:           3  (LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.021ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253509, unset)       0.030     0.030    g_engine[0].u_engine/clk
+    SLICE_X122Y454       FDRE                                         r  g_engine[0].u_engine/busy_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y454       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  g_engine[0].u_engine/busy_reg/Q
+                         net (fo=226, estimated)      0.990     1.096    g_engine[0].u_engine/engine_busy[0]
+    SLICE_X123Y353       LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     1.186 f  g_engine[0].u_engine/busy[0]_INST_0/O
+                         net (fo=3, estimated)        1.568     2.754    g_engine[2].u_engine/b0_reg[0]
+    SLR Crossing[1->0]   
+    SLICE_X123Y223       LUT6 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.051     2.805 f  g_engine[2].u_engine/protocol_error_i_3/O
+                         net (fo=2, estimated)        0.093     2.898    g_engine[2].u_engine/load_payload[525]
+    SLICE_X123Y223       LUT5 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.050     2.948 r  g_engine[2].u_engine/vector_load_commit_i_1/O
+                         net (fo=262, estimated)      1.110     4.058    vector_load_commit0
+    SLR Crossing[0->1]   
+    SLICE_X122Y283       FDRE                                         r  vector_load_data_reg[118]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=253509, unset)       0.021     4.021    clk
+    SLICE_X122Y283       FDRE                                         r  vector_load_data_reg[118]/C
+                         clock pessimism              0.000     4.021    
+                         inter-SLR compensation      -0.003     4.018    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X122Y283       FDRE (Setup_FFF_SLICEM_C_CE)
+                                                     -0.061     3.921    vector_load_data_reg[118]
+  -------------------------------------------------------------------
+                         required time                          3.921    
+                         arrival time                          -4.058    
+  -------------------------------------------------------------------
+                         slack                                 -0.137    
+
+Slack (VIOLATED) :        -0.137ns  (required time - arrival time)
+  Source:                 g_engine[0].u_engine/busy_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            vector_load_data_reg[138]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.028ns  (logic 0.267ns (6.629%)  route 3.761ns (93.371%))
+  Logic Levels:           3  (LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.021ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253509, unset)       0.030     0.030    g_engine[0].u_engine/clk
+    SLICE_X122Y454       FDRE                                         r  g_engine[0].u_engine/busy_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y454       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  g_engine[0].u_engine/busy_reg/Q
+                         net (fo=226, estimated)      0.990     1.096    g_engine[0].u_engine/engine_busy[0]
+    SLICE_X123Y353       LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     1.186 f  g_engine[0].u_engine/busy[0]_INST_0/O
+                         net (fo=3, estimated)        1.568     2.754    g_engine[2].u_engine/b0_reg[0]
+    SLR Crossing[1->0]   
+    SLICE_X123Y223       LUT6 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.051     2.805 f  g_engine[2].u_engine/protocol_error_i_3/O
+                         net (fo=2, estimated)        0.093     2.898    g_engine[2].u_engine/load_payload[525]
+    SLICE_X123Y223       LUT5 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.050     2.948 r  g_engine[2].u_engine/vector_load_commit_i_1/O
+                         net (fo=262, estimated)      1.110     4.058    vector_load_commit0
+    SLR Crossing[0->1]   
+    SLICE_X122Y283       FDRE                                         r  vector_load_data_reg[138]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=253509, unset)       0.021     4.021    clk
+    SLICE_X122Y283       FDRE                                         r  vector_load_data_reg[138]/C
+                         clock pessimism              0.000     4.021    
+                         inter-SLR compensation      -0.003     4.018    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X122Y283       FDRE (Setup_GFF_SLICEM_C_CE)
+                                                     -0.061     3.921    vector_load_data_reg[138]
+  -------------------------------------------------------------------
+                         required time                          3.921    
+                         arrival time                          -4.058    
+  -------------------------------------------------------------------
+                         slack                                 -0.137    
+
+Slack (VIOLATED) :        -0.137ns  (required time - arrival time)
+  Source:                 g_engine[0].u_engine/busy_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            vector_load_data_reg[188]/CE
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.028ns  (logic 0.267ns (6.629%)  route 3.761ns (93.371%))
+  Logic Levels:           3  (LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.021ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253509, unset)       0.030     0.030    g_engine[0].u_engine/clk
+    SLICE_X122Y454       FDRE                                         r  g_engine[0].u_engine/busy_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y454       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  g_engine[0].u_engine/busy_reg/Q
+                         net (fo=226, estimated)      0.990     1.096    g_engine[0].u_engine/engine_busy[0]
+    SLICE_X123Y353       LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     1.186 f  g_engine[0].u_engine/busy[0]_INST_0/O
+                         net (fo=3, estimated)        1.568     2.754    g_engine[2].u_engine/b0_reg[0]
+    SLR Crossing[1->0]   
+    SLICE_X123Y223       LUT6 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.051     2.805 f  g_engine[2].u_engine/protocol_error_i_3/O
+                         net (fo=2, estimated)        0.093     2.898    g_engine[2].u_engine/load_payload[525]
+    SLICE_X123Y223       LUT5 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.050     2.948 r  g_engine[2].u_engine/vector_load_commit_i_1/O
+                         net (fo=262, estimated)      1.110     4.058    vector_load_commit0
+    SLR Crossing[0->1]   
+    SLICE_X122Y283       FDRE                                         r  vector_load_data_reg[188]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=253509, unset)       0.021     4.021    clk
+    SLICE_X122Y283       FDRE                                         r  vector_load_data_reg[188]/C
+                         clock pessimism              0.000     4.021    
+                         inter-SLR compensation      -0.003     4.018    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X122Y283       FDRE (Setup_HFF_SLICEM_C_CE)
+                                                     -0.061     3.921    vector_load_data_reg[188]
+  -------------------------------------------------------------------
+                         required time                          3.921    
+                         arrival time                          -4.058    
+  -------------------------------------------------------------------
+                         slack                                 -0.137    
+
+Slack (VIOLATED) :        -0.136ns  (required time - arrival time)
+  Source:                 u_vector_bank/g_mem_block.mem_reg_3/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_engine[0].u_engine/u_vector_feed/receiver[8].word_q_reg[247]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.067ns  (logic 0.825ns (20.285%)  route 3.242ns (79.715%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.056ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.020ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253509, unset)       0.076     0.076    u_vector_bank/clk
+    RAMB36_X8Y63         RAMB36E2                                     r  u_vector_bank/g_mem_block.mem_reg_3/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X8Y63         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[31])
+                                                      0.825     0.901 r  u_vector_bank/g_mem_block.mem_reg_3/DOUTADOUT[31]
+                         net (fo=36, estimated)       3.242     4.143    g_engine[0].u_engine/u_vector_feed/rdata_i[247]
+    SLR Crossing[1->2]   
+    SLICE_X93Y542        FDRE                                         r  g_engine[0].u_engine/u_vector_feed/receiver[8].word_q_reg[247]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=253509, unset)       0.020     4.020    g_engine[0].u_engine/u_vector_feed/clk
+    SLICE_X93Y542        FDRE                                         r  g_engine[0].u_engine/u_vector_feed/receiver[8].word_q_reg[247]/C
+                         clock pessimism              0.000     4.020    
+                         inter-SLR compensation      -0.003     4.017    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X93Y542        FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.025     4.007    g_engine[0].u_engine/u_vector_feed/receiver[8].word_q_reg[247]
+  -------------------------------------------------------------------
+                         required time                          4.007    
+                         arrival time                          -4.143    
+  -------------------------------------------------------------------
+                         slack                                 -0.136    
+
+Slack (VIOLATED) :        -0.136ns  (required time - arrival time)
+  Source:                 start_pending_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_engine[0].u_engine/row_accum_reg[63][24]/R
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.016ns  (logic 0.169ns (4.208%)  route 3.847ns (95.792%))
+  Logic Levels:           2  (LUT2=1 LUT4=1)
+  Clock Path Skew:        -0.007ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.021ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=253509, unset)       0.028     0.028    clk
+    SLICE_X123Y343       FDRE                                         r  start_pending_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X123Y343       FDRE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.080     0.108 r  start_pending_reg/Q
+                         net (fo=18, estimated)       0.133     0.241    g_engine[0].u_engine/start_pending
+    SLICE_X123Y344       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.051     0.292 r  g_engine[0].u_engine/issue_cnt[5]_i_4/O
+                         net (fo=100, estimated)      1.871     2.163    g_engine[0].u_engine/eng_start_0
+    SLR Crossing[1->2]   
+    SLICE_X122Y506       LUT4 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.038     2.201 r  g_engine[0].u_engine/row_accum[15][0]_i_1__0/O
+                         net (fo=4608, estimated)     1.843     4.044    g_engine[0].u_engine/row_accum[15][0]_i_1__0_n_0
+    SLICE_X91Y573        FDRE                                         r  g_engine[0].u_engine/row_accum_reg[63][24]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=253509, unset)       0.021     4.021    g_engine[0].u_engine/clk
+    SLICE_X91Y573        FDRE                                         r  g_engine[0].u_engine/row_accum_reg[63][24]/C
+                         clock pessimism              0.000     4.021    
+                         inter-SLR compensation      -0.003     4.018    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X91Y573        FDRE (Setup_AFF_SLICEM_C_R)
+                                                     -0.074     3.908    g_engine[0].u_engine/row_accum_reg[63][24]
+  -------------------------------------------------------------------
+                         required time                          3.908    
+                         arrival time                          -4.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.136    
+
+
+
+

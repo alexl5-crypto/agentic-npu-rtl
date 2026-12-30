@@ -1,0 +1,48 @@
+cd [file dirname [info script]]
+set_param general.maxThreads 8
+create_project -in_memory -part {xcu280-fsvh2892-2L-e}
+read_verilog -sv {rtl/compute_top.sv}
+read_verilog -sv {rtl/cp_argmax_tree.sv}
+read_verilog -sv {rtl/cp_credit_sink.sv}
+read_verilog -sv {rtl/cp_elastic_stage.sv}
+read_xdc constraints.xdc
+synth_design -top {compute_top} -part {xcu280-fsvh2892-2L-e} -mode out_of_context
+if {[llength [get_clocks -quiet]] == 0} {create_clock -name primary -period {3.3333333333333335} [get_ports {clk}]}
+report_utilization -file synthesis_utilization.rpt
+report_timing_summary -report_unconstrained -file synthesis_timing_summary.rpt
+report_utilization -hierarchical -file synthesis_hierarchical_utilization.rpt
+report_control_sets -file synthesis_control_sets.rpt
+write_checkpoint -force synthesized.dcp
+opt_design
+place_design
+phys_opt_design
+report_timing_summary -report_unconstrained -file pre_route_timing_summary.rpt
+report_timing -max_paths 10 -path_type full_clock_expanded -file pre_route_critical_paths.rpt
+report_utilization -file pre_route_utilization.rpt
+write_checkpoint -force placed.dcp
+route_design
+report_route_status -file route_status.rpt
+report_utilization -file utilization.rpt
+report_timing_summary -report_unconstrained -file timing_summary.rpt
+report_timing -max_paths 10 -path_type full_clock_expanded -file critical_paths.rpt
+report_power -file power.rpt
+report_drc -file drc.rpt
+set critical_drc_count 0
+foreach violation [get_drc_violations] {set severity [get_property SEVERITY $violation]; if {[string equal -nocase $severity "Error"] || [string equal -nocase $severity "Critical Warning"]} {incr critical_drc_count}}
+write_checkpoint -force implemented.dcp
+set f [open timing.tsv w]
+puts $f "vivado_version	[version -short]"
+puts $f "clock_count	[llength [get_clocks]]"
+puts $f "routed_fully	[report_route_status -boolean_check ROUTED_FULLY]"
+puts $f "routing_errors	[report_route_status -boolean_check ERRORS_IN_ROUTES]"
+puts $f "critical_drc_count	$critical_drc_count"
+set setup [get_timing_paths -delay_type max -max_paths 1]
+set hold [get_timing_paths -delay_type min -max_paths 1]
+if {[llength $setup] != 1 || [llength $hold] != 1} {error "Missing constrained timing paths"}
+puts $f "wns_ns	[get_property SLACK $setup]"
+puts $f "whs_ns	[get_property SLACK $hold]"
+puts $f "critical_path_delay_ns	[get_property DATAPATH_DELAY $setup]"
+close $f
+set f [open completed.marker w]
+puts $f "VIVADO_OOC_COMPLETE"
+close $f

@@ -1,0 +1,82 @@
+{
+  "case": "b0001-03-gated-ffn",
+  "status": "PASS",
+  "observed": {
+    "dsp_count": 4096.0,
+    "command_fanout": {
+      "nets_reported": 100,
+      "largest_observed_sinks": 1270,
+      "omitted_net_upper_bound": 368,
+      "highest_matching_nets": [
+        {
+          "net": "GEN_ENG[1].u_engine/read_row_q0[0]",
+          "sink_pins": 1270,
+          "driver": "FDRE"
+        },
+        {
+          "net": "GEN_ENG[0].u_engine/read_row_q0_reg[3]_rep__15_n_0",
+          "sink_pins": 624,
+          "driver": "FDRE"
+        },
+        {
+          "net": "GEN_ENG[0].u_engine/read_row_q0[0]_repN_1",
+          "sink_pins": 486,
+          "driver": "FDRE"
+        },
+        {
+          "net": "GEN_ENG[0].u_engine/read_row_q0[0]_repN_60",
+          "sink_pins": 486,
+          "driver": "FDRE"
+        },
+        {
+          "net": "GEN_ENG[0].u_engine/read_row_q0[1]_repN_1",
+          "sink_pins": 486,
+          "driver": "FDRE"
+        },
+        {
+          "net": "GEN_ENG[0].u_engine/read_row_q0[1]_repN_60",
+          "sink_pins": 486,
+          "driver": "FDRE"
+        },
+        {
+          "net": "GEN_ENG[1].u_engine/read_row_q0[0]_repN_61",
+          "sink_pins": 486,
+          "driver": "FDRE"
+        },
+        {
+          "net": "GEN_ENG[1].u_engine/read_row_q0[1]_repN_55",
+          "sink_pins": 486,
+          "driver": "FDRE"
+        }
+      ],
+      "name_pattern": "cmd_(?:row|col)|read_(?:row|col)_q[01]"
+    },
+    "muxf8": 384.0
+  },
+  "limits": {
+    "dsp_count": 4096,
+    "command_sink_pins_max": 10000,
+    "muxf8_max": 4096
+  },
+  "failed_checks": [],
+  "missing_evidence": [],
+  "evidence": {
+    "utilization": {
+      "path": "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/physical/pre_route_utilization.rpt",
+      "sha256": "34fc2eeb491effc142c00914ce687f7c99acfa5e31cc0dec6bd6dc97083d965a"
+    },
+    "fanout": {
+      "path": "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/physical/pre_route_high_fanout.rpt",
+      "sha256": "08a20928b9352e08a8ffd459833932f08233a8c96bea5955990efa65732c0369"
+    },
+    "hierarchy": {
+      "path": "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/physical/pre_route_hierarchy.rpt",
+      "sha256": "2b132bdb8168c0a2631f59773b2b3763590b396834d620ab0dc2769b59198bb3"
+    },
+    "log": {
+      "path": "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0001-03-gated-ffn/r01/physical/vivado.log",
+      "sha256": "86211d746ca486ba09b7b5dd2d8855bc8d5ab3528748acc7cdabfdbe60a2034e"
+    }
+  },
+  "scope": "Mapped pre-route checks for this pinned U280 experiment. A pass does not establish legal routing."
+}

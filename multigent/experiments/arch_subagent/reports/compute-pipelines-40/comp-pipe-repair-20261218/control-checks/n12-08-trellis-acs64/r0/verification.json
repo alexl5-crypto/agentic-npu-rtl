@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "Independent top-level arithmetic and transport simulation",
+  "testbench": "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/tests/tb_p3_trellis.sv",
+  "testbench_sha256": "b86a516878ac8a84576621e23c9cd2a2394ed98b3e3fef90e4e9d16416e0fc37",
+  "rtl": {
+    "compute_top.sv": "768bccf9892ebe5af63f9dbccbbdc9c21d66bd5626eba20e6039e3c5519b197c"
+  }
+}

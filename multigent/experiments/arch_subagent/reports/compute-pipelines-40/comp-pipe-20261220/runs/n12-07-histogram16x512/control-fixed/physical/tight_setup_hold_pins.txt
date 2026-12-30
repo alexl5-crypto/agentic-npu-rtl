@@ -1,0 +1,12 @@
++====================+===================+============================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                        |
++====================+===================+============================================+
+| primary            | primary           | u_histogram_core/hist_count_reg[188][31]/D |
+| primary            | primary           | u_histogram_core/hist_count_reg[180][31]/D |
+| primary            | primary           | u_histogram_core/hist_count_reg[34][31]/D  |
+| primary            | primary           | u_histogram_core/hist_count_reg[354][31]/D |
+| primary            | primary           | u_histogram_core/hist_count_reg[469][31]/D |
+| primary            | primary           | u_histogram_core/hist_count_reg[346][31]/D |
+| primary            | primary           | u_histogram_core/hist_count_reg[195][31]/D |
+| primary            | primary           | u_histogram_core/hist_count_reg[294][31]/D |
++--------------------+-------------------+--------------------------------------------+

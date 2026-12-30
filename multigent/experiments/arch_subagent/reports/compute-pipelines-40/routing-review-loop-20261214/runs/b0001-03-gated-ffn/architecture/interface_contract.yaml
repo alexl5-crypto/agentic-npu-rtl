@@ -1,0 +1,292 @@
+protocol: custom_dual_gemm_ready_valid
+clock: single clock domain
+reset: synchronous active-high
+channels:
+- name: cmd
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Command/load/start/read-request ingress.
+  data_objects:
+  - A_tile_engine0
+  - B_tile_engine0
+  - A_tile_engine1
+  - B_tile_engine1
+  metadata:
+  - cmd_opcode
+  - cmd_engine
+  - cmd_operand
+  - cmd_bank
+  - cmd_group
+  - cmd_addr
+  - cmd_row
+  - cmd_col
+  - cmd_start_mask
+  - cmd_clear_mask
+  - cmd_start_bank_a_mask
+  - cmd_start_bank_b_mask
+  framing: 'One command per ready&&valid transfer. cmd_opcode legal only: 2''b00=load,
+    2''b01=start, 2''b10=read_result, 2''b11=illegal. For load, cmd_data carries up
+    to 32 signed INT16 lanes in bits [511:0]. A-load uses group 0 only and maps lane
+    i->row i at fixed k=cmd_addr. B-load uses groups 0..1 mapping lane i->col (group*32+i)
+    for fixed k=cmd_addr; out-of-range high lanes ignored. For start, cmd_start_mask
+    and cmd_clear_mask apply per engine; cmd_start_bank_a_mask[i] and cmd_start_bank_b_mask[i]
+    provide that engine''s compute-bank selects latched at start when bit i is started.
+    If OPERAND_BANKS=1, both start-bank masks must be all-zero and bank 0 is used.
+    No byte masks.'
+  ordering: In-order acceptance; commands are applied in transfer order.
+  backpressure: cmd_ready deasserted when command cannot be accepted (busy conflict,
+    response queue full for read path, or internal hazard).
+- name: rsp
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Scalar result read response egress.
+  data_objects:
+  - C_tile_engine0
+  - C_tile_engine1
+  metadata: []
+  framing: Each transfer returns one 64-bit word with sign-extended INT48 selected
+    by prior accepted read_result command (engine,row,col). One response per read
+    command.
+  ordering: Responses are in-order matching accepted read commands.
+  backpressure: rsp_valid held until rsp_ready; payload stable while stalled.
+signals:
+- name: clk
+  role: clock
+  semantic_class: clock
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Primary core clock.
+  reset_value: '0'
+  address_domain: null
+- name: rst
+  role: reset
+  semantic_class: reset
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_valid
+  role: valid
+  semantic_class: handshake_valid
+  channel: cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Command valid.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_ready
+  role: ready
+  semantic_class: handshake_ready
+  channel: cmd
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Command ready.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_data
+  role: payload
+  semantic_class: operand_payload
+  channel: cmd
+  direction: input
+  width: LOAD_DATA_W
+  signed: false
+  semantic: 512-bit loader data word; low bits contain lane-packed INT16 values.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_opcode
+  role: metadata
+  semantic_class: opcode
+  channel: cmd
+  direction: input
+  width: '2'
+  signed: false
+  semantic: Legal only 2'b00(load),2'b01(start),2'b10(read_result); 2'b11 illegal.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_engine
+  role: metadata
+  semantic_class: engine_index
+  channel: cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Target engine index 0..1.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_operand
+  role: metadata
+  semantic_class: operand_selector
+  channel: cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: 0 selects A banks, 1 selects B banks for load.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_bank
+  role: metadata
+  semantic_class: bank_selector
+  channel: cmd
+  direction: input
+  width: ((OPERAND_BANKS<=1)?1:$clog2(OPERAND_BANKS))
+  signed: false
+  semantic: Operand bank select; must be 0 when OPERAND_BANKS=1.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_group
+  role: metadata
+  semantic_class: group_index
+  channel: cmd
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Lane group index; A-load legal only 0, B-load legal 0..1.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_addr
+  role: metadata
+  semantic_class: address
+  channel: cmd
+  direction: input
+  width: $clog2(GEMM_K)
+  signed: false
+  semantic: K-axis address for operand loads.
+  reset_value: '0'
+  address_domain:
+    minimum: 0
+    maximum: 63
+    alignment_bytes: 1
+- name: cmd_row
+  role: metadata
+  semantic_class: row_index
+  channel: cmd
+  direction: input
+  width: $clog2(GEMM_ROWS)
+  signed: false
+  semantic: Row index for read_result selection.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_col
+  role: metadata
+  semantic_class: column_index
+  channel: cmd
+  direction: input
+  width: $clog2(GEMM_COLS)
+  signed: false
+  semantic: Column index for read_result selection.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_start_mask
+  role: metadata
+  semantic_class: start_mask
+  channel: cmd
+  direction: input
+  width: ENGINE_COUNT
+  signed: false
+  semantic: On start opcode, bit i starts engine i if idle.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_clear_mask
+  role: metadata
+  semantic_class: clear_mask
+  channel: cmd
+  direction: input
+  width: ENGINE_COUNT
+  signed: false
+  semantic: On start opcode, bit i clears accumulators/valid before compute for engine
+    i.
+  reset_value: '0'
+  address_domain: null
+- name: rsp_valid
+  role: valid
+  semantic_class: handshake_valid
+  channel: rsp
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Response valid.
+  reset_value: '0'
+  address_domain: null
+- name: rsp_ready
+  role: ready
+  semantic_class: handshake_ready
+  channel: rsp
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Response ready.
+  reset_value: '0'
+  address_domain: null
+- name: rsp_data
+  role: payload
+  semantic_class: result_payload
+  channel: rsp
+  direction: output
+  width: '64'
+  signed: false
+  semantic: One sign-extended INT48 selected result per read response.
+  reset_value: '0'
+  address_domain: null
+- name: busy_mask
+  role: busy
+  semantic_class: engine_busy_mask
+  channel: null
+  direction: output
+  width: ENGINE_COUNT
+  signed: false
+  semantic: Per-engine busy status.
+  reset_value: '0'
+  address_domain: null
+- name: done_pulse_mask
+  role: completion
+  semantic_class: engine_done_pulse_mask
+  channel: null
+  direction: output
+  width: ENGINE_COUNT
+  signed: false
+  semantic: Per-engine one-cycle done pulse on completion.
+  reset_value: '0'
+  address_domain: null
+- name: error_flag
+  role: error
+  semantic_class: sticky_error
+  channel: null
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Sticky protocol/command error indicator; cleared by reset.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_start_bank_a_mask
+  role: metadata
+  semantic_class: bank_selector
+  channel: cmd
+  direction: input
+  width: ENGINE_COUNT
+  signed: false
+  semantic: On start opcode, bit i selects engine i A-bank for compute when OPERAND_BANKS=2
+    (0->bank0,1->bank1); must be 0 when OPERAND_BANKS=1.
+  reset_value: '0'
+  address_domain: null
+- name: cmd_start_bank_b_mask
+  role: metadata
+  semantic_class: bank_selector
+  channel: cmd
+  direction: input
+  width: ENGINE_COUNT
+  signed: false
+  semantic: On start opcode, bit i selects engine i B-bank for compute when OPERAND_BANKS=2
+    (0->bank0,1->bank1); must be 0 when OPERAND_BANKS=1.
+  reset_value: '0'
+  address_domain: null
+global_handshake_rules:
+  transfer_condition: For each ready_valid channel, transfer occurs iff valid && ready
+    on rising clk edge.
+  stall_behavior: Producer holds payload/metadata stable while valid=1 and ready=0.

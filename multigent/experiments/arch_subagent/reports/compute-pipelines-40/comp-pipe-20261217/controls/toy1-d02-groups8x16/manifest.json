@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.3333333333333335,
+    "xdc": "constraints.xdc",
+    "ppa_requirements": {
+      "dsp": {
+        "max": 256
+      },
+      "lut": {
+        "max": 40000
+      },
+      "ff": {
+        "max": 80000
+      },
+      "bram_tiles": {
+        "max": 32
+      }
+    },
+    "collect_one_optimization": true,
+    "dataset_scope": "FRESH_TOY_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": false,
+    "optimization_request": "Collect one concrete RTL optimization proposal from the baseline measured reports, even when baseline passes. Improve routed critical path at the identical frozen clock, I/O constraints and resource ceilings. Retain all operands, outputs and contract. No optimization guidance is supplied.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/compute_top.sv": "0f35c45819a036b06b437f43110e94a8cfe40599726d70701e007bfa0aa95a10",
+    "rtl/dot16_pipe.sv": "64fbb561af039d0f865a3f2c2f5a741dce9d61cd42c3f2cbb5063e4e58126f57",
+    "rtl/group_engine.sv": "f9170839222cf5c7419bba8b740f17c9076867e9bd5ef61e31afc9f72d2c5e74",
+    "rtl/rv_fifo.sv": "41b92e86e10defc0d70c3a03dbc521ef8559b645c5f2acc4466b5fd7ce6c255b",
+    "run.tcl": "55fbc566fe997fe17299526f1a39da5440c169b8af4942e918c47ceb15011c9c",
+    "constraints.xdc": "72389731d5d964c5b788c6fcbc5caf58cbc13f61e58b136c545bef1538412b01"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "compute_top",
+    "architecture_version": 1,
+    "repair_iteration": 0,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "compute_top",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/compute_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/dot16_pipe.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/group_engine.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/rv_fifo.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/compute_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/dot16_pipe.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/group_engine.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/rv_fifo.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.121 MB sources in 5 modules, into 0.507 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.062 s (elab=0.004, cvt=0.045, bld=0.000); cpu 0.062 s on 1 threads; allocated 23.812 MB\n",
+      "stderr": "%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/rv_fifo.sv:30:30: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'count' generates 5 bits.\n                                                                                                                                         : ... note: In instance 'compute_top.gen_groups[7].u_group_engine.u_rv_fifo'\n   30 |     assign in_ready = (count < OUT_FIFO_DEPTH) || (out_valid && out_ready && !rst);\n      |                              ^\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/rv_fifo.sv:43:28: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'wr_ptr' generates 4 bits.\n                                                                                                                                         : ... note: In instance 'compute_top.gen_groups[7].u_group_engine.u_rv_fifo'\n   43 |                 if (wr_ptr == OUT_FIFO_DEPTH-1)\n      |                            ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/rv_fifo.sv:50:28: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'rd_ptr' generates 4 bits.\n                                                                                                                                         : ... note: In instance 'compute_top.gen_groups[7].u_group_engine.u_rv_fifo'\n   50 |                 if (rd_ptr == OUT_FIFO_DEPTH-1)\n      |                            ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/dot16_pipe.sv:38:30: Operator ADD expects 48 bits on the RHS, but RHS's SIGNED generates 32 bits.\n                                                                                                                                            : ... note: In instance 'compute_top.gen_groups[7].u_group_engine.u_dot16_pipe'\n   38 |                 acc    = acc + $signed(prod);\n      |                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/group_engine.sv:40:37: Operator ADD expects 6 bits on the RHS, but RHS's VARREF 'inflight' generates 3 bits.\n                                                                                                                                              : ... note: In instance 'compute_top.gen_groups[7].u_group_engine'\n   40 |     assign total_pending = fifo_occ + inflight;\n      |                                     ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/tuple-campaign-20261202/runs/toy1-d02-groups8x16/rtl/group_engine.sv:41:53: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'total_pending' generates 6 bits.\n                                                                                                                                              : ... note: In instance 'compute_top.gen_groups[7].u_group_engine'\n   41 |     assign in_ready_g    = (!rst) && (total_pending < OUT_FIFO_DEPTH);\n      |                                                     ^\n",
+      "error_diagnostics": [],
+      "top_module": "compute_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 1200,
+      "regression_seconds": 1800,
+      "vivado_seconds": 10800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

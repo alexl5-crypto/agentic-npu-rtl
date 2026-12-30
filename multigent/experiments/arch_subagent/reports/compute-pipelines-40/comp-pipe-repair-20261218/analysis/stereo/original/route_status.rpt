@@ -1,0 +1,39 @@
+Design Route Status
+                                               :      # nets :
+   ------------------------------------------- : ----------- :
+   # of logical nets.......................... :     3770006 :
+       # of nets not needing routing.......... :     3341462 :
+           # of internally routed nets........ :     2932384 :
+           # of nets with no loads............ :      408480 :
+           # of implicitly routed ports....... :         598 :
+       # of routable nets..................... :      428544 :
+           # of fully routed nets............. :      407078 :
+       # of nets with routing errors.......... :       21470 :
+           # of nets with resource conflicts.. :       21470 :
+           # of nets with antennas/islands.... :        1271 :
+   ------------------------------------------- : ----------- :
+
+
+Nets with Routing Errors: (only the first 10 nets are listed)
+  GEN_ENGINE[0].u_engine/GEN_PE_ROW[0].GEN_PE_COL[0].u_pe/acc_reg_reg/P[8]
+    Conflicting Routing Nodes: INT_X37Y146/INT_NODE_IMUX_2_INT_OUT0
+  GEN_ENGINE[0].u_engine/GEN_PE_ROW[0].GEN_PE_COL[11].u_pe/acc_reg_reg/P[37]
+    Conflicting Routing Nodes: INT_X35Y151/INT_NODE_IMUX_21_INT_OUT0
+  GEN_ENGINE[0].u_engine/GEN_PE_ROW[0].GEN_PE_COL[13].u_pe/acc_reg_reg/P[37]
+    Conflicting Routing Nodes: INT_X35Y150/BOUNCE_E_13_FT0 (SLICE_X55Y150/F_I)
+  GEN_ENGINE[0].u_engine/GEN_PE_ROW[0].GEN_PE_COL[17].u_pe/Q[11]
+    Conflicts with Site Pins: INT_X39Y176/BYPASS_W9 (SLICE_X60Y176/FX)
+    Antenna Nodes: INT_X39Y176/BYPASS_W9
+  GEN_ENGINE[0].u_engine/GEN_PE_ROW[0].GEN_PE_COL[17].u_pe/acc_reg_reg/P[27]
+    Conflicting Routing Nodes: INT_X12Y184/INODE_W_9_FT1
+  GEN_ENGINE[0].u_engine/GEN_PE_ROW[0].GEN_PE_COL[1].u_pe/acc_reg_reg/P[37]
+    Conflicting Routing Nodes: INT_X35Y151/INT_NODE_IMUX_21_INT_OUT0
+  GEN_ENGINE[0].u_engine/GEN_PE_ROW[0].GEN_PE_COL[1].u_pe/b_out_reg[15]_0[1]
+    Conflicting Routing Nodes: INT_X60Y110/INODE_W_5_FT1
+  GEN_ENGINE[0].u_engine/GEN_PE_ROW[0].GEN_PE_COL[1].u_pe/b_out_reg[15]_0[4]
+    Conflicting Routing Nodes: INT_X59Y113/INT_NODE_IMUX_33_INT_OUT0
+  GEN_ENGINE[0].u_engine/GEN_PE_ROW[0].GEN_PE_COL[1].u_pe/b_out_reg[15]_0[5]
+    Conflicting Routing Nodes: INT_X60Y136/SS4_W_BEG1
+  GEN_ENGINE[0].u_engine/GEN_PE_ROW[0].GEN_PE_COL[21].u_pe/acc_reg_reg/P[10]
+    Conflicting Routing Nodes: INT_X10Y180/INODE_E_1_FT1
+

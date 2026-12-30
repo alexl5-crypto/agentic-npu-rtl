@@ -1,0 +1,91 @@
+{
+  "case": "b0002-10-hybrid",
+  "status": "PASS",
+  "observed": {
+    "dsp_count": 4096.0,
+    "command_fanout": {
+      "nets_reported": 100,
+      "largest_observed_sinks": 3543,
+      "omitted_net_upper_bound": 317,
+      "highest_matching_nets": [
+        {
+          "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[8][0]",
+          "sink_pins": 3543,
+          "driver": "BUFGCE"
+        },
+        {
+          "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[7]_0[0]",
+          "sink_pins": 3472,
+          "driver": "BUFGCE"
+        },
+        {
+          "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[9][0]",
+          "sink_pins": 3411,
+          "driver": "BUFGCE"
+        },
+        {
+          "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[9]_0[0]",
+          "sink_pins": 3411,
+          "driver": "BUFGCE"
+        },
+        {
+          "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[7]_1[0]",
+          "sink_pins": 2857,
+          "driver": "BUFGCE"
+        },
+        {
+          "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[7][0]_bufg_place",
+          "sink_pins": 2447,
+          "driver": "LUT3"
+        },
+        {
+          "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[9]_1[0]",
+          "sink_pins": 2378,
+          "driver": "BUFGCE"
+        },
+        {
+          "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[9]_1[0]_bufg_place",
+          "sink_pins": 2231,
+          "driver": "LUT3"
+        }
+      ],
+      "name_pattern": "load_cmd_payload|read_req_reg"
+    },
+    "gemv_memory": {
+      "lutram_luts": 0,
+      "ramb36": 258,
+      "ramb18": 0,
+      "bram_tiles": 258.0
+    },
+    "block_ram_tiles": 338.0,
+    "block_to_lutram_warning_count": 0,
+    "example_block_to_lutram_warnings": []
+  },
+  "limits": {
+    "dsp_count": 4096,
+    "command_sink_pins_max": 10000,
+    "gemv_lutram_luts_max": 0,
+    "gemv_bram_tiles_min": 258
+  },
+  "failed_checks": [],
+  "missing_evidence": [],
+  "evidence": {
+    "utilization": {
+      "path": "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0002-10-hybrid/r01/physical/pre_route_utilization.rpt",
+      "sha256": "20e83a4109d43da852dadf79408c437688f7798b8721e900d60e45900ce4567a"
+    },
+    "fanout": {
+      "path": "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0002-10-hybrid/r01/physical/pre_route_high_fanout.rpt",
+      "sha256": "d85732dc1dd67c5e50ab821a045fbc72d3355c0d847e34c4384bfac698d2cd42"
+    },
+    "hierarchy": {
+      "path": "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0002-10-hybrid/r01/physical/pre_route_hierarchy.rpt",
+      "sha256": "2d5da3bde32b42b35c8a571487be7cdb4557550c0d6aa8affa0a521aa6da8927"
+    },
+    "log": {
+      "path": "/home/alex/Documents/ppa-guidance-study-20261201/fixed-patchup-replay-20261214/runs/b0002-10-hybrid/r01/physical/vivado.log",
+      "sha256": "fef76456ecf18736edc7f334c90cff8988669d36b1836fe517b98b5467139bd8"
+    }
+  },
+  "scope": "Mapped pre-route checks for this pinned U280 experiment. A pass does not establish legal routing."
+}

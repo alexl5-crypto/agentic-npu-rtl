@@ -1,0 +1,47 @@
+diff -ru archive/rtl/gemv_engine.sv corrected-reset/rtl/gemv_engine.sv
+--- archive/rtl/gemv_engine.sv	2026-12-20 20:34:12.647120564 -0600
++++ corrected-reset/rtl/gemv_engine.sv	2026-12-20 20:40:34.750644181 -0600
+@@ -108,6 +108,7 @@
+ 
+             gemv_reduce8 u_reduce8 (
+                 .clk(clk),
++                .rst(rst),
+                 .in_valid(reduce_in_valid),
+                 .prod0(p0), .prod1(p1), .prod2(p2), .prod3(p3),
+                 .prod4(p4), .prod5(p5), .prod6(p6), .prod7(p7),
+@@ -153,7 +154,7 @@
+             end else if (busy) begin
+                 total_count <= total_count + 1'b1;
+                 if (step_count < K_GROUPS) begin
+-                    rd_addr_step <= step_count[ADDR_W-1:0];
++                    rd_addr_step <= step_count[ADDR_W-1:0] + 1'b1;
+                     step_count <= step_count + 1'b1;
+                     reduce_in_valid <= 1'b1;
+                 end else begin
+diff -ru archive/rtl/gemv_reduce8.sv corrected-reset/rtl/gemv_reduce8.sv
+--- archive/rtl/gemv_reduce8.sv	2026-12-20 20:34:12.647120564 -0600
++++ corrected-reset/rtl/gemv_reduce8.sv	2026-12-20 20:40:34.750644181 -0600
+@@ -1,5 +1,6 @@
+ module gemv_reduce8 (
+     input  logic clk,
++    input  logic rst,
+     input  logic in_valid,
+     input  logic signed [31:0] prod0,
+     input  logic signed [31:0] prod1,
+@@ -21,13 +22,13 @@
+         s23 <= prod2 + prod3;
+         s45 <= prod4 + prod5;
+         s67 <= prod6 + prod7;
+-        v1 <= in_valid;
++        v1 <= rst ? 1'b0 : in_valid;
+ 
+         s0123 <= s01 + s23;
+         s4567 <= s45 + s67;
+-        v2 <= v1;
++        v2 <= rst ? 1'b0 : v1;
+ 
+         sum_out <= s0123 + s4567;
+-        sum_valid <= v2;
++        sum_valid <= rst ? 1'b0 : v2;
+     end
+ endmodule

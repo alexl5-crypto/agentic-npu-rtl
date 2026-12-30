@@ -1,0 +1,13 @@
+{
+  "case": "b0001-04-stereo",
+  "arm": "consumer-local-codex-r01",
+  "components": [
+    "cp_p3_stereo_engine",
+    "cp_p3_stereo_readout",
+    "cp_systolic_skew"
+  ],
+  "testbench": "tb_p3_stereo1",
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "Independent full-size top-level simulation, archived physical target and constraints"
+}

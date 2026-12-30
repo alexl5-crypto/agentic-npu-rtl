@@ -1,0 +1,9 @@
+# GRU weight loading into eight-row groups
+
+This local Codex implementation uses the legally routed [fixed-source seed](../fixed-source/physical/critical_paths.rpt) at **−1.178 ns**. Its source changes are confined to `b0001_06_gru_top.sv` and `gru_gemv_engine.sv`. The prior [registered-load attempt](../registered-load/physical/route_status.rpt) drove a single registered payload bus toward 96 row banks and failed with **84,075 conflicting nets**. That attempt establishes the comparison for the new load topology.
+
+At acceptance, the top decodes the destination engine and kind. Each engine narrows a weight request to one of 12 groups. The addressed group's register captures the word, address, and decoded row token. Eight row banks share that group's word and address and each consumes its own registered write token on the next edge. One vector packet register serves only the shared vector RAM. The grouped compute broadcast, DSPs, bank modules, and readout are reused byte for byte.
+
+A start accepted on the same edge as a final load reserves the selected engines immediately. Internal launch and RAM write occur on the next edge before either compute read stream starts. Reset blocks new load acceptance and cancels a pending launch. A previously accepted write still commits on the next edge through its own initialized token and operand data remain unreset.
+
+The unchanged [independent registered-load oracle](../../../../../../../../comp_pipe/tests/tb_gru_registered_load.sv) passed **9,251 accepted loads and 672 exact row sums**, with all jobs completing within 44 clocks. The exact RTL and test hashes are in [verification.json](verification.json). The extra load registers bound the RTL output connectivity to eight banks per group. Mapped location, fanout, inferred resources and setup slack require Vivado evidence. [Simulation log](functional/run.log)

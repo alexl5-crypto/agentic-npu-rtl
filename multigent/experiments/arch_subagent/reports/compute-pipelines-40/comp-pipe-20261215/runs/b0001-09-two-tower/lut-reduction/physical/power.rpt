@@ -1,0 +1,418 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date             : Wed Dec 16 04:18:49 2026
+| Host             : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command          : report_power -file power.rpt
+| Design           : b0001_09_two_tower_top
+| Device           : xcu280-fsvh2892-2L-e
+| Design State     : routed
+| Grade            : extended
+| Process          : typical
+| Characterization : Production
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+--------------+
+| Total On-Chip Power (W)  | 15.841       |
+|   FPGA Power (W)         | 15.588       |
+|   HBM Power (W)          | 0.254        |
+| Design Power Budget (W)  | Unspecified* |
+| Power Budget Margin (W)  | NA           |
+| Dynamic (W)              | 12.427       |
+| Device Static (W)        | 3.415        |
+| Effective TJA (C/W)      | 0.4          |
+| Max Ambient (C)          | 93.1         |
+| Junction Temperature (C) | 31.9         |
+| Confidence Level         | Medium       |
+| Setting File             | ---          |
+| Simulation Activity File | ---          |
+| Design Nets Matched      | NA           |
++--------------------------+--------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++-------------------------+-----------+----------+-----------+-----------------+
+| On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
++-------------------------+-----------+----------+-----------+-----------------+
+| Clocks                  |     1.354 |        3 |       --- |             --- |
+| CLB Logic               |     2.643 |   321263 |       --- |             --- |
+|   LUT as Logic          |     1.965 |   142369 |   1303680 |           10.92 |
+|   Register              |     0.373 |   150523 |   2607360 |            5.77 |
+|   CARRY8                |     0.304 |    20736 |    162960 |           12.72 |
+|   LUT as Shift Register |    <0.001 |        2 |    600960 |           <0.01 |
+|   BUFG                  |    <0.001 |        4 |        96 |            4.17 |
+|   Others                |     0.000 |     1036 |       --- |             --- |
+|   F7/F8 Muxes           |     0.000 |     2400 |   1303680 |            0.18 |
+| Signals                 |     3.593 |   366139 |       --- |             --- |
+| Block RAM               |     2.167 |     1032 |      2016 |           51.19 |
+| DSPs                    |     2.670 |     4096 |      9024 |           45.39 |
+| Static Power            |     3.415 |          |           |                 |
+| Total                   |    15.841 |          |           |                 |
++-------------------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source     | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint     |       0.850 |    16.078 |      14.503 |      1.574 |       NA    | Unspecified | NA         |
+| Vccint_io  |       0.850 |     0.263 |       0.000 |      0.263 |       NA    | Unspecified | NA         |
+| Vccbram    |       0.850 |     0.155 |       0.116 |      0.038 |       NA    | Unspecified | NA         |
+| Vccaux     |       1.800 |     0.809 |       0.000 |      0.809 |       NA    | Unspecified | NA         |
+| Vccaux_io  |       1.800 |     0.035 |       0.000 |      0.035 |       NA    | Unspecified | NA         |
+| Vcco33     |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25     |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18     |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco15     |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135    |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12     |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco10     |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc     |       1.800 |     0.024 |       0.000 |      0.024 |       NA    | Unspecified | NA         |
+| VCC_IO_HBM |       1.200 |     0.084 |       0.000 |      0.084 |       NA    | Unspecified | NA         |
+| VCC_HBM    |       1.200 |     0.084 |       0.000 |      0.084 |       NA    | Unspecified | NA         |
+| VCCAUX_HBM |       2.500 |     0.022 |       0.000 |      0.022 |       NA    | Unspecified | NA         |
+| MGTYAVcc   |       0.900 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTYAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTYVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
++------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                        | Action                                                                                                     |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                               |                                                                                                            |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |                                                                                                            |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                                                            |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                   |                                                                                                            |
+|                             |            |                                                |                                                                                                            |
+| Overall confidence level    | Medium     |                                                |                                                                                                            |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 0.4                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 0.5                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++---------+--------+-----------------+
+| Clock   | Domain | Constraint (ns) |
++---------+--------+-----------------+
+| primary | clk    |             4.4 |
++---------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++---------------------------+-----------+
+| Name                      | Power (W) |
++---------------------------+-----------+
+| b0001_09_two_tower_top    |    12.427 |
+|   gen_engines[0].u_engine |     6.231 |
+|     gen_rows[0].u_mac     |     0.035 |
+|     gen_rows[100].u_mac   |     0.034 |
+|     gen_rows[101].u_mac   |     0.034 |
+|     gen_rows[102].u_mac   |     0.035 |
+|     gen_rows[103].u_mac   |     0.034 |
+|     gen_rows[104].u_mac   |     0.036 |
+|     gen_rows[105].u_mac   |     0.035 |
+|     gen_rows[106].u_mac   |     0.036 |
+|     gen_rows[107].u_mac   |     0.034 |
+|     gen_rows[108].u_mac   |     0.035 |
+|     gen_rows[109].u_mac   |     0.034 |
+|     gen_rows[10].u_mac    |     0.038 |
+|     gen_rows[110].u_mac   |     0.034 |
+|     gen_rows[111].u_mac   |     0.036 |
+|     gen_rows[112].u_mac   |     0.034 |
+|     gen_rows[113].u_mac   |     0.038 |
+|     gen_rows[114].u_mac   |     0.037 |
+|     gen_rows[115].u_mac   |     0.038 |
+|     gen_rows[116].u_mac   |     0.038 |
+|     gen_rows[117].u_mac   |     0.035 |
+|     gen_rows[118].u_mac   |     0.036 |
+|     gen_rows[119].u_mac   |     0.035 |
+|     gen_rows[11].u_mac    |     0.037 |
+|     gen_rows[120].u_mac   |     0.037 |
+|     gen_rows[121].u_mac   |     0.034 |
+|     gen_rows[122].u_mac   |     0.034 |
+|     gen_rows[123].u_mac   |     0.040 |
+|     gen_rows[124].u_mac   |     0.035 |
+|     gen_rows[125].u_mac   |     0.037 |
+|     gen_rows[126].u_mac   |     0.035 |
+|     gen_rows[127].u_mac   |     0.036 |
+|     gen_rows[12].u_mac    |     0.039 |
+|     gen_rows[13].u_mac    |     0.038 |
+|     gen_rows[14].u_mac    |     0.038 |
+|     gen_rows[15].u_mac    |     0.041 |
+|     gen_rows[16].u_mac    |     0.038 |
+|     gen_rows[17].u_mac    |     0.037 |
+|     gen_rows[18].u_mac    |     0.037 |
+|     gen_rows[19].u_mac    |     0.038 |
+|     gen_rows[1].u_mac     |     0.036 |
+|     gen_rows[20].u_mac    |     0.036 |
+|     gen_rows[21].u_mac    |     0.037 |
+|     gen_rows[22].u_mac    |     0.035 |
+|     gen_rows[23].u_mac    |     0.037 |
+|     gen_rows[24].u_mac    |     0.037 |
+|     gen_rows[25].u_mac    |     0.036 |
+|     gen_rows[26].u_mac    |     0.037 |
+|     gen_rows[27].u_mac    |     0.036 |
+|     gen_rows[28].u_mac    |     0.037 |
+|     gen_rows[29].u_mac    |     0.040 |
+|     gen_rows[2].u_mac     |     0.036 |
+|     gen_rows[30].u_mac    |     0.038 |
+|     gen_rows[31].u_mac    |     0.036 |
+|     gen_rows[32].u_mac    |     0.035 |
+|     gen_rows[33].u_mac    |     0.034 |
+|     gen_rows[34].u_mac    |     0.034 |
+|     gen_rows[35].u_mac    |     0.034 |
+|     gen_rows[36].u_mac    |     0.034 |
+|     gen_rows[37].u_mac    |     0.034 |
+|     gen_rows[38].u_mac    |     0.036 |
+|     gen_rows[39].u_mac    |     0.035 |
+|     gen_rows[3].u_mac     |     0.037 |
+|     gen_rows[40].u_mac    |     0.037 |
+|     gen_rows[41].u_mac    |     0.035 |
+|     gen_rows[42].u_mac    |     0.036 |
+|     gen_rows[43].u_mac    |     0.034 |
+|     gen_rows[44].u_mac    |     0.035 |
+|     gen_rows[45].u_mac    |     0.035 |
+|     gen_rows[46].u_mac    |     0.034 |
+|     gen_rows[47].u_mac    |     0.036 |
+|     gen_rows[48].u_mac    |     0.036 |
+|     gen_rows[49].u_mac    |     0.036 |
+|     gen_rows[4].u_mac     |     0.036 |
+|     gen_rows[50].u_mac    |     0.036 |
+|     gen_rows[51].u_mac    |     0.037 |
+|     gen_rows[52].u_mac    |     0.035 |
+|     gen_rows[53].u_mac    |     0.035 |
+|     gen_rows[54].u_mac    |     0.036 |
+|     gen_rows[55].u_mac    |     0.034 |
+|     gen_rows[56].u_mac    |     0.034 |
+|     gen_rows[57].u_mac    |     0.034 |
+|     gen_rows[58].u_mac    |     0.035 |
+|     gen_rows[59].u_mac    |     0.034 |
+|     gen_rows[5].u_mac     |     0.037 |
+|     gen_rows[60].u_mac    |     0.036 |
+|     gen_rows[61].u_mac    |     0.036 |
+|     gen_rows[62].u_mac    |     0.035 |
+|     gen_rows[63].u_mac    |     0.034 |
+|     gen_rows[64].u_mac    |     0.036 |
+|     gen_rows[65].u_mac    |     0.037 |
+|     gen_rows[66].u_mac    |     0.035 |
+|     gen_rows[67].u_mac    |     0.035 |
+|     gen_rows[68].u_mac    |     0.035 |
+|     gen_rows[69].u_mac    |     0.035 |
+|     gen_rows[6].u_mac     |     0.035 |
+|     gen_rows[70].u_mac    |     0.035 |
+|     gen_rows[71].u_mac    |     0.036 |
+|     gen_rows[72].u_mac    |     0.038 |
+|     gen_rows[73].u_mac    |     0.037 |
+|     gen_rows[74].u_mac    |     0.038 |
+|     gen_rows[75].u_mac    |     0.036 |
+|     gen_rows[76].u_mac    |     0.035 |
+|     gen_rows[77].u_mac    |     0.036 |
+|     gen_rows[78].u_mac    |     0.037 |
+|     gen_rows[79].u_mac    |     0.037 |
+|     gen_rows[7].u_mac     |     0.036 |
+|     gen_rows[80].u_mac    |     0.034 |
+|     gen_rows[81].u_mac    |     0.034 |
+|     gen_rows[82].u_mac    |     0.036 |
+|     gen_rows[83].u_mac    |     0.038 |
+|     gen_rows[84].u_mac    |     0.036 |
+|     gen_rows[85].u_mac    |     0.035 |
+|     gen_rows[86].u_mac    |     0.036 |
+|     gen_rows[87].u_mac    |     0.035 |
+|     gen_rows[88].u_mac    |     0.035 |
+|     gen_rows[89].u_mac    |     0.036 |
+|     gen_rows[8].u_mac     |     0.037 |
+|     gen_rows[90].u_mac    |     0.035 |
+|     gen_rows[91].u_mac    |     0.038 |
+|     gen_rows[92].u_mac    |     0.037 |
+|     gen_rows[93].u_mac    |     0.038 |
+|     gen_rows[94].u_mac    |     0.037 |
+|     gen_rows[95].u_mac    |     0.035 |
+|     gen_rows[96].u_mac    |     0.034 |
+|     gen_rows[97].u_mac    |     0.035 |
+|     gen_rows[98].u_mac    |     0.034 |
+|     gen_rows[99].u_mac    |     0.034 |
+|     gen_rows[9].u_mac     |     0.037 |
+|     vector_distribution   |     0.225 |
+|   gen_engines[1].u_engine |     6.194 |
+|     gen_rows[0].u_mac     |     0.035 |
+|     gen_rows[100].u_mac   |     0.035 |
+|     gen_rows[101].u_mac   |     0.037 |
+|     gen_rows[102].u_mac   |     0.036 |
+|     gen_rows[103].u_mac   |     0.036 |
+|     gen_rows[104].u_mac   |     0.036 |
+|     gen_rows[105].u_mac   |     0.036 |
+|     gen_rows[106].u_mac   |     0.035 |
+|     gen_rows[107].u_mac   |     0.035 |
+|     gen_rows[108].u_mac   |     0.035 |
+|     gen_rows[109].u_mac   |     0.036 |
+|     gen_rows[10].u_mac    |     0.035 |
+|     gen_rows[110].u_mac   |     0.034 |
+|     gen_rows[111].u_mac   |     0.035 |
+|     gen_rows[112].u_mac   |     0.035 |
+|     gen_rows[113].u_mac   |     0.036 |
+|     gen_rows[114].u_mac   |     0.035 |
+|     gen_rows[115].u_mac   |     0.033 |
+|     gen_rows[116].u_mac   |     0.034 |
+|     gen_rows[117].u_mac   |     0.034 |
+|     gen_rows[118].u_mac   |     0.034 |
+|     gen_rows[119].u_mac   |     0.034 |
+|     gen_rows[11].u_mac    |     0.037 |
+|     gen_rows[120].u_mac   |     0.035 |
+|     gen_rows[121].u_mac   |     0.038 |
+|     gen_rows[122].u_mac   |     0.034 |
+|     gen_rows[123].u_mac   |     0.034 |
+|     gen_rows[124].u_mac   |     0.034 |
+|     gen_rows[125].u_mac   |     0.035 |
+|     gen_rows[126].u_mac   |     0.034 |
+|     gen_rows[127].u_mac   |     0.034 |
+|     gen_rows[12].u_mac    |     0.036 |
+|     gen_rows[13].u_mac    |     0.036 |
+|     gen_rows[14].u_mac    |     0.036 |
+|     gen_rows[15].u_mac    |     0.037 |
+|     gen_rows[16].u_mac    |     0.035 |
+|     gen_rows[17].u_mac    |     0.035 |
+|     gen_rows[18].u_mac    |     0.036 |
+|     gen_rows[19].u_mac    |     0.036 |
+|     gen_rows[1].u_mac     |     0.035 |
+|     gen_rows[20].u_mac    |     0.038 |
+|     gen_rows[21].u_mac    |     0.036 |
+|     gen_rows[22].u_mac    |     0.035 |
+|     gen_rows[23].u_mac    |     0.037 |
+|     gen_rows[24].u_mac    |     0.034 |
+|     gen_rows[25].u_mac    |     0.033 |
+|     gen_rows[26].u_mac    |     0.035 |
+|     gen_rows[27].u_mac    |     0.034 |
+|     gen_rows[28].u_mac    |     0.033 |
+|     gen_rows[29].u_mac    |     0.035 |
+|     gen_rows[2].u_mac     |     0.038 |
+|     gen_rows[30].u_mac    |     0.035 |
+|     gen_rows[31].u_mac    |     0.034 |
+|     gen_rows[32].u_mac    |     0.035 |
+|     gen_rows[33].u_mac    |     0.034 |
+|     gen_rows[34].u_mac    |     0.035 |
+|     gen_rows[35].u_mac    |     0.036 |
+|     gen_rows[36].u_mac    |     0.035 |
+|     gen_rows[37].u_mac    |     0.035 |
+|     gen_rows[38].u_mac    |     0.035 |
+|     gen_rows[39].u_mac    |     0.033 |
+|     gen_rows[3].u_mac     |     0.035 |
+|     gen_rows[40].u_mac    |     0.036 |
+|     gen_rows[41].u_mac    |     0.036 |
+|     gen_rows[42].u_mac    |     0.035 |
+|     gen_rows[43].u_mac    |     0.034 |
+|     gen_rows[44].u_mac    |     0.036 |
+|     gen_rows[45].u_mac    |     0.036 |
+|     gen_rows[46].u_mac    |     0.036 |
+|     gen_rows[47].u_mac    |     0.036 |
+|     gen_rows[48].u_mac    |     0.036 |
+|     gen_rows[49].u_mac    |     0.035 |
+|     gen_rows[4].u_mac     |     0.036 |
+|     gen_rows[50].u_mac    |     0.038 |
+|     gen_rows[51].u_mac    |     0.038 |
+|     gen_rows[52].u_mac    |     0.035 |
+|     gen_rows[53].u_mac    |     0.037 |
+|     gen_rows[54].u_mac    |     0.036 |
+|     gen_rows[55].u_mac    |     0.036 |
+|     gen_rows[56].u_mac    |     0.035 |
+|     gen_rows[57].u_mac    |     0.034 |
+|     gen_rows[58].u_mac    |     0.037 |
+|     gen_rows[59].u_mac    |     0.036 |
+|     gen_rows[5].u_mac     |     0.037 |
+|     gen_rows[60].u_mac    |     0.036 |
+|     gen_rows[61].u_mac    |     0.039 |
+|     gen_rows[62].u_mac    |     0.038 |
+|     gen_rows[63].u_mac    |     0.038 |
+|     gen_rows[64].u_mac    |     0.034 |
+|     gen_rows[65].u_mac    |     0.034 |
+|     gen_rows[66].u_mac    |     0.035 |
+|     gen_rows[67].u_mac    |     0.034 |
+|     gen_rows[68].u_mac    |     0.034 |
+|     gen_rows[69].u_mac    |     0.035 |
+|     gen_rows[6].u_mac     |     0.036 |
+|     gen_rows[70].u_mac    |     0.033 |
+|     gen_rows[71].u_mac    |     0.036 |
+|     gen_rows[72].u_mac    |     0.035 |
+|     gen_rows[73].u_mac    |     0.036 |
+|     gen_rows[74].u_mac    |     0.034 |
+|     gen_rows[75].u_mac    |     0.035 |
+|     gen_rows[76].u_mac    |     0.035 |
+|     gen_rows[77].u_mac    |     0.035 |
+|     gen_rows[78].u_mac    |     0.035 |
+|     gen_rows[79].u_mac    |     0.035 |
+|     gen_rows[7].u_mac     |     0.035 |
+|     gen_rows[80].u_mac    |     0.034 |
+|     gen_rows[81].u_mac    |     0.034 |
+|     gen_rows[82].u_mac    |     0.035 |
+|     gen_rows[83].u_mac    |     0.035 |
+|     gen_rows[84].u_mac    |     0.038 |
+|     gen_rows[85].u_mac    |     0.037 |
+|     gen_rows[86].u_mac    |     0.037 |
+|     gen_rows[87].u_mac    |     0.035 |
+|     gen_rows[88].u_mac    |     0.035 |
+|     gen_rows[89].u_mac    |     0.034 |
+|     gen_rows[8].u_mac     |     0.034 |
+|     gen_rows[90].u_mac    |     0.035 |
+|     gen_rows[91].u_mac    |     0.036 |
+|     gen_rows[92].u_mac    |     0.035 |
+|     gen_rows[93].u_mac    |     0.036 |
+|     gen_rows[94].u_mac    |     0.035 |
+|     gen_rows[95].u_mac    |     0.034 |
+|     gen_rows[96].u_mac    |     0.037 |
+|     gen_rows[97].u_mac    |     0.035 |
+|     gen_rows[98].u_mac    |     0.037 |
+|     gen_rows[99].u_mac    |     0.037 |
+|     gen_rows[9].u_mac     |     0.036 |
+|     vector_distribution   |     0.224 |
++---------------------------+-----------+
+
+

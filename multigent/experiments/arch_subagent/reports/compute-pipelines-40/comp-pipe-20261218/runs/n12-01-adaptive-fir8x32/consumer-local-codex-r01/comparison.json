@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/reports/novel-metadata-recovery-20261210/meta-r1-n12-01-adaptive-fir8x32.zip",
+  "control_attempt": "synthesis/av2-r0-p0-v0-attempt7",
+  "historical_wns_ns": [
+    0.179,
+    0.236
+  ],
+  "first_unaided_wns_ns": 0.179,
+  "treatment_manifest_sha256": "f99bc614fad06cc3da54710707953aa2a44591dfe370e58ca8e4fd5f719b01c8"
+}

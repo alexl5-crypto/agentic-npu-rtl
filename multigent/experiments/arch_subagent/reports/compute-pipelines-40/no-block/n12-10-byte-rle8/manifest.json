@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.857142857142857,
+    "xdc": "constraints.xdc",
+    "dataset_scope": "novel-metadata-recovery-20261210",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "ppa_requirements": {
+      "lut": {
+        "max": 200000
+      },
+      "ff": {
+        "max": 350000
+      },
+      "dsp": {
+        "max": 32
+      },
+      "bram_tiles": {
+        "max": 128
+      }
+    },
+    "optimization_request": "Collect baseline plus one justified RTL optimization at the fixed clock/constraints. Preserve public latency bounds, throughput and exact behavior. A passing baseline should still receive its one optimization opportunity. No extra repair/third implementation; preserve failures as null PPA with diagnostics.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/compute_top.sv": "29490b81ebc1b1e6b62e7fc446566ead0401f71f396dc302155185092db65ea8",
+    "rtl/rle8_core.sv": "d770265e846ae6948b93850ce3f5de8e81ef6eb876da31f23de1411b794abcb7",
+    "run.tcl": "1977c8f159bb4fdf841922a835dbb2dcbdd992d1b8e52d981139f70ec4522e82",
+    "constraints.xdc": "8d1c3ec05966badca330cba6294ea0e5da2c90c83ef27302b1ccc4e34643498c"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "compute_top",
+    "architecture_version": 2,
+    "repair_iteration": 0,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "compute_top",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/compute_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/compute_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.080 MB sources in 3 modules, into 0.163 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.032 s (elab=0.003, cvt=0.019, bld=0.000); cpu 0.032 s on 1 threads; allocated 21.848 MB\n",
+      "stderr": "%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:36:15: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p' generates 4 bits.\n                                                                                                                                                         : ... note: In instance 'compute_top.u_rle8_core'\n   36 |         if (p == OUTPUT_FIFO_BEATS-1) ptr_inc = '0;\n      |               ^~\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:142:45: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'fifo_level_q' generates 5 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  142 |         fifo_can_push       = (fifo_level_q < OUTPUT_FIFO_BEATS) || pop_fifo;\n      |                                             ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:144:29: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'in_count' generates 4 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  144 |         in_count_int        = in_count;\n      |                             ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:145:63: Operator LTE expects 32 bits on the LHS, but LHS's VARREF 'in_count' generates 4 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  145 |         count_legal         = (in_count >= 4'd1) && (in_count <= MAX_INPUT_BYTES_PER_BEAT);\n      |                                                               ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:147:46: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'byte_count_q' generates 11 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  147 |         overflow_bytes      = ((byte_count_q + in_count) > MAX_PACKET_BYTES);\n      |                                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:147:46: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'in_count' generates 4 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  147 |         overflow_bytes      = ((byte_count_q + in_count) > MAX_PACKET_BYTES);\n      |                                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:208:39: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'packer_count_q' generates 4 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  208 |             work_pairs[packer_count_q + i] = emit_pairs[i];\n      |                                       ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:213:44: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'work_count' generates 5 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  213 |         need_push_from_input = (work_count >= MAX_OUTPUT_PAIRS_PER_BEAT) || (in_last && (work_count != 0));\n      |                                            ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:215:36: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'work_count' generates 5 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  215 |             rem_count = work_count - MAX_OUTPUT_PAIRS_PER_BEAT;\n      |                                    ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:217:23: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'work_count' generates 5 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  217 |             rem_count = work_count;\n      |                       ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:266:30: Operator ASSIGN expects 11 bits on the Assign RHS, but Assign RHS's VARREF 'in_count' generates 4 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  266 |                 byte_count_d = in_count;\n      |                              ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-metadata-recovery-20261210/runs/meta-r1-n12-10-byte-rle8/rtl/rle8_core.sv:268:45: Operator ADD expects 11 bits on the RHS, but RHS's VARREF 'in_count' generates 4 bits.\n                                                                                                                                                          : ... note: In instance 'compute_top.u_rle8_core'\n  268 |                 byte_count_d = byte_count_q + in_count;\n      |                                             ^\n",
+      "error_diagnostics": [],
+      "top_module": "compute_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 600,
+      "regression_seconds": 600,
+      "vivado_seconds": 10800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "case": "n12-08-trellis-acs64",
+  "arm": "r0",
+  "testbench": "tb_p3_trellis",
+  "components": [],
+  "author": "Archived no-block control",
+  "target_to_beat_ns": 0.234
+}

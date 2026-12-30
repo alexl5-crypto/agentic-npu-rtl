@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-20T20:52:50-06:00",
+  "placement": "automatic",
+  "manifest": "cc8129880968e4965530b0388058d441b1eb17d7e2f5b14b124201824f1eff0e",
+  "source": {
+    "role": "later inspector replay",
+    "reference_ns": -0.572,
+    "selected": {
+      "omitted_reports": [],
+      "archive": "reports/accum-readout-refinement-20261208/b0001-05-tracking.zip",
+      "archive_sha256": "dca56d466e13b80edcada0c749c7e0a75566ed0732e04d9205a797205777e279",
+      "prefix": "r2/physical/",
+      "status": "TIMING_FAILED",
+      "wns": -0.572,
+      "whs": 0.019,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 4.444444444444445
+    },
+    "history": [
+      {
+        "omitted_reports": [],
+        "archive": "reports/accum-readout-refinement-20261208/b0001-05-tracking.zip",
+        "archive_sha256": "dca56d466e13b80edcada0c749c7e0a75566ed0732e04d9205a797205777e279",
+        "prefix": "r2/physical/",
+        "status": "TIMING_FAILED",
+        "wns": -0.572,
+        "whs": 0.019,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 4.444444444444445
+      }
+    ],
+    "top": "b0001_05_tracking_top",
+    "request_sha256": "78998d882fe935adc5954f8ba9c3b083e5b18673dd462736a4c2187f6b18ba13"
+  },
+  "guide": "c126d77affb5ca3da2698ac19913391e42f85ce442df7592758ecda0fd27da22",
+  "experiment": "aa317e65e147e4c5560217b3e052814faa3775c2844e184ed48b31adb5e1258f"
+}

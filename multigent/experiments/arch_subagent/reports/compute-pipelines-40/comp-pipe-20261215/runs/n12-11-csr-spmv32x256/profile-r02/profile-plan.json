@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "module": "cp_csr_gather_sum",
+      "boundary": "Insert at the measured critical boundary between row/NZ issue and row accumulation: row-end scheduler outputs per-cycle 4-lane nz_addr[3:0][8:0] plus metadata {row_idx[4:0], first_in_row, last_in_row}; module performs registered nz->column/value read, x[column] read, signed16x16 multiply, and signed INT48 lane reduction/accumulation.",
+      "admission": "Maintain II=1 lane-group admission when sink is ready by keeping existing caller-side output-space reservation (already present in working row result buffer path). No new public interface buffering required; keep load/start/output stages unchanged.",
+      "parameter_bindings": "LANES=4, NZ_ADDR_W=9, COL_W=8, DATA_W=16, ACC_W=48, META_W=7"
+    }
+  ],
+  "handoff": "Smallest change: replace only the failing gather/multiply/accumulate RTL cone with cp_csr_gather_sum; preserve existing row result buffer and ordered scalar drain. Crossing widths are exact: nz index 9b, column 8b, value/x 16b signed, accumulator 48b signed, metadata 7b (row[4:0]+first+last). Schedule impact: fixed added internal pipeline latency from registered gather/product/sum stages, but unchanged steady-state issue rate (1 four-lane group/cycle), so 512-NNZ job throughput target remains satisfied with continuous out_ready.",
+  "selected": [
+    "cp_csr_gather_sum"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

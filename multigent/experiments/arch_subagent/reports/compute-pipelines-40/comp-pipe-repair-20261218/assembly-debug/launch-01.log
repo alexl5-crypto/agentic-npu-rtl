@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/repair.py", line 135, in run
+    assemble(parent,w,target)
+  File "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/repair.py", line 58, in assemble
+    raise ValueError('Need one unambiguous parameterized binding')
+ValueError: Need one unambiguous parameterized binding
+Traceback (most recent call last):
+  File "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/repair.py", line 135, in run
+    assemble(parent,w,target)
+  File "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/repair.py", line 58, in assemble
+    raise ValueError('Need one unambiguous parameterized binding')
+ValueError: Need one unambiguous parameterized binding
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/repair.py", line 154, in <module>
+    for f in futures: f.result()
+                      ^^^^^^^^^^
+  File "/home/alex/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/alex/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/repair.py", line 135, in run
+    assemble(parent,w,target)
+  File "/home/alex/arch_subagent_experiments_lego_repair_20261218/multigent/comp_pipe/repair.py", line 58, in assemble
+    raise ValueError('Need one unambiguous parameterized binding')
+ValueError: Need one unambiguous parameterized binding

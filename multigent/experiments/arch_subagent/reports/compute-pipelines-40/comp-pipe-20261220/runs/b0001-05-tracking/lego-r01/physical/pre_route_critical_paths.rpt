@@ -1,0 +1,518 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Sun Dec 20 21:44:02 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file pre_route_critical_paths.rpt
+| Design            : b0001_05_tracking_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Physopt postPlace
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.506ns  (required time - arrival time)
+  Source:                 pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][43]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        3.918ns  (logic 0.129ns (3.292%)  route 3.789ns (96.708%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.464 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=184196, unset)       0.030     0.030    pair/grid[0].engine/lookup/clk
+    SLICE_X100Y223       FDRE                                         r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y223       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/Q
+                         net (fo=13304, estimated)    3.740     3.848    pair/grid[0].engine/lookup/spatial/col_q[0]_repN_5_alias
+    SLICE_X195Y30        LUT6 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.051     3.899 r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][43]_i_1/O
+                         net (fo=1, routed)           0.049     3.948    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][43]_i_1_n_0
+    SLICE_X195Y30        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][43]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=184196, unset)       0.020     4.464    pair/grid[0].engine/lookup/spatial/clk
+    SLICE_X195Y30        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][43]/C
+                         clock pessimism              0.000     4.464    
+                         clock uncertainty           -0.035     4.429    
+    SLICE_X195Y30        FDRE (Setup_BFF_SLICEL_C_D)
+                                                      0.025     4.454    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][43]
+  -------------------------------------------------------------------
+                         required time                          4.454    
+                         arrival time                          -3.948    
+  -------------------------------------------------------------------
+                         slack                                  0.506    
+
+Slack (MET) :             0.508ns  (required time - arrival time)
+  Source:                 pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][5]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        3.916ns  (logic 0.128ns (3.269%)  route 3.788ns (96.731%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.464 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=184196, unset)       0.030     0.030    pair/grid[0].engine/lookup/clk
+    SLICE_X100Y223       FDRE                                         r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y223       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/Q
+                         net (fo=13304, estimated)    3.740     3.848    pair/grid[0].engine/lookup/spatial/col_q[0]_repN_5_alias
+    SLICE_X195Y30        LUT6 (Prop_A6LUT_SLICEL_I4_O)
+                                                      0.050     3.898 r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][5]_i_1/O
+                         net (fo=1, routed)           0.048     3.946    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][5]_i_1_n_0
+    SLICE_X195Y30        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=184196, unset)       0.020     4.464    pair/grid[0].engine/lookup/spatial/clk
+    SLICE_X195Y30        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][5]/C
+                         clock pessimism              0.000     4.464    
+                         clock uncertainty           -0.035     4.429    
+    SLICE_X195Y30        FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     4.454    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][5]
+  -------------------------------------------------------------------
+                         required time                          4.454    
+                         arrival time                          -3.946    
+  -------------------------------------------------------------------
+                         slack                                  0.508    
+
+Slack (MET) :             0.515ns  (required time - arrival time)
+  Source:                 pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][17]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        3.910ns  (logic 0.129ns (3.299%)  route 3.781ns (96.701%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.465 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=184196, unset)       0.030     0.030    pair/grid[0].engine/lookup/clk
+    SLICE_X100Y223       FDRE                                         r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y223       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/Q
+                         net (fo=13304, estimated)    3.709     3.817    pair/grid[0].engine/lookup/spatial/col_q[0]_repN_5_alias
+    SLICE_X196Y32        LUT6 (Prop_D6LUT_SLICEM_I4_O)
+                                                      0.051     3.868 r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][17]_i_1/O
+                         net (fo=1, routed)           0.072     3.940    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][17]_i_1_n_0
+    SLICE_X196Y32        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][17]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=184196, unset)       0.021     4.465    pair/grid[0].engine/lookup/spatial/clk
+    SLICE_X196Y32        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][17]/C
+                         clock pessimism              0.000     4.465    
+                         clock uncertainty           -0.035     4.430    
+    SLICE_X196Y32        FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     4.455    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][17]
+  -------------------------------------------------------------------
+                         required time                          4.455    
+                         arrival time                          -3.940    
+  -------------------------------------------------------------------
+                         slack                                  0.515    
+
+Slack (MET) :             0.521ns  (required time - arrival time)
+  Source:                 pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][0]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        3.904ns  (logic 0.129ns (3.304%)  route 3.775ns (96.696%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.465 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=184196, unset)       0.030     0.030    pair/grid[0].engine/lookup/clk
+    SLICE_X100Y223       FDRE                                         r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y223       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/Q
+                         net (fo=13304, estimated)    3.703     3.811    pair/grid[0].engine/lookup/spatial/col_q[0]_repN_5_alias
+    SLICE_X194Y30        LUT6 (Prop_D6LUT_SLICEM_I4_O)
+                                                      0.051     3.862 r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][0]_i_1/O
+                         net (fo=1, routed)           0.072     3.934    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][0]_i_1_n_0
+    SLICE_X194Y30        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=184196, unset)       0.021     4.465    pair/grid[0].engine/lookup/spatial/clk
+    SLICE_X194Y30        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][0]/C
+                         clock pessimism              0.000     4.465    
+                         clock uncertainty           -0.035     4.430    
+    SLICE_X194Y30        FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     4.455    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][0]
+  -------------------------------------------------------------------
+                         required time                          4.455    
+                         arrival time                          -3.934    
+  -------------------------------------------------------------------
+                         slack                                  0.521    
+
+Slack (MET) :             0.525ns  (required time - arrival time)
+  Source:                 pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][2]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        3.900ns  (logic 0.129ns (3.308%)  route 3.771ns (96.692%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.465 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=184196, unset)       0.030     0.030    pair/grid[0].engine/lookup/clk
+    SLICE_X100Y223       FDRE                                         r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y223       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/Q
+                         net (fo=13304, estimated)    3.705     3.813    pair/grid[0].engine/lookup/spatial/col_q[0]_repN_5_alias
+    SLICE_X194Y30        LUT6 (Prop_C6LUT_SLICEM_I4_O)
+                                                      0.051     3.864 r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][2]_i_1/O
+                         net (fo=1, routed)           0.066     3.930    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][2]_i_1_n_0
+    SLICE_X194Y30        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=184196, unset)       0.021     4.465    pair/grid[0].engine/lookup/spatial/clk
+    SLICE_X194Y30        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][2]/C
+                         clock pessimism              0.000     4.465    
+                         clock uncertainty           -0.035     4.430    
+    SLICE_X194Y30        FDRE (Setup_CFF_SLICEM_C_D)
+                                                      0.025     4.455    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][2]
+  -------------------------------------------------------------------
+                         required time                          4.455    
+                         arrival time                          -3.930    
+  -------------------------------------------------------------------
+                         slack                                  0.525    
+
+Slack (MET) :             0.532ns  (required time - arrival time)
+  Source:                 pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][10]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        3.892ns  (logic 0.129ns (3.314%)  route 3.763ns (96.686%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.464 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=184196, unset)       0.030     0.030    pair/grid[0].engine/lookup/clk
+    SLICE_X100Y223       FDRE                                         r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y223       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/Q
+                         net (fo=13304, estimated)    3.712     3.820    pair/grid[0].engine/lookup/spatial/col_q[0]_repN_5_alias
+    SLICE_X195Y32        LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.051     3.871 r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][10]_i_1/O
+                         net (fo=1, routed)           0.051     3.922    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][10]_i_1_n_0
+    SLICE_X195Y32        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=184196, unset)       0.020     4.464    pair/grid[0].engine/lookup/spatial/clk
+    SLICE_X195Y32        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][10]/C
+                         clock pessimism              0.000     4.464    
+                         clock uncertainty           -0.035     4.429    
+    SLICE_X195Y32        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.025     4.454    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][10]
+  -------------------------------------------------------------------
+                         required time                          4.454    
+                         arrival time                          -3.922    
+  -------------------------------------------------------------------
+                         slack                                  0.532    
+
+Slack (MET) :             0.537ns  (required time - arrival time)
+  Source:                 pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][18]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        3.887ns  (logic 0.128ns (3.293%)  route 3.759ns (96.707%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.464 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=184196, unset)       0.030     0.030    pair/grid[0].engine/lookup/clk
+    SLICE_X100Y223       FDRE                                         r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y223       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/Q
+                         net (fo=13304, estimated)    3.711     3.819    pair/grid[0].engine/lookup/spatial/col_q[0]_repN_5_alias
+    SLICE_X195Y32        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.050     3.869 r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][18]_i_1/O
+                         net (fo=1, routed)           0.048     3.917    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][18]_i_1_n_0
+    SLICE_X195Y32        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][18]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=184196, unset)       0.020     4.464    pair/grid[0].engine/lookup/spatial/clk
+    SLICE_X195Y32        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][18]/C
+                         clock pessimism              0.000     4.464    
+                         clock uncertainty           -0.035     4.429    
+    SLICE_X195Y32        FDRE (Setup_GFF_SLICEL_C_D)
+                                                      0.025     4.454    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][18]
+  -------------------------------------------------------------------
+                         required time                          4.454    
+                         arrival time                          -3.917    
+  -------------------------------------------------------------------
+                         slack                                  0.537    
+
+Slack (MET) :             0.542ns  (required time - arrival time)
+  Source:                 pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][40]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        3.882ns  (logic 0.128ns (3.297%)  route 3.754ns (96.703%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.464 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=184196, unset)       0.030     0.030    pair/grid[0].engine/lookup/clk
+    SLICE_X100Y223       FDRE                                         r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y223       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/Q
+                         net (fo=13304, estimated)    3.704     3.812    pair/grid[0].engine/lookup/spatial/col_q[0]_repN_5_alias
+    SLICE_X195Y31        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.050     3.862 r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][40]_i_1/O
+                         net (fo=1, routed)           0.050     3.912    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][40]_i_1_n_0
+    SLICE_X195Y31        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][40]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=184196, unset)       0.020     4.464    pair/grid[0].engine/lookup/spatial/clk
+    SLICE_X195Y31        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][40]/C
+                         clock pessimism              0.000     4.464    
+                         clock uncertainty           -0.035     4.429    
+    SLICE_X195Y31        FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     4.454    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][40]
+  -------------------------------------------------------------------
+                         required time                          4.454    
+                         arrival time                          -3.912    
+  -------------------------------------------------------------------
+                         slack                                  0.542    
+
+Slack (MET) :             0.543ns  (required time - arrival time)
+  Source:                 pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][8]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        3.881ns  (logic 0.129ns (3.324%)  route 3.752ns (96.676%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.464 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=184196, unset)       0.030     0.030    pair/grid[0].engine/lookup/clk
+    SLICE_X100Y223       FDRE                                         r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y223       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/Q
+                         net (fo=13304, estimated)    3.701     3.809    pair/grid[0].engine/lookup/spatial/col_q[0]_repN_5_alias
+    SLICE_X195Y31        LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.051     3.860 r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][8]_i_1/O
+                         net (fo=1, routed)           0.051     3.911    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][8]_i_1_n_0
+    SLICE_X195Y31        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=184196, unset)       0.020     4.464    pair/grid[0].engine/lookup/spatial/clk
+    SLICE_X195Y31        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][8]/C
+                         clock pessimism              0.000     4.464    
+                         clock uncertainty           -0.035     4.429    
+    SLICE_X195Y31        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.025     4.454    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][8]
+  -------------------------------------------------------------------
+                         required time                          4.454    
+                         arrival time                          -3.911    
+  -------------------------------------------------------------------
+                         slack                                  0.543    
+
+Slack (MET) :             0.545ns  (required time - arrival time)
+  Source:                 pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Destination:            pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][13]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.222ns period=4.444ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.444ns  (primary rise@4.444ns - primary rise@0.000ns)
+  Data Path Delay:        3.879ns  (logic 0.128ns (3.300%)  route 3.751ns (96.700%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.464 - 4.444 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=184196, unset)       0.030     0.030    pair/grid[0].engine/lookup/clk
+    SLICE_X100Y223       FDRE                                         r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y223       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  pair/grid[0].engine/lookup/direct.col_q_reg[0]_replica/Q
+                         net (fo=13304, estimated)    3.702     3.810    pair/grid[0].engine/lookup/spatial/col_q[0]_repN_5_alias
+    SLICE_X195Y31        LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.050     3.860 r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][13]_i_1/O
+                         net (fo=1, routed)           0.049     3.909    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words[23][18][13]_i_1_n_0
+    SLICE_X195Y31        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.444     4.444 r  
+                                                      0.000     4.444 r  clk (IN)
+                         net (fo=184196, unset)       0.020     4.464    pair/grid[0].engine/lookup/spatial/clk
+    SLICE_X195Y31        FDRE                                         r  pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][13]/C
+                         clock pessimism              0.000     4.464    
+                         clock uncertainty           -0.035     4.429    
+    SLICE_X195Y31        FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     4.454    pair/grid[0].engine/lookup/spatial/g_level[0].g_row[23].g_col[18].g_leaf.g_pick.words_reg[23][18][13]
+  -------------------------------------------------------------------
+                         required time                          4.454    
+                         arrival time                          -3.909    
+  -------------------------------------------------------------------
+                         slack                                  0.545    
+
+
+
+

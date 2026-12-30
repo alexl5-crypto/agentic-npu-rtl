@@ -1,0 +1,436 @@
+{
+  "top": "b0001_09_two_tower_top",
+  "modules": [
+    {
+      "name": "b0001_09_two_tower_top",
+      "responsibility": "External interface termination, command decode, per-engine dispatch, status aggregation.",
+      "dependencies": [
+        "gemv_engine_core"
+      ],
+      "parameters": [
+        "NUM_ENGINES",
+        "ROWS",
+        "LANES",
+        "K",
+        "K_WORDS",
+        "LOAD_DATA_WIDTH",
+        "RESULT_DATA_WIDTH",
+        "ACC_WIDTH",
+        "COMPUTE_PIPE_STAGES",
+        "READ_RESP_LATENCY"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "synchronous active-high reset"
+        },
+        {
+          "name": "load_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "load channel valid"
+        },
+        {
+          "name": "load_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "load channel ready"
+        },
+        {
+          "name": "load_data",
+          "direction": "input",
+          "width": "LOAD_DATA_WIDTH",
+          "signed": false,
+          "semantics": "load payload"
+        },
+        {
+          "name": "load_engine_id",
+          "direction": "input",
+          "width": "(NUM_ENGINES>1?$clog2(NUM_ENGINES):1)",
+          "signed": false,
+          "semantics": "load target engine"
+        },
+        {
+          "name": "load_operand_sel",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "operand select"
+        },
+        {
+          "name": "load_group_idx",
+          "direction": "input",
+          "width": "(ROWS>1?$clog2(ROWS):1)",
+          "signed": false,
+          "semantics": "row/group index"
+        },
+        {
+          "name": "load_addr",
+          "direction": "input",
+          "width": "(K_WORDS>1?$clog2(K_WORDS):1)",
+          "signed": false,
+          "semantics": "word address"
+        },
+        {
+          "name": "cmd_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "cmd valid"
+        },
+        {
+          "name": "cmd_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "cmd ready"
+        },
+        {
+          "name": "cmd_payload",
+          "direction": "input",
+          "width": "NUM_ENGINES",
+          "signed": false,
+          "semantics": "start mask"
+        },
+        {
+          "name": "read_req_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read request valid"
+        },
+        {
+          "name": "read_req_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read request ready"
+        },
+        {
+          "name": "read_req_payload",
+          "direction": "input",
+          "width": "(NUM_ENGINES>1?$clog2(NUM_ENGINES):1)+(ROWS>1?$clog2(ROWS):1)",
+          "signed": false,
+          "semantics": "{engine,row}"
+        },
+        {
+          "name": "resp_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "response valid"
+        },
+        {
+          "name": "resp_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "response ready"
+        },
+        {
+          "name": "resp_payload",
+          "direction": "output",
+          "width": "RESULT_DATA_WIDTH",
+          "signed": false,
+          "semantics": "response payload"
+        },
+        {
+          "name": "busy_vec",
+          "direction": "output",
+          "width": "NUM_ENGINES",
+          "signed": false,
+          "semantics": "per-engine busy"
+        },
+        {
+          "name": "done_vec",
+          "direction": "output",
+          "width": "NUM_ENGINES",
+          "signed": false,
+          "semantics": "per-engine done pulse"
+        },
+        {
+          "name": "error_sticky",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "sticky error"
+        }
+      ]
+    },
+    {
+      "name": "gemv_engine_core",
+      "responsibility": "One engine operand memories, compute pipeline, accumulator retention, row readout.",
+      "dependencies": [
+        "gemv_lane_reduce16",
+        "cp_operand_broadcast"
+      ],
+      "parameters": [
+        "ROWS",
+        "LANES",
+        "K",
+        "K_WORDS",
+        "LOAD_DATA_WIDTH",
+        "ACC_WIDTH",
+        "COMPUTE_PIPE_STAGES",
+        "READ_RESP_LATENCY"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reset"
+        },
+        {
+          "name": "load_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine-directed load valid"
+        },
+        {
+          "name": "load_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine-directed load ready"
+        },
+        {
+          "name": "load_data",
+          "direction": "input",
+          "width": "LOAD_DATA_WIDTH",
+          "signed": false,
+          "semantics": "load data"
+        },
+        {
+          "name": "load_operand_sel",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "0 weight 1 vector"
+        },
+        {
+          "name": "load_group_idx",
+          "direction": "input",
+          "width": "(ROWS>1?$clog2(ROWS):1)",
+          "signed": false,
+          "semantics": "row index for weight"
+        },
+        {
+          "name": "load_addr",
+          "direction": "input",
+          "width": "(K_WORDS>1?$clog2(K_WORDS):1)",
+          "signed": false,
+          "semantics": "k-word address"
+        },
+        {
+          "name": "start_pulse",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start this engine job"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine busy level"
+        },
+        {
+          "name": "done_pulse",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine completion pulse"
+        },
+        {
+          "name": "read_req_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read req valid for this engine"
+        },
+        {
+          "name": "read_req_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read req ready"
+        },
+        {
+          "name": "read_row_idx",
+          "direction": "input",
+          "width": "(ROWS>1?$clog2(ROWS):1)",
+          "signed": false,
+          "semantics": "read row index"
+        },
+        {
+          "name": "resp_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read response valid"
+        },
+        {
+          "name": "resp_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read response ready"
+        },
+        {
+          "name": "resp_payload",
+          "direction": "output",
+          "width": "64",
+          "signed": false,
+          "semantics": "sign-extended row accumulator"
+        },
+        {
+          "name": "error_pulse",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "illegal op pulse"
+        }
+      ]
+    },
+    {
+      "name": "gemv_lane_reduce16",
+      "responsibility": "Per-row 16-lane signed multiply and balanced registered reduction to INT48 increment (USE_DSP=no on reduction adders).",
+      "dependencies": [],
+      "parameters": [
+        "LANES",
+        "ACC_WIDTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reset"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "input word valid"
+        },
+        {
+          "name": "w_word",
+          "direction": "input",
+          "width": "16*LANES",
+          "signed": false,
+          "semantics": "weight lanes"
+        },
+        {
+          "name": "x_word",
+          "direction": "input",
+          "width": "16*LANES",
+          "signed": false,
+          "semantics": "vector lanes"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "increment valid"
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "ACC_WIDTH",
+          "signed": true,
+          "semantics": "row increment"
+        }
+      ]
+    },
+    {
+      "name": "cp_operand_broadcast",
+      "responsibility": "Catalog component: registered vector-word broadcast into GROUPS physical groups.",
+      "dependencies": [],
+      "parameters": [
+        "WORD_W",
+        "GROUPS"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_word",
+          "direction": "input",
+          "width": "WORD_W",
+          "signed": false,
+          "semantics": "in word"
+        },
+        {
+          "name": "group_valid",
+          "direction": "output",
+          "width": "GROUPS",
+          "signed": false,
+          "semantics": "group valid"
+        },
+        {
+          "name": "group_words",
+          "direction": "output",
+          "width": "GROUPS*WORD_W",
+          "signed": false,
+          "semantics": "group words"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+operand source gen_eng[0].u_engine/gen_row[22].gen_col[31].u_pe/b_out_reg[8]/Q branch gen_eng[0].u_engine/gen_row[25].gen_col[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/B[8] sinks 2
+gen_eng[0].u_engine/gen_row[22].gen_col[31].u_pe/b_out_reg[8]/Q SLICE_X86Y284 X2Y4 SLR1
+gen_eng[0].u_engine/gen_row[25].gen_col[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/B[8] DSP48E2_X11Y100 X2Y4 SLR1
+sinks gen_eng[0].u_engine/gen_row[25].gen_col[31].u_pe/accum_out_reg/DSP_A_B_DATA_INST/B[8] gen_eng[0].u_engine/gen_row[23].gen_col[31].u_pe/b_out_reg[8]/D
+route node count 18
+node INT_X53Y284/INT_NODE_SDQ_2_INT_OUT0
+node INT_X53Y284/SS4_E_BEG1
+node CLEL_R_X53Y284/CLE_CLE_L_SITE_0_FQ2
+node INT_X53Y280/SS12_BEG0
+node INT_X53Y268/INT_INT_SDQ_4_INT_OUT0
+node INT_X53Y268/INT_NODE_SDQ_55_INT_OUT0
+node INT_X53Y268/INT_NODE_SDQ_5_INT_OUT0
+node INT_X53Y268/SS1_E_BEG1
+node INT_X53Y267/INT_NODE_SDQ_2_INT_OUT1
+node INT_X53Y267/SS1_E_BEG1
+node INT_X53Y266/BOUNCE_E_0_FT1
+node INT_X53Y266/INODE_E_9_FT1
+node INT_X53Y266/EE1_E_BEG0
+node INT_X53Y266/INT_NODE_SDQ_2_INT_OUT0
+node INT_X54Y266/IMUX_E16
+node INT_X54Y266/INT_NODE_IMUX_30_INT_OUT1
+node INT_X54Y266/INT_INT_SDQ_60_INT_OUT1
+node INT_X54Y266/INT_NODE_SDQ_49_INT_OUT0
+enable source gen_eng[1].u_engine/busy_reg_0_BUFG_inst/O branch gen_eng[1].u_engine/gen_row[27].gen_col[16].u_pe/accum_out_reg/DSP_A_B_DATA_INST/CEA1 sinks 38663
+gen_eng[1].u_engine/busy_reg_0_BUFG_inst/O BUFGCE_X0Y47 X4Y1 SLR0
+gen_eng[1].u_engine/gen_row[27].gen_col[16].u_pe/accum_out_reg/DSP_A_B_DATA_INST/CEA1 DSP48E2_X22Y17 X5Y0 SLR0

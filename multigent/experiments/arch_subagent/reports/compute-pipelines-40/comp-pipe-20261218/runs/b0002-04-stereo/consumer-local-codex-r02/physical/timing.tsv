@@ -1,0 +1,8 @@
+vivado_version	2023.2
+clock_count	1
+routed_fully	0
+routing_errors	1
+critical_drc_count	2
+wns_ns	-0.494
+whs_ns	0.019
+critical_path_delay_ns	4.263

@@ -1,0 +1,18 @@
+{
+  "case": "b0002-06-gru",
+  "arm": "consumer-local-codex-r02",
+  "author": "Codex local",
+  "components": [
+    "cp_p2_gru_dot16",
+    "cp_operand_broadcast"
+  ],
+  "testbench": "tb_p2_gru_1024",
+  "reference_wns_ns": [
+    -6.652,
+    -1.611
+  ],
+  "control": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/controls/b0002-06-gru",
+  "control_manifest_sha256": "24a9c3dcc31356869473044ebc4cda18021665465442c9e58e22026bea4bc286",
+  "placement": "automatic",
+  "verification_scope": "Independent full-dimension public-port simulation separate from historical static-only runs"
+}

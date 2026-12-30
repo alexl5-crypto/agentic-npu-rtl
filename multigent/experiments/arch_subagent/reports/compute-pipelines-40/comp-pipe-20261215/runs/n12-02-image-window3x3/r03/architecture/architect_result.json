@@ -1,0 +1,931 @@
+{
+  "status": "READY",
+  "conflicts": [],
+  "architecture_contract": {
+    "design": {
+      "name": "n12_02_image_window3x3",
+      "version": "1.0",
+      "description": "Streaming 3x3 box-sum stage for fixed 32x32 grayscale frames with start/pixel/result ready-valid ports and non-overlapped frames."
+    },
+    "operations": [
+      {
+        "name": "boxsum3x3_stream",
+        "kind": "convolution",
+        "coverage_family": "convolution",
+        "coverage_family_source": "catalog",
+        "features": [
+          "tensor_shapes",
+          "kernel",
+          "stride_dilation",
+          "padding",
+          "channel_grouping",
+          "numeric_values"
+        ],
+        "feature_extensions": [
+          "fixed_frame_32x32",
+          "fixed_kernel_3x3_all_ones",
+          "valid_interior_only_no_border_output",
+          "row_major_input_and_center_output_order",
+          "frame_non_overlap_single_inflight"
+        ],
+        "semantics": "After start transfer, accept exactly 1024 input pixels in row-major order (r=0..31,c=0..31). For each interior center (r,c) with 1<=r<=30 and 1<=c<=30, compute unsigned sum of pixels at rows r-1..r+1 and cols c-1..c+1. Emit exactly 900 outputs in row-major center order. Sum range is exact unsigned 0..2295, carried on 12 bits. Frame tag from accepted start is attached to every output of that frame.",
+        "inputs": [
+          "start_frame_tag",
+          "in_pixel_stream"
+        ],
+        "outputs": [
+          "out_sum_stream",
+          "out_row_stream",
+          "out_col_stream",
+          "out_frame_tag_stream"
+        ]
+      }
+    ],
+    "data_types": [
+      {
+        "name": "u8_pixel",
+        "role": "input grayscale pixel",
+        "width_bits": 8,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "No conversion; consumed as 8-bit unsigned.",
+        "overflow_semantics": "N/A at input type.",
+        "rounding_semantics": "N/A"
+      },
+      {
+        "name": "u12_sum",
+        "role": "3x3 box sum output",
+        "width_bits": 12,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "Exact integer sum of nine u8 values.",
+        "overflow_semantics": "No overflow for legal operation; max 2295 < 2^12.",
+        "rounding_semantics": "Exact integer, no rounding"
+      },
+      {
+        "name": "u5_coord",
+        "role": "output center coordinate",
+        "width_bits": 5,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "Direct encoded row/col center index values.",
+        "overflow_semantics": "N/A for legal values.",
+        "rounding_semantics": "N/A"
+      },
+      {
+        "name": "u16_tag",
+        "role": "frame tag",
+        "width_bits": 16,
+        "signed": false,
+        "representation": "unsigned_binary",
+        "conversion_semantics": "Latched at accepted start and forwarded unchanged per output.",
+        "overflow_semantics": "N/A",
+        "rounding_semantics": "N/A"
+      }
+    ],
+    "data_objects": [
+      {
+        "name": "start_frame_tag",
+        "role": "frame start command payload",
+        "data_type": "u16_tag",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "boxsum3x3_stream"
+        ],
+        "external": true
+      },
+      {
+        "name": "in_pixel_stream",
+        "role": "frame pixel stream",
+        "data_type": "u8_pixel",
+        "dimensions": [
+          "pixel_index"
+        ],
+        "producer": "external",
+        "consumers": [
+          "boxsum3x3_stream"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_sum_stream",
+        "role": "sum result stream",
+        "data_type": "u12_sum",
+        "dimensions": [
+          "center_index"
+        ],
+        "producer": "boxsum3x3_stream",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_row_stream",
+        "role": "output center row",
+        "data_type": "u5_coord",
+        "dimensions": [
+          "center_row_value_domain"
+        ],
+        "producer": "boxsum3x3_stream",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_col_stream",
+        "role": "output center col",
+        "data_type": "u5_coord",
+        "dimensions": [
+          "center_col_value_domain"
+        ],
+        "producer": "boxsum3x3_stream",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_frame_tag_stream",
+        "role": "per-result frame tag",
+        "data_type": "u16_tag",
+        "dimensions": [
+          "center_index"
+        ],
+        "producer": "boxsum3x3_stream",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "pixel_index",
+        "semantic": "Accepted input-pixel index within one frame, legal 0..PIXELS_PER_FRAME-1, one increment per accepted in_valid&&in_ready&&!rst.",
+        "minimum": 0,
+        "maximum": 1024,
+        "runtime_configurable": false,
+        "bound_parameter": "PIXELS_PER_FRAME",
+        "range_kind": "index"
+      },
+      {
+        "name": "center_index",
+        "semantic": "Accepted output-result index within one frame, legal 0..OUTPUTS_PER_FRAME-1, row-major center order.",
+        "minimum": 0,
+        "maximum": 900,
+        "runtime_configurable": false,
+        "bound_parameter": "OUTPUTS_PER_FRAME",
+        "range_kind": "index"
+      },
+      {
+        "name": "center_row_value_domain",
+        "semantic": "Emitted out_row value domain is inclusive 1..30 for fixed 32x32 frame interior centers.",
+        "minimum": 1,
+        "maximum": 30,
+        "runtime_configurable": false,
+        "bound_parameter": ""
+      },
+      {
+        "name": "center_col_value_domain",
+        "semantic": "Emitted out_col value domain is inclusive 1..30 for fixed 32x32 frame interior centers.",
+        "minimum": 1,
+        "maximum": 30,
+        "runtime_configurable": false,
+        "bound_parameter": ""
+      }
+    ],
+    "parameters": [
+      {
+        "name": "WIDTH",
+        "default_value": "32",
+        "legality_constraint": "integer >=3",
+        "description": "Frame width in pixels; fixed build uses 32."
+      },
+      {
+        "name": "HEIGHT",
+        "default_value": "32",
+        "legality_constraint": "integer >=3",
+        "description": "Frame height in pixels; fixed build uses 32."
+      },
+      {
+        "name": "PIXEL_W",
+        "default_value": "8",
+        "legality_constraint": "Must equal 8 for this contract.",
+        "description": "Input pixel width."
+      },
+      {
+        "name": "TAG_W",
+        "default_value": "16",
+        "legality_constraint": "Must equal 16 for this contract.",
+        "description": "Frame tag width."
+      },
+      {
+        "name": "FIFO_DEPTH",
+        "default_value": "16",
+        "legality_constraint": "integer >=1",
+        "description": "Output credit queue depth in cp_window_sum3x3/cp_credit_sink."
+      },
+      {
+        "name": "PIXELS_PER_FRAME",
+        "default_value": "1024",
+        "legality_constraint": "Must equal WIDTH*HEIGHT.",
+        "description": "Accepted input count per frame."
+      },
+      {
+        "name": "OUTPUTS_PER_FRAME",
+        "default_value": "900",
+        "legality_constraint": "Must equal (WIDTH-2)*(HEIGHT-2).",
+        "description": "Emitted output count per frame."
+      }
+    ],
+    "compute": {
+      "organization": "Single streaming window engine using line buffers and sliding 3x3 neighborhood.",
+      "dataflow": "Row-major pixel ingest -> window update -> interior sum generate -> output queue.",
+      "parallelism": "One pixel accepted per cycle when available; up to one output retired per cycle when valid and out_ready.",
+      "scheduling": "In-order FSM/counter schedule; no frame overlap; output order strictly row-major center order."
+    },
+    "storage": [
+      {
+        "name": "line_buffers",
+        "stored_objects": [
+          "in_pixel_stream"
+        ],
+        "capacity_expression": "2*WIDTH elements of PIXEL_W bits",
+        "capacity_at_default_parameters": 64,
+        "access_pattern": "Per accepted pixel: write newest row sample and read prior two rows at same column for window construction.",
+        "port_requirements": "Sustain one pixel/cycle with concurrent read/write; implemented as dual-bank line storage or equivalent.",
+        "implementation_hint": "Registers or inferred BRAM/LUTRAM; reset does not require bulk clear because validity gating suppresses use before initialized.",
+        "reuse_semantics": "Each pixel reused across overlapping windows via sliding window state.",
+        "lifetime": "Within active frame until no longer needed by 3x3 neighborhood."
+      },
+      {
+        "name": "window_shift_regs",
+        "stored_objects": [
+          "in_pixel_stream"
+        ],
+        "capacity_expression": "3x3 elements",
+        "capacity_at_default_parameters": 9,
+        "access_pattern": "Shift each accepted pixel; combinational/registered add tree for nine taps.",
+        "port_requirements": "Write/shift each cycle, parallel read of nine taps for sum.",
+        "implementation_hint": "Registers.",
+        "reuse_semantics": "Immediate overlap reuse across adjacent centers.",
+        "lifetime": "Current local neighborhood only."
+      },
+      {
+        "name": "output_credit_queue",
+        "stored_objects": [
+          "out_sum_stream",
+          "out_row_stream",
+          "out_col_stream",
+          "out_frame_tag_stream"
+        ],
+        "capacity_expression": "FIFO_DEPTH packed result words",
+        "capacity_at_default_parameters": 16,
+        "access_pattern": "Enqueue generated interior results, dequeue on out_ready.",
+        "port_requirements": "1 enqueue + 1 dequeue per cycle equivalent.",
+        "implementation_hint": "cp_credit_sink inside cp_window_sum3x3.",
+        "reuse_semantics": "No reuse; ordered buffering under backpressure.",
+        "lifetime": "From result generation to external transfer."
+      }
+    ],
+    "pipeline": [
+      {
+        "stage": "start_accept",
+        "responsibility": "Accept start tag when idle and arm frame processing.",
+        "registered": true,
+        "valid_behavior": "Transfer on start_valid&&start_ready&&!rst latches frame tag and sets busy.",
+        "stall_behavior": "When busy or rst, start_ready=0 and no transfer."
+      },
+      {
+        "stage": "pixel_ingest_window_update",
+        "responsibility": "Accept one pixel/transfer, update counters, line buffers, and 3x3 window state.",
+        "registered": true,
+        "valid_behavior": "Transfer on in_valid&&in_ready&&!rst increments pixel index exactly once.",
+        "stall_behavior": "If in_valid=0 or in_ready=0, state holds."
+      },
+      {
+        "stage": "interior_sum_issue",
+        "responsibility": "When window corresponds to legal interior center and queue space exists, form exact 12-bit sum and metadata.",
+        "registered": true,
+        "valid_behavior": "At most one result issued per qualified accepted pixel.",
+        "stall_behavior": "If output queue cannot accept, in_ready deasserts to preserve exact alignment."
+      },
+      {
+        "stage": "output_emit",
+        "responsibility": "Drive out_valid/data from queue in strict generation order.",
+        "registered": true,
+        "valid_behavior": "Transfer on out_valid&&out_ready&&!rst; final transfer ends busy.",
+        "stall_behavior": "While out_valid&&!out_ready, out_valid and payload hold stable."
+      }
+    ],
+    "control": {
+      "strategy": "Single-frame in-flight control with pixel and output counters.",
+      "state_progression": "IDLE -> ACTIVE_INGEST/GENERATE -> DRAIN_COMPLETE -> IDLE. ACTIVE includes simultaneous ingest and output as available; no new start until final output transfer.",
+      "counters": [
+        "pixel_count_accepted:0..PIXELS_PER_FRAME",
+        "row_count:0..HEIGHT-1",
+        "col_count:0..WIDTH-1",
+        "output_count_accepted:0..OUTPUTS_PER_FRAME"
+      ],
+      "error_behavior": "No explicit error output port. Illegal attempts (start while busy, pixel when in_ready=0) are blocked by ready low and not accepted.",
+      "error_recovery": "Protocol/legal progress resumes when source obeys ready; synchronous rst aborts frame and returns to IDLE with all valids deasserted."
+    },
+    "reset": {
+      "style": "synchronous",
+      "polarity": "active_high",
+      "required_state": "busy=0; start_ready=1 when not rst and idle; in_ready=0 until start accepted; out_valid=0 during rst; counters/valid bits/pointers reset; any partial frame/output discarded."
+    },
+    "latency_model": "Bounded-latency contract: with start accepted at cycle t0, continuous in_valid for 1024 pixels, out_ready always 1, and no rst, final (900th) output transfer occurs no later than t0+1099. Additional latency equals total cycles where required input transfer is stalled (missing in transfer) plus cycles where out_valid is stalled by out_ready=0. Reset aborts and cancels pending frame/results.",
+    "architectural_invariants": [
+      "Exactly one frame active at a time.",
+      "Exactly 1024 accepted pixels are consumed per accepted start.",
+      "Exactly 900 output transfers occur per completed frame, coordinates cover centers (1..30,1..30) exactly once in row-major center order.",
+      "No border outputs are emitted.",
+      "out_frame_tag on every output equals the tag captured at frame start.",
+      "busy asserts from accepted start through final output transfer and deasserts on the cycle after that transfer.",
+      "No output valid during rst; reset aborts pending frame and prevents stale output after reset."
+    ],
+    "open_assumptions": [
+      "Selected catalog module cp_window_sum3x3 because its fixed semantics directly match required 3x3 box-sum streaming behavior and includes tag/coords/busy/ready-valid contract.",
+      "No separate error/interrupt channel is added because user-specified public ports are fixed and contain none.",
+      "Top-level design is a thin adapter compute_top around cp_window_sum3x3 with matching fixed defaults WIDTH=32 HEIGHT=32 PIXEL_W=8 TAG_W=16 FIFO_DEPTH=16.",
+      "Functional execution is marked NOT_RUN in this architecture phase per STATIC_ONLY intake policy; only contract and implementation requirements are frozen here."
+    ]
+  },
+  "interface_contract": {
+    "protocol": "ready_valid",
+    "clock": "clk",
+    "reset": "rst",
+    "channels": [
+      {
+        "name": "start_cmd",
+        "direction": "input",
+        "protocol_profile": "ready_valid",
+        "purpose": "Accept one frame-start command carrying frame tag.",
+        "data_objects": [
+          "start_frame_tag"
+        ],
+        "metadata": [],
+        "framing": "Single-beat command per frame.",
+        "ordering": "Commands accepted only when idle; no overlap, strictly one frame at a time.",
+        "backpressure": "start_ready deasserted while busy or rst."
+      },
+      {
+        "name": "pixel_in",
+        "direction": "input",
+        "protocol_profile": "ready_valid",
+        "purpose": "Ingress grayscale pixels for current frame.",
+        "data_objects": [
+          "in_pixel_stream"
+        ],
+        "metadata": [],
+        "framing": "Exactly PIXELS_PER_FRAME accepted beats per frame after accepted start.",
+        "ordering": "Row-major pixel order: (0,0) to (31,31).",
+        "backpressure": "in_ready may stall; source must hold in_pixel stable while in_valid=1 and in_ready=0."
+      },
+      {
+        "name": "sum_out",
+        "direction": "output",
+        "protocol_profile": "ready_valid",
+        "purpose": "Egress interior 3x3 sums with center coordinates and frame tag.",
+        "data_objects": [
+          "out_sum_stream",
+          "out_row_stream",
+          "out_col_stream",
+          "out_frame_tag_stream"
+        ],
+        "metadata": [],
+        "framing": "Exactly OUTPUTS_PER_FRAME accepted beats per completed frame.",
+        "ordering": "Row-major center order: row 1..30, col 1..30.",
+        "backpressure": "Sink may stall arbitrarily; DUT holds out_valid and all payload fields stable until accepted."
+      }
+    ],
+    "signals": [
+      {
+        "name": "clk",
+        "role": "clock",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Primary synchronous clock.",
+        "reset_value": "0"
+      },
+      {
+        "name": "rst",
+        "role": "reset",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Synchronous active-high reset; when rst=1 all transfers are suppressed and in-flight frame is aborted.",
+        "reset_value": "1"
+      },
+      {
+        "name": "start_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "start_cmd",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Start command valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "start_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "start_cmd",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Start command ready; high only when idle and not rst.",
+        "reset_value": "0"
+      },
+      {
+        "name": "frame_tag",
+        "role": "payload",
+        "semantic_class": "command",
+        "channel": "start_cmd",
+        "direction": "input",
+        "width": "TAG_W",
+        "signed": false,
+        "semantic": "Frame identifier captured on accepted start.",
+        "reset_value": "0"
+      },
+      {
+        "name": "busy",
+        "role": "busy",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "High from accepted start until final output transfer of that frame; low in reset.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "pixel_in",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Input pixel valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "pixel_in",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Input pixel ready for current frame.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_pixel",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "pixel_in",
+        "direction": "input",
+        "width": "PIXEL_W",
+        "signed": false,
+        "semantic": "Unsigned grayscale pixel.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "sum_out",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Output result valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "sum_out",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Output result ready from sink.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_sum",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "sum_out",
+        "direction": "output",
+        "width": "12",
+        "signed": false,
+        "semantic": "Exact unsigned 3x3 sum for emitted center.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_row",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "sum_out",
+        "direction": "output",
+        "width": "5",
+        "signed": false,
+        "semantic": "Center row coordinate, inclusive values 1..30.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_col",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "sum_out",
+        "direction": "output",
+        "width": "5",
+        "signed": false,
+        "semantic": "Center column coordinate, inclusive values 1..30.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_frame_tag",
+        "role": "metadata",
+        "semantic_class": "identifier",
+        "channel": "sum_out",
+        "direction": "output",
+        "width": "TAG_W",
+        "signed": false,
+        "semantic": "Frame tag associated with output.",
+        "reset_value": "0"
+      }
+    ],
+    "global_handshake_rules": {
+      "transfer_condition": "For all ready_valid channels, a transfer occurs only on valid && ready && !rst.",
+      "stall_behavior": "If valid=1 and ready=0, payload/metadata on that channel remain stable until transfer; reset may abort pending beat by deasserting valid and clearing in-flight state."
+    }
+  },
+  "module_manifest": {
+    "top": "compute_top",
+    "modules": [
+      {
+        "name": "compute_top",
+        "responsibility": "Top-level public-port adapter and parameter binding to cp_window_sum3x3.",
+        "dependencies": [
+          "cp_window_sum3x3"
+        ],
+        "parameters": [
+          "WIDTH",
+          "HEIGHT",
+          "PIXEL_W",
+          "TAG_W",
+          "FIFO_DEPTH",
+          "PIXELS_PER_FRAME",
+          "OUTPUTS_PER_FRAME"
+        ],
+        "stateful": false,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clock"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "synchronous active-high reset"
+          },
+          {
+            "name": "start_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "start command valid"
+          },
+          {
+            "name": "start_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "start command ready"
+          },
+          {
+            "name": "frame_tag",
+            "direction": "input",
+            "width": "TAG_W",
+            "signed": false,
+            "semantics": "frame tag payload"
+          },
+          {
+            "name": "busy",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "frame in progress"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "input pixel valid"
+          },
+          {
+            "name": "in_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "input pixel ready"
+          },
+          {
+            "name": "in_pixel",
+            "direction": "input",
+            "width": "PIXEL_W",
+            "signed": false,
+            "semantics": "input pixel payload"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "output valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "output ready"
+          },
+          {
+            "name": "out_sum",
+            "direction": "output",
+            "width": "12",
+            "signed": false,
+            "semantics": "3x3 sum payload"
+          },
+          {
+            "name": "out_row",
+            "direction": "output",
+            "width": "5",
+            "signed": false,
+            "semantics": "center row payload"
+          },
+          {
+            "name": "out_col",
+            "direction": "output",
+            "width": "5",
+            "signed": false,
+            "semantics": "center col payload"
+          },
+          {
+            "name": "out_frame_tag",
+            "direction": "output",
+            "width": "TAG_W",
+            "signed": false,
+            "semantics": "output frame tag payload"
+          }
+        ]
+      },
+      {
+        "name": "cp_window_sum3x3",
+        "responsibility": "Implements streaming 3x3 window sum engine, line buffering, coordinate/tag generation, busy/start/in/out handshakes, and ordered output production.",
+        "dependencies": [
+          "cp_credit_sink"
+        ],
+        "parameters": [
+          "WIDTH",
+          "HEIGHT",
+          "PIXEL_W",
+          "TAG_W",
+          "FIFO_DEPTH"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "start_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "start valid"
+          },
+          {
+            "name": "start_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "start ready"
+          },
+          {
+            "name": "frame_tag",
+            "direction": "input",
+            "width": "TAG_W",
+            "signed": false,
+            "semantics": "frame tag"
+          },
+          {
+            "name": "busy",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "busy"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "in valid"
+          },
+          {
+            "name": "in_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "in ready"
+          },
+          {
+            "name": "in_pixel",
+            "direction": "input",
+            "width": "PIXEL_W",
+            "signed": false,
+            "semantics": "in pixel"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "out ready"
+          },
+          {
+            "name": "out_sum",
+            "direction": "output",
+            "width": "SUM_W",
+            "signed": false,
+            "semantics": "out sum"
+          },
+          {
+            "name": "out_row",
+            "direction": "output",
+            "width": "ROW_W",
+            "signed": false,
+            "semantics": "out row"
+          },
+          {
+            "name": "out_col",
+            "direction": "output",
+            "width": "COL_W",
+            "signed": false,
+            "semantics": "out col"
+          },
+          {
+            "name": "out_frame_tag",
+            "direction": "output",
+            "width": "TAG_W",
+            "signed": false,
+            "semantics": "out frame tag"
+          }
+        ]
+      },
+      {
+        "name": "cp_credit_sink",
+        "responsibility": "Ordered result queue with reservation/commit and ready-valid output under backpressure.",
+        "dependencies": [],
+        "parameters": [
+          "DATA_W",
+          "DEPTH"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "reserve_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "reserve valid"
+          },
+          {
+            "name": "reserve_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "reserve ready"
+          },
+          {
+            "name": "result_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "result valid"
+          },
+          {
+            "name": "result_data",
+            "direction": "input",
+            "width": "DATA_W",
+            "signed": false,
+            "semantics": "result data"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "out ready"
+          },
+          {
+            "name": "out_data",
+            "direction": "output",
+            "width": "DATA_W",
+            "signed": false,
+            "semantics": "out data"
+          }
+        ]
+      }
+    ]
+  },
+  "acceptance_criteria": {
+    "functional": [
+      "On each accepted start, exactly 1024 accepted input pixels are consumed in row-major order and exactly 900 outputs are produced.",
+      "For every emitted (out_row,out_col), out_sum equals exact sum of the corresponding nine input pixels from that frame; no border outputs.",
+      "Output order is row-major center order over rows 1..30 and cols 1..30; out_frame_tag equals accepted frame_tag for that frame.",
+      "busy asserts on accepted start and remains high through the final output transfer; no new frame start accepted while busy.",
+      "Reset at any time aborts current frame, clears pending outputs, forces out_valid=0 during reset, and no stale pre-reset output appears after reset deassertion.",
+      "Under continuous input valid and out_ready=1 with no reset, final output transfer occurs within 1100 clocks of accepted start."
+    ],
+    "verification": [
+      "Functional simulation status for this architecture stage: NOT_RUN (STATIC_ONLY policy).",
+      "When executed later, include reset tests, input-bubble tests, arbitrary finite output-backpressure tests, and randomized transactions >=100 frames with integer-exact oracle checking.",
+      "Protocol checks: transfer only on valid&&ready&&!rst; payload stability on stalled output; source-stability assumption on stalled inputs.",
+      "Boundary checks: sums at 0 and 2295, coordinate range exactly inclusive 1..30, exact transfer counts 1024 in / 900 out per legal frame."
+    ],
+    "rtl": [
+      "SystemVerilog synthesizable-only RTL; no forbidden constructs (real/shortreal/#delay/force-release/classes).",
+      "Top module name compute_top with only declared public ports plus clk/rst; synchronous active-high reset behavior matches contract.",
+      "No serialized substitute or dropped data; sustain one accepted input pixel per cycle when offered and ready path allows."
+    ],
+    "fpga_handoff": [
+      "Vivado OOC target xcu280-fsvh2892-2L-e at 400 MHz with 0.10 ns uncertainty and 0.25 ns I/O delays.",
+      "Report deterministic tool metrics only from Vivado outputs; no estimated/fabricated PPA.",
+      "Resource ceilings to satisfy: LUT<=100000, FF<=200000, DSP<=64, BRAM36<=128.",
+      "Keep fixed public latency bound (<=1100 clocks in no-stall condition) across baseline and at most one evidence-backed optimization run."
+    ]
+  }
+}

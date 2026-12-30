@@ -1,0 +1,36 @@
+functional:
+- For every accepted input transfer, exactly one output transfer is produced unless
+  reset interrupts before retirement; no duplicates and no drops.
+- out_max equals mathematical signed maximum of all 64 INT16 lanes.
+- out_index equals smallest lane index among all maxima (tie at any position).
+- out_tag exactly equals corresponding in_tag.
+- Output transaction order equals input acceptance order.
+- All-negative, all-positive, signed-extrema, unique winner at each lane, and tie-at-each-lane-position
+  scenarios satisfy above semantics.
+- No out_valid may be asserted while rst=1; reset flushes in-flight/queued work and
+  no pre-reset ghost output appears after deassertion.
+- With out_ready held high and rst low, design sustains one accepted input and one
+  output per cycle after fill.
+- 'Latency bound: each accepted input retires within 16 rising edges when out_ready
+  remains high and no reset occurs.'
+verification:
+- 'This run profile is STATIC_ONLY: dynamic functional simulation/regression status
+  recorded as NOT_RUN by policy for this trajectory.'
+- 'Static checks required: successful SystemVerilog elaboration and lint/static rule
+  checks with no unsynthesizable constructs from project constraints.'
+- Backpressure/reset properties must be specified for later independent verification
+  even though dynamic execution is NOT_RUN here.
+rtl:
+- RTL must be synthesizable SystemVerilog only; forbidden constructs (real/shortreal/delay/force-release/classes)
+  absent.
+- 'Top module name and ports exactly match: compute_top(clk,rst,in_valid,in_ready,values_flat[1023:0],in_tag[15:0],out_valid,out_ready,out_max[15:0]
+  signed,out_index[7:0],out_tag[15:0]).'
+- Parameter legality must enforce INDEX_BITS==8 and preserve fixed top-level out_index
+  width.
+- No timing exceptions, no clock relaxation, no workload reduction.
+fpga_handoff:
+- Target constraints fixed to U280 xcu280-fsvh2892-2L-e, 300 MHz period 3.333333333333333
+  ns, clock uncertainty 0.10 ns, I/O delays 0.25 ns.
+- 'Resource ceilings contractual: DSP=0, LUT<=20000, FF<=40000, RAMB36<=16.'
+- Any synthesis/PPA claims must come only from deterministic Vivado reports; no estimated/fabricated
+  metrics.

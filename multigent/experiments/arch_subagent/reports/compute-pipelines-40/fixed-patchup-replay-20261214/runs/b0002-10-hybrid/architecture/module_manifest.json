@@ -1,0 +1,681 @@
+{
+  "top": "b0002_10_hybrid_top",
+  "modules": [
+    {
+      "name": "b0002_10_hybrid_top",
+      "responsibility": "Top-level interface, command decode, loader routing, engine instantiation, read-response mux/pipeline, status outputs",
+      "dependencies": [
+        "gemm_engine",
+        "gemv_engine"
+      ],
+      "parameters": [
+        "GEMM_ENGINE_COUNT",
+        "GEMV_ENGINE_COUNT",
+        "GEMM_ROWS",
+        "GEMM_COLS",
+        "GEMM_K",
+        "GEMM_BANKS",
+        "GEMV_ROWS",
+        "GEMV_LANES",
+        "GEMV_K",
+        "K_MAX_SUPPORTED",
+        "LOAD_DATA_W",
+        "CMD_W",
+        "READ_RSP_W"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "synchronous active-high reset"
+        },
+        {
+          "name": "load_cmd_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "load command valid"
+        },
+        {
+          "name": "load_cmd_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "load command ready"
+        },
+        {
+          "name": "load_cmd_payload",
+          "direction": "input",
+          "width": "CMD_W",
+          "signed": false,
+          "semantics": "packed load descriptor"
+        },
+        {
+          "name": "load_data_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "load data valid"
+        },
+        {
+          "name": "load_data_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "load data ready"
+        },
+        {
+          "name": "load_data_payload",
+          "direction": "input",
+          "width": "LOAD_DATA_W",
+          "signed": false,
+          "semantics": "512-bit load data word"
+        },
+        {
+          "name": "start_cmd_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start command valid"
+        },
+        {
+          "name": "start_cmd_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "start command ready"
+        },
+        {
+          "name": "start_cmd_payload",
+          "direction": "input",
+          "width": "CMD_W",
+          "signed": false,
+          "semantics": "packed start descriptor"
+        },
+        {
+          "name": "read_req_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read request valid"
+        },
+        {
+          "name": "read_req_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read request ready"
+        },
+        {
+          "name": "read_req_payload",
+          "direction": "input",
+          "width": "CMD_W",
+          "signed": false,
+          "semantics": "packed read descriptor"
+        },
+        {
+          "name": "read_rsp_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read response valid"
+        },
+        {
+          "name": "read_rsp_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read response ready"
+        },
+        {
+          "name": "read_rsp_payload",
+          "direction": "output",
+          "width": "READ_RSP_W",
+          "signed": false,
+          "semantics": "packed read response"
+        },
+        {
+          "name": "busy_vec",
+          "direction": "output",
+          "width": "3",
+          "signed": false,
+          "semantics": "per-engine busy bits"
+        },
+        {
+          "name": "done_vec",
+          "direction": "output",
+          "width": "3",
+          "signed": false,
+          "semantics": "per-engine done pulses"
+        },
+        {
+          "name": "error_vec",
+          "direction": "output",
+          "width": "3",
+          "signed": false,
+          "semantics": "per-engine sticky error bits"
+        }
+      ]
+    },
+    {
+      "name": "gemm_engine",
+      "responsibility": "One GEMM tile engine with per-row/per-column operand banks, systolic PE array control, retained accumulators and addressed readback",
+      "dependencies": [
+        "gemm_pe"
+      ],
+      "parameters": [
+        "GEMM_ROWS",
+        "GEMM_COLS",
+        "GEMM_K",
+        "GEMM_BANKS"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "sync reset for control only"
+        },
+        {
+          "name": "load_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "load transfer qualifies write"
+        },
+        {
+          "name": "load_operand_sel",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "0=A bank write,1=B bank write"
+        },
+        {
+          "name": "load_bank_sel",
+          "direction": "input",
+          "width": "((GEMM_BANKS>1)?$clog2(GEMM_BANKS):1)",
+          "signed": false,
+          "semantics": "target operand bank select for load path; value is ignored when GEMM_BANKS==1"
+        },
+        {
+          "name": "load_group_idx",
+          "direction": "input",
+          "width": "7",
+          "signed": false,
+          "semantics": "group index for GEMM 32-lane write mapping with target_index=load_group_idx*32+lane. For A writes target row=target_index; for B writes target column=target_index. At defaults: A uses group 0, B uses group 0 and group 1 (lanes 0..15 for cols 32..47); other lanes/targets ignored."
+        },
+        {
+          "name": "load_addr_k",
+          "direction": "input",
+          "width": "$clog2(K_MAX_SUPPORTED)",
+          "signed": false,
+          "semantics": "k address index"
+        },
+        {
+          "name": "load_data_word",
+          "direction": "input",
+          "width": "512",
+          "signed": false,
+          "semantics": "32x16b lane payload"
+        },
+        {
+          "name": "start_pulse",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "launch compute when idle"
+        },
+        {
+          "name": "start_bank_sel",
+          "direction": "input",
+          "width": "((GEMM_BANKS>1)?$clog2(GEMM_BANKS):1)",
+          "signed": false,
+          "semantics": "compute-read operand bank select latched at start; value is ignored when GEMM_BANKS==1"
+        },
+        {
+          "name": "clear_accum",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clear all accumulators at start"
+        },
+        {
+          "name": "read_req_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result read request"
+        },
+        {
+          "name": "read_row_idx",
+          "direction": "input",
+          "width": "$clog2(GEMM_ROWS)",
+          "signed": false,
+          "semantics": "accumulator row select"
+        },
+        {
+          "name": "read_col_idx",
+          "direction": "input",
+          "width": "$clog2(GEMM_COLS)",
+          "signed": false,
+          "semantics": "accumulator column select"
+        },
+        {
+          "name": "read_data_s48",
+          "direction": "output",
+          "width": "48",
+          "signed": true,
+          "semantics": "selected accumulator value"
+        },
+        {
+          "name": "read_data_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "asserted when selection registered"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine busy status"
+        },
+        {
+          "name": "done_pulse",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "one-cycle done pulse"
+        },
+        {
+          "name": "error_sticky",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "sticky protocol error"
+        }
+      ]
+    },
+    {
+      "name": "gemm_pe",
+      "responsibility": "Single systolic PE: registered INT16 forwarding and INT48 MAC update",
+      "dependencies": [],
+      "parameters": [],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "control reset for valid/accum clear path"
+        },
+        {
+          "name": "in_a",
+          "direction": "input",
+          "width": "16",
+          "signed": true,
+          "semantics": "A operand from west/input"
+        },
+        {
+          "name": "in_b",
+          "direction": "input",
+          "width": "16",
+          "signed": true,
+          "semantics": "B operand from north/input"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "operand valid"
+        },
+        {
+          "name": "clear_accum",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clear local accumulator"
+        },
+        {
+          "name": "out_a",
+          "direction": "output",
+          "width": "16",
+          "signed": true,
+          "semantics": "forwarded A to east neighbor"
+        },
+        {
+          "name": "out_b",
+          "direction": "output",
+          "width": "16",
+          "signed": true,
+          "semantics": "forwarded B to south neighbor"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "forwarded valid"
+        },
+        {
+          "name": "accum_out",
+          "direction": "output",
+          "width": "48",
+          "signed": true,
+          "semantics": "current retained accumulator"
+        }
+      ]
+    },
+    {
+      "name": "gemv_engine",
+      "responsibility": "One GEMV engine with per-row weight memories, shared vector memory, row-parallel products, registered reduction and retained row sums",
+      "dependencies": [
+        "gemv_reduce8",
+        "gemv_operand_bank"
+      ],
+      "parameters": [
+        "GEMV_ROWS",
+        "GEMV_LANES",
+        "GEMV_K"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "sync reset for control only"
+        },
+        {
+          "name": "load_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "load transfer qualifies write"
+        },
+        {
+          "name": "load_operand_sel",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "0=weight write,1=vector write"
+        },
+        {
+          "name": "load_row_idx",
+          "direction": "input",
+          "width": "$clog2(GEMV_ROWS)",
+          "signed": false,
+          "semantics": "weight row select"
+        },
+        {
+          "name": "load_addr_step",
+          "direction": "input",
+          "width": "$clog2(K_MAX_SUPPORTED/GEMV_LANES)",
+          "signed": false,
+          "semantics": "lane-group address"
+        },
+        {
+          "name": "load_data_word",
+          "direction": "input",
+          "width": "512",
+          "signed": false,
+          "semantics": "low 16*GEMV_LANES bits used"
+        },
+        {
+          "name": "start_pulse",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "launch compute when idle"
+        },
+        {
+          "name": "clear_accum",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clear all row accumulators at start"
+        },
+        {
+          "name": "read_req_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result read request"
+        },
+        {
+          "name": "read_row_idx",
+          "direction": "input",
+          "width": "$clog2(GEMV_ROWS)",
+          "signed": false,
+          "semantics": "row select"
+        },
+        {
+          "name": "read_data_s48",
+          "direction": "output",
+          "width": "48",
+          "signed": true,
+          "semantics": "selected row accumulator"
+        },
+        {
+          "name": "read_data_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "read data valid"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "engine busy status"
+        },
+        {
+          "name": "done_pulse",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "one-cycle done pulse"
+        },
+        {
+          "name": "error_sticky",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "sticky protocol error"
+        }
+      ]
+    },
+    {
+      "name": "gemv_reduce8",
+      "responsibility": "Balanced registered 8-lane INT32 reduction (LUT/carry logic, no DSP)",
+      "dependencies": [],
+      "parameters": [],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "input valid"
+        },
+        {
+          "name": "prod0",
+          "direction": "input",
+          "width": "32",
+          "signed": true,
+          "semantics": "lane0 product"
+        },
+        {
+          "name": "prod1",
+          "direction": "input",
+          "width": "32",
+          "signed": true,
+          "semantics": "lane1 product"
+        },
+        {
+          "name": "prod2",
+          "direction": "input",
+          "width": "32",
+          "signed": true,
+          "semantics": "lane2 product"
+        },
+        {
+          "name": "prod3",
+          "direction": "input",
+          "width": "32",
+          "signed": true,
+          "semantics": "lane3 product"
+        },
+        {
+          "name": "prod4",
+          "direction": "input",
+          "width": "32",
+          "signed": true,
+          "semantics": "lane4 product"
+        },
+        {
+          "name": "prod5",
+          "direction": "input",
+          "width": "32",
+          "signed": true,
+          "semantics": "lane5 product"
+        },
+        {
+          "name": "prod6",
+          "direction": "input",
+          "width": "32",
+          "signed": true,
+          "semantics": "lane6 product"
+        },
+        {
+          "name": "prod7",
+          "direction": "input",
+          "width": "32",
+          "signed": true,
+          "semantics": "lane7 product"
+        },
+        {
+          "name": "sum_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "output valid"
+        },
+        {
+          "name": "sum_out",
+          "direction": "output",
+          "width": "35",
+          "signed": true,
+          "semantics": "exact lane-sum output"
+        }
+      ]
+    },
+    {
+      "name": "gemv_operand_bank",
+      "responsibility": "Preserved synchronous GEMV operand RAM leaf; same logical storage and enabled read/write semantics",
+      "dependencies": [],
+      "parameters": [
+        "W",
+        "D",
+        "A"
+      ],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "we",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "write enable"
+        },
+        {
+          "name": "re",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "synchronous read enable"
+        },
+        {
+          "name": "wa",
+          "direction": "input",
+          "width": "A",
+          "signed": false,
+          "semantics": "write address"
+        },
+        {
+          "name": "ra",
+          "direction": "input",
+          "width": "A",
+          "signed": false,
+          "semantics": "read address"
+        },
+        {
+          "name": "di",
+          "direction": "input",
+          "width": "W",
+          "signed": false,
+          "semantics": "write data"
+        },
+        {
+          "name": "q",
+          "direction": "output",
+          "width": "W",
+          "signed": false,
+          "semantics": "registered read data, holds when re is low"
+        }
+      ]
+    }
+  ]
+}

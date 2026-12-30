@@ -1,0 +1,15 @@
+case,arm,status,original,target,retry_threshold,wns,whs,gain,area_ok,lut,ff,dsp,bram,verdict,folder
+n12-07-histogram16x512,control-fixed,PASS,1.612,,,0.034,0.011,,True,26071.0,16529.0,0.0,0.0,Control,runs/n12-07-histogram16x512/control-fixed
+b0002-05-tracking,control-fixed,TIMING_FAILED,-0.195,,,-0.242,0.019,,True,137208.0,134884.0,4608.0,96.0,Control,runs/b0002-05-tracking/control-fixed
+b0002-10-hybrid,control-fixed,IMPLEMENTATION_FAILED,-2.044,,,,,,,,,,,Control,runs/b0002-10-hybrid/control-fixed
+c02-upfront-bundle,lego-r01,PASS,0.033,0.033,0.033,0.647,0.0,0.614,True,12609.0,25684.0,384.0,0.0,Higher WNS,runs/c02-upfront-bundle/lego-r01
+c03-upfront-lookup,lego-r01,PASS,,,,0.372,0.018,,True,939.0,1189.0,0.0,64.0,Recovered route,runs/c03-upfront-lookup/lego-r01
+c04-upfront-pipeline,lego-r01,PASS,0.035,0.035,0.035,0.619,0.0,0.584,True,5253.0,10694.0,160.0,0.0,Higher WNS,runs/c04-upfront-pipeline/lego-r01
+c05-upfront-conv,lego-r01,PASS,0.352,0.352,0.352,0.417,0.0,0.065,True,14717.0,30036.0,448.0,0.0,Higher WNS,runs/c05-upfront-conv/lego-r01
+h06-dot128-500mhz,lego-r01,PASS,0.223,0.223,0.223,0.513,0.0,0.29,True,4320.0,8492.0,128.0,0.0,Higher WNS,runs/h06-dot128-500mhz/lego-r01
+n12-07-histogram16x512,lego-r01,PASS,1.612,0.034,0.034,0.601,0.007,0.567,True,4277.0,3179.0,0.0,0.0,Higher WNS,runs/n12-07-histogram16x512/lego-r01
+toy1-d01-dot64,lego-r01,PASS,0.467,0.467,0.467,1.713,0.0,1.246,True,2199.0,4355.0,64.0,0.0,Higher WNS,runs/toy1-d01-dot64/lego-r01
+b0001-05-tracking,lego-r01,PASS,-0.572,-0.572,-0.572,0.061,0.019,0.633,True,80559.0,149365.0,4608.0,96.0,Higher WNS,runs/b0001-05-tracking/lego-r01
+b0002-05-tracking,lego-r01,TIMING_FAILED,-0.195,-0.242,-0.195,-1.316,0.019,-1.074,True,81144.0,150410.0,4608.0,96.0,Retry,runs/b0002-05-tracking/lego-r01
+b0002-05-tracking,lego-r02,PASS,-0.195,-0.242,-0.195,0.069,0.019,0.311,True,79987.0,151190.0,4608.0,96.0,Higher WNS,runs/b0002-05-tracking/lego-r02
+b0002-10-hybrid,lego-r01,PASS,-2.044,,-2.044,0.107,0.019,,True,91892.0,146260.0,4096.0,338.0,Recovered route,runs/b0002-10-hybrid/lego-r01

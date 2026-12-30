@@ -1,0 +1,1214 @@
+{
+  "status": "READY",
+  "conflicts": [],
+  "architecture_contract": {
+    "design": {
+      "name": "b0001_06_gru_top",
+      "version": "1.0",
+      "description": "Static 3-engine INT16 GEMV recurrent-projection core (reset-after GRU recurrent terms only)."
+    },
+    "operations": [
+      {
+        "name": "operand_load",
+        "kind": "dma",
+        "coverage_family": "dma",
+        "coverage_family_source": "catalog",
+        "features": [
+          "transfer_length",
+          "address_alignment",
+          "burst",
+          "page_boundary",
+          "overlap",
+          "direction"
+        ],
+        "feature_extensions": [
+          "single_beat_loader",
+          "engine_operand_group_address_fields",
+          "no_byte_enable",
+          "load_only_when_engine_idle"
+        ],
+        "semantics": "On load channel transfer, decode engine/operand/group/address/data and write one full operand word into selected engine-local operand memory. Legal only when targeted engine busy=0.",
+        "inputs": [
+          "load_command_word"
+        ],
+        "outputs": [
+          "operand_memories_state",
+          "weight_matrix",
+          "hidden_vector"
+        ]
+      },
+      {
+        "name": "recurrent_projection_gemv",
+        "kind": "matrix_vector_multiply",
+        "coverage_family": "matrix_multiply",
+        "coverage_family_source": "catalog",
+        "features": [
+          "dimensions",
+          "operand_values",
+          "accumulation",
+          "post_processing"
+        ],
+        "feature_extensions": [
+          "fixed_shape_compile_time",
+          "n_equals_1_gemv",
+          "three_engines_concurrent",
+          "int16xint16_to_int48_no_post_ops"
+        ],
+        "semantics": "For each started engine e and each row r in [0,ROWS), compute sum_{k=0..K-1}(W[e][r][k]*H[e][k]) into signed 48-bit accumulator, initialized to 0 when start.sum_clear=1, otherwise preserving prior retained value. K iteration is exactly k=0..K-1; K=1 performs one product-add only.",
+        "inputs": [
+          "weight_matrix",
+          "hidden_vector",
+          "start_command",
+          "operand_memories_state"
+        ],
+        "outputs": [
+          "row_accumulators",
+          "done_pulse",
+          "busy_level"
+        ]
+      },
+      {
+        "name": "result_readout",
+        "kind": "readout",
+        "coverage_family": "novel_readout",
+        "coverage_family_source": "novel",
+        "features": [
+          "indexed_scalar_read",
+          "sign_extended_accumulator_response",
+          "ready_valid_response"
+        ],
+        "feature_extensions": [],
+        "semantics": "When read request transfers and targeted engine is idle/done, sample addressed row accumulator and return one response beat containing engine id, row index, and sign-extended 48-bit value in 64-bit field.",
+        "inputs": [
+          "read_request",
+          "row_accumulators"
+        ],
+        "outputs": [
+          "read_response"
+        ]
+      }
+    ],
+    "data_types": [
+      {
+        "name": "sint16",
+        "role": "runtime operand element",
+        "width_bits": 16,
+        "signed": true,
+        "representation": "two_complement",
+        "conversion_semantics": "No implicit conversion on load; consumed as signed 16-bit.",
+        "overflow_semantics": "N/A at element storage",
+        "rounding_semantics": "exact_integer"
+      },
+      {
+        "name": "sint32",
+        "role": "exact product",
+        "width_bits": 32,
+        "signed": true,
+        "representation": "two_complement",
+        "conversion_semantics": "Multiplier output exact signed 32-bit.",
+        "overflow_semantics": "no overflow for 16x16",
+        "rounding_semantics": "exact_integer"
+      },
+      {
+        "name": "sint48",
+        "role": "accumulator",
+        "width_bits": 48,
+        "signed": true,
+        "representation": "two_complement",
+        "conversion_semantics": "sint32 products sign-extended to 48 before accumulation.",
+        "overflow_semantics": "wrap two_complement (not reached for legal K<=2048 bound stated by contract)",
+        "rounding_semantics": "exact_integer"
+      },
+      {
+        "name": "u530",
+        "role": "load payload",
+        "width_bits": 530,
+        "signed": false,
+        "representation": "packed_bits",
+        "conversion_semantics": "bitfield decode per interface contract",
+        "overflow_semantics": "N/A",
+        "rounding_semantics": "N/A"
+      },
+      {
+        "name": "u7",
+        "role": "start payload",
+        "width_bits": 7,
+        "signed": false,
+        "representation": "packed_bits",
+        "conversion_semantics": "bitfield decode per interface contract",
+        "overflow_semantics": "N/A",
+        "rounding_semantics": "N/A"
+      },
+      {
+        "name": "u9",
+        "role": "read request payload",
+        "width_bits": 9,
+        "signed": false,
+        "representation": "packed_bits",
+        "conversion_semantics": "bitfield decode per interface contract",
+        "overflow_semantics": "N/A",
+        "rounding_semantics": "N/A"
+      },
+      {
+        "name": "u76",
+        "role": "read response payload",
+        "width_bits": 76,
+        "signed": false,
+        "representation": "packed_bits",
+        "conversion_semantics": "bitfield encode per interface contract",
+        "overflow_semantics": "N/A",
+        "rounding_semantics": "N/A"
+      }
+    ],
+    "data_objects": [
+      {
+        "name": "load_command_word",
+        "role": "operand memory write command+data",
+        "data_type": "u530",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "operand_load"
+        ],
+        "external": true
+      },
+      {
+        "name": "start_command",
+        "role": "engine start mask and sum-clear control",
+        "data_type": "u7",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "recurrent_projection_gemv"
+        ],
+        "external": true
+      },
+      {
+        "name": "read_request",
+        "role": "indexed accumulator read request",
+        "data_type": "u9",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "result_readout"
+        ],
+        "external": true
+      },
+      {
+        "name": "read_response",
+        "role": "indexed accumulator read response",
+        "data_type": "u76",
+        "dimensions": [],
+        "producer": "result_readout",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "weight_matrix",
+        "role": "per-engine per-row recurrent weights",
+        "data_type": "sint16",
+        "dimensions": [
+          "engine_idx",
+          "row_idx",
+          "k_idx"
+        ],
+        "producer": "operand_load",
+        "consumers": [
+          "recurrent_projection_gemv"
+        ],
+        "external": false
+      },
+      {
+        "name": "hidden_vector",
+        "role": "per-engine hidden-state input vector",
+        "data_type": "sint16",
+        "dimensions": [
+          "engine_idx",
+          "k_idx"
+        ],
+        "producer": "operand_load",
+        "consumers": [
+          "recurrent_projection_gemv"
+        ],
+        "external": false
+      },
+      {
+        "name": "row_accumulators",
+        "role": "retained row sums",
+        "data_type": "sint48",
+        "dimensions": [
+          "engine_idx",
+          "row_idx"
+        ],
+        "producer": "recurrent_projection_gemv",
+        "consumers": [
+          "result_readout"
+        ],
+        "external": false
+      },
+      {
+        "name": "busy_level",
+        "role": "per-engine in-progress level",
+        "data_type": "u7",
+        "dimensions": [
+          "engine_idx"
+        ],
+        "producer": "recurrent_projection_gemv",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "done_pulse",
+        "role": "per-engine one-cycle completion pulse",
+        "data_type": "u7",
+        "dimensions": [
+          "engine_idx"
+        ],
+        "producer": "recurrent_projection_gemv",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "operand_memories_state",
+        "role": "internal operand memory contents",
+        "data_type": "sint16",
+        "dimensions": [
+          "engine_idx",
+          "row_idx",
+          "kword_idx",
+          "lane_idx"
+        ],
+        "producer": "operand_load",
+        "consumers": [
+          "recurrent_projection_gemv"
+        ],
+        "external": false
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "engine_idx",
+        "semantic": "Engine index domain 0<=idx<ENGINES.",
+        "minimum": 0,
+        "maximum": 3,
+        "runtime_configurable": false,
+        "bound_parameter": "ENGINES",
+        "range_kind": "index"
+      },
+      {
+        "name": "row_idx",
+        "semantic": "Output row index domain 0<=idx<ROWS.",
+        "minimum": 0,
+        "maximum": 96,
+        "runtime_configurable": false,
+        "bound_parameter": "ROWS",
+        "range_kind": "index"
+      },
+      {
+        "name": "lane_idx",
+        "semantic": "Lane index within a 16-element word, 0<=idx<LANES.",
+        "minimum": 0,
+        "maximum": 16,
+        "runtime_configurable": false,
+        "bound_parameter": "LANES",
+        "range_kind": "index"
+      },
+      {
+        "name": "k_idx",
+        "semantic": "Vector element index for dot product, 0<=idx<K.",
+        "minimum": 0,
+        "maximum": 512,
+        "runtime_configurable": false,
+        "bound_parameter": "K",
+        "range_kind": "index"
+      },
+      {
+        "name": "kword_idx",
+        "semantic": "Word index over K/LANES words, 0<=idx<KV_WORDS.",
+        "minimum": 0,
+        "maximum": 32,
+        "runtime_configurable": false,
+        "bound_parameter": "KV_WORDS",
+        "range_kind": "index"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "ENGINES",
+        "default_value": "3",
+        "legality_constraint": "integer >=1 and <=3 for this frozen build family",
+        "description": "Physical GEMV engine instances"
+      },
+      {
+        "name": "ROWS",
+        "default_value": "96",
+        "legality_constraint": "integer >=1",
+        "description": "Rows per engine"
+      },
+      {
+        "name": "LANES",
+        "default_value": "16",
+        "legality_constraint": "integer >=1 and K % LANES == 0",
+        "description": "Parallel multipliers per row"
+      },
+      {
+        "name": "K",
+        "default_value": "512",
+        "legality_constraint": "integer >=1 and <=2048 and divisible by LANES",
+        "description": "Dot-product length"
+      },
+      {
+        "name": "KV_WORDS",
+        "default_value": "32",
+        "legality_constraint": "KV_WORDS == K/LANES",
+        "description": "Vector/weight words per row"
+      },
+      {
+        "name": "DATA_W",
+        "default_value": "16",
+        "legality_constraint": "fixed 16",
+        "description": "Operand element width"
+      },
+      {
+        "name": "ACC_W",
+        "default_value": "48",
+        "legality_constraint": "fixed 48",
+        "description": "Accumulator width"
+      },
+      {
+        "name": "LOAD_DATA_W",
+        "default_value": "512",
+        "legality_constraint": "fixed 512",
+        "description": "Loader data field width"
+      },
+      {
+        "name": "ROW_IDX_W",
+        "default_value": "7",
+        "legality_constraint": "ROW_IDX_W >= 1 and 2**ROW_IDX_W >= ROWS",
+        "description": "Encoded row bits"
+      },
+      {
+        "name": "ENGINE_IDX_W",
+        "default_value": "2",
+        "legality_constraint": "ENGINE_IDX_W >= 1 and 2**ENGINE_IDX_W >= ENGINES",
+        "description": "Encoded engine bits"
+      },
+      {
+        "name": "KWORD_ADDR_W",
+        "default_value": "5",
+        "legality_constraint": "KWORD_ADDR_W >=1 and 2**KWORD_ADDR_W >= KV_WORDS",
+        "description": "Encoded kword address bits"
+      }
+    ],
+    "compute": {
+      "organization": "3 independent GEMV engines, each with 96 row datapaths and 16 lane products per row per step",
+      "dataflow": "per engine: one shared vector word per kword step broadcast to all rows; each row reads one weight word and performs 16 parallel products then balanced registered reduction and accumulator update",
+      "parallelism": "engine-level parallelism=3 concurrent selected engines; row-level parallelism=96 per active engine; lane parallelism=16 per row",
+      "scheduling": "start-selected engines run lockstep kword loop from 0..KV_WORDS-1, then drain pipeline and assert done pulse"
+    },
+    "storage": [
+      {
+        "name": "weight_banks",
+        "stored_objects": [
+          "weight_matrix",
+          "operand_memories_state"
+        ],
+        "capacity_expression": "ENGINES*ROWS*KV_WORDS*LANES*DATA_W bits",
+        "capacity_at_default_parameters": 2359296,
+        "access_pattern": "compute: per active engine, all ROWS banks read same kword index each cycle; load: addressed single-bank write when engine idle",
+        "port_requirements": "each row bank single synchronous read/write port is sufficient because load and compute are mutually exclusive per engine",
+        "implementation_hint": "declare one bank per row in row-local generate scope, RAM_STYLE=block",
+        "reuse_semantics": "loaded once, reused across full projection until overwritten",
+        "lifetime": "persists across jobs and reset unless rewritten"
+      },
+      {
+        "name": "vector_banks",
+        "stored_objects": [
+          "hidden_vector"
+        ],
+        "capacity_expression": "ENGINES*KV_WORDS*LANES*DATA_W bits",
+        "capacity_at_default_parameters": 24576,
+        "access_pattern": "compute: one vector word read per active engine per cycle",
+        "port_requirements": "single synchronous read/write per engine (mutually exclusive load/compute); followed by cp_operand_broadcast registered fanout",
+        "implementation_hint": "RAM_STYLE=block or distributed per synthesis choice",
+        "reuse_semantics": "loaded once per job input vector",
+        "lifetime": "persists across reset unless rewritten"
+      },
+      {
+        "name": "accumulator_registers",
+        "stored_objects": [
+          "row_accumulators"
+        ],
+        "capacity_expression": "ENGINES*ROWS*ACC_W bits",
+        "capacity_at_default_parameters": 13824,
+        "access_pattern": "one update per row per cycle after reduction latency; read by scalar readout when engine idle/done",
+        "port_requirements": "register file style; no multiwrite RAM",
+        "implementation_hint": "per-row registers near datapath",
+        "reuse_semantics": "retained until sum_clear on next started job for that engine",
+        "lifetime": "invalidated by reset validity flags, contents may remain physically"
+      }
+    ],
+    "pipeline": [
+      {
+        "stage": "S0_fetch",
+        "responsibility": "read vector kword and all row weight kwords for current kword_idx",
+        "registered": true,
+        "valid_behavior": "advances when engine active",
+        "stall_behavior": "no internal backpressure; fixed-rate while active"
+      },
+      {
+        "stage": "S1_broadcast_mul",
+        "responsibility": "cp_operand_broadcast registers vector word into 12 groups; per row 16 signed multipliers produce sint32 lanes",
+        "registered": true,
+        "valid_behavior": "valid propagates with kword context",
+        "stall_behavior": "none during compute"
+      },
+      {
+        "stage": "S2_reduce",
+        "responsibility": "balanced registered LUT/carry reduction tree sums 16 products to sint48 row partial",
+        "registered": true,
+        "valid_behavior": "one partial per row per cycle after fill",
+        "stall_behavior": "none during compute"
+      },
+      {
+        "stage": "S3_accumulate",
+        "responsibility": "add row partial to row accumulator register",
+        "registered": true,
+        "valid_behavior": "for valid pipeline beats only",
+        "stall_behavior": "none during compute"
+      },
+      {
+        "stage": "S4_done",
+        "responsibility": "pipeline drain tracking and done pulse generation",
+        "registered": true,
+        "valid_behavior": "done pulse when last valid update commits",
+        "stall_behavior": "done held until pulse emitted"
+      }
+    ],
+    "control": {
+      "strategy": "per-engine FSM (IDLE,RUN,DRAIN,DONE_PULSE) plus top-level channel handshake gating",
+      "state_progression": "IDLE accepts load/start/read. START on valid mask bit moves selected idle engines to RUN with kword_idx=0 and optional sum_clear. RUN iterates KV_WORDS steps then DRAIN for fixed pipeline tail then DONE_PULSE one cycle then IDLE.",
+      "counters": [
+        "per-engine kword_idx [0..KV_WORDS]",
+        "per-engine drain_count [0..PIPE_DRAIN]"
+      ],
+      "error_behavior": "protocol_error pulses for accepted illegal encodings (reserved bits nonzero, unsupported operand_sel, row_idx>=ROWS on read request, targeting busy engine for load/start). Illegal transfer causes no state/data update.",
+      "error_recovery": "automatic: protocol_error is one-cycle pulse; interface remains usable next cycle without explicit clear."
+    },
+    "reset": {
+      "style": "synchronous",
+      "polarity": "active_high",
+      "required_state": "On rst=1: control FSMs->IDLE, busy=0, done=0, protocol_error=0, read_rsp_valid=0, accumulator_valid flags=0. Operand memories are not cleared."
+    },
+    "latency_model": "Variable with handshake stalls on ingress/egress; no strict minimum promised. No-stall conservative bound per started engine from accepted start to done pulse: <= KV_WORDS + PIPE_DRAIN + 4 cycles (default <= 32 + 8 + 4 = 44). read response emitted after accepted legal read request in 2 cycles if read_rsp_ready=1; otherwise held until ready.",
+    "architectural_invariants": [
+      "Exactly ENGINES physical engines instantiated; no engine time-multiplexing.",
+      "Each engine has exactly ROWS row datapaths and LANES products per row step.",
+      "All selected engines in one start command begin same cycle if idle.",
+      "Load writes are accepted only when targeted engine idle.",
+      "During RUN, each engine consumes exactly KV_WORDS vector/weight words per row and performs exactly K products per row.",
+      "read_rsp payload data[63:0] is sign-extension of selected sint48 accumulator.",
+      "ready/valid transfer condition is ready && valid; payload stable while stalled, except reset abort rule.",
+      "Reset suppresses transfers by driving all ready outputs low and all valid outputs low while rst=1."
+    ],
+    "open_assumptions": [
+      "Operation modeled as matrix_multiply family with fixed N=1 GEMV semantics.",
+      "Single operand buffer per engine (no start-time bank select) chosen because request permits configured count below and does not require double-buffering.",
+      "No command queueing: start accepted only when all requested engines idle.",
+      "protocol_error is pulse-only status; exhaustive illegal class taxonomy intentionally out of scope per request.",
+      "cp_operand_broadcast selected per provided feedback at vector-read fanout boundary with WORD_W=256, GROUPS=12 per engine."
+    ]
+  },
+  "interface_contract": {
+    "protocol": "mixed ready_valid channels + standalone status",
+    "clock": "clk",
+    "reset": "rst",
+    "channels": [
+      {
+        "name": "load_ch",
+        "direction": "input",
+        "protocol_profile": "ready_valid",
+        "purpose": "operand memory loading",
+        "data_objects": [
+          "load_command_word"
+        ],
+        "metadata": [],
+        "framing": "one beat = one load command",
+        "ordering": "in transfer order per targeted engine",
+        "backpressure": "core may deassert load_ready when targeted engine busy or internal decode blocked"
+      },
+      {
+        "name": "start_ch",
+        "direction": "input",
+        "protocol_profile": "ready_valid",
+        "purpose": "start selected idle engines",
+        "data_objects": [
+          "start_command"
+        ],
+        "metadata": [],
+        "framing": "one beat command",
+        "ordering": "in-order, non-queued",
+        "backpressure": "start_ready low unless all engines selected by mask are idle"
+      },
+      {
+        "name": "read_req_ch",
+        "direction": "input",
+        "protocol_profile": "ready_valid",
+        "purpose": "request one accumulator read",
+        "data_objects": [
+          "read_request"
+        ],
+        "metadata": [],
+        "framing": "one beat request",
+        "ordering": "in-order acceptance",
+        "backpressure": "read_req_ready low when response slot unavailable or targeted engine not idle/done"
+      },
+      {
+        "name": "read_rsp_ch",
+        "direction": "output",
+        "protocol_profile": "ready_valid",
+        "purpose": "return one addressed result",
+        "data_objects": [
+          "read_response"
+        ],
+        "metadata": [],
+        "framing": "one beat response per accepted legal request",
+        "ordering": "same order as accepted read requests",
+        "backpressure": "when read_rsp_valid=1 and read_rsp_ready=0, payload held stable"
+      },
+      {
+        "name": "engine_status",
+        "direction": "output",
+        "protocol_profile": "custom",
+        "purpose": "Per-engine status pins sampled independently of result transfers.",
+        "data_objects": [
+          "busy_level",
+          "done_pulse"
+        ],
+        "metadata": [],
+        "framing": "Status flags remain separate from command and result transactions.",
+        "ordering": "Each bit always identifies the same engine.",
+        "backpressure": "Status pins have no ready handshake."
+      }
+    ],
+    "signals": [
+      {
+        "name": "clk",
+        "role": "clock",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Primary synchronous clock.",
+        "reset_value": "0"
+      },
+      {
+        "name": "rst",
+        "role": "reset",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Synchronous active-high reset; while high, transfer suppression applies and control/valid state cleared.",
+        "reset_value": "1"
+      },
+      {
+        "name": "load_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "load_ch",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Load command valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "load_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "load_ch",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Load command acceptance readiness.",
+        "reset_value": "0"
+      },
+      {
+        "name": "load_payload",
+        "role": "payload",
+        "semantic_class": "command",
+        "channel": "load_ch",
+        "direction": "input",
+        "width": "530",
+        "signed": false,
+        "semantic": "[529:528]=engine_id; [527:526]=operand_sel(0 weight,1 vector); [525:519]=row_or_group (weight row, must be 0 for vector); [518:514]=kword_addr; [513:512]=reserved zero; [511:0]=data (low 256 bits carry 16xint16 word, high bits ignored).",
+        "reset_value": "0"
+      },
+      {
+        "name": "start_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "start_ch",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Start command valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "start_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "start_ch",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Ready when all engines selected by mask are idle.",
+        "reset_value": "0"
+      },
+      {
+        "name": "start_payload",
+        "role": "payload",
+        "semantic_class": "command",
+        "channel": "start_ch",
+        "direction": "input",
+        "width": "7",
+        "signed": false,
+        "semantic": "[2:0]=start_mask for engines 0..2; [3]=sum_clear for selected engines; [6:4]=reserved zero.",
+        "reset_value": "0"
+      },
+      {
+        "name": "read_req_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "read_req_ch",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Read request valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "read_req_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "read_req_ch",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Read request ready.",
+        "reset_value": "0"
+      },
+      {
+        "name": "read_req_payload",
+        "role": "payload",
+        "semantic_class": "address",
+        "channel": "read_req_ch",
+        "direction": "input",
+        "width": "9",
+        "signed": false,
+        "semantic": "[8:7]=engine_id; [6:0]=row_idx.",
+        "reset_value": "0"
+      },
+      {
+        "name": "read_rsp_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "read_rsp_ch",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Read response valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "read_rsp_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "read_rsp_ch",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Read response ready.",
+        "reset_value": "0"
+      },
+      {
+        "name": "read_rsp_payload",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "read_rsp_ch",
+        "direction": "output",
+        "width": "76",
+        "signed": false,
+        "semantic": "[75:74]=engine_id; [73:67]=row_idx; [66:64]=0; [63:0]=sign-extended accumulator value from sint48.",
+        "reset_value": "0"
+      },
+      {
+        "name": "busy",
+        "role": "busy",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "output",
+        "width": "ENGINES",
+        "signed": false,
+        "semantic": "Per-engine busy level high from start acceptance until done pulse cycle end.",
+        "reset_value": "0"
+      },
+      {
+        "name": "done",
+        "role": "completion",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "output",
+        "width": "ENGINES",
+        "signed": false,
+        "semantic": "Per-engine one-cycle completion pulse at end of drain.",
+        "reset_value": "0"
+      },
+      {
+        "name": "protocol_error",
+        "role": "error",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "One-cycle pulse for accepted illegal command encoding or illegal state targeting.",
+        "reset_value": "0"
+      }
+    ],
+    "global_handshake_rules": {
+      "transfer_condition": "A channel beat transfers iff ready && valid sampled on rising clk and rst==0.",
+      "stall_behavior": "If valid=1 and ready=0, payload/metadata/last/keep/transaction_id (if present) must remain stable until transfer or reset. If rst asserts during stall, pending beat is aborted; source may withdraw/change valid and payload after reset."
+    }
+  },
+  "module_manifest": {
+    "top": "b0001_06_gru_top",
+    "modules": [
+      {
+        "name": "b0001_06_gru_top",
+        "responsibility": "Top-level interface decode, per-engine instantiation/control, load/start/read handshakes, status/error generation.",
+        "dependencies": [
+          "gru_gemv_engine",
+          "cp_operand_broadcast"
+        ],
+        "parameters": [
+          "ENGINES",
+          "ROWS",
+          "LANES",
+          "K",
+          "KV_WORDS",
+          "DATA_W",
+          "ACC_W",
+          "LOAD_DATA_W",
+          "ROW_IDX_W",
+          "ENGINE_IDX_W",
+          "KWORD_ADDR_W"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clock"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "synchronous active-high reset"
+          },
+          {
+            "name": "load_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "load channel valid"
+          },
+          {
+            "name": "load_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "load channel ready"
+          },
+          {
+            "name": "load_payload",
+            "direction": "input",
+            "width": "530",
+            "signed": false,
+            "semantics": "packed load command"
+          },
+          {
+            "name": "start_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "start channel valid"
+          },
+          {
+            "name": "start_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "start channel ready"
+          },
+          {
+            "name": "start_payload",
+            "direction": "input",
+            "width": "7",
+            "signed": false,
+            "semantics": "packed start command"
+          },
+          {
+            "name": "read_req_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "read request valid"
+          },
+          {
+            "name": "read_req_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "read request ready"
+          },
+          {
+            "name": "read_req_payload",
+            "direction": "input",
+            "width": "9",
+            "signed": false,
+            "semantics": "packed read request"
+          },
+          {
+            "name": "read_rsp_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "read response valid"
+          },
+          {
+            "name": "read_rsp_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "read response ready"
+          },
+          {
+            "name": "read_rsp_payload",
+            "direction": "output",
+            "width": "76",
+            "signed": false,
+            "semantics": "packed read response"
+          },
+          {
+            "name": "busy",
+            "direction": "output",
+            "width": "ENGINES",
+            "signed": false,
+            "semantics": "per-engine busy"
+          },
+          {
+            "name": "done",
+            "direction": "output",
+            "width": "ENGINES",
+            "signed": false,
+            "semantics": "per-engine done pulse"
+          },
+          {
+            "name": "protocol_error",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "illegal command pulse"
+          }
+        ]
+      },
+      {
+        "name": "gru_gemv_engine",
+        "responsibility": "One engine: operand memories, vector broadcast feed, row dot/reduce/accumulate pipeline, busy/done control, readout mux.",
+        "dependencies": [
+          "gru_dot16_reduce",
+          "cp_operand_broadcast"
+        ],
+        "parameters": [
+          "ROWS",
+          "LANES",
+          "K",
+          "KV_WORDS",
+          "DATA_W",
+          "ACC_W",
+          "ROW_IDX_W",
+          "KWORD_ADDR_W"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clock"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "reset"
+          },
+          {
+            "name": "load_we",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "qualified legal load strobe"
+          },
+          {
+            "name": "load_operand_sel",
+            "direction": "input",
+            "width": "2",
+            "signed": false,
+            "semantics": "0=weight 1=vector"
+          },
+          {
+            "name": "load_row_idx",
+            "direction": "input",
+            "width": "ROW_IDX_W",
+            "signed": false,
+            "semantics": "weight row index"
+          },
+          {
+            "name": "load_kword_addr",
+            "direction": "input",
+            "width": "KWORD_ADDR_W",
+            "signed": false,
+            "semantics": "kword address"
+          },
+          {
+            "name": "load_data",
+            "direction": "input",
+            "width": "LOAD_DATA_W",
+            "signed": false,
+            "semantics": "load data word"
+          },
+          {
+            "name": "start",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "start pulse"
+          },
+          {
+            "name": "sum_clear",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clear accumulators at job start"
+          },
+          {
+            "name": "busy",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "engine busy"
+          },
+          {
+            "name": "done",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "done pulse"
+          },
+          {
+            "name": "read_req_fire",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "accepted read request for this engine"
+          },
+          {
+            "name": "read_row_idx",
+            "direction": "input",
+            "width": "ROW_IDX_W",
+            "signed": false,
+            "semantics": "row select"
+          },
+          {
+            "name": "read_rsp_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "read response valid before top mux"
+          },
+          {
+            "name": "read_rsp_data64",
+            "direction": "output",
+            "width": "64",
+            "signed": false,
+            "semantics": "sign-extended accumulator"
+          }
+        ]
+      },
+      {
+        "name": "gru_dot16_reduce",
+        "responsibility": "Per-row lane products and balanced registered reduction to sint48 partial.",
+        "dependencies": [],
+        "parameters": [
+          "LANES",
+          "DATA_W",
+          "ACC_W"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clock"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "reset for valid pipeline only"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "input valid"
+          },
+          {
+            "name": "a_word",
+            "direction": "input",
+            "width": "LANES*DATA_W",
+            "signed": false,
+            "semantics": "weight word lanes"
+          },
+          {
+            "name": "b_word",
+            "direction": "input",
+            "width": "LANES*DATA_W",
+            "signed": false,
+            "semantics": "vector word lanes"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "output valid"
+          },
+          {
+            "name": "out_sum",
+            "direction": "output",
+            "width": "ACC_W",
+            "signed": true,
+            "semantics": "reduced signed sum"
+          }
+        ]
+      },
+      {
+        "name": "cp_operand_broadcast",
+        "responsibility": "Catalog one-cycle registered vector-word distribution to row groups.",
+        "dependencies": [],
+        "parameters": [
+          "WORD_W",
+          "GROUPS"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "in valid"
+          },
+          {
+            "name": "in_word",
+            "direction": "input",
+            "width": "WORD_W",
+            "signed": false,
+            "semantics": "in word"
+          },
+          {
+            "name": "group_valid",
+            "direction": "output",
+            "width": "GROUPS",
+            "signed": false,
+            "semantics": "group valid"
+          },
+          {
+            "name": "group_words",
+            "direction": "output",
+            "width": "GROUPS*WORD_W",
+            "signed": false,
+            "semantics": "group words"
+          }
+        ]
+      }
+    ]
+  },
+  "acceptance_criteria": {
+    "functional": [
+      "For each accepted start bit e, engine e computes exactly ROWS dot products over K terms using loaded operands and exposes sums by read channel.",
+      "All three engines can run concurrently; unselected engines remain idle.",
+      "sum_clear=1 clears selected engine accumulators before first k-term update; sum_clear=0 preserves previous retained sums.",
+      "No bias/activation/quantization/saturation is applied.",
+      "Read response value equals selected sint48 accumulator sign-extended to 64 bits.",
+      "Output row ordering for software sweep is row_idx ascending by requester-issued read order (core returns in accepted request order)."
+    ],
+    "verification": [
+      "STATIC_ONLY profile: functional simulation/regression status is NOT_RUN and must not be reported PASS.",
+      "Run reset tests: reset during idle and reset during stalled output; verify transfer suppression and no ghost post-reset responses.",
+      "Run protocol/backpressure tests on all ready_valid channels; verify payload stability under stall and reset-abort rule.",
+      "Illegal encodings physically representable (reserved bits nonzero, row>=ROWS, unsupported operand_sel, targeting busy engine) must pulse protocol_error and produce no state update.",
+      "Randomized command sequencing minimum 100 transactions with legal/illegal mix, including concurrent engine starts and read backpressure.",
+      "Completion behavior test: done[e] pulses once per legal started job and busy[e] deasserts after completion."
+    ],
+    "rtl": [
+      "SystemVerilog synthesizable-only RTL; no forbidden constructs (real/shortreal/delay/force/class).",
+      "Operand memories implemented per-row/per-engine generate-scoped banks with synchronous process; no monolithic multi-megabit array.",
+      "No bulk reset of operand memories; reset only control/valid flags.",
+      "Top ports exactly match frozen harness names, directions, and widths."
+    ],
+    "fpga_handoff": [
+      "Vivado target part fixed xcu280-fsvh2892-2L-e at 4.0ns constraint.",
+      "PPA/timing/utilization/power claims accepted only from deterministic Vivado reports, not estimates.",
+      "Baseline synthesis/impl plus at most one optimization iteration for PPA is allowed by downstream flow policy.",
+      "If timing fails, report failure as measured outcome without shrinking architecture."
+    ]
+  }
+}

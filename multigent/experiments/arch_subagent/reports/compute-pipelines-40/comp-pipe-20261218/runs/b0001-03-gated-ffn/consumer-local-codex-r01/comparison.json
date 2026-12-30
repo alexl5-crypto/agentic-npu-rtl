@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/inspector-b0001-03-gated-ffn.zip",
+  "control_attempt": "synthesis/av2-r2-p0-v0-attempt10",
+  "historical_wns_ns": [
+    -0.52,
+    null
+  ],
+  "first_unaided_wns_ns": null,
+  "treatment_manifest_sha256": "dd198d84f4e65179b0cba259465422d79ab111e983d4fc1ab724c87beee7be4c"
+}

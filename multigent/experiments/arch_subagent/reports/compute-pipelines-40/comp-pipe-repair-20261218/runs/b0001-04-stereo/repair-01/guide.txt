@@ -1,0 +1,1 @@
+Use only for a zero-padded, non-stalling systolic grid with a complete drain. Remove busy and global reset from PE feedback. Force fresh after abort. Send each diagonal a registered clear exactly one edge before k=0 and preserve the previous result snapshot on simultaneous read and restart.

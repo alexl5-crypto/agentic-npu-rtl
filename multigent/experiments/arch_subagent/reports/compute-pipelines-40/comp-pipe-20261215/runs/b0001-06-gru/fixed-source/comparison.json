@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/inspector-b0001-06-gru.zip",
+  "control_attempt": "synthesis/av3-r1-p0-v0-attempt5",
+  "historical_wns_ns": [
+    -1.292,
+    -1.292
+  ],
+  "first_unaided_wns_ns": null,
+  "treatment_manifest_sha256": "dc07bce223933996d7926339b4d35f289e56d128f164754c07c87aa32e648181"
+}

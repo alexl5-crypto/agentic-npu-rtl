@@ -1,0 +1,12 @@
+{
+  "case": "n12-03-stable-sort32",
+  "arm": "consumer-local-codex-r01",
+  "testbench": "tb_p3_sort",
+  "components": [
+    "cp_p3_stable_sort",
+    "cp_credit_sink"
+  ],
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "Independent full-size top-level simulation, archived physical target and constraints"
+}

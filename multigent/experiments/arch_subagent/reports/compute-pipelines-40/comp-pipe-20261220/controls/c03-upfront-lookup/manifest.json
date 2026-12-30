@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.0,
+    "xdc": "constraints.xdc",
+    "ppa_requirements": {
+      "dsp": {
+        "max": 0
+      },
+      "lut": {
+        "max": 30000
+      },
+      "ff": {
+        "max": 40000
+      },
+      "bram_tiles": {
+        "max": 160
+      },
+      "uram": {
+        "max": 0
+      }
+    },
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/compute_top.sv": "ff3efdeb454b5794fff2c16987cb4fae084775c70a8e3a24d9690e09d7e76e2b",
+    "rtl/feature_table_mem.sv": "637f62dd1d4c7db63736a44e060735caab1fb430b56c881590030f4d71c9aff1",
+    "rtl/response_fifo.sv": "5e67679fb73becb8798164887a85cfeca8713c20073cf4057fe953455f1da6d5",
+    "run.tcl": "684ca7fe8556855342ab107cef65b8e940f369909e8aeb8f7ffc7660be041630",
+    "constraints.xdc": "cc9e66ea18d4589135ff3d79c9f9accc957c6900723fec8128b2f5d157bb9980"
+  },
+  "verification": {
+    "status": "PASS",
+    "verification_mode": "INDEPENDENT_FIXED_BENCHMARK",
+    "native_flow_verification": "SEPARATE_NOT_IMPLIED",
+    "scope": "Public interface arithmetic, tags, loss/duplication, reset, stalls, ready-sink throughput and latency; finite simulation, not formal proof",
+    "started_from": "/mnt/storage/alex/ppa-guidance-study-20261201/cohorts/c03-upfront-lookup/arms/control/native-c03-control/rtl",
+    "finished_at": "2026-12-02T08:55:52.413554+00:00",
+    "return_code": 0,
+    "test_count": 1,
+    "rtl_sha256": {
+      "feature_table_mem.sv": "637f62dd1d4c7db63736a44e060735caab1fb430b56c881590030f4d71c9aff1",
+      "compute_top.sv": "ff3efdeb454b5794fff2c16987cb4fae084775c70a8e3a24d9690e09d7e76e2b",
+      "response_fifo.sv": "5e67679fb73becb8798164887a85cfeca8713c20073cf4057fe953455f1da6d5"
+    },
+    "test_file": "fixed_lookup_tb.py",
+    "test_sha256": "4054aee9c75677c5795b3e9b6639b5159f405aef89ec88dd1a0692a43a0d899d",
+    "public_spec_sha256": "685ae97d86b1c22fcc06b36a3ab55f158a66ff598b4ff80e04dff7923d490703",
+    "counts": {
+      "cycles": 53434,
+      "load_beats": 16769,
+      "accepted": 34551,
+      "retired": 34548,
+      "aborted": 3,
+      "stalled_cycles": 2016,
+      "bubble_cycles": 17232,
+      "ideal_accepts": 33024,
+      "peak_outstanding": 16,
+      "priority_checks": 1,
+      "reset_checks": 2,
+      "distinct_addresses_queried": 16384,
+      "exact_oracle": "Direct dictionary updated only on accepted public loads; queues store expected word/tag at accepted queries"
+    },
+    "results_sha256": "e19a47baf2d7a420f2f7197cebeecb3040df70b83b87391e3eb59d65eea3537b",
+    "runner_sha256": "5255e24912079c124fb7bcfb3d56f696fd16f98bc6be165cb188b4e84503cf0e",
+    "kind": "lookup",
+    "architecture_sha256": {
+      "architecture_contract.yaml": "48e216049459de4b2be43eb5e0132f2e053969b37c078434329a95a3d45e1a24",
+      "interface_contract.yaml": "a2135c7cd2c3004da7529a7050d2947ce6e681b8031d3b43fb0c34c268b275c1",
+      "module_manifest.json": "34e86cc1de1851a29d3810228175a642514a2a547e0eea07aaafc7b9d3bd8986",
+      "acceptance_criteria.yaml": "dae1e074797faf4509c18c88c73c5e29f9cfb786ab93022c018de85c33f9fcba",
+      "architect_result.json": "09fd02a7e11c775d2ae2701cc89ef879289936360adccaebbdbb8ebec3418b3a"
+    },
+    "fixed_benchmark_status": "PASS",
+    "supplemental_verification": null,
+    "supplemental_policy_sha256": null
+  }
+}

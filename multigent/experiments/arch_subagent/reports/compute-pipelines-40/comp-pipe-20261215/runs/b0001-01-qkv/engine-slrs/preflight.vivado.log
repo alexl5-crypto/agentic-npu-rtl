@@ -1,0 +1,46 @@
+#-----------------------------------------------------------
+# Vivado v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Wed Dec 16 03:06:35 2026
+# Process ID: 3496390
+# Current directory: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/engine-slrs
+# Command line: vivado -mode batch -source preflight.tcl -notrace -log preflight.vivado.log -journal preflight.vivado.jou
+# Log file: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/engine-slrs/preflight.vivado.log
+# Journal file: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/engine-slrs/preflight.vivado.jou
+# Running On: HACC-SB1, OS: Linux, CPU Frequency: 1200.000 MHz, CPU Physical cores: 16, Host memory: 269036 MB
+#-----------------------------------------------------------
+source preflight.tcl -notrace
+Command: open_checkpoint ../fixed-source/physical/synthesized.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1303.629 ; gain = 0.000 ; free physical = 94387 ; free virtual = 198330
+INFO: [Device 21-403] Loading part xcu280-fsvh2892-2L-e
+Netlist sorting complete. Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 3363.824 ; gain = 11.016 ; free physical = 92373 ; free virtual = 196317
+INFO: [Netlist 29-17] Analyzing 46085 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 52 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.76 ; elapsed = 00:00:00.79 . Memory (MB): peak = 4836.363 ; gain = 62.445 ; free physical = 90703 ; free virtual = 194647
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.04 . Memory (MB): peak = 8396.113 ; gain = 0.000 ; free physical = 87083 ; free virtual = 191026
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 4613 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4608 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 5 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2023.2 (64-bit) build 4029153
+open_checkpoint: Time (s): cpu = 00:04:16 ; elapsed = 00:03:24 . Memory (MB): peak = 8396.148 ; gain = 7092.520 ; free physical = 87078 ; free virtual = 191022
+WARNING: [Vivado 12-4775] Pblock ranges need to include all sites of a tile. The following ranges will be automatically aligned to a tile boundary: LAGUNA_X0Y118:LAGUNA_X0Y118, LAGUNA_X0Y119:LAGUNA_X0Y119, LAGUNA_X1Y118:LAGUNA_X1Y118, LAGUNA_X1Y119:LAGUNA_X1Y119, LAGUNA_X2Y118:LAGUNA_X2Y118, LAGUNA_X2Y119:LAGUNA_X2Y119, LAGUNA_X3Y118:LAGUNA...
+QKV_SLR_BOUND engine=g_eng[0].u_engine slr=SLR0 sites=85579 dsp_sites=2880 hard=1 contain_routing=0
+WARNING: [Vivado 12-4775] Pblock ranges need to include all sites of a tile. The following ranges will be automatically aligned to a tile boundary: LAGUNA_X0Y358:LAGUNA_X0Y358, LAGUNA_X0Y359:LAGUNA_X0Y359, LAGUNA_X1Y358:LAGUNA_X1Y358, LAGUNA_X1Y359:LAGUNA_X1Y359, LAGUNA_X2Y358:LAGUNA_X2Y358, LAGUNA_X2Y359:LAGUNA_X2Y359, LAGUNA_X3Y358:LAGUNA...
+QKV_SLR_BOUND engine=g_eng[1].u_engine slr=SLR1 sites=88565 dsp_sites=3072 hard=1 contain_routing=0
+WARNING: [Vivado 12-4775] Pblock ranges need to include all sites of a tile. The following ranges will be automatically aligned to a tile boundary: DSP48E2_X0Y280:DSP48E2_X0Y280, DSP48E2_X0Y281:DSP48E2_X0Y281, RAMB18_X0Y287:RAMB18_X0Y287, RAMB18_X0Y286:RAMB18_X0Y286, RAMB18_X1Y287:RAMB18_X1Y287, RAMB18_X1Y286:RAMB18_X1Y286, DSP48E2_X1Y280:D...
+QKV_SLR_BOUND engine=g_eng[2].u_engine slr=SLR2 sites=84735 dsp_sites=3072 hard=1 contain_routing=0
+QKV_SLR_PREFLIGHT_PASS
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 16 03:10:14 2026...

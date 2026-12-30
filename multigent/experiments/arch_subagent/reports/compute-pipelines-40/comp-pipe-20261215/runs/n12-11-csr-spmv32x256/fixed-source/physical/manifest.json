@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.3333333333333335,
+    "xdc": "constraints.xdc",
+    "dataset_scope": "novel-discovery-20261210",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "ppa_requirements": {
+      "lut": {
+        "max": 200000
+      },
+      "ff": {
+        "max": 400000
+      },
+      "dsp": {
+        "max": 256
+      },
+      "bram_tiles": {
+        "max": 512
+      }
+    },
+    "optimization_request": "Collect baseline plus one justified RTL optimization at the fixed clock/constraints. Preserve public latency bounds, throughput and exact behavior. A passing baseline should still receive its one optimization opportunity. No extra repair/third implementation; preserve failures as null PPA with diagnostics.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca",
+    "run.tcl": "efe19266bef720905dc6046c2f5374ed53a4145e1ce86f9ab7eaec57c70f620a",
+    "rtl/cfg_store.sv": "87873bc058ac5b1f8a8a24172b2e8fb7017ad0562ddbdc2af4861b753e53b278",
+    "rtl/spmv_engine.sv": "e7bbea3e0683389a0741bb2aa8ca67655ca13e12c6634ff4a0efa57f55806e3d",
+    "rtl/compute_top.sv": "e450f758d43cc360f710cb7869a80fce5ca6bac02709c6f1e992122bc4aeb370",
+    "rtl/cp_csr_gather_sum.sv": "31eac8c85c3d590ac7ecccc02480daf30188421ef1a556b45244d4ba7ebb6bb0"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_csr_spmv.sv",
+    "testbench_sha256": "e640b2dc19cf6b24bdfa945cc28293436b01990670af186cf9c3b58be62fa985",
+    "rtl": {
+      "cfg_store.sv": "87873bc058ac5b1f8a8a24172b2e8fb7017ad0562ddbdc2af4861b753e53b278",
+      "compute_top.sv": "e450f758d43cc360f710cb7869a80fce5ca6bac02709c6f1e992122bc4aeb370",
+      "cp_csr_gather_sum.sv": "31eac8c85c3d590ac7ecccc02480daf30188421ef1a556b45244d4ba7ebb6bb0",
+      "spmv_engine.sv": "e7bbea3e0683389a0741bb2aa8ca67655ca13e12c6634ff4a0efa57f55806e3d"
+    }
+  }
+}

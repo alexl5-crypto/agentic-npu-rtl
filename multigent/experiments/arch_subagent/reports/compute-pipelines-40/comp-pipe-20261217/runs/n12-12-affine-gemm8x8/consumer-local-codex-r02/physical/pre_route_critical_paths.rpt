@@ -1,0 +1,588 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Thu Dec 17 16:40:12 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file pre_route_critical_paths.rpt
+| Design            : compute_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Physopt postPlace
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.248ns  (required time - arrival time)
+  Source:                 banks[4].b_mem_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST/B[9]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.149ns  (logic 1.273ns (59.237%)  route 0.876ns (40.763%))
+  Logic Levels:           3  (CARRY8=2 LUT2=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.900 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1627, unset)         0.076     0.076    clk
+    RAMB18_X9Y18         RAMB18E2                                     r  banks[4].b_mem_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X9Y18         RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTADOUT[0])
+                                                      0.972     1.048 r  banks[4].b_mem_reg_bram_0/DOUTADOUT[0]
+                         net (fo=2, estimated)        0.260     1.308    macs/banks[4].b_q[0]
+    SLICE_X145Y44        LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.361 r  macs/row_lane[0].col_lane[4].sum_q_reg_i_10/O
+                         net (fo=1, routed)           0.013     1.374    macs/row_lane[0].col_lane[4].sum_q_reg_i_10_n_0
+    SLICE_X145Y44        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     1.566 r  macs/row_lane[0].col_lane[4].sum_q_reg_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.592    macs/row_lane[0].col_lane[4].sum_q_reg_i_2_n_0
+    SLICE_X145Y45        CARRY8 (Prop_CARRY8_SLICEM_CI_O[0])
+                                                      0.056     1.648 r  macs/row_lane[0].col_lane[4].sum_q_reg_i_1/O[0]
+                         net (fo=80, estimated)       0.577     2.225    macs/row_lane[0].col_lane[4].sum_q_reg/B[9]
+    DSP48E2_X20Y17       DSP_A_B_DATA                                 r  macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST/B[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1627, unset)         0.043     2.900    macs/row_lane[0].col_lane[4].sum_q_reg/CLK
+    DSP48E2_X20Y17       DSP_A_B_DATA                                 r  macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.900    
+                         clock uncertainty           -0.135     2.765    
+    DSP48E2_X20Y17       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[9])
+                                                     -0.292     2.473    macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.473    
+                         arrival time                          -2.225    
+  -------------------------------------------------------------------
+                         slack                                  0.248    
+
+Slack (MET) :             0.253ns  (required time - arrival time)
+  Source:                 banks[4].b_mem_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST/B[10]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.148ns  (logic 1.273ns (59.264%)  route 0.875ns (40.736%))
+  Logic Levels:           3  (CARRY8=2 LUT2=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.900 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1627, unset)         0.076     0.076    clk
+    RAMB18_X9Y18         RAMB18E2                                     r  banks[4].b_mem_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X9Y18         RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTADOUT[0])
+                                                      0.972     1.048 r  banks[4].b_mem_reg_bram_0/DOUTADOUT[0]
+                         net (fo=2, estimated)        0.260     1.308    macs/banks[4].b_q[0]
+    SLICE_X145Y44        LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.361 r  macs/row_lane[0].col_lane[4].sum_q_reg_i_10/O
+                         net (fo=1, routed)           0.013     1.374    macs/row_lane[0].col_lane[4].sum_q_reg_i_10_n_0
+    SLICE_X145Y44        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     1.566 r  macs/row_lane[0].col_lane[4].sum_q_reg_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.592    macs/row_lane[0].col_lane[4].sum_q_reg_i_2_n_0
+    SLICE_X145Y45        CARRY8 (Prop_CARRY8_SLICEM_CI_O[0])
+                                                      0.056     1.648 r  macs/row_lane[0].col_lane[4].sum_q_reg_i_1/O[0]
+                         net (fo=80, estimated)       0.576     2.224    macs/row_lane[0].col_lane[4].sum_q_reg/B[10]
+    DSP48E2_X20Y17       DSP_A_B_DATA                                 r  macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST/B[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1627, unset)         0.043     2.900    macs/row_lane[0].col_lane[4].sum_q_reg/CLK
+    DSP48E2_X20Y17       DSP_A_B_DATA                                 r  macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.900    
+                         clock uncertainty           -0.135     2.765    
+    DSP48E2_X20Y17       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[10])
+                                                     -0.288     2.477    macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.477    
+                         arrival time                          -2.224    
+  -------------------------------------------------------------------
+                         slack                                  0.253    
+
+Slack (MET) :             0.255ns  (required time - arrival time)
+  Source:                 banks[4].b_mem_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST/B[8]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.158ns  (logic 1.273ns (58.990%)  route 0.885ns (41.010%))
+  Logic Levels:           3  (CARRY8=2 LUT2=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.900 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1627, unset)         0.076     0.076    clk
+    RAMB18_X9Y18         RAMB18E2                                     r  banks[4].b_mem_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X9Y18         RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTADOUT[0])
+                                                      0.972     1.048 r  banks[4].b_mem_reg_bram_0/DOUTADOUT[0]
+                         net (fo=2, estimated)        0.260     1.308    macs/banks[4].b_q[0]
+    SLICE_X145Y44        LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.053     1.361 r  macs/row_lane[0].col_lane[4].sum_q_reg_i_10/O
+                         net (fo=1, routed)           0.013     1.374    macs/row_lane[0].col_lane[4].sum_q_reg_i_10_n_0
+    SLICE_X145Y44        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     1.566 r  macs/row_lane[0].col_lane[4].sum_q_reg_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.592    macs/row_lane[0].col_lane[4].sum_q_reg_i_2_n_0
+    SLICE_X145Y45        CARRY8 (Prop_CARRY8_SLICEM_CI_O[0])
+                                                      0.056     1.648 r  macs/row_lane[0].col_lane[4].sum_q_reg_i_1/O[0]
+                         net (fo=80, estimated)       0.586     2.234    macs/row_lane[0].col_lane[4].sum_q_reg/B[8]
+    DSP48E2_X20Y17       DSP_A_B_DATA                                 r  macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST/B[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1627, unset)         0.043     2.900    macs/row_lane[0].col_lane[4].sum_q_reg/CLK
+    DSP48E2_X20Y17       DSP_A_B_DATA                                 r  macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.900    
+                         clock uncertainty           -0.135     2.765    
+    DSP48E2_X20Y17       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[8])
+                                                     -0.276     2.489    macs/row_lane[0].col_lane[4].sum_q_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.489    
+                         arrival time                          -2.234    
+  -------------------------------------------------------------------
+                         slack                                  0.255    
+
+Slack (MET) :             0.259ns  (required time - arrival time)
+  Source:                 banks[7].b_mem_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            macs/row_lane[5].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/B[9]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.138ns  (logic 1.268ns (59.308%)  route 0.870ns (40.692%))
+  Logic Levels:           3  (CARRY8=2 LUT2=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.900 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1627, unset)         0.076     0.076    clk
+    RAMB18_X10Y16        RAMB18E2                                     r  banks[7].b_mem_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X10Y16        RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTADOUT[0])
+                                                      0.972     1.048 r  banks[7].b_mem_reg_bram_0/DOUTADOUT[0]
+                         net (fo=2, estimated)        0.235     1.283    macs/banks[7].b_q[0]
+    SLICE_X148Y43        LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.050     1.333 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_10/O
+                         net (fo=1, routed)           0.009     1.342    macs/row_lane[0].col_lane[7].sum_q_reg_i_10_n_0
+    SLICE_X148Y43        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     1.532 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.558    macs/row_lane[0].col_lane[7].sum_q_reg_i_2_n_0
+    SLICE_X148Y44        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.614 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_1/O[0]
+                         net (fo=80, estimated)       0.600     2.214    macs/row_lane[5].col_lane[7].sum_q_reg/B[9]
+    DSP48E2_X22Y10       DSP_A_B_DATA                                 r  macs/row_lane[5].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/B[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1627, unset)         0.043     2.900    macs/row_lane[5].col_lane[7].sum_q_reg/CLK
+    DSP48E2_X22Y10       DSP_A_B_DATA                                 r  macs/row_lane[5].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.900    
+                         clock uncertainty           -0.135     2.765    
+    DSP48E2_X22Y10       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[9])
+                                                     -0.292     2.473    macs/row_lane[5].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.473    
+                         arrival time                          -2.214    
+  -------------------------------------------------------------------
+                         slack                                  0.259    
+
+Slack (MET) :             0.260ns  (required time - arrival time)
+  Source:                 banks[7].b_mem_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            macs/row_lane[0].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/B[10]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.141ns  (logic 1.268ns (59.225%)  route 0.873ns (40.775%))
+  Logic Levels:           3  (CARRY8=2 LUT2=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.900 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1627, unset)         0.076     0.076    clk
+    RAMB18_X10Y16        RAMB18E2                                     r  banks[7].b_mem_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X10Y16        RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTADOUT[0])
+                                                      0.972     1.048 r  banks[7].b_mem_reg_bram_0/DOUTADOUT[0]
+                         net (fo=2, estimated)        0.235     1.283    macs/banks[7].b_q[0]
+    SLICE_X148Y43        LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.050     1.333 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_10/O
+                         net (fo=1, routed)           0.009     1.342    macs/row_lane[0].col_lane[7].sum_q_reg_i_10_n_0
+    SLICE_X148Y43        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     1.532 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.558    macs/row_lane[0].col_lane[7].sum_q_reg_i_2_n_0
+    SLICE_X148Y44        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.614 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_1/O[0]
+                         net (fo=80, estimated)       0.603     2.217    macs/row_lane[0].col_lane[7].sum_q_reg/B[10]
+    DSP48E2_X20Y23       DSP_A_B_DATA                                 r  macs/row_lane[0].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/B[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1627, unset)         0.043     2.900    macs/row_lane[0].col_lane[7].sum_q_reg/CLK
+    DSP48E2_X20Y23       DSP_A_B_DATA                                 r  macs/row_lane[0].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.900    
+                         clock uncertainty           -0.135     2.765    
+    DSP48E2_X20Y23       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[10])
+                                                     -0.288     2.477    macs/row_lane[0].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.477    
+                         arrival time                          -2.217    
+  -------------------------------------------------------------------
+                         slack                                  0.260    
+
+Slack (MET) :             0.261ns  (required time - arrival time)
+  Source:                 banks[7].b_mem_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            macs/row_lane[0].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/B[8]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.152ns  (logic 1.268ns (58.922%)  route 0.884ns (41.078%))
+  Logic Levels:           3  (CARRY8=2 LUT2=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.900 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1627, unset)         0.076     0.076    clk
+    RAMB18_X10Y16        RAMB18E2                                     r  banks[7].b_mem_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X10Y16        RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTADOUT[0])
+                                                      0.972     1.048 r  banks[7].b_mem_reg_bram_0/DOUTADOUT[0]
+                         net (fo=2, estimated)        0.235     1.283    macs/banks[7].b_q[0]
+    SLICE_X148Y43        LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.050     1.333 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_10/O
+                         net (fo=1, routed)           0.009     1.342    macs/row_lane[0].col_lane[7].sum_q_reg_i_10_n_0
+    SLICE_X148Y43        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     1.532 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.558    macs/row_lane[0].col_lane[7].sum_q_reg_i_2_n_0
+    SLICE_X148Y44        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.614 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_1/O[0]
+                         net (fo=80, estimated)       0.614     2.228    macs/row_lane[0].col_lane[7].sum_q_reg/B[8]
+    DSP48E2_X20Y23       DSP_A_B_DATA                                 r  macs/row_lane[0].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/B[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1627, unset)         0.043     2.900    macs/row_lane[0].col_lane[7].sum_q_reg/CLK
+    DSP48E2_X20Y23       DSP_A_B_DATA                                 r  macs/row_lane[0].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.900    
+                         clock uncertainty           -0.135     2.765    
+    DSP48E2_X20Y23       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[8])
+                                                     -0.276     2.489    macs/row_lane[0].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.489    
+                         arrival time                          -2.228    
+  -------------------------------------------------------------------
+                         slack                                  0.261    
+
+Slack (MET) :             0.262ns  (required time - arrival time)
+  Source:                 banks[7].b_mem_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            macs/row_lane[7].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/B[9]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.135ns  (logic 1.268ns (59.391%)  route 0.867ns (40.609%))
+  Logic Levels:           3  (CARRY8=2 LUT2=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.900 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1627, unset)         0.076     0.076    clk
+    RAMB18_X10Y16        RAMB18E2                                     r  banks[7].b_mem_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X10Y16        RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTADOUT[0])
+                                                      0.972     1.048 r  banks[7].b_mem_reg_bram_0/DOUTADOUT[0]
+                         net (fo=2, estimated)        0.235     1.283    macs/banks[7].b_q[0]
+    SLICE_X148Y43        LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.050     1.333 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_10/O
+                         net (fo=1, routed)           0.009     1.342    macs/row_lane[0].col_lane[7].sum_q_reg_i_10_n_0
+    SLICE_X148Y43        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     1.532 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.558    macs/row_lane[0].col_lane[7].sum_q_reg_i_2_n_0
+    SLICE_X148Y44        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.614 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_1/O[0]
+                         net (fo=80, estimated)       0.597     2.211    macs/row_lane[7].col_lane[7].sum_q_reg/B[9]
+    DSP48E2_X21Y8        DSP_A_B_DATA                                 r  macs/row_lane[7].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/B[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1627, unset)         0.043     2.900    macs/row_lane[7].col_lane[7].sum_q_reg/CLK
+    DSP48E2_X21Y8        DSP_A_B_DATA                                 r  macs/row_lane[7].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.900    
+                         clock uncertainty           -0.135     2.765    
+    DSP48E2_X21Y8        DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[9])
+                                                     -0.292     2.473    macs/row_lane[7].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.473    
+                         arrival time                          -2.211    
+  -------------------------------------------------------------------
+                         slack                                  0.262    
+
+Slack (MET) :             0.264ns  (required time - arrival time)
+  Source:                 banks[2].a_mem_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            macs/row_lane[2].col_lane[6].sum_q_reg/DSP_A_B_DATA_INST/A[14]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.161ns  (logic 1.268ns (58.677%)  route 0.893ns (41.323%))
+  Logic Levels:           3  (CARRY8=2 LUT2=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.900 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1627, unset)         0.076     0.076    clk
+    RAMB18_X10Y22        RAMB18E2                                     r  banks[2].a_mem_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X10Y22        RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTADOUT[0])
+                                                      0.972     1.048 r  banks[2].a_mem_reg_bram_0/DOUTADOUT[0]
+                         net (fo=2, estimated)        0.234     1.282    macs/banks[2].a_q[0]
+    SLICE_X148Y54        LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.050     1.332 r  macs/row_lane[2].col_lane[0].sum_q_reg_i_10/O
+                         net (fo=1, routed)           0.009     1.341    macs/row_lane[2].col_lane[0].sum_q_reg_i_10_n_0
+    SLICE_X148Y54        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     1.531 r  macs/row_lane[2].col_lane[0].sum_q_reg_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.557    macs/row_lane[2].col_lane[0].sum_q_reg_i_2_n_0
+    SLICE_X148Y55        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.613 r  macs/row_lane[2].col_lane[0].sum_q_reg_i_1/O[0]
+                         net (fo=176, estimated)      0.624     2.237    macs/row_lane[2].col_lane[6].sum_q_reg/A[14]
+    DSP48E2_X21Y13       DSP_A_B_DATA                                 r  macs/row_lane[2].col_lane[6].sum_q_reg/DSP_A_B_DATA_INST/A[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1627, unset)         0.043     2.900    macs/row_lane[2].col_lane[6].sum_q_reg/CLK
+    DSP48E2_X21Y13       DSP_A_B_DATA                                 r  macs/row_lane[2].col_lane[6].sum_q_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.900    
+                         clock uncertainty           -0.135     2.765    
+    DSP48E2_X21Y13       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[14])
+                                                     -0.264     2.501    macs/row_lane[2].col_lane[6].sum_q_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.501    
+                         arrival time                          -2.237    
+  -------------------------------------------------------------------
+                         slack                                  0.264    
+
+Slack (MET) :             0.264ns  (required time - arrival time)
+  Source:                 banks[2].a_mem_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            macs/row_lane[2].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/A[25]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.126ns  (logic 1.268ns (59.643%)  route 0.858ns (40.357%))
+  Logic Levels:           3  (CARRY8=2 LUT2=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.900 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1627, unset)         0.076     0.076    clk
+    RAMB18_X10Y22        RAMB18E2                                     r  banks[2].a_mem_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X10Y22        RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTADOUT[0])
+                                                      0.972     1.048 r  banks[2].a_mem_reg_bram_0/DOUTADOUT[0]
+                         net (fo=2, estimated)        0.234     1.282    macs/banks[2].a_q[0]
+    SLICE_X148Y54        LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.050     1.332 r  macs/row_lane[2].col_lane[0].sum_q_reg_i_10/O
+                         net (fo=1, routed)           0.009     1.341    macs/row_lane[2].col_lane[0].sum_q_reg_i_10_n_0
+    SLICE_X148Y54        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     1.531 r  macs/row_lane[2].col_lane[0].sum_q_reg_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.557    macs/row_lane[2].col_lane[0].sum_q_reg_i_2_n_0
+    SLICE_X148Y55        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.613 r  macs/row_lane[2].col_lane[0].sum_q_reg_i_1/O[0]
+                         net (fo=176, estimated)      0.589     2.202    macs/row_lane[2].col_lane[7].sum_q_reg/A[25]
+    DSP48E2_X20Y24       DSP_A_B_DATA                                 r  macs/row_lane[2].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/A[25]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1627, unset)         0.043     2.900    macs/row_lane[2].col_lane[7].sum_q_reg/CLK
+    DSP48E2_X20Y24       DSP_A_B_DATA                                 r  macs/row_lane[2].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.900    
+                         clock uncertainty           -0.135     2.765    
+    DSP48E2_X20Y24       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[25])
+                                                     -0.299     2.466    macs/row_lane[2].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.466    
+                         arrival time                          -2.202    
+  -------------------------------------------------------------------
+                         slack                                  0.264    
+
+Slack (MET) :             0.265ns  (required time - arrival time)
+  Source:                 banks[7].b_mem_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            macs/row_lane[2].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/B[11]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        2.159ns  (logic 1.268ns (58.731%)  route 0.891ns (41.269%))
+  Logic Levels:           3  (CARRY8=2 LUT2=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.900 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1627, unset)         0.076     0.076    clk
+    RAMB18_X10Y16        RAMB18E2                                     r  banks[7].b_mem_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X10Y16        RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTADOUT[0])
+                                                      0.972     1.048 r  banks[7].b_mem_reg_bram_0/DOUTADOUT[0]
+                         net (fo=2, estimated)        0.235     1.283    macs/banks[7].b_q[0]
+    SLICE_X148Y43        LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.050     1.333 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_10/O
+                         net (fo=1, routed)           0.009     1.342    macs/row_lane[0].col_lane[7].sum_q_reg_i_10_n_0
+    SLICE_X148Y43        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     1.532 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_2/CO[7]
+                         net (fo=1, estimated)        0.026     1.558    macs/row_lane[0].col_lane[7].sum_q_reg_i_2_n_0
+    SLICE_X148Y44        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     1.614 r  macs/row_lane[0].col_lane[7].sum_q_reg_i_1/O[0]
+                         net (fo=80, estimated)       0.621     2.235    macs/row_lane[2].col_lane[7].sum_q_reg/B[11]
+    DSP48E2_X20Y24       DSP_A_B_DATA                                 r  macs/row_lane[2].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/B[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                                                      0.000     2.857 r  clk (IN)
+                         net (fo=1627, unset)         0.043     2.900    macs/row_lane[2].col_lane[7].sum_q_reg/CLK
+    DSP48E2_X20Y24       DSP_A_B_DATA                                 r  macs/row_lane[2].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.900    
+                         clock uncertainty           -0.135     2.765    
+    DSP48E2_X20Y24       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[11])
+                                                     -0.265     2.500    macs/row_lane[2].col_lane[7].sum_q_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.500    
+                         arrival time                          -2.235    
+  -------------------------------------------------------------------
+                         slack                                  0.265    
+
+
+
+

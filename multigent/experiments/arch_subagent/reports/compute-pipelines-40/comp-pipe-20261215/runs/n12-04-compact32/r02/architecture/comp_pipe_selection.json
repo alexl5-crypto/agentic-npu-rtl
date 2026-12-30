@@ -1,0 +1,193 @@
+{
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "components": [
+    {
+      "module": "cp_compact_tree",
+      "path": "comp_pipe/cp_compact_tree.sv",
+      "description": "Stable keep-mask pack into one fixed-width beat and count, zero unused lanes, rotate/merge ranks across registered levels. Exactly one output per input including keep=0. Set FIFO depth for II=1 and latency for the original public bound.",
+      "parameters": {
+        "LANES": "32",
+        "LANE_W": "32",
+        "TAG_W": "16",
+        "COUNT_W": "$clog2(LANES + 1)",
+        "FIFO_DEPTH": "32"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "LANES*LANE_W",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "in_keep",
+          "direction": "input",
+          "width": "LANES",
+          "signed": false,
+          "semantics": "in keep"
+        },
+        {
+          "name": "in_tag",
+          "direction": "input",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "in tag"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "LANES*LANE_W",
+          "signed": false,
+          "semantics": "out data"
+        },
+        {
+          "name": "out_count",
+          "direction": "output",
+          "width": "COUNT_W",
+          "signed": false,
+          "semantics": "out count"
+        },
+        {
+          "name": "out_tag",
+          "direction": "output",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "out tag"
+        }
+      ],
+      "requires": [
+        "cp_credit_sink"
+      ],
+      "sha256": "e54a37db7f26be44fbf044c6cd70f8ded91f13f607d18a319b5ef580bd69e704",
+      "dependency_bindings": [
+        {
+          "child": "cp_credit_sink",
+          "instance": "output_queue",
+          "parameter_overrides": ".DATA_W(WORD_W), .DEPTH(FIFO_DEPTH)"
+        }
+      ]
+    },
+    {
+      "module": "cp_credit_sink",
+      "path": "comp_pipe/cp_credit_sink.sv",
+      "description": "Reserve one slot per accepted fixed-output transaction. A result commits exactly once and in reservation order without a ready input. Return credit on output transfer. Worst-case in-flight and queued results fit in DEPTH.",
+      "parameters": {
+        "DATA_W": "32",
+        "DEPTH": "16"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve valid"
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve ready"
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result valid"
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "result data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": [],
+      "sha256": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+      "dependency_bindings": []
+    }
+  ]
+}

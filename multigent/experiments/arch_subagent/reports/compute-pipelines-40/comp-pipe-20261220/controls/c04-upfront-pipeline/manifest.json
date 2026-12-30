@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.0,
+    "xdc": "constraints.xdc",
+    "ppa_requirements": {
+      "dsp": {
+        "max": 320
+      },
+      "lut": {
+        "max": 30000
+      },
+      "ff": {
+        "max": 60000
+      },
+      "bram_tiles": {
+        "max": 16
+      },
+      "uram": {
+        "max": 0
+      }
+    },
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/compute_top.sv": "7b94d2812225bb3a774d8a8138bef72d5d65e712d04812758e8d8390aa8091fc",
+    "rtl/head_dot80_pipeline.sv": "28e1666cb661d263357994427f3553542b15badfa608c79142d6d6adbe74803b",
+    "rtl/valid_tag_pipeline.sv": "48d03b5931890b0f02475b984b191eb1cb0f3ea49258337a87e8de044152b1c6",
+    "run.tcl": "32b9ad57e7f1cdfadc888f1f83047b031829521ed45644fbe50dbd81de650852",
+    "constraints.xdc": "cc9e66ea18d4589135ff3d79c9f9accc957c6900723fec8128b2f5d157bb9980"
+  },
+  "verification": {
+    "status": "PASS",
+    "verification_mode": "INDEPENDENT_FIXED_BENCHMARK",
+    "native_flow_verification": "SEPARATE_NOT_IMPLIED",
+    "scope": "Fixed-rate atomic bundle arithmetic, tags, loss/duplication, bubbles, reset, throughput and latency; finite simulation, not formal proof",
+    "started_from": "/mnt/storage/alex/ppa-guidance-study-20261201/cohorts/c04-upfront-pipeline/arms/guided/native-c04-guided/rtl",
+    "finished_at": "2026-12-02T16:19:58.724546+00:00",
+    "return_code": 0,
+    "test_count": 1,
+    "rtl_sha256": {
+      "valid_tag_pipeline.sv": "48d03b5931890b0f02475b984b191eb1cb0f3ea49258337a87e8de044152b1c6",
+      "compute_top.sv": "7b94d2812225bb3a774d8a8138bef72d5d65e712d04812758e8d8390aa8091fc",
+      "head_dot80_pipeline.sv": "28e1666cb661d263357994427f3553542b15badfa608c79142d6d6adbe74803b"
+    },
+    "test_file": "fixed_bundle_dot_tb.py",
+    "test_sha256": "24af8be5bd037caa6761ca33a74d1a9258e79130024edd570bed36d61176d0f4",
+    "public_spec_sha256": "7682be4874581b0091a130228baea6fac408f637ac32c510fc65e0c26fde572d",
+    "counts": {
+      "cycles": 3869,
+      "accepted": 2781,
+      "retired": 2765,
+      "aborted": 16,
+      "head_results": 5530,
+      "bubbles": 1079,
+      "reset_cycles": 9,
+      "min_latency": 8,
+      "max_latency": 8,
+      "continuous_outputs": 1152
+    },
+    "results_sha256": "98d842857cdd712e4b8ca103780ade873a08de4001cc45aeba05355a11181dcd",
+    "runner_sha256": "c03c24c848482985cd54bfe3d331136674cbd6b9481de7b339832110e572d82d",
+    "kind": "bundle_dot",
+    "architecture_sha256": {
+      "architecture_contract.yaml": "c875f7bae8a3cab06806739a621a384721a804f33eae8883dd7bab4f08116d2f",
+      "interface_contract.yaml": "d6e79eb862ea915a6b29b5d5836523e1e1d0953e807a61419719db77d2774105",
+      "module_manifest.json": "5b64e329084e6b109d89c890fde0e70f89aeb8cd64fa5c508f1aa76f41ed0730",
+      "acceptance_criteria.yaml": "0dae421592a9657109411d3dedd2812d6e05c3ac1635d9fed77b574b18a58fde",
+      "architect_result.json": "a5e222e69cb338174bfa8f2f032eb40d2b7ce182cc4e8510bdfdfa54d38270f6"
+    },
+    "fixed_benchmark_status": "PASS",
+    "supplemental_verification": null,
+    "supplemental_policy_sha256": null
+  }
+}

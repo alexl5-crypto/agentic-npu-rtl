@@ -1,0 +1,1860 @@
+#-----------------------------------------------------------
+# Vivado v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Thu Dec 17 19:25:45 2026
+# Process ID: 4079853
+# Current directory: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical
+# Command line: vivado -mode batch -source run.tcl -notrace -log vivado.log -journal vivado.jou
+# Log file: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/vivado.log
+# Journal file: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/vivado.jou
+# Running On: HACC-SB1, OS: Linux, CPU Frequency: 1200.000 MHz, CPU Physical cores: 16, Host memory: 269036 MB
+#-----------------------------------------------------------
+source run.tcl -notrace
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1324.316 ; gain = 0.023 ; free physical = 22881 ; free virtual = 45285
+Command: synth_design -top compute_top -part xcu280-fsvh2892-2L-e -mode out_of_context
+Starting synth_design
+[environment detail omitted]
+[environment detail omitted]
+INFO: [Device 21-403] Loading part xcu280-fsvh2892-2L-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 4079864
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 3066.781 ; gain = 397.715 ; free physical = 20885 ; free virtual = 43317
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'compute_top' [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/rtl/compute_top.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'cp_p2_outer_product' [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/rtl/cp_p2_outer_product.sv:4]
+	Parameter ROWS bound to: 32'sb00000000000000000000000000001000 
+	Parameter COLS bound to: 32'sb00000000000000000000000000001000 
+	Parameter SAMPLE_W bound to: 32'sb00000000000000000000000000001001 
+	Parameter ACC_W bound to: 32'sb00000000000000000000000000011001 
+INFO: [Synth 8-6157] synthesizing module 'cp_p2_fabric_accumulator' [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/rtl/cp_p2_outer_product.sv:43]
+	Parameter PRODUCT_W bound to: 32'sb00000000000000000000000000010010 
+	Parameter ACC_W bound to: 32'sb00000000000000000000000000011001 
+INFO: [Synth 8-6155] done synthesizing module 'cp_p2_fabric_accumulator' (0#1) [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/rtl/cp_p2_outer_product.sv:43]
+INFO: [Synth 8-6155] done synthesizing module 'cp_p2_outer_product' (0#1) [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/rtl/cp_p2_outer_product.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'cp_indexed_readout' [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/rtl/cp_indexed_readout.sv:5]
+	Parameter ROWS bound to: 32'sb00000000000000000000000000001000 
+	Parameter COLS bound to: 32'sb00000000000000000000000000001000 
+	Parameter WORD_W bound to: 32'sb00000000000000000000000000011001 
+	Parameter TILE_ROWS bound to: 32'sb00000000000000000000000000000010 
+	Parameter TILE_COLS bound to: 32'sb00000000000000000000000000000010 
+INFO: [Synth 8-6155] done synthesizing module 'cp_indexed_readout' (0#1) [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/rtl/cp_indexed_readout.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'cp_credit_sink' [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/rtl/cp_credit_sink.sv:4]
+	Parameter DATA_W bound to: 32'sb00000000000000000000000000100111 
+	Parameter DEPTH bound to: 32'sb00000000000000000000000000001000 
+INFO: [Synth 8-6155] done synthesizing module 'cp_credit_sink' (0#1) [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/rtl/cp_credit_sink.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'compute_top' (0#1) [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/rtl/compute_top.sv:1]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 3154.750 ; gain = 485.684 ; free physical = 20770 ; free virtual = 43206
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 3172.562 ; gain = 503.496 ; free physical = 20769 ; free virtual = 43205
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 3172.562 ; gain = 503.496 ; free physical = 20769 ; free virtual = 43205
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3172.562 ; gain = 0.000 ; free physical = 20769 ; free virtual = 43204
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/constraints.xdc]
+WARNING: [Vivado 12-2489] -period contains time 2.857143 which will be rounded to 2.857 to ensure it is an integer multiple of 1 picosecond [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/constraints.xdc:1]
+create_clock: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3338.156 ; gain = 0.000 ; free physical = 20712 ; free virtual = 43165
+Finished Parsing XDC File [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/constraints.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/constraints.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/compute_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/compute_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3338.156 ; gain = 0.000 ; free physical = 20712 ; free virtual = 43165
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3338.191 ; gain = 0.000 ; free physical = 20711 ; free virtual = 43164
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 3338.191 ; gain = 669.125 ; free physical = 20708 ; free virtual = 43161
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcu280-fsvh2892-2L-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 3338.191 ; gain = 669.125 ; free physical = 20708 ; free virtual = 43161
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 3338.191 ; gain = 669.125 ; free physical = 20708 ; free virtual = 43161
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6904] The RAM "cp_credit_sink:/tail_reg" of size (depth=8 x width=39) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 3338.191 ; gain = 669.125 ; free physical = 20705 ; free virtual = 43160
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   33 Bit       Adders := 1     
+	   3 Input    9 Bit       Adders := 16    
+	   2 Input    7 Bit       Adders := 2     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 2     
+	   2 Input    3 Bit       Adders := 2     
++---Registers : 
+	               39 Bit    Registers := 1     
+	               33 Bit    Registers := 1     
+	               32 Bit    Registers := 11    
+	               25 Bit    Registers := 21    
+	               16 Bit    Registers := 1     
+	                9 Bit    Registers := 16    
+	                8 Bit    Registers := 32    
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 5     
+	                4 Bit    Registers := 2     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 23    
++---RAMs : 
+	             1024 Bit	(128 X 8 bit)          RAMs := 16    
+	              312 Bit	(8 X 39 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   39 Bit        Muxes := 1     
+	   4 Input   25 Bit        Muxes := 21    
+	   2 Input   25 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 2     
+	   3 Input    2 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 7     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 9024 (col length:94)
+BRAMs: 4032 (col length: RAMB18 288 RAMB36 144)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP macs/row_lane[0].col_lane[0].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[0].b_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[0].product_q_reg.
+DSP Report: register banks[0].a_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[0].product_q_reg.
+DSP Report: register macs/row_lane[0].col_lane[0].product_q_reg is absorbed into DSP macs/row_lane[0].col_lane[0].product_q_reg.
+DSP Report: operator macs/row_lane[0].col_lane[0].product_q0 is absorbed into DSP macs/row_lane[0].col_lane[0].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[0].col_lane[1].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[1].b_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[1].product_q_reg.
+DSP Report: register banks[0].a_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[1].product_q_reg.
+DSP Report: register macs/row_lane[0].col_lane[1].product_q_reg is absorbed into DSP macs/row_lane[0].col_lane[1].product_q_reg.
+DSP Report: operator macs/row_lane[0].col_lane[1].product_q0 is absorbed into DSP macs/row_lane[0].col_lane[1].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[0].col_lane[2].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[2].b_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[2].product_q_reg.
+DSP Report: register banks[0].a_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[2].product_q_reg.
+DSP Report: register macs/row_lane[0].col_lane[2].product_q_reg is absorbed into DSP macs/row_lane[0].col_lane[2].product_q_reg.
+DSP Report: operator macs/row_lane[0].col_lane[2].product_q0 is absorbed into DSP macs/row_lane[0].col_lane[2].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[0].col_lane[3].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[3].b_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[3].product_q_reg.
+DSP Report: register banks[0].a_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[3].product_q_reg.
+DSP Report: register macs/row_lane[0].col_lane[3].product_q_reg is absorbed into DSP macs/row_lane[0].col_lane[3].product_q_reg.
+DSP Report: operator macs/row_lane[0].col_lane[3].product_q0 is absorbed into DSP macs/row_lane[0].col_lane[3].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[0].col_lane[4].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[4].b_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[4].product_q_reg.
+DSP Report: register banks[0].a_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[4].product_q_reg.
+DSP Report: register macs/row_lane[0].col_lane[4].product_q_reg is absorbed into DSP macs/row_lane[0].col_lane[4].product_q_reg.
+DSP Report: operator macs/row_lane[0].col_lane[4].product_q0 is absorbed into DSP macs/row_lane[0].col_lane[4].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[0].col_lane[5].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].b_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[5].product_q_reg.
+DSP Report: register banks[0].a_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[5].product_q_reg.
+DSP Report: register macs/row_lane[0].col_lane[5].product_q_reg is absorbed into DSP macs/row_lane[0].col_lane[5].product_q_reg.
+DSP Report: operator macs/row_lane[0].col_lane[5].product_q0 is absorbed into DSP macs/row_lane[0].col_lane[5].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[0].col_lane[6].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].b_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[6].product_q_reg.
+DSP Report: register banks[0].a_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[6].product_q_reg.
+DSP Report: register macs/row_lane[0].col_lane[6].product_q_reg is absorbed into DSP macs/row_lane[0].col_lane[6].product_q_reg.
+DSP Report: operator macs/row_lane[0].col_lane[6].product_q0 is absorbed into DSP macs/row_lane[0].col_lane[6].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[0].col_lane[7].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].b_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[7].product_q_reg.
+DSP Report: register banks[0].a_diff_reg is absorbed into DSP macs/row_lane[0].col_lane[7].product_q_reg.
+DSP Report: register macs/row_lane[0].col_lane[7].product_q_reg is absorbed into DSP macs/row_lane[0].col_lane[7].product_q_reg.
+DSP Report: operator macs/row_lane[0].col_lane[7].product_q0 is absorbed into DSP macs/row_lane[0].col_lane[7].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[1].col_lane[0].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[0].b_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[0].product_q_reg.
+DSP Report: register banks[1].a_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[0].product_q_reg.
+DSP Report: register macs/row_lane[1].col_lane[0].product_q_reg is absorbed into DSP macs/row_lane[1].col_lane[0].product_q_reg.
+DSP Report: operator macs/row_lane[1].col_lane[0].product_q0 is absorbed into DSP macs/row_lane[1].col_lane[0].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[1].col_lane[1].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[1].b_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[1].product_q_reg.
+DSP Report: register banks[1].a_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[1].product_q_reg.
+DSP Report: register macs/row_lane[1].col_lane[1].product_q_reg is absorbed into DSP macs/row_lane[1].col_lane[1].product_q_reg.
+DSP Report: operator macs/row_lane[1].col_lane[1].product_q0 is absorbed into DSP macs/row_lane[1].col_lane[1].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[1].col_lane[2].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[2].b_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[2].product_q_reg.
+DSP Report: register banks[1].a_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[2].product_q_reg.
+DSP Report: register macs/row_lane[1].col_lane[2].product_q_reg is absorbed into DSP macs/row_lane[1].col_lane[2].product_q_reg.
+DSP Report: operator macs/row_lane[1].col_lane[2].product_q0 is absorbed into DSP macs/row_lane[1].col_lane[2].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[1].col_lane[3].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[3].b_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[3].product_q_reg.
+DSP Report: register banks[1].a_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[3].product_q_reg.
+DSP Report: register macs/row_lane[1].col_lane[3].product_q_reg is absorbed into DSP macs/row_lane[1].col_lane[3].product_q_reg.
+DSP Report: operator macs/row_lane[1].col_lane[3].product_q0 is absorbed into DSP macs/row_lane[1].col_lane[3].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[1].col_lane[4].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[4].b_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[4].product_q_reg.
+DSP Report: register banks[1].a_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[4].product_q_reg.
+DSP Report: register macs/row_lane[1].col_lane[4].product_q_reg is absorbed into DSP macs/row_lane[1].col_lane[4].product_q_reg.
+DSP Report: operator macs/row_lane[1].col_lane[4].product_q0 is absorbed into DSP macs/row_lane[1].col_lane[4].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[1].col_lane[5].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].b_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[5].product_q_reg.
+DSP Report: register banks[1].a_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[5].product_q_reg.
+DSP Report: register macs/row_lane[1].col_lane[5].product_q_reg is absorbed into DSP macs/row_lane[1].col_lane[5].product_q_reg.
+DSP Report: operator macs/row_lane[1].col_lane[5].product_q0 is absorbed into DSP macs/row_lane[1].col_lane[5].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[1].col_lane[6].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].b_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[6].product_q_reg.
+DSP Report: register banks[1].a_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[6].product_q_reg.
+DSP Report: register macs/row_lane[1].col_lane[6].product_q_reg is absorbed into DSP macs/row_lane[1].col_lane[6].product_q_reg.
+DSP Report: operator macs/row_lane[1].col_lane[6].product_q0 is absorbed into DSP macs/row_lane[1].col_lane[6].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[1].col_lane[7].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].b_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[7].product_q_reg.
+DSP Report: register banks[1].a_diff_reg is absorbed into DSP macs/row_lane[1].col_lane[7].product_q_reg.
+DSP Report: register macs/row_lane[1].col_lane[7].product_q_reg is absorbed into DSP macs/row_lane[1].col_lane[7].product_q_reg.
+DSP Report: operator macs/row_lane[1].col_lane[7].product_q0 is absorbed into DSP macs/row_lane[1].col_lane[7].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[2].col_lane[0].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[2].a_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[0].product_q_reg.
+DSP Report: register banks[0].b_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[0].product_q_reg.
+DSP Report: register macs/row_lane[2].col_lane[0].product_q_reg is absorbed into DSP macs/row_lane[2].col_lane[0].product_q_reg.
+DSP Report: operator macs/row_lane[2].col_lane[0].product_q0 is absorbed into DSP macs/row_lane[2].col_lane[0].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[2].col_lane[1].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[2].a_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[1].product_q_reg.
+DSP Report: register banks[1].b_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[1].product_q_reg.
+DSP Report: register macs/row_lane[2].col_lane[1].product_q_reg is absorbed into DSP macs/row_lane[2].col_lane[1].product_q_reg.
+DSP Report: operator macs/row_lane[2].col_lane[1].product_q0 is absorbed into DSP macs/row_lane[2].col_lane[1].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[2].col_lane[2].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[2].b_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[2].product_q_reg.
+DSP Report: register banks[2].a_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[2].product_q_reg.
+DSP Report: register macs/row_lane[2].col_lane[2].product_q_reg is absorbed into DSP macs/row_lane[2].col_lane[2].product_q_reg.
+DSP Report: operator macs/row_lane[2].col_lane[2].product_q0 is absorbed into DSP macs/row_lane[2].col_lane[2].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[2].col_lane[3].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[3].b_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[3].product_q_reg.
+DSP Report: register banks[2].a_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[3].product_q_reg.
+DSP Report: register macs/row_lane[2].col_lane[3].product_q_reg is absorbed into DSP macs/row_lane[2].col_lane[3].product_q_reg.
+DSP Report: operator macs/row_lane[2].col_lane[3].product_q0 is absorbed into DSP macs/row_lane[2].col_lane[3].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[2].col_lane[4].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[4].b_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[4].product_q_reg.
+DSP Report: register banks[2].a_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[4].product_q_reg.
+DSP Report: register macs/row_lane[2].col_lane[4].product_q_reg is absorbed into DSP macs/row_lane[2].col_lane[4].product_q_reg.
+DSP Report: operator macs/row_lane[2].col_lane[4].product_q0 is absorbed into DSP macs/row_lane[2].col_lane[4].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[2].col_lane[5].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].b_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[5].product_q_reg.
+DSP Report: register banks[2].a_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[5].product_q_reg.
+DSP Report: register macs/row_lane[2].col_lane[5].product_q_reg is absorbed into DSP macs/row_lane[2].col_lane[5].product_q_reg.
+DSP Report: operator macs/row_lane[2].col_lane[5].product_q0 is absorbed into DSP macs/row_lane[2].col_lane[5].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[2].col_lane[6].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].b_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[6].product_q_reg.
+DSP Report: register banks[2].a_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[6].product_q_reg.
+DSP Report: register macs/row_lane[2].col_lane[6].product_q_reg is absorbed into DSP macs/row_lane[2].col_lane[6].product_q_reg.
+DSP Report: operator macs/row_lane[2].col_lane[6].product_q0 is absorbed into DSP macs/row_lane[2].col_lane[6].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[2].col_lane[7].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].b_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[7].product_q_reg.
+DSP Report: register banks[2].a_diff_reg is absorbed into DSP macs/row_lane[2].col_lane[7].product_q_reg.
+DSP Report: register macs/row_lane[2].col_lane[7].product_q_reg is absorbed into DSP macs/row_lane[2].col_lane[7].product_q_reg.
+DSP Report: operator macs/row_lane[2].col_lane[7].product_q0 is absorbed into DSP macs/row_lane[2].col_lane[7].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[3].col_lane[0].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[3].a_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[0].product_q_reg.
+DSP Report: register banks[0].b_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[0].product_q_reg.
+DSP Report: register macs/row_lane[3].col_lane[0].product_q_reg is absorbed into DSP macs/row_lane[3].col_lane[0].product_q_reg.
+DSP Report: operator macs/row_lane[3].col_lane[0].product_q0 is absorbed into DSP macs/row_lane[3].col_lane[0].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[3].col_lane[1].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[3].a_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[1].product_q_reg.
+DSP Report: register banks[1].b_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[1].product_q_reg.
+DSP Report: register macs/row_lane[3].col_lane[1].product_q_reg is absorbed into DSP macs/row_lane[3].col_lane[1].product_q_reg.
+DSP Report: operator macs/row_lane[3].col_lane[1].product_q0 is absorbed into DSP macs/row_lane[3].col_lane[1].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[3].col_lane[2].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[3].a_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[2].product_q_reg.
+DSP Report: register banks[2].b_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[2].product_q_reg.
+DSP Report: register macs/row_lane[3].col_lane[2].product_q_reg is absorbed into DSP macs/row_lane[3].col_lane[2].product_q_reg.
+DSP Report: operator macs/row_lane[3].col_lane[2].product_q0 is absorbed into DSP macs/row_lane[3].col_lane[2].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[3].col_lane[3].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[3].b_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[3].product_q_reg.
+DSP Report: register banks[3].a_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[3].product_q_reg.
+DSP Report: register macs/row_lane[3].col_lane[3].product_q_reg is absorbed into DSP macs/row_lane[3].col_lane[3].product_q_reg.
+DSP Report: operator macs/row_lane[3].col_lane[3].product_q0 is absorbed into DSP macs/row_lane[3].col_lane[3].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[3].col_lane[4].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[4].b_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[4].product_q_reg.
+DSP Report: register banks[3].a_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[4].product_q_reg.
+DSP Report: register macs/row_lane[3].col_lane[4].product_q_reg is absorbed into DSP macs/row_lane[3].col_lane[4].product_q_reg.
+DSP Report: operator macs/row_lane[3].col_lane[4].product_q0 is absorbed into DSP macs/row_lane[3].col_lane[4].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[3].col_lane[5].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].b_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[5].product_q_reg.
+DSP Report: register banks[3].a_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[5].product_q_reg.
+DSP Report: register macs/row_lane[3].col_lane[5].product_q_reg is absorbed into DSP macs/row_lane[3].col_lane[5].product_q_reg.
+DSP Report: operator macs/row_lane[3].col_lane[5].product_q0 is absorbed into DSP macs/row_lane[3].col_lane[5].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[3].col_lane[6].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].b_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[6].product_q_reg.
+DSP Report: register banks[3].a_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[6].product_q_reg.
+DSP Report: register macs/row_lane[3].col_lane[6].product_q_reg is absorbed into DSP macs/row_lane[3].col_lane[6].product_q_reg.
+DSP Report: operator macs/row_lane[3].col_lane[6].product_q0 is absorbed into DSP macs/row_lane[3].col_lane[6].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[3].col_lane[7].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].b_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[7].product_q_reg.
+DSP Report: register banks[3].a_diff_reg is absorbed into DSP macs/row_lane[3].col_lane[7].product_q_reg.
+DSP Report: register macs/row_lane[3].col_lane[7].product_q_reg is absorbed into DSP macs/row_lane[3].col_lane[7].product_q_reg.
+DSP Report: operator macs/row_lane[3].col_lane[7].product_q0 is absorbed into DSP macs/row_lane[3].col_lane[7].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[4].col_lane[0].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[4].a_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[0].product_q_reg.
+DSP Report: register banks[0].b_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[0].product_q_reg.
+DSP Report: register macs/row_lane[4].col_lane[0].product_q_reg is absorbed into DSP macs/row_lane[4].col_lane[0].product_q_reg.
+DSP Report: operator macs/row_lane[4].col_lane[0].product_q0 is absorbed into DSP macs/row_lane[4].col_lane[0].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[4].col_lane[1].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[4].a_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[1].product_q_reg.
+DSP Report: register banks[1].b_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[1].product_q_reg.
+DSP Report: register macs/row_lane[4].col_lane[1].product_q_reg is absorbed into DSP macs/row_lane[4].col_lane[1].product_q_reg.
+DSP Report: operator macs/row_lane[4].col_lane[1].product_q0 is absorbed into DSP macs/row_lane[4].col_lane[1].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[4].col_lane[2].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[4].a_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[2].product_q_reg.
+DSP Report: register banks[2].b_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[2].product_q_reg.
+DSP Report: register macs/row_lane[4].col_lane[2].product_q_reg is absorbed into DSP macs/row_lane[4].col_lane[2].product_q_reg.
+DSP Report: operator macs/row_lane[4].col_lane[2].product_q0 is absorbed into DSP macs/row_lane[4].col_lane[2].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[4].col_lane[3].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[4].a_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[3].product_q_reg.
+DSP Report: register banks[3].b_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[3].product_q_reg.
+DSP Report: register macs/row_lane[4].col_lane[3].product_q_reg is absorbed into DSP macs/row_lane[4].col_lane[3].product_q_reg.
+DSP Report: operator macs/row_lane[4].col_lane[3].product_q0 is absorbed into DSP macs/row_lane[4].col_lane[3].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[4].col_lane[4].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[4].b_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[4].product_q_reg.
+DSP Report: register banks[4].a_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[4].product_q_reg.
+DSP Report: register macs/row_lane[4].col_lane[4].product_q_reg is absorbed into DSP macs/row_lane[4].col_lane[4].product_q_reg.
+DSP Report: operator macs/row_lane[4].col_lane[4].product_q0 is absorbed into DSP macs/row_lane[4].col_lane[4].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[4].col_lane[5].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].b_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[5].product_q_reg.
+DSP Report: register banks[4].a_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[5].product_q_reg.
+DSP Report: register macs/row_lane[4].col_lane[5].product_q_reg is absorbed into DSP macs/row_lane[4].col_lane[5].product_q_reg.
+DSP Report: operator macs/row_lane[4].col_lane[5].product_q0 is absorbed into DSP macs/row_lane[4].col_lane[5].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[4].col_lane[6].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].b_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[6].product_q_reg.
+DSP Report: register banks[4].a_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[6].product_q_reg.
+DSP Report: register macs/row_lane[4].col_lane[6].product_q_reg is absorbed into DSP macs/row_lane[4].col_lane[6].product_q_reg.
+DSP Report: operator macs/row_lane[4].col_lane[6].product_q0 is absorbed into DSP macs/row_lane[4].col_lane[6].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[4].col_lane[7].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].b_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[7].product_q_reg.
+DSP Report: register banks[4].a_diff_reg is absorbed into DSP macs/row_lane[4].col_lane[7].product_q_reg.
+DSP Report: register macs/row_lane[4].col_lane[7].product_q_reg is absorbed into DSP macs/row_lane[4].col_lane[7].product_q_reg.
+DSP Report: operator macs/row_lane[4].col_lane[7].product_q0 is absorbed into DSP macs/row_lane[4].col_lane[7].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[5].col_lane[0].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].a_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[0].product_q_reg.
+DSP Report: register banks[0].b_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[0].product_q_reg.
+DSP Report: register macs/row_lane[5].col_lane[0].product_q_reg is absorbed into DSP macs/row_lane[5].col_lane[0].product_q_reg.
+DSP Report: operator macs/row_lane[5].col_lane[0].product_q0 is absorbed into DSP macs/row_lane[5].col_lane[0].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[5].col_lane[1].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].a_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[1].product_q_reg.
+DSP Report: register banks[1].b_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[1].product_q_reg.
+DSP Report: register macs/row_lane[5].col_lane[1].product_q_reg is absorbed into DSP macs/row_lane[5].col_lane[1].product_q_reg.
+DSP Report: operator macs/row_lane[5].col_lane[1].product_q0 is absorbed into DSP macs/row_lane[5].col_lane[1].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[5].col_lane[2].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].a_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[2].product_q_reg.
+DSP Report: register banks[2].b_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[2].product_q_reg.
+DSP Report: register macs/row_lane[5].col_lane[2].product_q_reg is absorbed into DSP macs/row_lane[5].col_lane[2].product_q_reg.
+DSP Report: operator macs/row_lane[5].col_lane[2].product_q0 is absorbed into DSP macs/row_lane[5].col_lane[2].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[5].col_lane[3].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].a_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[3].product_q_reg.
+DSP Report: register banks[3].b_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[3].product_q_reg.
+DSP Report: register macs/row_lane[5].col_lane[3].product_q_reg is absorbed into DSP macs/row_lane[5].col_lane[3].product_q_reg.
+DSP Report: operator macs/row_lane[5].col_lane[3].product_q0 is absorbed into DSP macs/row_lane[5].col_lane[3].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[5].col_lane[4].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].a_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[4].product_q_reg.
+DSP Report: register banks[4].b_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[4].product_q_reg.
+DSP Report: register macs/row_lane[5].col_lane[4].product_q_reg is absorbed into DSP macs/row_lane[5].col_lane[4].product_q_reg.
+DSP Report: operator macs/row_lane[5].col_lane[4].product_q0 is absorbed into DSP macs/row_lane[5].col_lane[4].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[5].col_lane[5].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[5].b_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[5].product_q_reg.
+DSP Report: register banks[5].a_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[5].product_q_reg.
+DSP Report: register macs/row_lane[5].col_lane[5].product_q_reg is absorbed into DSP macs/row_lane[5].col_lane[5].product_q_reg.
+DSP Report: operator macs/row_lane[5].col_lane[5].product_q0 is absorbed into DSP macs/row_lane[5].col_lane[5].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[5].col_lane[6].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].b_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[6].product_q_reg.
+DSP Report: register banks[5].a_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[6].product_q_reg.
+DSP Report: register macs/row_lane[5].col_lane[6].product_q_reg is absorbed into DSP macs/row_lane[5].col_lane[6].product_q_reg.
+DSP Report: operator macs/row_lane[5].col_lane[6].product_q0 is absorbed into DSP macs/row_lane[5].col_lane[6].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[5].col_lane[7].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].b_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[7].product_q_reg.
+DSP Report: register banks[5].a_diff_reg is absorbed into DSP macs/row_lane[5].col_lane[7].product_q_reg.
+DSP Report: register macs/row_lane[5].col_lane[7].product_q_reg is absorbed into DSP macs/row_lane[5].col_lane[7].product_q_reg.
+DSP Report: operator macs/row_lane[5].col_lane[7].product_q0 is absorbed into DSP macs/row_lane[5].col_lane[7].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[6].col_lane[0].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].a_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[0].product_q_reg.
+DSP Report: register banks[0].b_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[0].product_q_reg.
+DSP Report: register macs/row_lane[6].col_lane[0].product_q_reg is absorbed into DSP macs/row_lane[6].col_lane[0].product_q_reg.
+DSP Report: operator macs/row_lane[6].col_lane[0].product_q0 is absorbed into DSP macs/row_lane[6].col_lane[0].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[6].col_lane[1].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].a_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[1].product_q_reg.
+DSP Report: register banks[1].b_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[1].product_q_reg.
+DSP Report: register macs/row_lane[6].col_lane[1].product_q_reg is absorbed into DSP macs/row_lane[6].col_lane[1].product_q_reg.
+DSP Report: operator macs/row_lane[6].col_lane[1].product_q0 is absorbed into DSP macs/row_lane[6].col_lane[1].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[6].col_lane[2].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].a_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[2].product_q_reg.
+DSP Report: register banks[2].b_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[2].product_q_reg.
+DSP Report: register macs/row_lane[6].col_lane[2].product_q_reg is absorbed into DSP macs/row_lane[6].col_lane[2].product_q_reg.
+DSP Report: operator macs/row_lane[6].col_lane[2].product_q0 is absorbed into DSP macs/row_lane[6].col_lane[2].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[6].col_lane[3].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].a_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[3].product_q_reg.
+DSP Report: register banks[3].b_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[3].product_q_reg.
+DSP Report: register macs/row_lane[6].col_lane[3].product_q_reg is absorbed into DSP macs/row_lane[6].col_lane[3].product_q_reg.
+DSP Report: operator macs/row_lane[6].col_lane[3].product_q0 is absorbed into DSP macs/row_lane[6].col_lane[3].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[6].col_lane[4].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].a_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[4].product_q_reg.
+DSP Report: register banks[4].b_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[4].product_q_reg.
+DSP Report: register macs/row_lane[6].col_lane[4].product_q_reg is absorbed into DSP macs/row_lane[6].col_lane[4].product_q_reg.
+DSP Report: operator macs/row_lane[6].col_lane[4].product_q0 is absorbed into DSP macs/row_lane[6].col_lane[4].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[6].col_lane[5].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].a_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[5].product_q_reg.
+DSP Report: register banks[5].b_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[5].product_q_reg.
+DSP Report: register macs/row_lane[6].col_lane[5].product_q_reg is absorbed into DSP macs/row_lane[6].col_lane[5].product_q_reg.
+DSP Report: operator macs/row_lane[6].col_lane[5].product_q0 is absorbed into DSP macs/row_lane[6].col_lane[5].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[6].col_lane[6].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[6].b_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[6].product_q_reg.
+DSP Report: register banks[6].a_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[6].product_q_reg.
+DSP Report: register macs/row_lane[6].col_lane[6].product_q_reg is absorbed into DSP macs/row_lane[6].col_lane[6].product_q_reg.
+DSP Report: operator macs/row_lane[6].col_lane[6].product_q0 is absorbed into DSP macs/row_lane[6].col_lane[6].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[6].col_lane[7].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].b_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[7].product_q_reg.
+DSP Report: register banks[6].a_diff_reg is absorbed into DSP macs/row_lane[6].col_lane[7].product_q_reg.
+DSP Report: register macs/row_lane[6].col_lane[7].product_q_reg is absorbed into DSP macs/row_lane[6].col_lane[7].product_q_reg.
+DSP Report: operator macs/row_lane[6].col_lane[7].product_q0 is absorbed into DSP macs/row_lane[6].col_lane[7].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[7].col_lane[0].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].a_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[0].product_q_reg.
+DSP Report: register banks[0].b_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[0].product_q_reg.
+DSP Report: register macs/row_lane[7].col_lane[0].product_q_reg is absorbed into DSP macs/row_lane[7].col_lane[0].product_q_reg.
+DSP Report: operator macs/row_lane[7].col_lane[0].product_q0 is absorbed into DSP macs/row_lane[7].col_lane[0].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[7].col_lane[1].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].a_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[1].product_q_reg.
+DSP Report: register banks[1].b_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[1].product_q_reg.
+DSP Report: register macs/row_lane[7].col_lane[1].product_q_reg is absorbed into DSP macs/row_lane[7].col_lane[1].product_q_reg.
+DSP Report: operator macs/row_lane[7].col_lane[1].product_q0 is absorbed into DSP macs/row_lane[7].col_lane[1].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[7].col_lane[2].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].a_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[2].product_q_reg.
+DSP Report: register banks[2].b_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[2].product_q_reg.
+DSP Report: register macs/row_lane[7].col_lane[2].product_q_reg is absorbed into DSP macs/row_lane[7].col_lane[2].product_q_reg.
+DSP Report: operator macs/row_lane[7].col_lane[2].product_q0 is absorbed into DSP macs/row_lane[7].col_lane[2].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[7].col_lane[3].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].a_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[3].product_q_reg.
+DSP Report: register banks[3].b_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[3].product_q_reg.
+DSP Report: register macs/row_lane[7].col_lane[3].product_q_reg is absorbed into DSP macs/row_lane[7].col_lane[3].product_q_reg.
+DSP Report: operator macs/row_lane[7].col_lane[3].product_q0 is absorbed into DSP macs/row_lane[7].col_lane[3].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[7].col_lane[4].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].a_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[4].product_q_reg.
+DSP Report: register banks[4].b_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[4].product_q_reg.
+DSP Report: register macs/row_lane[7].col_lane[4].product_q_reg is absorbed into DSP macs/row_lane[7].col_lane[4].product_q_reg.
+DSP Report: operator macs/row_lane[7].col_lane[4].product_q0 is absorbed into DSP macs/row_lane[7].col_lane[4].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[7].col_lane[5].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].a_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[5].product_q_reg.
+DSP Report: register banks[5].b_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[5].product_q_reg.
+DSP Report: register macs/row_lane[7].col_lane[5].product_q_reg is absorbed into DSP macs/row_lane[7].col_lane[5].product_q_reg.
+DSP Report: operator macs/row_lane[7].col_lane[5].product_q0 is absorbed into DSP macs/row_lane[7].col_lane[5].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[7].col_lane[6].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].a_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[6].product_q_reg.
+DSP Report: register banks[6].b_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[6].product_q_reg.
+DSP Report: register macs/row_lane[7].col_lane[6].product_q_reg is absorbed into DSP macs/row_lane[7].col_lane[6].product_q_reg.
+DSP Report: operator macs/row_lane[7].col_lane[6].product_q0 is absorbed into DSP macs/row_lane[7].col_lane[6].product_q_reg.
+DSP Report: Generating DSP macs/row_lane[7].col_lane[7].product_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register banks[7].b_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[7].product_q_reg.
+DSP Report: register banks[7].a_diff_reg is absorbed into DSP macs/row_lane[7].col_lane[7].product_q_reg.
+DSP Report: register macs/row_lane[7].col_lane[7].product_q_reg is absorbed into DSP macs/row_lane[7].col_lane[7].product_q_reg.
+DSP Report: operator macs/row_lane[7].col_lane[7].product_q0 is absorbed into DSP macs/row_lane[7].col_lane[7].product_q_reg.
+INFO: [Synth 8-6904] The RAM "compute_top/queue/tail_reg" of size (depth=8 x width=39) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[0].a_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[0].b_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[1].b_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[2].b_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[3].b_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[4].b_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[5].b_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[6].b_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[7].b_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[1].a_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[2].a_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[3].a_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[4].a_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[5].a_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[6].a_mem_reg"
+INFO: [Synth 8-7030] Implemented Non-Cascaded Block Ram (cascade_height = 1) of width 8 for RAM "compute_top/banks[7].a_mem_reg"
+INFO: [Synth 8-6904] The RAM "compute_top/queue/tail_reg" of size (depth=8 x width=39) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:26 . Memory (MB): peak = 3338.191 ; gain = 669.125 ; free physical = 20688 ; free virtual = 43143
+---------------------------------------------------------------------------------
+ Sort Area is  macs/row_lane[0].col_lane[0].product_q_reg_0 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[0].col_lane[1].product_q_reg_2 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[0].col_lane[2].product_q_reg_3 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[0].col_lane[3].product_q_reg_4 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[0].col_lane[4].product_q_reg_5 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[0].col_lane[5].product_q_reg_6 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[0].col_lane[6].product_q_reg_7 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[0].col_lane[7].product_q_reg_8 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[1].col_lane[0].product_q_reg_9 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[1].col_lane[1].product_q_reg_a : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[1].col_lane[2].product_q_reg_b : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[1].col_lane[3].product_q_reg_c : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[1].col_lane[4].product_q_reg_d : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[1].col_lane[5].product_q_reg_e : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[1].col_lane[6].product_q_reg_f : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[1].col_lane[7].product_q_reg_10 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[2].col_lane[0].product_q_reg_11 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[2].col_lane[1].product_q_reg_12 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[2].col_lane[2].product_q_reg_13 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[2].col_lane[3].product_q_reg_14 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[2].col_lane[4].product_q_reg_15 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[2].col_lane[5].product_q_reg_16 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[2].col_lane[6].product_q_reg_17 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[2].col_lane[7].product_q_reg_18 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[3].col_lane[0].product_q_reg_19 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[3].col_lane[1].product_q_reg_1a : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[3].col_lane[2].product_q_reg_1b : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[3].col_lane[3].product_q_reg_1c : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[3].col_lane[4].product_q_reg_1d : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[3].col_lane[5].product_q_reg_1e : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[3].col_lane[6].product_q_reg_1f : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[3].col_lane[7].product_q_reg_20 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[4].col_lane[0].product_q_reg_21 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[4].col_lane[1].product_q_reg_22 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[4].col_lane[2].product_q_reg_23 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[4].col_lane[3].product_q_reg_24 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[4].col_lane[4].product_q_reg_25 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[4].col_lane[5].product_q_reg_26 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[4].col_lane[6].product_q_reg_27 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[4].col_lane[7].product_q_reg_28 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[5].col_lane[0].product_q_reg_29 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[5].col_lane[1].product_q_reg_2a : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[5].col_lane[2].product_q_reg_2b : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[5].col_lane[3].product_q_reg_2c : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[5].col_lane[4].product_q_reg_2d : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[5].col_lane[5].product_q_reg_2e : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[5].col_lane[6].product_q_reg_2f : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[5].col_lane[7].product_q_reg_30 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[6].col_lane[0].product_q_reg_31 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[6].col_lane[1].product_q_reg_32 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[6].col_lane[2].product_q_reg_33 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[6].col_lane[3].product_q_reg_34 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[6].col_lane[4].product_q_reg_35 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[6].col_lane[5].product_q_reg_36 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[6].col_lane[6].product_q_reg_37 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[6].col_lane[7].product_q_reg_38 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[7].col_lane[0].product_q_reg_39 : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[7].col_lane[1].product_q_reg_3a : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[7].col_lane[2].product_q_reg_3b : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[7].col_lane[3].product_q_reg_3c : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[7].col_lane[4].product_q_reg_3d : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[7].col_lane[5].product_q_reg_3e : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[7].col_lane[6].product_q_reg_3f : 0 0 : 616 616 : Used 1 time 100
+ Sort Area is  macs/row_lane[7].col_lane[7].product_q_reg_40 : 0 0 : 616 616 : Used 1 time 100
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++------------+--------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name | RTL Object         | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights | 
++------------+--------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|compute_top | banks[0].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[0].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[1].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[2].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[3].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[4].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[5].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[6].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[7].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[1].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[2].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[3].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[4].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[5].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[6].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[7].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
++------------+--------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+----------------+-----------+----------------------+---------------+
+|Module Name | RTL Object     | Inference | Size (Depth x Width) | Primitives    | 
++------------+----------------+-----------+----------------------+---------------+
+|compute_top | queue/tail_reg | Implied   | 8 x 39               | RAM32M16 x 3  | 
++------------+----------------+-----------+----------------------+---------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|compute_top | (A2*B2)'    | 9      | 9      | -      | -      | 18     | 1    | 1    | -    | -    | -     | 1    | 0    | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:35 ; elapsed = 00:00:36 . Memory (MB): peak = 3646.438 ; gain = 977.371 ; free physical = 20302 ; free virtual = 42772
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 3760.625 ; gain = 1091.559 ; free physical = 20178 ; free virtual = 42649
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++------------+--------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name | RTL Object         | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights | 
++------------+--------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|compute_top | banks[0].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[0].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[1].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[2].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[3].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[4].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[5].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[6].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[7].b_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[1].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[2].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[3].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[4].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[5].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[6].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
+|compute_top | banks[7].a_mem_reg | 128 x 8(WRITE_FIRST)   |   | R | 128 x 8(READ_FIRST)    | W |   | Port A and B     | 1      | 0      | 1               | 
++------------+--------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+
+Distributed RAM: Final Mapping Report
++------------+----------------+-----------+----------------------+---------------+
+|Module Name | RTL Object     | Inference | Size (Depth x Width) | Primitives    | 
++------------+----------------+-----------+----------------------+---------------+
+|compute_top | queue/tail_reg | Implied   | 8 x 39               | RAM32M16 x 3  | 
++------------+----------------+-----------+----------------------+---------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance banks[0].a_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[0].b_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[1].b_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[2].b_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[3].b_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[4].b_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[5].b_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[6].b_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[7].b_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[1].a_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[2].a_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[3].a_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[4].a_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[5].a_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[6].a_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance banks[7].a_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:45 ; elapsed = 00:00:46 . Memory (MB): peak = 3760.625 ; gain = 1091.559 ; free physical = 20174 ; free virtual = 42645
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 3760.625 ; gain = 1091.559 ; free physical = 20173 ; free virtual = 42644
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:49 ; elapsed = 00:00:51 . Memory (MB): peak = 3760.625 ; gain = 1091.559 ; free physical = 20173 ; free virtual = 42644
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:52 ; elapsed = 00:00:53 . Memory (MB): peak = 3760.625 ; gain = 1091.559 ; free physical = 20173 ; free virtual = 42644
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:52 ; elapsed = 00:00:53 . Memory (MB): peak = 3760.625 ; gain = 1091.559 ; free physical = 20173 ; free virtual = 42644
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:52 ; elapsed = 00:00:53 . Memory (MB): peak = 3760.625 ; gain = 1091.559 ; free physical = 20173 ; free virtual = 42644
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:52 ; elapsed = 00:00:53 . Memory (MB): peak = 3760.625 ; gain = 1091.559 ; free physical = 20173 ; free virtual = 42644
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++------------+-------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name | RTL Name          | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++------------+-------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|compute_top | macs/last_q_reg   | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|compute_top | macs/first_q_reg  | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|compute_top | coord_q_reg[3][4] | 3      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|compute_top | coord_q_reg[3][3] | 4      | 2     | NO           | NO                 | YES               | 2      | 0       | 
++------------+-------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|compute_top | (A'*B')'    | 30     | 18     | -      | -      | 18     | 1    | 1    | -    | -    | -     | 0    | 1    | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |CARRY8          |   293|
+|2     |DSP_ALU         |    64|
+|3     |DSP_A_B_DATA    |    64|
+|4     |DSP_C_DATA      |    64|
+|5     |DSP_MULTIPLIER  |    64|
+|6     |DSP_M_DATA      |    64|
+|7     |DSP_OUTPUT      |    64|
+|8     |DSP_PREADD      |    64|
+|9     |DSP_PREADD_DATA |    64|
+|10    |LUT1            |    11|
+|11    |LUT2            |   168|
+|12    |LUT3            |  1650|
+|13    |LUT4            |    15|
+|14    |LUT5            |    43|
+|15    |LUT6            |   607|
+|16    |MUXF7           |    32|
+|17    |RAM32M16        |     3|
+|18    |RAMB18E2        |    16|
+|19    |SRL16E          |     6|
+|20    |FDRE            |  2755|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:52 ; elapsed = 00:00:53 . Memory (MB): peak = 3760.625 ; gain = 1091.559 ; free physical = 20173 ; free virtual = 42644
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:45 ; elapsed = 00:00:46 . Memory (MB): peak = 3760.625 ; gain = 925.930 ; free physical = 20170 ; free virtual = 42641
+Synthesis Optimization Complete : Time (s): cpu = 00:00:52 ; elapsed = 00:00:53 . Memory (MB): peak = 3760.633 ; gain = 1091.559 ; free physical = 20170 ; free virtual = 42641
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.07 . Memory (MB): peak = 3768.625 ; gain = 0.000 ; free physical = 20457 ; free virtual = 42928
+INFO: [Netlist 29-17] Analyzing 392 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/constraints.xdc]
+WARNING: [Vivado 12-2489] -period contains time 2.857143 which will be rounded to 2.857 to ensure it is an integer multiple of 1 picosecond [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/constraints.xdc:1]
+create_clock: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3896.555 ; gain = 48.531 ; free physical = 20390 ; free virtual = 42862
+Finished Parsing XDC File [/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/constraints.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3896.555 ; gain = 0.000 ; free physical = 20387 ; free virtual = 42859
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 67 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 64 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 3 instances
+
+Synth Design complete | Checksum: eea640bc
+[environment detail omitted]
+61 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:13 ; elapsed = 00:01:12 . Memory (MB): peak = 3896.590 ; gain = 2572.273 ; free physical = 20386 ; free virtual = 42857
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3503.183; main = 3283.514; forked = 425.512
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4750.340; main = 3896.559; forked = 989.711
+Command: opt_design
+[environment detail omitted]
+[environment detail omitted]
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 4047.398 ; gain = 76.906 ; free physical = 20366 ; free virtual = 42838
+
+Starting Cache Timing Information Task
+Ending Cache Timing Information Task | Checksum: 1a48de6a6
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4047.398 ; gain = 0.000 ; free physical = 20365 ; free virtual = 42838
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 1a48de6a6
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20270 ; free virtual = 42743
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 1a48de6a6
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20270 ; free virtual = 42743
+Phase 1 Initialization | Checksum: 1a48de6a6
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20270 ; free virtual = 42743
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: 1a48de6a6
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.44 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20270 ; free virtual = 42743
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: 1a48de6a6
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.46 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20268 ; free virtual = 42740
+Phase 2 Timer Update And Timing Data Collection | Checksum: 1a48de6a6
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.46 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20268 ; free virtual = 42740
+
+Phase 3 Retarget
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 13dbb387b
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.57 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20268 ; free virtual = 42740
+Retarget | Checksum: 13dbb387b
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 0 cells
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 13dbb387b
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.62 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20268 ; free virtual = 42740
+Constant propagation | Checksum: 13dbb387b
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 5 Sweep
+Phase 5 Sweep | Checksum: 192c616db
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.82 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20268 ; free virtual = 42740
+Sweep | Checksum: 192c616db
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 0 cells
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-1077] Phase BUFG optimization inserted 0 global clock buffer(s) for CLOCK_LOW_FANOUT.
+Phase 6 BUFG optimization | Checksum: 192c616db
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.88 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20268 ; free virtual = 42740
+BUFG optimization | Checksum: 192c616db
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 192c616db
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.88 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20268 ; free virtual = 42740
+Shift Register Optimization | Checksum: 192c616db
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 192c616db
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.97 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20268 ; free virtual = 42740
+Post Processing Netlist | Checksum: 192c616db
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 18637e72b
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20269 ; free virtual = 42741
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20269 ; free virtual = 42741
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 18637e72b
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20269 ; free virtual = 42741
+Phase 9 Finalization | Checksum: 18637e72b
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20269 ; free virtual = 42741
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               0  |               0  |                                              0  |
+|  Constant propagation         |               0  |               0  |                                              0  |
+|  Sweep                        |               0  |               0  |                                              0  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 18637e72b
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20269 ; free virtual = 42741
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4101.367 ; gain = 0.000 ; free physical = 20269 ; free virtual = 42741
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 16 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 16 WE to EN ports
+Number of BRAM Ports augmented: 0 newly gated: 16 Total Ports: 32
+Ending PowerOpt Patch Enables Task | Checksum: 19dbc8df5
+
+Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.1 . Memory (MB): peak = 4285.430 ; gain = 0.000 ; free physical = 20223 ; free virtual = 42700
+Ending Power Optimization Task | Checksum: 19dbc8df5
+
+Time (s): cpu = 00:00:13 ; elapsed = 00:00:05 . Memory (MB): peak = 4285.430 ; gain = 184.062 ; free physical = 20223 ; free virtual = 42700
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 19dbc8df5
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4285.430 ; gain = 0.000 ; free physical = 20223 ; free virtual = 42700
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4285.430 ; gain = 0.000 ; free physical = 20223 ; free virtual = 42700
+Ending Netlist Obfuscation Task | Checksum: 1ca66bce2
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4285.430 ; gain = 0.000 ; free physical = 20223 ; free virtual = 42700
+[environment detail omitted]
+86 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:22 ; elapsed = 00:00:10 . Memory (MB): peak = 4285.430 ; gain = 314.938 ; free physical = 20223 ; free virtual = 42700
+Command: place_design
+[environment detail omitted]
+[environment detail omitted]
+[environment detail omitted]
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4285.430 ; gain = 0.000 ; free physical = 20224 ; free virtual = 42701
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: f4be79d0
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4285.430 ; gain = 0.000 ; free physical = 20224 ; free virtual = 42701
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4285.430 ; gain = 0.000 ; free physical = 20224 ; free virtual = 42701
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: fe8d4e81
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:25 . Memory (MB): peak = 4645.074 ; gain = 359.645 ; free physical = 19777 ; free virtual = 42254
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 1bc1ee860
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:30 . Memory (MB): peak = 4968.090 ; gain = 682.660 ; free physical = 19378 ; free virtual = 41855
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 1bc1ee860
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:30 . Memory (MB): peak = 4968.090 ; gain = 682.660 ; free physical = 19378 ; free virtual = 41855
+Phase 1 Placer Initialization | Checksum: 1bc1ee860
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:30 . Memory (MB): peak = 4968.090 ; gain = 682.660 ; free physical = 19378 ; free virtual = 41855
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+
+Phase 2.1.1 Partition Driven Placement
+
+Phase 2.1.1.1 PBP: Partition Driven Placement
+Phase 2.1.1.1 PBP: Partition Driven Placement | Checksum: 176c3ad8e
+
+Time (s): cpu = 00:00:45 ; elapsed = 00:00:32 . Memory (MB): peak = 4968.090 ; gain = 682.660 ; free physical = 19360 ; free virtual = 41837
+
+Phase 2.1.1.2 PBP: Clock Region Placement
+INFO: [Place 30-3164] Check ILP status : ILP-based clock placer is skipped.
+Phase 2.1.1.2 PBP: Clock Region Placement | Checksum: 176c3ad8e
+
+Time (s): cpu = 00:00:45 ; elapsed = 00:00:32 . Memory (MB): peak = 4968.090 ; gain = 682.660 ; free physical = 19360 ; free virtual = 41837
+
+Phase 2.1.1.3 PBP: Compute Congestion
+Phase 2.1.1.3 PBP: Compute Congestion | Checksum: 176c3ad8e
+
+Time (s): cpu = 00:01:14 ; elapsed = 00:00:42 . Memory (MB): peak = 5281.074 ; gain = 995.645 ; free physical = 18831 ; free virtual = 41327
+
+Phase 2.1.1.4 PBP: UpdateTiming
+Phase 2.1.1.4 PBP: UpdateTiming | Checksum: 12ea80c7e
+
+Time (s): cpu = 00:01:15 ; elapsed = 00:00:42 . Memory (MB): peak = 5313.090 ; gain = 1027.660 ; free physical = 18832 ; free virtual = 41327
+
+Phase 2.1.1.5 PBP: Add part constraints
+Phase 2.1.1.5 PBP: Add part constraints | Checksum: 12ea80c7e
+
+Time (s): cpu = 00:01:15 ; elapsed = 00:00:42 . Memory (MB): peak = 5313.090 ; gain = 1027.660 ; free physical = 18832 ; free virtual = 41327
+Phase 2.1.1 Partition Driven Placement | Checksum: 12ea80c7e
+
+Time (s): cpu = 00:01:15 ; elapsed = 00:00:42 . Memory (MB): peak = 5313.090 ; gain = 1027.660 ; free physical = 18832 ; free virtual = 41327
+Phase 2.1 Floorplanning | Checksum: 12ea80c7e
+
+Time (s): cpu = 00:01:15 ; elapsed = 00:00:42 . Memory (MB): peak = 5313.090 ; gain = 1027.660 ; free physical = 18832 ; free virtual = 41327
+
+Phase 2.2 Physical Synthesis After Floorplan
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 5313.090 ; gain = 0.000 ; free physical = 18832 ; free virtual = 41327
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                         |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|  PSIP Post Floorplan SLR Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.2 Physical Synthesis After Floorplan | Checksum: 12ea80c7e
+
+Time (s): cpu = 00:01:15 ; elapsed = 00:00:42 . Memory (MB): peak = 5313.090 ; gain = 1027.660 ; free physical = 18832 ; free virtual = 41327
+
+Phase 2.3 Update Timing before SLR Path Opt
+Phase 2.3 Update Timing before SLR Path Opt | Checksum: 12ea80c7e
+
+Time (s): cpu = 00:01:15 ; elapsed = 00:00:42 . Memory (MB): peak = 5313.090 ; gain = 1027.660 ; free physical = 18832 ; free virtual = 41327
+
+Phase 2.4 Post-Processing in Floorplanning
+Phase 2.4 Post-Processing in Floorplanning | Checksum: 12ea80c7e
+
+Time (s): cpu = 00:01:16 ; elapsed = 00:00:42 . Memory (MB): peak = 5313.090 ; gain = 1027.660 ; free physical = 18832 ; free virtual = 41327
+
+Phase 2.5 Global Placement Core
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 2018fa927
+
+Time (s): cpu = 00:02:39 ; elapsed = 00:01:18 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23732 ; free virtual = 46227
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 38 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 17 nets or LUTs. Breaked 0 LUT, combined 17 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-1030] Pass 1. Identified 2 candidate driver sets for equivalent driver rewiring.
+INFO: [Physopt 32-661] Optimized 2 nets.  Re-placed 9 instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 2 nets or cells. Created 0 new cell, deleted 0 existing cell and moved 9 existing cells
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5875.121 ; gain = 0.000 ; free physical = 23732 ; free virtual = 46227
+INFO: [Physopt 32-76] Pass 1. Identified 2 candidate nets for fanout optimization.
+INFO: [Physopt 32-81] Processed net macs/val_q. Replicated 8 times.
+INFO: [Physopt 32-81] Processed net macs/first_q. Replicated 8 times.
+INFO: [Physopt 32-232] Optimized 2 nets. Created 16 new instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 2 nets or cells. Created 16 new cells, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 5875.121 ; gain = 0.000 ; free physical = 23731 ; free virtual = 46226
+INFO: [Physopt 32-457] Pass 1. Identified 50 candidate cells for DSP register optimization.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[1].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[1].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[3].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[1].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[6].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[6].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[1].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[3].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[3].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[3].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[1].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[3].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[3].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[1].col_lane[6].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[5].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[1].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[1].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[1].col_lane[5].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[3].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[1].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[3].col_lane[1].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[6].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[3].col_lane[6].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-457] Pass 2. Identified 48 candidate cells for DSP register optimization.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[5].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[6].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[6].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[1].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[1].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[5].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[5].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[1].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[5].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[6].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[1].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[3].col_lane[5].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[1].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[0].col_lane[6].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[1].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[0].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[5].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[7].col_lane[2].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[6].col_lane[6].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[4].col_lane[1].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[3].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[5].col_lane[7].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell macs/row_lane[2].col_lane[4].product_q_reg. 9 registers were pushed out.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 91 nets or cells. Created 819 new cells, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.09 . Memory (MB): peak = 5875.121 ; gain = 0.000 ; free physical = 23715 ; free virtual = 46210
+INFO: [Physopt 32-670] No setup violation found.  Shift Register to Pipeline Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5875.121 ; gain = 0.000 ; free physical = 23699 ; free virtual = 46195
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |             17  |                    17  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Equivalent Driver Rewiring                       |            0  |              0  |                     2  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |           16  |              0  |                     2  |           0  |           1  |  00:00:01  |
+|  DSP Register                                     |          819  |              0  |                    91  |           0  |           1  |  00:00:09  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |          835  |             17  |                   112  |           0  |           6  |  00:00:10  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: 2170d2eaa
+
+Time (s): cpu = 00:02:51 ; elapsed = 00:01:29 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23697 ; free virtual = 46193
+Phase 2.5 Global Placement Core | Checksum: 14f2b33ab
+
+Time (s): cpu = 00:03:54 ; elapsed = 00:01:51 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23534 ; free virtual = 46030
+Phase 2 Global Placement | Checksum: 14f2b33ab
+
+Time (s): cpu = 00:03:54 ; elapsed = 00:01:51 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23534 ; free virtual = 46030
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 165ddcd26
+
+Time (s): cpu = 00:04:25 ; elapsed = 00:02:02 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23480 ; free virtual = 45976
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 275929a4c
+
+Time (s): cpu = 00:04:26 ; elapsed = 00:02:03 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23474 ; free virtual = 45970
+
+Phase 3.3 Small Shape DP
+
+Phase 3.3.1 Small Shape Clustering
+Phase 3.3.1 Small Shape Clustering | Checksum: 1e212e683
+
+Time (s): cpu = 00:04:56 ; elapsed = 00:02:13 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23356 ; free virtual = 45852
+
+Phase 3.3.2 Slice Area Swap
+
+Phase 3.3.2.1 Slice Area Swap Initial
+Phase 3.3.2.1 Slice Area Swap Initial | Checksum: 1af4c0ce7
+
+Time (s): cpu = 00:04:58 ; elapsed = 00:02:14 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23361 ; free virtual = 45857
+Phase 3.3.2 Slice Area Swap | Checksum: 294154c03
+
+Time (s): cpu = 00:04:59 ; elapsed = 00:02:15 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23331 ; free virtual = 45827
+Phase 3.3 Small Shape DP | Checksum: 2268c8eac
+
+Time (s): cpu = 00:05:00 ; elapsed = 00:02:16 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23328 ; free virtual = 45824
+
+Phase 3.4 Re-assign LUT pins
+Phase 3.4 Re-assign LUT pins | Checksum: 1aec0f9af
+
+Time (s): cpu = 00:05:00 ; elapsed = 00:02:16 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23327 ; free virtual = 45822
+
+Phase 3.5 Pipeline Register Optimization
+Phase 3.5 Pipeline Register Optimization | Checksum: 1bc046674
+
+Time (s): cpu = 00:05:00 ; elapsed = 00:02:16 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23327 ; free virtual = 45822
+Phase 3 Detail Placement | Checksum: 1bc046674
+
+Time (s): cpu = 00:05:00 ; elapsed = 00:02:16 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23327 ; free virtual = 45822
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 156d628cb
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.118 | TNS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: e946737e
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.46 . Memory (MB): peak = 5875.121 ; gain = 0.000 ; free physical = 23225 ; free virtual = 45721
+INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: e946737e
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.74 . Memory (MB): peak = 5875.121 ; gain = 0.000 ; free physical = 23221 ; free virtual = 45717
+Phase 4.1.1.1 BUFG Insertion | Checksum: 156d628cb
+
+Time (s): cpu = 00:05:44 ; elapsed = 00:02:30 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23221 ; free virtual = 45717
+
+Phase 4.1.1.2 BUFG Replication
+INFO: [Place 46-63] BUFG replication identified 0 candidate nets: Replicated nets: 0, Replicated BUFGs: 0, Replicated BUFG Driver: 0, moved BUFGs: 0, Skipped due to Placement / Routing Conflict: 0, Skipped due to Timing: 0, Skipped due to constraints: 0
+Phase 4.1.1.2 BUFG Replication | Checksum: 156d628cb
+
+Time (s): cpu = 00:05:45 ; elapsed = 00:02:31 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 23220 ; free virtual = 45716
+
+Phase 4.1.1.3 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=0.233. For the most accurate timing information please run report_timing.
+Phase 4.1.1.3 Post Placement Timing Optimization | Checksum: ec2edc44
+
+Time (s): cpu = 00:07:34 ; elapsed = 00:04:17 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 22042 ; free virtual = 44556
+
+Phase 4.1.1.4 Replication
+INFO: [Place 46-19] Post Replication Timing Summary WNS=0.233. For the most accurate timing information please run report_timing.
+Phase 4.1.1.4 Replication | Checksum: ec2edc44
+
+Time (s): cpu = 00:07:34 ; elapsed = 00:04:18 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 22047 ; free virtual = 44561
+
+Time (s): cpu = 00:07:34 ; elapsed = 00:04:18 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 22046 ; free virtual = 44560
+Phase 4.1 Post Commit Optimization | Checksum: ec2edc44
+
+Time (s): cpu = 00:07:34 ; elapsed = 00:04:18 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 22041 ; free virtual = 44555
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: ec2edc44
+
+Time (s): cpu = 00:08:32 ; elapsed = 00:04:56 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 21664 ; free virtual = 44179
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                2x2|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+
+SLR0:
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+
+SLR1:
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+
+SLR2:
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                2x2|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: ec2edc44
+
+Time (s): cpu = 00:08:32 ; elapsed = 00:04:57 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 21664 ; free virtual = 44179
+Phase 4.3 Placer Reporting | Checksum: ec2edc44
+
+Time (s): cpu = 00:08:32 ; elapsed = 00:04:57 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 21663 ; free virtual = 44178
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5875.121 ; gain = 0.000 ; free physical = 21663 ; free virtual = 44178
+
+Time (s): cpu = 00:08:32 ; elapsed = 00:04:57 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 21663 ; free virtual = 44178
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 12d3e430c
+
+Time (s): cpu = 00:08:32 ; elapsed = 00:04:57 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 21663 ; free virtual = 44177
+Ending Placer Task | Checksum: d4178937
+
+Time (s): cpu = 00:08:32 ; elapsed = 00:04:57 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 21659 ; free virtual = 44174
+217 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:08:37 ; elapsed = 00:04:58 . Memory (MB): peak = 5875.121 ; gain = 1589.691 ; free physical = 21652 ; free virtual = 44166
+Command: phys_opt_design
+[environment detail omitted]
+[environment detail omitted]
+
+Starting Initial Update Timing Task
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:01 . Memory (MB): peak = 5875.121 ; gain = 0.000 ; free physical = 21696 ; free virtual = 44210
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. Skipping all physical synthesis optimizations.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+[environment detail omitted]
+221 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+Command: route_design
+[environment detail omitted]
+[environment detail omitted]
+Running DRC as a precondition to command route_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 52014a2c ConstDB: 0 ShapeSum: 82163f0b RouteDB: 0
+Nodegraph reading from file.  Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 5942.152 ; gain = 0.000 ; free physical = 21577 ; free virtual = 44092
+WARNING: [Route 35-197] Clock port "clk" does not have an associated HD.CLK_SRC. Without this constraint, timing analysis may not be accurate and upstream checks cannot be done to ensure correct clock placement.
+WARNING: [Route 35-198] Port "load_data[8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[29]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[29]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[19]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[19]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[22]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[22]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[18]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[18]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[21]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[21]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[31]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[31]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[28]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[28]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[30]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[30]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[24]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[24]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[17]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[17]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[25]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[25]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[26]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[26]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[16]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[16]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[27]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[27]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[20]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[20]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[23]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[23]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "rst" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "rst". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_kind[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_kind[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_data[2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_data[2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "out_ready" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "out_ready". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_valid" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_valid". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_addr[7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_addr[7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "load_kind[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "load_kind[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "start_valid" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "start_valid". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "job_tag[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "job_tag[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+Post Restoration Checksum: NetGraph: 34fb7f88 | NumContArr: 4fc983f7 | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 20a16f8b9
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:12 . Memory (MB): peak = 5942.152 ; gain = 0.000 ; free physical = 21507 ; free virtual = 44023
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 20a16f8b9
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:12 . Memory (MB): peak = 5942.152 ; gain = 0.000 ; free physical = 21507 ; free virtual = 44023
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 20a16f8b9
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:12 . Memory (MB): peak = 5942.152 ; gain = 0.000 ; free physical = 21507 ; free virtual = 44023
+
+Phase 2.3 Global Clock Net Routing
+Phase 2.3 Global Clock Net Routing | Checksum: 20a16f8b9
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:15 . Memory (MB): peak = 6248.340 ; gain = 306.188 ; free physical = 21143 ; free virtual = 43659
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 202e611b2
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:16 . Memory (MB): peak = 6248.340 ; gain = 306.188 ; free physical = 21131 ; free virtual = 43646
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.255  | TNS=0.000  | WHS=-0.076 | THS=-68.814|
+
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 5297
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 5072
+  Number of Partially Routed Nets     = 225
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 18b99fa49
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:21 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 21036 ; free virtual = 43551
+
+Phase 3 Initial Routing
+
+Phase 3.1 Global Routing
+Phase 3.1 Global Routing | Checksum: 18b99fa49
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:21 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 21025 ; free virtual = 43541
+
+Phase 3.2 Initial Net Routing
+Phase 3.2 Initial Net Routing | Checksum: 210abbea2
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:25 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20995 ; free virtual = 43510
+Phase 3 Initial Routing | Checksum: 297f6d3d2
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:25 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20995 ; free virtual = 43510
+
+Phase 4 Rip-up And Reroute
+
+Phase 4.1 Global Iteration 0
+ Number of Nodes with overlaps = 682
+ Number of Nodes with overlaps = 123
+ Number of Nodes with overlaps = 13
+ Number of Nodes with overlaps = 7
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.167  | TNS=0.000  | WHS=0.016  | THS=0.000  |
+
+Phase 4.1 Global Iteration 0 | Checksum: 1e61393b5
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:33 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20923 ; free virtual = 43439
+
+Phase 4.2 Additional Iteration for Hold
+Phase 4.2 Additional Iteration for Hold | Checksum: 15c6c6940
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:33 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20923 ; free virtual = 43439
+Phase 4 Rip-up And Reroute | Checksum: 15c6c6940
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:34 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20923 ; free virtual = 43439
+
+Phase 5 Delay and Skew Optimization
+
+Phase 5.1 Delay CleanUp
+Phase 5.1 Delay CleanUp | Checksum: 15c6c6940
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:34 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20922 ; free virtual = 43438
+
+Phase 5.2 Clock Skew Optimization
+Phase 5.2 Clock Skew Optimization | Checksum: 15c6c6940
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:34 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20922 ; free virtual = 43438
+Phase 5 Delay and Skew Optimization | Checksum: 15c6c6940
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:34 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20922 ; free virtual = 43438
+
+Phase 6 Post Hold Fix
+
+Phase 6.1 Hold Fix Iter
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 1a1053a40
+
+Time (s): cpu = 00:01:29 ; elapsed = 00:00:34 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20954 ; free virtual = 43470
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.167  | TNS=0.000  | WHS=0.016  | THS=0.000  |
+
+Phase 6.1 Hold Fix Iter | Checksum: 204ab2984
+
+Time (s): cpu = 00:01:29 ; elapsed = 00:00:34 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20954 ; free virtual = 43470
+Phase 6 Post Hold Fix | Checksum: 204ab2984
+
+Time (s): cpu = 00:01:29 ; elapsed = 00:00:34 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20954 ; free virtual = 43470
+
+Phase 7 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.0670751 %
+  Global Horizontal Routing Utilization  = 0.100136 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 7 Route finalize | Checksum: 204ab2984
+
+Time (s): cpu = 00:01:33 ; elapsed = 00:00:35 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20914 ; free virtual = 43430
+
+Phase 8 Verifying routed nets
+
+ Verification completed successfully
+Phase 8 Verifying routed nets | Checksum: 204ab2984
+
+Time (s): cpu = 00:01:33 ; elapsed = 00:00:35 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20909 ; free virtual = 43425
+
+Phase 9 Depositing Routes
+Phase 9 Depositing Routes | Checksum: 204ab2984
+
+Time (s): cpu = 00:01:34 ; elapsed = 00:00:36 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20908 ; free virtual = 43424
+
+Phase 10 Resolve XTalk
+Phase 10 Resolve XTalk | Checksum: 204ab2984
+
+Time (s): cpu = 00:01:34 ; elapsed = 00:00:36 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20908 ; free virtual = 43423
+
+Phase 11 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=0.167  | TNS=0.000  | WHS=0.016  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 11 Post Router Timing | Checksum: 204ab2984
+
+Time (s): cpu = 00:01:35 ; elapsed = 00:00:36 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20904 ; free virtual = 43419
+INFO: [Route 35-16] Router Completed Successfully
+
+Phase 12 Post-Route Event Processing
+Phase 12 Post-Route Event Processing | Checksum: 21c4acd83
+
+Time (s): cpu = 00:01:36 ; elapsed = 00:00:37 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20904 ; free virtual = 43419
+Ending Routing Task | Checksum: 21c4acd83
+
+Time (s): cpu = 00:01:36 ; elapsed = 00:00:37 . Memory (MB): peak = 6281.215 ; gain = 339.062 ; free physical = 20904 ; free virtual = 43419
+
+Routing Is Done.
+[environment detail omitted]
+238 Infos, 70 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:01:41 ; elapsed = 00:00:38 . Memory (MB): peak = 6281.215 ; gain = 406.094 ; free physical = 20904 ; free virtual = 43419
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+Command: report_power -file power.rpt
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+243 Infos, 71 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:10 ; elapsed = 00:00:08 . Memory (MB): peak = 6337.242 ; gain = 32.016 ; free physical = 20775 ; free virtual = 43291
+Command: report_drc -file drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2023.2/data/ip'.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/drc.rpt.
+report_drc completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.02 . Memory (MB): peak = 6337.242 ; gain = 0.000 ; free physical = 20717 ; free virtual = 43233
+Wrote PlaceDB: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.47 . Memory (MB): peak = 6337.242 ; gain = 0.000 ; free physical = 20691 ; free virtual = 43220
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6337.242 ; gain = 0.000 ; free physical = 20691 ; free virtual = 43220
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.15 . Memory (MB): peak = 6337.242 ; gain = 0.000 ; free physical = 20686 ; free virtual = 43217
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 6337.242 ; gain = 0.000 ; free physical = 20685 ; free virtual = 43217
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6337.242 ; gain = 0.000 ; free physical = 20682 ; free virtual = 43217
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.66 . Memory (MB): peak = 6337.242 ; gain = 0.000 ; free physical = 20682 ; free virtual = 43217
+INFO: [Common 17-1381] The checkpoint '/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261217/runs/n12-12-affine-gemm8x8/consumer-local-codex-r03/physical/implemented.dcp' has been generated.
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 17 19:33:18 2026...

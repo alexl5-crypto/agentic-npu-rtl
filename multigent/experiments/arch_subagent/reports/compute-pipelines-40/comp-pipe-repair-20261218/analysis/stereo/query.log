@@ -1,0 +1,130 @@
+#-----------------------------------------------------------
+# Vivado v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Fri Dec 18 16:02:41 2026
+# Process ID: 47
+# Current directory: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-repair-20261218/analysis/stereo
+# Command line: vivado -mode batch -source query.tcl -journal query.jou -log query.log
+# Log file: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-repair-20261218/analysis/stereo/query.log
+# Journal file: /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-repair-20261218/analysis/stereo/query.jou
+# Running On: HACC-SB1, OS: Linux, CPU Frequency: 1200.000 MHz, CPU Physical cores: 16, Host memory: 269036 MB
+#-----------------------------------------------------------
+source query.tcl
+# set_param general.maxThreads 6
+# open_checkpoint {/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-04-stereo/consumer-local-codex-r03/physical/implemented.dcp}
+Command: open_checkpoint /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-04-stereo/consumer-local-codex-r03/physical/implemented.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1341.168 ; gain = 0.000 ; free physical = 155652 ; free virtual = 227817
+INFO: [Device 21-403] Loading part xcu280-fsvh2892-2L-e
+Netlist sorting complete. Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 3420.668 ; gain = 23.719 ; free physical = 150629 ; free virtual = 222796
+INFO: [Netlist 29-17] Analyzing 4488 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 30 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.64 ; elapsed = 00:00:00.67 . Memory (MB): peak = 4878.277 ; gain = 69.953 ; free physical = 149645 ; free virtual = 221819
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.75 ; elapsed = 00:00:00.75 . Memory (MB): peak = 8545.738 ; gain = 0.000 ; free physical = 141108 ; free virtual = 213305
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 8545.738 ; gain = 0.000 ; free physical = 141114 ; free virtual = 213313
+Read PlaceDB: Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 8761.215 ; gain = 215.477 ; free physical = 146071 ; free virtual = 218263
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8761.215 ; gain = 0.000 ; free physical = 146071 ; free virtual = 218263
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 8916.652 ; gain = 155.438 ; free physical = 145225 ; free virtual = 217417
+Read Physdb Files: Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 8916.652 ; gain = 370.914 ; free physical = 145223 ; free virtual = 217416
+Restored from archive | CPU: 30.440000 secs | Memory: 760.973854 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 8916.652 ; gain = 370.914 ; free physical = 145220 ; free virtual = 217412
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 9035.684 ; gain = 0.000 ; free physical = 144962 ; free virtual = 217155
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 5122 instances were transformed.
+  BUFG => BUFGCE: 2 instances
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4480 instances
+  SRLC32E => SRL16E: 640 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2023.2 (64-bit) build 4029153
+open_checkpoint: Time (s): cpu = 00:04:04 ; elapsed = 00:02:50 . Memory (MB): peak = 9035.719 ; gain = 7694.551 ; free physical = 144968 ; free virtual = 217161
+# set ff [open paths.tsv w]
+# puts $ff [join {slack delay logic route levels source destination} "\t"]
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+get_timing_paths: Time (s): cpu = 00:06:20 ; elapsed = 00:01:49 . Memory (MB): peak = 10833.766 ; gain = 1798.047 ; free physical = 130294 ; free virtual = 202510
+# set paths [get_timing_paths -delay_type max -max_paths 10000 -nworst 1]
+# report_property [lindex $paths 0]
+Property                Type    Read-only  Value
+ARRIVAL_TIME            double  true       4.049
+CLASS                   string  true       timing_path
+CLOCK_PESSIMISM         double  true       0.000
+CORNER                  string  true       Slow
+DATAPATH_DELAY          double  true       4.021
+DATAPATH_LOGIC_DELAY    double  true       0.180
+DATAPATH_NET_DELAY      double  true       3.841
+DELAY_TYPE              string  true       max
+ENDPOINT_CLOCK          clock   true       primary
+ENDPOINT_CLOCK_DELAY    double  true       0.043
+ENDPOINT_CLOCK_EDGE     double  true       4.000
+ENDPOINT_PIN            pin     true       GEN_ENGINE[0].u_engine/row[37].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+EXCEPTION               string  true       
+GROUP                   string  true       primary
+INTER_SLR_COMPENSATION  double  true       -0.006
+LOGIC_LEVELS            int     true       1
+MAX_FANOUT              int     true       39
+NAME                    string  true       {GEN_ENGINE[0].u_engine/busy_reg_replica/C --> GEN_ENGINE[0].u_engine/row[37].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP}
+REQUIRED_TIME           double  true       3.796
+REQUIREMENT             double  true       4.000
+ROUTABLE_NETS           int     true       unset***
+SKEW                    double  true       0.015
+SLACK                   double  true       -0.253
+STARTPOINT_CLOCK        clock   true       primary
+STARTPOINT_CLOCK_DELAY  double  true       0.028
+STARTPOINT_CLOCK_EDGE   double  true       0.000
+STARTPOINT_PIN          pin     true       GEN_ENGINE[0].u_engine/busy_reg_replica/C
+UNCERTAINTY             double  true       0.035
+# foreach p $paths {
+#     puts $ff [join [list [get_property SLACK $p] [get_property DATAPATH_DELAY $p] [get_property DATAPATH_LOGIC_DELAY $p] [get_property DATAPATH_NET_DELAY $p] [get_property LOGIC_LEVELS $p] [get_property STARTPOINT_PIN $p] [get_property ENDPOINT_PIN $p]] "\t"]
+# }
+# close $ff
+# report_timing -delay_type max -slack_lesser_than 0.0 -max_paths 1000 -nworst 1 -path_type full_clock_expanded -file setup_misses.rpt
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 1000 -nworst 1 -delay_type max -sort_by slack.
+# set dsps [get_cells -quiet -hier -filter {REF_NAME == DSP_OUTPUT || REF_NAME == DSP_A_B_DATA || REF_NAME == DSP48E2}]
+# set rds [get_cells -quiet -hier -filter {REF_NAME =~ FD* && NAME =~ *lookup*}]
+# puts "GROUPS [llength $dsps] dsp spans [llength $rds] readout registers"
+GROUPS 13440 dsp spans 72883 readout registers
+# proc group_timing {tag args} {
+#  if {[catch {
+#     set p [get_timing_paths -quiet -delay_type max -max_paths 1 {*}$args]
+#     if {[llength $p]} {
+#        puts "FAMILY $tag [get_property SLACK $p] [get_property STARTPOINT_PIN $p] [get_property ENDPOINT_PIN $p]"
+#        report_timing -quiet -delay_type max -max_paths 5 -nworst 1 -path_type full_clock_expanded -file group_$tag.rpt {*}$args
+#     } else {puts "NO PATHS $tag"}
+#  } e]} {puts "Skipping $tag on $e"}
+# }
+# if {[llength $rds]} {group_timing readout -to $rds}
+FAMILY readout 0.014 GEN_ENGINE[0].u_engine/lookup/spatial/g_level[2].g_row_index.g_later.bits_left_reg[0]__0/C GEN_ENGINE[0].u_engine/lookup/spatial/g_level[3].g_row[1].g_col[0].g_merge.words_reg[1][0][19]/D
+# if {[llength $dsps]} {
+#   foreach {tag filt} {rstp {REF_PIN_NAME == RSTP} cep {REF_PIN_NAME == CEP} operand_ce {REF_PIN_NAME =~ CEA* || REF_PIN_NAME =~ CEB*} dsp_data {REF_PIN_NAME =~ A* || REF_PIN_NAME =~ B*}} {
+#    if {[catch {
+#      set pins [get_pins -quiet -of_objects $dsps -filter $filt]
+#      puts "PIN GROUP $tag [llength $pins]"
+#      if {[llength $pins]} {group_timing $tag -to $pins}
+#    } e]} {puts "Skipping $tag on $e"}
+#   }
+# }
+PIN GROUP rstp 8960
+FAMILY rstp -0.253 GEN_ENGINE[0].u_engine/busy_reg_replica/C GEN_ENGINE[0].u_engine/row[37].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+PIN GROUP cep 8960
+FAMILY cep 1.025 GEN_ENGINE[1].u_engine/busy_reg_lopt_replica/C GEN_ENGINE[1].u_engine/row[29].col[50].u_pe/acc_out_reg/DSP_OUTPUT_INST/CEP
+PIN GROUP operand_ce 44800
+FAMILY operand_ce 1.075 GEN_ENGINE[1].u_engine/busy_reg_lopt_replica/C GEN_ENGINE[1].u_engine/row[29].col[50].u_pe/acc_out_reg/DSP_A_B_DATA_INST/CEA2
+PIN GROUP dsp_data 2145920
+FAMILY dsp_data -0.035 GEN_ENGINE_r_37/C GEN_ENGINE[1].u_engine/row[13].col[8].u_pe/acc_out_reg/DSP_A_B_DATA_INST/B[15]
+# close_design
+close_design: Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 10950.250 ; gain = 0.000 ; free physical = 129425 ; free virtual = 201651
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 16:08:01 2026...

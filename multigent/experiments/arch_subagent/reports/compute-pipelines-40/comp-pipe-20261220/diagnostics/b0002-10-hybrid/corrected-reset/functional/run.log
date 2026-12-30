@@ -1,0 +1,5 @@
+PASS hybrid loads=17090 replies=3222 stalls=407 all 3200 outputs, pair add/sub, concurrent GEMM/GEMV compute 184/136 cycles, scalar reads 12/8/9, accumulation and abort
+- /home/alex/arch_subagent_experiments_lego_cohort4_20261220/multigent/comp_pipe/tests/tb_p4_hybrid.sv:193: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 629ns; walltime 2.459 s; speed 255.611 ns/s
+- Verilator: cpu 2.459 s on 1 threads; allocated 9 MB

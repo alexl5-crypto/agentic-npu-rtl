@@ -1,0 +1,1047 @@
+--- a/multigent/agents/architect.py
++++ b/multigent/agents/architect.py
+@@ -139,6 +139,16 @@
+ lint/elaboration and record functional work as NOT_RUN. Populate open assumptions with the
+ reason for each selection or why no available component applies. Use comp_pipe
+ feedback, if supplied, to fix catalog use while preserving the user request.
++
++For a wide reply with reservation credits, estimate the number of RAM address
++loads per pointer, including metadata. Where the catalog offers a striped sink,
++use it for a wire-limited queue with atomic slices and common commit/retire.
++Never give the individual slices separate backpressure. Verify queue capacity.
++For a nonstalling systolic engine, document the first product edge, drain,
++read snapshot and reset/restart behavior. Use a wave-clear implementation only
++with guaranteed idle zeros, an invalidated result after abort and forced fresh
++first launch. A stallable grid must advance the clear token with its data.
++Do not apply this transformation to an arbitrary enabled accumulator.
+ """
+         result = self.run_structured(
+             task=task,
+--- a/multigent/agents/rtl_generator.py
++++ b/multigent/agents/rtl_generator.py
+@@ -429,6 +429,17 @@
+             "comp_pipe/ path. Follow the chosen latency, parameter, valid and capacity bindings in the frozen contract."
+             if selection else "INITIAL_GENERATION emits exactly one .sv file per manifest module."
+         )
++        names = {entry["module"] for entry in selection}
++        if "cp_striped_credit_sink" in names:
++            source_instruction += (
++                " Use one atomic reservation per word, one common result_valid and a single retirement. "
++                "Never qualify stripes independently or bypass a stalled head."
++            )
++        if "cp_wave_stereo_engine" in names:
++            source_instruction += (
++                " Keep the engine unstalled through drain. Do not add a global PE enable. "
++                "Invalidate done on abort, preserve the first-job clear and sample pre-restart reads."
++            )
+         return f"""Implement the frozen hardware architecture as synthesizable SystemVerilog.
+ 
+ AUTHORITY AND COMMUNICATION
+--- a/multigent/orchestration/ppa_node.py
++++ b/multigent/orchestration/ppa_node.py
+@@ -53,7 +53,13 @@
+         candidate = {'synthesis_result': current, 'verification_evidence':state['verification_evidence'],
+                      'objective':objective, 'architecture_version':state.get('architecture_version')}
+         if current['status'] == 'PASS':
+-            if best and best['architecture_version'] == candidate['architecture_version'] and current['metrics'][objective] >= best['synthesis_result']['metrics'][objective]:
++            # Area and delay are minimized. A larger setup or hold margin wins.
++            same_contract = best and best['architecture_version'] == candidate['architecture_version']
++            if same_contract:
++                score = current['metrics'][objective]
++                previous = best['synthesis_result']['metrics'][objective]
++                improved = score > previous if objective in {'wns_ns','whs_ns'} else score < previous
++            if same_contract and not improved:
+                 return {'ppa_status':'NO_IMPROVEMENT', 'status':'SUCCESS', 'best_candidate':best}
+             best = candidate
+         if state.get('ppa_iteration',0) >= state.get('max_ppa_iterations',0):
+@@ -71,6 +77,18 @@
+         context = {'report_excerpts':excerpts, 'frozen_architecture' :load_frozen_architecture(Path(state['architecture_dir'])),
+                    'synthesis_result':current, 'objective':objective,
+                    'prior_plan':state.get('optimization_plan')}
++        if objective == 'wns_ns' and 'critical_paths.rpt' in excerpts:
++            from multigent.comp_pipe.timing_rules import classify, RULES
++            score = current['metrics']['wns_ns']
++            rule = classify(excerpts['critical_paths.rpt']['text'], score, score)
++            if rule:
++                old, new, advice = RULES[rule]
++                context['component_timing_review'] = {
++                    'match': rule, 'candidate': new, 'preconditions': advice,
++                    'scope': 'Keep frozen components immutable. A different catalog binding requires '
++                             'a new architecture selection in a separate trial. Otherwise restrict edits '
++                             'to eligible generated adapters or stop.'
++                }
+         plan = runtime.run(context, run_id=f"{state['run_id']}-p{state.get('ppa_iteration',0)}")
+         # Validate injected agents too, before authorizing RTL mutation.
+         PPAOptimizerAgent.validate(plan, context)
+--- a/multigent/comp_pipe/catalog.json
++++ b/multigent/comp_pipe/catalog.json
+@@ -941,6 +941,344 @@
+       "requires": [
+         "cp_credit_sink"
+       ]
++    },
++    {
++      "module": "cp_striped_credit_sink",
++      "source": "rtl/cp_striped_credit_sink.sv",
++      "description": "Same atomic ordered reservation contract as cp_credit_sink. Partition wide records into local queues. One event stream for all stripes. Keep total credits at least the in-flight count required by the throughput.",
++      "parameters": {
++        "DATA_W": "1622",
++        "DEPTH": "8",
++        "STRIPE_W": "128"
++      },
++      "ports": [
++        {
++          "name": "clk",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "clk"
++        },
++        {
++          "name": "rst",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "rst"
++        },
++        {
++          "name": "reserve_valid",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "reserve valid"
++        },
++        {
++          "name": "reserve_ready",
++          "direction": "output",
++          "width": "1",
++          "signed": false,
++          "semantics": "reserve ready"
++        },
++        {
++          "name": "result_valid",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "result valid"
++        },
++        {
++          "name": "result_data",
++          "direction": "input",
++          "width": "DATA_W",
++          "signed": false,
++          "semantics": "result data"
++        },
++        {
++          "name": "out_valid",
++          "direction": "output",
++          "width": "1",
++          "signed": false,
++          "semantics": "out valid"
++        },
++        {
++          "name": "out_ready",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "out ready"
++        },
++        {
++          "name": "out_data",
++          "direction": "output",
++          "width": "DATA_W",
++          "signed": false,
++          "semantics": "out data"
++        }
++      ],
++      "requires": [
++        "cp_credit_sink"
++      ]
++    },
++    {
++      "module": "cp_wave_mac",
++      "source": "rtl/cp_wave_mac.sv",
++      "description": "Unstalled systolic signed 16x16 MAC with 48-bit feedback. Requires zero padded idle operands and a clear one edge before first data on fresh jobs and after reset. Use with cp_wave_stereo_engine.",
++      "parameters": {},
++      "ports": [
++        {
++          "name": "clk",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "clk"
++        },
++        {
++          "name": "clear_acc",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "clear acc"
++        },
++        {
++          "name": "a_in",
++          "direction": "input",
++          "width": "16",
++          "signed": true,
++          "semantics": "a in"
++        },
++        {
++          "name": "b_in",
++          "direction": "input",
++          "width": "16",
++          "signed": true,
++          "semantics": "b in"
++        },
++        {
++          "name": "a_out",
++          "direction": "output",
++          "width": "16",
++          "signed": true,
++          "semantics": "a out"
++        },
++        {
++          "name": "b_out",
++          "direction": "output",
++          "width": "16",
++          "signed": true,
++          "semantics": "b out"
++        },
++        {
++          "name": "acc_out",
++          "direction": "output",
++          "width": "48",
++          "signed": true,
++          "semantics": "acc out"
++        }
++      ],
++      "requires": []
++    },
++    {
++      "module": "cp_p3_stereo_spatial_readout",
++      "source": "rtl/cp_p3_stereo_spatial_readout.sv",
++      "description": "40x56 scalar response using registered 2x2 spatial selection. One outstanding request. 7 clocks to held reply. Use row-major index or two six-bit coordinates.",
++      "parameters": {
++        "ROWS": "40",
++        "COLS": "56",
++        "SEPARATE_COORDS": "0"
++      },
++      "ports": [
++        {
++          "name": "clk",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "clk"
++        },
++        {
++          "name": "rst",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "rst"
++        },
++        {
++          "name": "read_fire",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "read fire"
++        },
++        {
++          "name": "read_index",
++          "direction": "input",
++          "width": "12",
++          "signed": false,
++          "semantics": "read index"
++        },
++        {
++          "name": "words",
++          "direction": "input",
++          "width": "ROWS*COLS*48",
++          "signed": false,
++          "semantics": "words"
++        },
++        {
++          "name": "response_valid",
++          "direction": "output",
++          "width": "1",
++          "signed": false,
++          "semantics": "response valid"
++        },
++        {
++          "name": "response_ready",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "response ready"
++        },
++        {
++          "name": "response",
++          "direction": "output",
++          "width": "64",
++          "signed": false,
++          "semantics": "response"
++        }
++      ],
++      "requires": [
++        "cp_indexed_readout"
++      ]
++    },
++    {
++      "module": "cp_wave_stereo_engine",
++      "source": "rtl/cp_wave_stereo_engine.sv",
++      "description": "40x56 signed 16-bit GEMM, standalone full-rate K-step, one bank per row/column and a zero-padded, nonstalling grid. The first launch after reset forces clear. Only read completed sums, allow one outstanding request. RUN_EDGES must cover complete drain.",
++      "parameters": {
++        "ROWS": "40",
++        "COLS": "56",
++        "K": "64",
++        "RUN_EDGES": "K+ROWS+COLS",
++        "PAD_COLUMNS": "0"
++      },
++      "ports": [
++        {
++          "name": "clk",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "clk"
++        },
++        {
++          "name": "rst",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "rst"
++        },
++        {
++          "name": "wr",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "wr"
++        },
++        {
++          "name": "operand_b",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "operand b"
++        },
++        {
++          "name": "group_hi",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "group hi"
++        },
++        {
++          "name": "addr",
++          "direction": "input",
++          "width": "$clog2(K)",
++          "signed": false,
++          "semantics": "addr"
++        },
++        {
++          "name": "load_data",
++          "direction": "input",
++          "width": "512",
++          "signed": false,
++          "semantics": "load data"
++        },
++        {
++          "name": "launch",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "launch"
++        },
++        {
++          "name": "fresh",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "fresh"
++        },
++        {
++          "name": "busy",
++          "direction": "output",
++          "width": "1",
++          "signed": false,
++          "semantics": "busy"
++        },
++        {
++          "name": "done",
++          "direction": "output",
++          "width": "1",
++          "signed": false,
++          "semantics": "done"
++        },
++        {
++          "name": "read_fire",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "read fire"
++        },
++        {
++          "name": "read_index",
++          "direction": "input",
++          "width": "12",
++          "signed": false,
++          "semantics": "read index"
++        },
++        {
++          "name": "response_valid",
++          "direction": "output",
++          "width": "1",
++          "signed": false,
++          "semantics": "response valid"
++        },
++        {
++          "name": "response_ready",
++          "direction": "input",
++          "width": "1",
++          "signed": false,
++          "semantics": "response ready"
++        },
++        {
++          "name": "response",
++          "direction": "output",
++          "width": "64",
++          "signed": false,
++          "semantics": "response"
++        }
++      ],
++      "requires": [
++        "cp_systolic_skew",
++        "cp_wave_mac",
++        "cp_p3_stereo_spatial_readout"
++      ]
+     }
+   ]
+ }
+--- /dev/null
++++ b/multigent/comp_pipe/rtl/cp_striped_credit_sink.sv
+@@ -0,0 +1,29 @@
++// Independent address/control per physical stripe, one atomic transaction.
++// No stripe makes a data-dependent ready decision. All see the same reset,
++// reservation, commit and retire events, so stripe 0 is representative.
++module cp_striped_credit_sink #(
++    parameter int DATA_W = 1622,
++    parameter int DEPTH = 8,
++    parameter int STRIPE_W = 128
++) (
++    input logic clk, rst, reserve_valid,
++    output logic reserve_ready,
++    input logic result_valid,
++    input logic [DATA_W-1:0] result_data,
++    output logic out_valid,
++    input logic out_ready,
++    output logic [DATA_W-1:0] out_data
++);
++    localparam int STRIPES = (DATA_W + STRIPE_W - 1) / STRIPE_W;
++    wire [STRIPES-1:0] space, valid;
++    assign reserve_ready = space[0];
++    assign out_valid = valid[0];
++    for (genvar i=0; i<STRIPES; i++) begin : shard
++        localparam int LO = i*STRIPE_W;
++        localparam int W = DATA_W-LO < STRIPE_W ? DATA_W-LO : STRIPE_W;
++        (* keep_hierarchy = "yes" *) cp_credit_sink #(.DATA_W(W),.DEPTH(DEPTH)) fifo (
++            .clk,.rst,.reserve_valid,.reserve_ready(space[i]),
++            .result_valid,.result_data(result_data[LO+:W]),
++            .out_valid(valid[i]),.out_ready,.out_data(out_data[LO+:W]));
++    end
++endmodule
+--- /dev/null
++++ b/multigent/comp_pipe/rtl/cp_wave_mac.sv
+@@ -0,0 +1,17 @@
++// For a non-stalling systolic grid only. Both boundaries inject zeros during
++// bubbles, and clear_acc precedes the first product after every invalidation.
++module cp_wave_mac (
++    input logic clk, clear_acc,
++    input logic signed [15:0] a_in, b_in,
++    output logic signed [15:0] a_out, b_out,
++    output logic signed [47:0] acc_out
++);
++    wire signed [31:0] prod32 = a_in * b_in;
++    wire signed [47:0] prod48 = {{16{prod32[31]}}, prod32};
++    always_ff @(posedge clk) begin
++        a_out <= a_in;
++        b_out <= b_in;
++        if (clear_acc) acc_out <= '0;
++        else acc_out <= acc_out + prod48;
++    end
++endmodule
+--- /dev/null
++++ b/multigent/comp_pipe/rtl/cp_wave_stereo_engine.sv
+@@ -0,0 +1,121 @@
++// One camera's nearest-neighbour signed dot-product array. The controller
++// advances the complete array at one k per clock and drains it before done.
++module cp_wave_stereo_engine #(
++    parameter int ROWS=40, COLS=56, K=64,
++    parameter int RUN_EDGES=K+ROWS+COLS,
++    parameter bit PAD_COLUMNS=0
++) (
++    input logic clk, rst,
++    input logic wr, operand_b, group_hi,
++    input logic [$clog2(K)-1:0] addr,
++    input logic [511:0] load_data,
++    input logic launch, fresh,
++    output logic busy,done,
++    input logic read_fire,
++    input logic [11:0] read_index,
++    output logic response_valid,
++    input logic response_ready,
++    output logic [63:0] response
++);
++    localparam int ADDR_W=$clog2(K);
++    localparam int PHASE_W=$clog2(RUN_EDGES);
++    localparam int DIAGS=ROWS+COLS-1;
++    logic [PHASE_W-1:0] phase;
++    logic reading, read_valid;
++    logic [ADDR_W-1:0] k;
++    // No accumulation may survive an abort. At t+1+r+c this wave
++    // discards any stale partial sums before k=0 at t+2+r+c.
++    // A normal continuation skips clear and sees zero-padded inputs.
++    logic need_init;
++    (* shreg_extract="no", max_fanout=6 *) logic [DIAGS-1:0] clear_wave;
++    // One clear bit moves one diagonal per clock. Its launch is the only
++    // point at which the joint start decision enters the clear schedule.
++    always_ff @(posedge clk) begin
++        if(rst) begin
++            phase<='0;
++            k<='0;
++            done<=0;
++            busy<=0;
++            reading<=0;
++            read_valid<=0;
++            clear_wave<='0;
++            need_init<=1;
++        end else begin
++            read_valid<=reading;
++            clear_wave<={clear_wave[DIAGS-2:0],launch && (fresh || need_init)};
++            if(launch) begin
++                need_init<=0;
++                busy<=1;
++                done<=0;
++                phase<=0;
++                k<=0;
++                reading<=1;
++            end else if(busy) begin
++                if(reading) begin
++                    if(k==ADDR_W'(K-1)) reading<=0;
++                    else k<=k+1'b1;
++                end
++                if(phase==PHASE_W'(RUN_EDGES-1)) begin
++                    busy<=0;
++                    done<=1;
++                end else phase<=phase+1'b1;
++            end
++        end
++    end
++
++    // A memory per A row and B column. A synchronous read issued on t
++    // supplies a valid word to the skew network on t+1, including k=K-1.
++    wire [ROWS*16-1:0] a_data,a_feed;
++    wire [COLS*16-1:0] b_data,b_feed;
++    for(genvar r=0;r<ROWS;r++) begin : a_row
++        (* ram_style="block" *) logic [15:0] memory [0:K-1];
++        logic [15:0] rd;
++        always_ff @(posedge clk) begin
++            if(wr && !operand_b && group_hi==(r>=32))
++                memory[addr]<=load_data[(r%32)*16+:16];
++            if(reading) rd<=memory[k];
++        end
++        assign a_data[r*16+:16]=rd;
++    end
++    for(genvar c=0;c<COLS;c++) begin : b_col
++        (* ram_style="block" *) logic [15:0] memory [0:K-1];
++        logic [15:0] rd;
++        always_ff @(posedge clk) begin
++            if(wr && operand_b && group_hi==(c>=32))
++                memory[addr]<=load_data[(c%32)*16+:16];
++            if(reading) rd<=memory[k];
++        end
++        assign b_data[c*16+:16]=rd;
++    end
++    cp_systolic_skew #(.LANES(ROWS),.DATA_W(16)) skew_a (
++        .clk,.rst,.in_valid(read_valid),.in_data(a_data),.out_data(a_feed));
++    cp_systolic_skew #(.LANES(COLS),.DATA_W(16)) skew_b (
++        .clk,.rst,.in_valid(read_valid),.in_data(b_data),.out_data(b_feed));
++
++    wire signed [15:0] a_bus [0:ROWS-1][0:COLS];
++    wire signed [15:0] b_bus [0:ROWS][0:COLS-1];
++    wire [ROWS*COLS*48-1:0] words;
++    for(genvar c=0;c<COLS;c++) begin : north
++        assign b_bus[0][c]=$signed(b_feed[c*16+:16]);
++    end
++    for(genvar r=0;r<ROWS;r++) begin : row
++        assign a_bus[r][0]=$signed(a_feed[r*16+:16]);
++        for(genvar c=0;c<COLS;c++) begin : col
++            // One signed multiply feeding P feedback directly. Keep the
++            // free-running A/B hops and registered diagonal zero pulse.
++            cp_wave_mac u_pe (
++                .clk(clk), .clear_acc(clear_wave[r+c]),
++                .a_in(a_bus[r][c]), .b_in(b_bus[r][c]),
++                .a_out(a_bus[r][c+1]), .b_out(b_bus[r+1][c]),
++                .acc_out(words[(r*COLS+c)*48+:48]));
++        end
++    end
++
++    // The wrapper reserves a single outstanding reply. Register this
++    // engine's index on acceptance. The leaf samples on the following
++    // edge, before any same-request-edge launch can change the old sum.
++    cp_p3_stereo_spatial_readout #(
++        .ROWS(ROWS),.COLS(COLS),.SEPARATE_COORDS(PAD_COLUMNS)
++    ) lookup (
++        .clk,.rst,.read_fire,.read_index,.words,.response_valid,.response_ready,.response);
++endmodule
+--- /dev/null
++++ b/multigent/comp_pipe/timing_rules.py
+@@ -0,0 +1,46 @@
++"""Post-route component choices. Refuse an unrelated or already improved design."""
++from __future__ import annotations
++import re
++
++RULES = {
++    'stripe-reply': ('cp_credit_sink', 'cp_striped_credit_sink',
++        'Split a wide, ordered queue into 128-bit or narrower local FIFOs. Keep the '
++        'same depth and identical reset, reserve, commit and retire events on each stripe. '
++        'Use one representative ready/valid pair only if occupancy is independent of data.'),
++    'wave-clear': ('cp_p3_stereo_engine','cp_wave_stereo_engine',
++        'Use only for a zero-padded, non-stalling systolic grid with a complete drain. '
++        'Remove busy and global reset from PE feedback. Force fresh after abort. '
++        'Send each diagonal a registered clear exactly one edge before k=0 and preserve '
++        'the previous result snapshot on simultaneous read and restart.'),
++}
++
++def paths(report: str):
++    """Extract routed data nets, excluding unset clock nets, from expanded Vivado paths."""
++    out=[]
++    for part in re.split(r'(?m)^Slack \(',report)[1:]:
++        src=re.search(r'Source:\s+(\S+)',part)
++        dst=re.search(r'Destination:\s+(\S+)',part)
++        delays=re.search(r'Data Path Delay:\s+([.\d]+)ns.*?route\s+([.\d]+)ns',part)
++        if not src or not dst or not delays or 'Setup (Max' not in part:
++            continue
++        total,route=map(float,delays.groups())
++        fo=max(map(int,re.findall(r'net \(fo=(\d+), routed\)',part)),default=0)
++        out.append(dict(source=src[1],destination=dst[1],fanout=fo,total_ns=total,route_ns=route))
++    return out
++
++def classify(report: str, setup: float, target: float):
++    sample=paths(report)
++    if not sample or setup>target:
++        return None
++    p=sample[0]
++    if p['route_ns'] < .8 * p['total_ns']:
++        return None
++    if ('wr_ptr_reg' in p['source'] and '/WADR' in p['destination']
++        and 'tail_reg' in p['destination'] and p['fanout']>=512):
++        return 'stripe-reply'
++    def dsp_clear(x):
++        return (any(k in x['source'] for k in ('busy_reg','clear_wave_reg'))
++                and '/acc_out_reg/' in x['destination'] and x['destination'].endswith('/RSTP'))
++    if dsp_clear(p) and sum(map(dsp_clear,sample)) >= max(2,len(sample)//2+1):
++        return 'wave-clear'
++    return None
+--- /dev/null
++++ b/multigent/comp_pipe/repair.py
+@@ -0,0 +1,155 @@
++"""Materialize and implement one local component-rebinding pass on verified RTL."""
++from pathlib import Path
++from datetime import datetime
++import argparse, shutil, re, os, traceback
++from concurrent.futures import ThreadPoolExecutor
++from multigent.comp_pipe import bench
++from multigent.comp_pipe.study import save
++from multigent.comp_pipe.integration import read_catalog
++from multigent.comp_pipe.timing_rules import RULES, classify, paths
++from multigent.tools.vivado import import_result, run_bundle
++
++def check(w):
++    p=w/'physical'
++    v=bench.read(w/'verification.json')
++    m=bench.read(p/'manifest.json')
++    if not (v==m['verification'] and v['status']=='PASS' and
++        v['rtl']==bench.rtl_hashes(w/'rtl')==bench.rtl_hashes(p/'rtl') and
++        v['testbench_sha256']==bench.digest(Path(v['testbench']))):
++        raise ValueError('Simulation evidence mismatch')
++    cfg=dict(m['config'])
++    if cfg.get('xdc'): cfg['xdc']=str(p/'constraints.xdc')
++    return import_result(p,w/'rtl',cfg)
++
++def choose(parent, target):
++    r=check(parent)
++    report=(parent/'physical/critical_paths.rpt').read_text()
++    key=classify(report,r['metrics']['wns_ns'],target)
++    if not key:
++        raise ValueError('No supported timing repair for this report')
++    return key,r,paths(report)
++
++def assemble(parent, w, target):
++    key,r,sample=choose(parent,target)
++    old,new,advice=RULES[key]
++    lib=bench.LIB
++    catalog,sources=read_catalog(lib/'catalog.json')
++    lookup={m['module']:m for m in catalog['components']}
++    conf=bench.read(parent/'experiment.json')
++    # The timing signature alone never authorizes editing an unfamiliar PE or protocol.
++    if old not in conf['components']:
++        raise ValueError('Signature has no matching source component')
++    for mod in conf['components']:
++        src=parent/'rtl'/f'{mod}.sv'
++        if src.read_bytes() != (lib/'rtl'/src.name).read_bytes():
++            raise ValueError(f'Unexpected component version {mod}')
++    rtl=w/'rtl'
++    rtl.mkdir()
++    for src in (parent/'rtl').glob('*.sv'):
++        shutil.copy2(src,rtl/src.name)
++    # Rebind one live instance. Never rewrite the archived RTL or a catalog file.
++    instances=[]
++    for fn in rtl.glob('*.sv'):
++        if fn.stem==old: continue  # Exclude the reusable module declaration.
++        text=fn.read_text()
++        updated,count=re.subn(r'\b'+old+r'(?=\s*#\s*\()',new,text)
++        if count:
++            instances.append((fn,count,updated))
++    if len(instances)!=1 or instances[0][1]!=1:
++        raise ValueError('Need one unambiguous parameterized binding')
++    fn,_,updated=instances[0]
++    fn.write_text(updated)
++    if key=='wave-clear':
++        for mod in (old,'cp_p3_stereo_pe'):
++            (rtl/f'{mod}.sv').unlink()
++    selected={}
++    def bind(name):
++        if name in selected: return
++        entry=lookup[name]
++        for dep in entry['requires']: bind(dep)
++        dest=rtl/f'{name}.sv'
++        if dest.exists() and dest.read_bytes()!=sources[name]:
++            raise ValueError('Incompatible source collision')
++        dest.write_bytes(sources[name])
++        selected[name]=entry
++    bind(new)
++    save(w/'selection.json',dict(rule=key,previous=old,adapter=fn.name,component=new,
++         components=list(selected.values()),catalog_sha256=catalog['catalog_sha256'],paths=sample,
++         parent=str(parent),parent_manifest=r['manifest_sha256'],parent_wns_ns=r['metrics']['wns_ns'],
++         target_to_beat_ns=target,rule_sha256=bench.digest(lib/'timing_rules.py')))
++    shutil.copy2(parent/'request.md',w/'request.md')
++    (w/'guide.txt').write_text(advice+'\n')
++    save(w/'experiment.json',dict(case=conf['case'],arm=w.name,testbench=conf['testbench'],
++        components=sorted(p.stem for p in rtl.glob('cp_*.sv')),placement='automatic',
++        author='Local comp_pipe timing repair',parent=str(parent),target_to_beat_ns=target))
++
++def implement(base,w):
++    case=w.parent.name
++    ctrl=base/'controls'/case
++    p=bench.prepare(w)
++    m=bench.read(p/'manifest.json')
++    original=bench.read(ctrl/'manifest.json')
++    if m['config']!=original['config'] or m['top_module']!=original['top_module'] or (
++       m['files'].get('constraints.xdc')!=original['files'].get('constraints.xdc')) or (
++       bench.digest(w/'request.md')!=bench.digest(ctrl/'request.md')):
++        raise ValueError('Target or request changed')
++    if case.endswith('-04-stereo'):
++        tcl=p/'run.tcl'
++        guard='if {$npu_synth_dsp_count != 4480} {error "STEREO_MAPPING: expected one DSP per MAC lane, got $npu_synth_dsp_count DSPs"}\n'
++        text=tcl.read_text()
++        if text.count('\nopt_design\n')!=1: raise ValueError('No single optimization boundary')
++        tcl.write_text(text.replace('\nopt_design\n','\n'+guard+'opt_design\n'))
++        m['files']['run.tcl']=bench.digest(tcl)
++        save(p/'manifest.json',m)
++        c=bench.read(w/'comparison.json')
++        save(w/'comparison.json',{**c,'treatment_manifest_sha256':bench.digest(p/'manifest.json')})
++    for f in m['files']:
++        if f.endswith(('.sv','.tcl','.xdc')) and re.search(
++            r'(?i)\b(create_pblock|resize_pblock|add_cells_to_pblock|user_slr_assignment|rloc|set_false_path|set_multicycle_path)\b|set_property\s+(?:BEL|LOC)\b',(p/f).read_text()):
++            raise ValueError('Unexpected placement constraint or timing exception')
++    if bench.rtl_hashes(p/'rtl')!=m['verification']['rtl']:raise ValueError('Unverified source')
++    with bench.physical_slot(w):
++        save(w/'worker.json',dict(pid=os.getpid(),start=datetime.now().astimezone().isoformat(),
++             manifest=bench.digest(p/'manifest.json'),driver=bench.digest(Path(__file__))))
++        print(datetime.now(),case,'Launching Vivado',flush=True)
++        r=run_bundle(p,executable=bench.VIVADO,timeout=43200)
++        save(w/'physical-result.json',r)
++    if r['status'] in {'PASS','TIMING_FAILED'}:
++        r=check(w)
++        metrics=r['metrics']
++        thresholds=m['config'].get('ppa_requirements',{})
++        gates=all(metrics[k]<=limit['max'] for k,limit in thresholds.items() if 'max' in limit)
++        if case.endswith('-04-stereo'): gates=gates and metrics['dsp']==4480
++        target=bench.read(w/'experiment.json')['target_to_beat_ns']
++        passed=r['status']=='PASS' and gates and metrics['wns_ns']>target
++        save(w/'verdict.json',dict(improved=passed,target_ns=target,resource_checks=gates,metrics=metrics,
++             delta_ns=round(metrics['wns_ns']-target,3),sample=paths((p/'critical_paths.rpt').read_text())))
++    else: save(w/'verdict.json',dict(improved=False,reason=r['status']))
++    print(datetime.now(),case,bench.read(w/'verdict.json')['improved'],r.get('metrics'),flush=True)
++
++def run(base,parent,revision):
++    case=parent.parent.name
++    target=max(v for v in bench.locate(case)[2] if v is not None)
++    w=base/'runs'/case/revision
++    w.mkdir(parents=True,exist_ok=False)
++    try:
++        assemble(parent,w,target)
++        print(datetime.now(),case,'Selected',bench.read(w/'selection.json')['component'],flush=True)
++        bench.check_simulation(w)
++        print(datetime.now(),case,(w/'functional/run.log').read_text().splitlines()[0],flush=True)
++        implement(base,w)
++    except Exception:
++        (w/'driver-error.log').write_text(traceback.format_exc())
++        traceback.print_exc()
++        raise
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('base',type=Path)
++    parser.add_argument('parents',type=Path,nargs='+')
++    parser.add_argument('--revision',default='repair-01')
++    args=parser.parse_args()
++    if not re.fullmatch('repair-[0-9]+',args.revision): parser.error('Expected repair-NN')
++    with ThreadPoolExecutor(max_workers=2) as pool:
++        futures=[pool.submit(run,args.base.resolve(),p.resolve(),args.revision) for p in args.parents]
++        for f in futures: f.result()
+--- /dev/null
++++ b/multigent/comp_pipe/REPAIR.md
+@@ -0,0 +1,27 @@
++# Timing repair after component selection
++
++This isolated copy of the flow includes the prior working tree and uncommitted component library. The upstream checkout remains unchanged. These local runs do not use the external model API.
++
++## Running the two repairs
++
++The command below uses a fresh experiment directory and two existing bundles as parents. The driver checks their simulation receipts, report hashes and target clocks before choosing candidate modules. Each retry needs a distinct revision directory. Run from the root of this copy.
++
++```bash
++source=/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218
++output=/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-repair-20261218
++/home/alex/agentic-npu-rtl-team-20261120/.venv/bin/python -m multigent.comp_pipe.repair \
++    "$output" "$source/runs/b0001-04-stereo/consumer-local-codex-r03" \
++    "$source/runs/n12-08-trellis-acs64/consumer-local-codex-r01" --revision repair-01
++```
++
++This invocation is already recorded. To reproduce in a new workspace, copy only the two controls folders into its controls directory and point output at that workspace. The driver refuses to overwrite any existing trial.
++
++## How the process works
++
++1. [Timing rules](timing_rules.py) read setup paths and exclude clock nets from data fanout. A measured worst path must be at least 80% routing and the historical WNS target must still be unmet. For the write-pointer rule, require a tail RAM write address and at least 512 loads. For the array rule, the worst and a majority of sample endpoints must have a busy or diagonal-clear source and a DSP accumulator reset destination. These are experimental heuristics.
++2. [The repair driver](repair.py) checks the exact supported source components and parent hashes. It replaces a single adapter binding in a new build and resolves the catalog's transitive dependencies. Only the recognized implementation shapes are supported. Other cases require review. The original frozen inputs remain unchanged.
++3. Each variant runs a full-size Verilator test. The same checked sources feed Vivado 2023.2. The implementation recipe, automatic placement and OOC target are inherited. The stereo build checks for exactly 4,480 mapped DSPs after synthesis. The orchestrator permits two concurrent jobs and retains errors and reports per workspace.
++4. At completion the driver reimports the hashes and parsed metrics. A win requires strictly higher WNS than the better available no-block reference, nonnegative hold, a clean route, compliance with the resource limits and a passing testbench. The study's review script also compares the corrected stereo control if it passes with a higher score.
++5. The copied [architect](../agents/architect.py) and [RTL generator](../agents/rtl_generator.py) also receive the preconditions and binding rules in the native model workflow. The [PPA node](../orchestration/ppa_node.py) maximizes WNS and hold when either is the objective, retains minimization for area and delay, and supplies matched path evidence as an advisory. A change to a frozen component requires a new selection. The native model path was tested with fixtures. The measured jobs used the deterministic local repair entry point.
++
++[Experiment report](/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-repair-20261218/README.md) · [Tests](../tests/test_timing_repair.py)
+--- /dev/null
++++ b/multigent/comp_pipe/tests/tb_stereo2cycle_control.sv
+@@ -0,0 +1,161 @@
++module tb_stereo2cycle_control;
++    localparam int K=64, RUN=163;
++    logic rst=1;
++    bit clk=0;
++    always #5 clk=~clk;
++    logic lv=0,ld=0,le,lb,lg,lr,ldr;
++    logic [511:0] data;
++    logic [$clog2(K)-1:0] lk;
++    logic sv=0,sr;
++    logic [1:0] mask,clear,busy,done;
++    logic qv=0,qr,qe,rv,rr=0,error;
++    logic [5:0] row,col;
++    logic [63:0] reply;
++    int reads=0, stalls=0;
++
++    // Explicit port adapter for each archived interface.
++    assign ldr=lr;
++    b0001_04_stereo_top dut (
++        .clk,.rst,.in_load_valid(lv),.out_load_ready(lr),.in_load_data(data),
++        .in_load_engine(le),.in_load_operand(lb),.in_load_group(lg),.in_load_k_addr(lk),
++        .in_start_valid(sv),.out_start_ready(sr),.in_start_mask(mask),.in_start_sum_clear_mask(clear),
++        .in_resreq_valid(qv),.out_resreq_ready(qr),.in_resreq_engine(qe),
++        .in_resreq_index(12'(row*56+col)),.out_resp_valid(rv),.in_resp_ready(rr),.out_resp_data(reply),
++        .out_busy(busy),.out_done(done),.out_error_sticky(error));
++
++    function automatic int av(input int e,r,k);
++        if(r==0) return -32768;
++        if(r==39) return k==K-1 ? (e==0 ? -32768:32767) : 0;
++        if(r==31) return k==0 ? -71 : 0;
++        return int'($signed(16'(r*3757+k*2647+e*751+404)));
++    endfunction
++    function automatic int bv(input int e,k,c);
++        if(c==0) return e==0 ? -32768 : 32767;
++        if(c==55) return k==K-1 ? -32768 : 0;
++        if(c==32) return k==0 ? 97 : 0;
++        return int'($signed(16'(c*4465+k*811+e*1093+4)));
++    endfunction
++    function automatic longint dot(input int e,r,c,copies);
++        longint sum;
++        sum=0;
++        for(int j=0;j<K;j++)
++            sum+=longint'(av(e,r,j))*longint'(bv(e,j,c));
++        return sum*longint'(copies);
++    endfunction
++    task automatic load_beat(input int e,op,g,k);
++        le=e[0];lb=op[0];lg=g[0];lk=$clog2(K)'(k);
++        for(int i=0;i<32;i++)
++            data[i*16+:16]=16'(op==0 ? av(e,i+32*g,k) : bv(e,k,i+32*g));
++        lv=1;ld=1;
++        #1;
++        if(!lr || !ldr) $fatal(1,"load stalled");
++        @(negedge clk);
++        lv=0;ld=0;
++    endtask
++    task automatic start(input logic [1:0] m,clr);
++        sv=1;mask=m;clear=clr;
++        #1;
++        if(!sr) $fatal(1,"idle launch refused");
++        @(negedge clk);
++        sv=0; mask=0; clear=0;
++        if((busy&m)!==m || (done&m)!=0) $fatal(1,"start status");
++    endtask
++    task automatic wait_finish(input logic [1:0] m,input int count);
++        for(int j=0;j<count;j++) begin
++            if((busy&m)!==m || (done&m)!=0) $fatal(1,"early done phase %0d",j);
++            @(negedge clk);
++        end
++        if((busy&m)!=0 || (done&m)!==m) $fatal(1,"late done");
++    endtask
++    task automatic request(input int e,r,c);
++        qe=e[0];row=6'(r);col=6'(c);qv=1;
++        #1;
++        if(!qr) $fatal(1,"read refused");
++        @(negedge clk);
++        qv=0;
++        qe=~qe;row=0;col=0;
++    endtask
++    task automatic check_reply(input int e,r,c,copies,delay);
++        longint want;
++        want=dot(e,r,c,copies);
++        repeat(2) begin
++            if(rv || qr) $fatal(1,"early valid or unreserved response");
++            @(negedge clk);
++        end
++        repeat(delay) begin
++            if(!rv || reply!==want || qr) $fatal(1,"bad stalled result or changed grant");
++            @(negedge clk);
++            stalls++;
++        end
++        if(!rv || reply!==want || qr)
++            $fatal(1,"engine %0d [%0d,%0d] expected %0d got %0d",e,r,c,want,$signed(reply));
++        rr=1;
++        @(negedge clk);
++        rr=0;
++        if(rv) $fatal(1,"retired result held");
++        reads++;
++    endtask
++    task automatic score(input int e,r,c,copies);
++        request(e,r,c);
++        check_reply(e,r,c,copies,((r*56+c+e)%199)==0 ? $urandom_range(1,9) : 0);
++    endtask
++    initial begin
++        le=0;lb=0;lg=0;lk=0;data=0;mask=0;clear=0;qe=0;row=0;col=0;
++        repeat(3) @(negedge clk);
++        rst=0;
++        
++        // Alternate engines on consecutive beats. Every lane comes from
++        // the software matrices. Inactive high lanes carry nonzero values.
++        for(int k=0;k<K;k++)
++            for(int g=0;g<2;g++)
++                for(int op=0;op<2;op++)
++                    for(int e=0;e<2;e++)
++                        load_beat(e,op,g,k);
++        data='1;lk=0;
++        start(3,3);
++        wait_finish(3,RUN);
++        for(int r=0;r<40;r++)
++            for(int c=0;c<56;c++)
++                for(int e=0;e<2;e++) score(e,r,c,1);
++        // Both engines compute again. Only the second starts fresh.
++        start(3,2);wait_finish(3,RUN);
++        for(int e=0;e<2;e++) begin
++            score(e,0,0,e==0?2:1);
++            score(e,31,32,e==0?2:1);
++            score(e,39,55,e==0?2:1);
++        end
++        // A read accepted with a new start keeps its snapshot through
++        // the full next job, even though that job clears the same PE.
++        sv=1;mask=1;clear=1;
++        request(0,0,0);
++        sv=0;mask=0;clear=0;
++        if(busy!==1 || done!==2) $fatal(1,"simultaneous request and start");
++        check_reply(0,0,0,2,RUN+6);
++        if(done!==3) $fatal(1,"reply stalled the array");
++        score(0,0,0,1);
++        // Accept a new load into the idle camera while its peer runs.
++        start(2,0);
++        load_beat(0,1,1,K-1);
++        if(busy!==2 || done!==1) $fatal(1,"unrelated load disturbed selected head");
++        wait_finish(2,RUN-1);
++        score(1,39,55,2);
++        if(error) $fatal(1,"unexpected error");
++        request(1,3,4);
++        rst=1;@(negedge clk);rst=0;
++        repeat(2) begin
++            if(rv || busy!=0 || done!=0 || error) $fatal(1,"reset failed");
++            @(negedge clk);
++        end
++        start(3,3); repeat(35) @(negedge clk);
++        rst=1; @(negedge clk);rst=0;
++        start(3,0);wait_finish(3,RUN);
++        score(0,39,55,1);score(1,0,0,1);
++        if(error) $fatal(1,"error after reset");
++        $display("PASS stereo K=%0d 4480 lanes, %0d replies, %0d stall cycles, %0d compute clocks, overlap, reset and accumulation",K,reads,stalls,RUN);
++        $finish;
++    end
++    initial begin
++        #800000;
++        $fatal(1,"simulation timeout");
++    end
++endmodule
+--- /dev/null
++++ b/multigent/tests/test_timing_repair.py
+@@ -0,0 +1,45 @@
++from pathlib import Path
++import pytest
++from multigent.comp_pipe.timing_rules import classify
++from multigent.comp_pipe.integration import read_catalog
++from multigent.orchestration.ppa_node import make_ppa_node
++
++def sample(src, dst, fanout=1000, route=2.3):
++    return (f'Slack (MET) : 0.100ns\n Source: {src}\n Destination: {dst}\n'
++            f' Path Type: Setup (Max at Slow Process Corner)\n'
++            f' Data Path Delay: 2.400ns (logic 0.100ns (4.2%)  route {route}ns (95.8%))\n'
++            f' net (fo=182699, unset)\n net (fo={fanout}, routed)\n')
++
++def test_credit_sink_rule_rejects_wrong_pin_and_clock_fanout():
++    args=('core/replies/wr_ptr_reg[2]/C','core/replies/tail_reg_0/RAMA/WADR2')
++    assert classify(sample(*args),.22,.24)=='stripe-reply'
++    assert classify(sample(*args),.25,.24) is None
++    assert classify(sample(*args,fanout=6),.22,.24) is None
++    assert classify(sample(*args,route=.5),.22,.24) is None
++    assert classify(sample(*args).replace('WADR2','D'),.22,.24) is None
++    assert classify('',-1,0) is None
++
++def test_clear_rule_needs_repeated_reset_and_a_matching_source():
++    a=sample('u/busy_reg_replica/C','pe/acc_out_reg/DSP_OUTPUT_INST/RSTP')
++    b=sample('u/clear_wave_reg[11]/C','pe/acc_out_reg/DSP_OUTPUT_INST/RSTP')
++    assert classify(a+b,-.1,.02)=='wave-clear'
++    assert classify(a,-.1,.02) is None
++    assert classify((a+b).replace('RSTP','CEP'),-.1,.02) is None
++    assert classify((a+b).replace('busy_reg','other'),-.1,.02) is None
++
++def test_repair_catalog():
++    catalog,_=read_catalog(Path(__file__).parents[1]/'comp_pipe/catalog.json')
++    entries={item['module']:item for item in catalog['components']}
++    assert entries['cp_striped_credit_sink']['requires']==['cp_credit_sink']
++    assert {x['child'] for x in entries['cp_wave_stereo_engine']['dependency_bindings']} == {
++        'cp_systolic_skew','cp_wave_mac','cp_p3_stereo_spatial_readout'}
++
++@pytest.mark.parametrize('key,old,new,keep',[
++    ('wns_ns',.2,.3,False),('wns_ns',.3,.2,True),('whs_ns',.2,.2,True),('lut',50,60,True),('lut',60,50,False)])
++def test_ppa_direction(key,old,new,keep):
++    def result(value):return {'status':'PASS','metrics':{key:value}}
++    best={'architecture_version':1,'synthesis_result':result(old)}
++    state=dict(architecture_version=1,verification_status='PASS',synthesis_result=result(new),
++        verification_evidence={'status':'PASS'},best_candidate=best,ppa_objective=key)
++    update=make_ppa_node(object())(state)
++    assert update['best_candidate']['synthesis_result']==result(old if keep else new)

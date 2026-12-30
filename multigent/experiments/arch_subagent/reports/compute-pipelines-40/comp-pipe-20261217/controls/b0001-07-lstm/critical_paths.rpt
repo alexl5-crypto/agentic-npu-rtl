@@ -1,0 +1,688 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec  2 01:07:27 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file critical_paths.rpt
+| Design            : b0001_07_lstm_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -2.374ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+                            (rising edge-triggered cell FDSE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMA/WE
+                            (rising edge-triggered cell RAMD32 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.801ns  (logic 0.355ns (6.119%)  route 5.446ns (93.881%))
+  Logic Levels:           5  (LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123058, unset)       0.030     0.030    g_engines[2].u_engine/clk
+    SLICE_X122Y527       FDSE                                         r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y527       FDSE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/Q
+                         net (fo=122, routed)         0.053     0.159    g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep_n_0
+    SLICE_X122Y527       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.211 f  g_engines[2].u_engine/engine_busy[2]_INST_0/O
+                         net (fo=3, routed)           1.711     1.922    g_engines[3].u_engine/error_pulse_i_5_0[2]
+    SLR Crossing[2->1]   
+    SLICE_X110Y439       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     1.973 f  g_engines[3].u_engine/error_pulse_i_6/O
+                         net (fo=6, routed)           0.340     2.314    g_engines[3].u_engine/error_pulse_i_6_n_0
+    SLICE_X109Y411       LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     2.402 r  g_engines[3].u_engine/g_row_bank[42].w_mem_reg_0_31_0_13_i_3__2/O
+                         net (fo=9, routed)           1.928     4.330    g_engines[3].u_engine/eng_w_load_en[0]
+    SLICE_X157Y350       LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.052     4.382 r  g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_replica/O
+                         net (fo=3, routed)           0.597     4.978    g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_n_0_repN
+    SLICE_X173Y323       LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.036     5.014 r  g_engines[3].u_engine/g_row_bank[4].w_mem_reg_0_31_0_13_i_1/O
+                         net (fo=296, routed)         0.817     5.831    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WE
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMA/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123058, unset)       0.043     3.679    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WCLK
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMA/CLK
+                         clock pessimism              0.000     3.679    
+                         inter-SLR compensation      -0.006     3.673    
+                         clock uncertainty           -0.035     3.637    
+    SLICE_X179Y276       RAMD32 (Setup_A5LUT_SLICEM_CLK_WE)
+                                                     -0.180     3.457    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMA
+  -------------------------------------------------------------------
+                         required time                          3.457    
+                         arrival time                          -5.831    
+  -------------------------------------------------------------------
+                         slack                                 -2.374    
+
+Slack (VIOLATED) :        -2.374ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+                            (rising edge-triggered cell FDSE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMA_D1/WE
+                            (rising edge-triggered cell RAMD32 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.801ns  (logic 0.355ns (6.119%)  route 5.446ns (93.881%))
+  Logic Levels:           5  (LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123058, unset)       0.030     0.030    g_engines[2].u_engine/clk
+    SLICE_X122Y527       FDSE                                         r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y527       FDSE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/Q
+                         net (fo=122, routed)         0.053     0.159    g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep_n_0
+    SLICE_X122Y527       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.211 f  g_engines[2].u_engine/engine_busy[2]_INST_0/O
+                         net (fo=3, routed)           1.711     1.922    g_engines[3].u_engine/error_pulse_i_5_0[2]
+    SLR Crossing[2->1]   
+    SLICE_X110Y439       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     1.973 f  g_engines[3].u_engine/error_pulse_i_6/O
+                         net (fo=6, routed)           0.340     2.314    g_engines[3].u_engine/error_pulse_i_6_n_0
+    SLICE_X109Y411       LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     2.402 r  g_engines[3].u_engine/g_row_bank[42].w_mem_reg_0_31_0_13_i_3__2/O
+                         net (fo=9, routed)           1.928     4.330    g_engines[3].u_engine/eng_w_load_en[0]
+    SLICE_X157Y350       LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.052     4.382 r  g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_replica/O
+                         net (fo=3, routed)           0.597     4.978    g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_n_0_repN
+    SLICE_X173Y323       LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.036     5.014 r  g_engines[3].u_engine/g_row_bank[4].w_mem_reg_0_31_0_13_i_1/O
+                         net (fo=296, routed)         0.817     5.831    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WE
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMA_D1/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123058, unset)       0.043     3.679    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WCLK
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMA_D1/CLK
+                         clock pessimism              0.000     3.679    
+                         inter-SLR compensation      -0.006     3.673    
+                         clock uncertainty           -0.035     3.637    
+    SLICE_X179Y276       RAMD32 (Setup_A6LUT_SLICEM_CLK_WE)
+                                                     -0.180     3.457    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMA_D1
+  -------------------------------------------------------------------
+                         required time                          3.457    
+                         arrival time                          -5.831    
+  -------------------------------------------------------------------
+                         slack                                 -2.374    
+
+Slack (VIOLATED) :        -2.374ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+                            (rising edge-triggered cell FDSE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMB/WE
+                            (rising edge-triggered cell RAMD32 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.801ns  (logic 0.355ns (6.119%)  route 5.446ns (93.881%))
+  Logic Levels:           5  (LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123058, unset)       0.030     0.030    g_engines[2].u_engine/clk
+    SLICE_X122Y527       FDSE                                         r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y527       FDSE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/Q
+                         net (fo=122, routed)         0.053     0.159    g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep_n_0
+    SLICE_X122Y527       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.211 f  g_engines[2].u_engine/engine_busy[2]_INST_0/O
+                         net (fo=3, routed)           1.711     1.922    g_engines[3].u_engine/error_pulse_i_5_0[2]
+    SLR Crossing[2->1]   
+    SLICE_X110Y439       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     1.973 f  g_engines[3].u_engine/error_pulse_i_6/O
+                         net (fo=6, routed)           0.340     2.314    g_engines[3].u_engine/error_pulse_i_6_n_0
+    SLICE_X109Y411       LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     2.402 r  g_engines[3].u_engine/g_row_bank[42].w_mem_reg_0_31_0_13_i_3__2/O
+                         net (fo=9, routed)           1.928     4.330    g_engines[3].u_engine/eng_w_load_en[0]
+    SLICE_X157Y350       LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.052     4.382 r  g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_replica/O
+                         net (fo=3, routed)           0.597     4.978    g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_n_0_repN
+    SLICE_X173Y323       LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.036     5.014 r  g_engines[3].u_engine/g_row_bank[4].w_mem_reg_0_31_0_13_i_1/O
+                         net (fo=296, routed)         0.817     5.831    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WE
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMB/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123058, unset)       0.043     3.679    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WCLK
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMB/CLK
+                         clock pessimism              0.000     3.679    
+                         inter-SLR compensation      -0.006     3.673    
+                         clock uncertainty           -0.035     3.637    
+    SLICE_X179Y276       RAMD32 (Setup_B5LUT_SLICEM_CLK_WE)
+                                                     -0.180     3.457    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMB
+  -------------------------------------------------------------------
+                         required time                          3.457    
+                         arrival time                          -5.831    
+  -------------------------------------------------------------------
+                         slack                                 -2.374    
+
+Slack (VIOLATED) :        -2.374ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+                            (rising edge-triggered cell FDSE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMB_D1/WE
+                            (rising edge-triggered cell RAMD32 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.801ns  (logic 0.355ns (6.119%)  route 5.446ns (93.881%))
+  Logic Levels:           5  (LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123058, unset)       0.030     0.030    g_engines[2].u_engine/clk
+    SLICE_X122Y527       FDSE                                         r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y527       FDSE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/Q
+                         net (fo=122, routed)         0.053     0.159    g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep_n_0
+    SLICE_X122Y527       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.211 f  g_engines[2].u_engine/engine_busy[2]_INST_0/O
+                         net (fo=3, routed)           1.711     1.922    g_engines[3].u_engine/error_pulse_i_5_0[2]
+    SLR Crossing[2->1]   
+    SLICE_X110Y439       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     1.973 f  g_engines[3].u_engine/error_pulse_i_6/O
+                         net (fo=6, routed)           0.340     2.314    g_engines[3].u_engine/error_pulse_i_6_n_0
+    SLICE_X109Y411       LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     2.402 r  g_engines[3].u_engine/g_row_bank[42].w_mem_reg_0_31_0_13_i_3__2/O
+                         net (fo=9, routed)           1.928     4.330    g_engines[3].u_engine/eng_w_load_en[0]
+    SLICE_X157Y350       LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.052     4.382 r  g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_replica/O
+                         net (fo=3, routed)           0.597     4.978    g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_n_0_repN
+    SLICE_X173Y323       LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.036     5.014 r  g_engines[3].u_engine/g_row_bank[4].w_mem_reg_0_31_0_13_i_1/O
+                         net (fo=296, routed)         0.817     5.831    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WE
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMB_D1/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123058, unset)       0.043     3.679    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WCLK
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMB_D1/CLK
+                         clock pessimism              0.000     3.679    
+                         inter-SLR compensation      -0.006     3.673    
+                         clock uncertainty           -0.035     3.637    
+    SLICE_X179Y276       RAMD32 (Setup_B6LUT_SLICEM_CLK_WE)
+                                                     -0.180     3.457    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMB_D1
+  -------------------------------------------------------------------
+                         required time                          3.457    
+                         arrival time                          -5.831    
+  -------------------------------------------------------------------
+                         slack                                 -2.374    
+
+Slack (VIOLATED) :        -2.374ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+                            (rising edge-triggered cell FDSE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMC/WE
+                            (rising edge-triggered cell RAMD32 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.801ns  (logic 0.355ns (6.119%)  route 5.446ns (93.881%))
+  Logic Levels:           5  (LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123058, unset)       0.030     0.030    g_engines[2].u_engine/clk
+    SLICE_X122Y527       FDSE                                         r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y527       FDSE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/Q
+                         net (fo=122, routed)         0.053     0.159    g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep_n_0
+    SLICE_X122Y527       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.211 f  g_engines[2].u_engine/engine_busy[2]_INST_0/O
+                         net (fo=3, routed)           1.711     1.922    g_engines[3].u_engine/error_pulse_i_5_0[2]
+    SLR Crossing[2->1]   
+    SLICE_X110Y439       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     1.973 f  g_engines[3].u_engine/error_pulse_i_6/O
+                         net (fo=6, routed)           0.340     2.314    g_engines[3].u_engine/error_pulse_i_6_n_0
+    SLICE_X109Y411       LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     2.402 r  g_engines[3].u_engine/g_row_bank[42].w_mem_reg_0_31_0_13_i_3__2/O
+                         net (fo=9, routed)           1.928     4.330    g_engines[3].u_engine/eng_w_load_en[0]
+    SLICE_X157Y350       LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.052     4.382 r  g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_replica/O
+                         net (fo=3, routed)           0.597     4.978    g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_n_0_repN
+    SLICE_X173Y323       LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.036     5.014 r  g_engines[3].u_engine/g_row_bank[4].w_mem_reg_0_31_0_13_i_1/O
+                         net (fo=296, routed)         0.817     5.831    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WE
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMC/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123058, unset)       0.043     3.679    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WCLK
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMC/CLK
+                         clock pessimism              0.000     3.679    
+                         inter-SLR compensation      -0.006     3.673    
+                         clock uncertainty           -0.035     3.637    
+    SLICE_X179Y276       RAMD32 (Setup_C5LUT_SLICEM_CLK_WE)
+                                                     -0.180     3.457    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMC
+  -------------------------------------------------------------------
+                         required time                          3.457    
+                         arrival time                          -5.831    
+  -------------------------------------------------------------------
+                         slack                                 -2.374    
+
+Slack (VIOLATED) :        -2.374ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+                            (rising edge-triggered cell FDSE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMC_D1/WE
+                            (rising edge-triggered cell RAMD32 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.801ns  (logic 0.355ns (6.119%)  route 5.446ns (93.881%))
+  Logic Levels:           5  (LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123058, unset)       0.030     0.030    g_engines[2].u_engine/clk
+    SLICE_X122Y527       FDSE                                         r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y527       FDSE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/Q
+                         net (fo=122, routed)         0.053     0.159    g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep_n_0
+    SLICE_X122Y527       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.211 f  g_engines[2].u_engine/engine_busy[2]_INST_0/O
+                         net (fo=3, routed)           1.711     1.922    g_engines[3].u_engine/error_pulse_i_5_0[2]
+    SLR Crossing[2->1]   
+    SLICE_X110Y439       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     1.973 f  g_engines[3].u_engine/error_pulse_i_6/O
+                         net (fo=6, routed)           0.340     2.314    g_engines[3].u_engine/error_pulse_i_6_n_0
+    SLICE_X109Y411       LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     2.402 r  g_engines[3].u_engine/g_row_bank[42].w_mem_reg_0_31_0_13_i_3__2/O
+                         net (fo=9, routed)           1.928     4.330    g_engines[3].u_engine/eng_w_load_en[0]
+    SLICE_X157Y350       LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.052     4.382 r  g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_replica/O
+                         net (fo=3, routed)           0.597     4.978    g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_n_0_repN
+    SLICE_X173Y323       LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.036     5.014 r  g_engines[3].u_engine/g_row_bank[4].w_mem_reg_0_31_0_13_i_1/O
+                         net (fo=296, routed)         0.817     5.831    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WE
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMC_D1/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123058, unset)       0.043     3.679    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WCLK
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMC_D1/CLK
+                         clock pessimism              0.000     3.679    
+                         inter-SLR compensation      -0.006     3.673    
+                         clock uncertainty           -0.035     3.637    
+    SLICE_X179Y276       RAMD32 (Setup_C6LUT_SLICEM_CLK_WE)
+                                                     -0.180     3.457    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMC_D1
+  -------------------------------------------------------------------
+                         required time                          3.457    
+                         arrival time                          -5.831    
+  -------------------------------------------------------------------
+                         slack                                 -2.374    
+
+Slack (VIOLATED) :        -2.374ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+                            (rising edge-triggered cell FDSE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMD/WE
+                            (rising edge-triggered cell RAMD32 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.801ns  (logic 0.355ns (6.119%)  route 5.446ns (93.881%))
+  Logic Levels:           5  (LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123058, unset)       0.030     0.030    g_engines[2].u_engine/clk
+    SLICE_X122Y527       FDSE                                         r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y527       FDSE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/Q
+                         net (fo=122, routed)         0.053     0.159    g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep_n_0
+    SLICE_X122Y527       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.211 f  g_engines[2].u_engine/engine_busy[2]_INST_0/O
+                         net (fo=3, routed)           1.711     1.922    g_engines[3].u_engine/error_pulse_i_5_0[2]
+    SLR Crossing[2->1]   
+    SLICE_X110Y439       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     1.973 f  g_engines[3].u_engine/error_pulse_i_6/O
+                         net (fo=6, routed)           0.340     2.314    g_engines[3].u_engine/error_pulse_i_6_n_0
+    SLICE_X109Y411       LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     2.402 r  g_engines[3].u_engine/g_row_bank[42].w_mem_reg_0_31_0_13_i_3__2/O
+                         net (fo=9, routed)           1.928     4.330    g_engines[3].u_engine/eng_w_load_en[0]
+    SLICE_X157Y350       LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.052     4.382 r  g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_replica/O
+                         net (fo=3, routed)           0.597     4.978    g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_n_0_repN
+    SLICE_X173Y323       LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.036     5.014 r  g_engines[3].u_engine/g_row_bank[4].w_mem_reg_0_31_0_13_i_1/O
+                         net (fo=296, routed)         0.817     5.831    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WE
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMD/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123058, unset)       0.043     3.679    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WCLK
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMD/CLK
+                         clock pessimism              0.000     3.679    
+                         inter-SLR compensation      -0.006     3.673    
+                         clock uncertainty           -0.035     3.637    
+    SLICE_X179Y276       RAMD32 (Setup_D5LUT_SLICEM_CLK_WE)
+                                                     -0.180     3.457    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMD
+  -------------------------------------------------------------------
+                         required time                          3.457    
+                         arrival time                          -5.831    
+  -------------------------------------------------------------------
+                         slack                                 -2.374    
+
+Slack (VIOLATED) :        -2.374ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+                            (rising edge-triggered cell FDSE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMD_D1/WE
+                            (rising edge-triggered cell RAMD32 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.801ns  (logic 0.355ns (6.119%)  route 5.446ns (93.881%))
+  Logic Levels:           5  (LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123058, unset)       0.030     0.030    g_engines[2].u_engine/clk
+    SLICE_X122Y527       FDSE                                         r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y527       FDSE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/Q
+                         net (fo=122, routed)         0.053     0.159    g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep_n_0
+    SLICE_X122Y527       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.211 f  g_engines[2].u_engine/engine_busy[2]_INST_0/O
+                         net (fo=3, routed)           1.711     1.922    g_engines[3].u_engine/error_pulse_i_5_0[2]
+    SLR Crossing[2->1]   
+    SLICE_X110Y439       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     1.973 f  g_engines[3].u_engine/error_pulse_i_6/O
+                         net (fo=6, routed)           0.340     2.314    g_engines[3].u_engine/error_pulse_i_6_n_0
+    SLICE_X109Y411       LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     2.402 r  g_engines[3].u_engine/g_row_bank[42].w_mem_reg_0_31_0_13_i_3__2/O
+                         net (fo=9, routed)           1.928     4.330    g_engines[3].u_engine/eng_w_load_en[0]
+    SLICE_X157Y350       LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.052     4.382 r  g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_replica/O
+                         net (fo=3, routed)           0.597     4.978    g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_n_0_repN
+    SLICE_X173Y323       LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.036     5.014 r  g_engines[3].u_engine/g_row_bank[4].w_mem_reg_0_31_0_13_i_1/O
+                         net (fo=296, routed)         0.817     5.831    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WE
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMD_D1/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123058, unset)       0.043     3.679    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WCLK
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMD_D1/CLK
+                         clock pessimism              0.000     3.679    
+                         inter-SLR compensation      -0.006     3.673    
+                         clock uncertainty           -0.035     3.637    
+    SLICE_X179Y276       RAMD32 (Setup_D6LUT_SLICEM_CLK_WE)
+                                                     -0.180     3.457    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAMD_D1
+  -------------------------------------------------------------------
+                         required time                          3.457    
+                         arrival time                          -5.831    
+  -------------------------------------------------------------------
+                         slack                                 -2.374    
+
+Slack (VIOLATED) :        -2.374ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+                            (rising edge-triggered cell FDSE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAME/WE
+                            (rising edge-triggered cell RAMD32 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.801ns  (logic 0.355ns (6.119%)  route 5.446ns (93.881%))
+  Logic Levels:           5  (LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123058, unset)       0.030     0.030    g_engines[2].u_engine/clk
+    SLICE_X122Y527       FDSE                                         r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y527       FDSE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/Q
+                         net (fo=122, routed)         0.053     0.159    g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep_n_0
+    SLICE_X122Y527       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.211 f  g_engines[2].u_engine/engine_busy[2]_INST_0/O
+                         net (fo=3, routed)           1.711     1.922    g_engines[3].u_engine/error_pulse_i_5_0[2]
+    SLR Crossing[2->1]   
+    SLICE_X110Y439       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     1.973 f  g_engines[3].u_engine/error_pulse_i_6/O
+                         net (fo=6, routed)           0.340     2.314    g_engines[3].u_engine/error_pulse_i_6_n_0
+    SLICE_X109Y411       LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     2.402 r  g_engines[3].u_engine/g_row_bank[42].w_mem_reg_0_31_0_13_i_3__2/O
+                         net (fo=9, routed)           1.928     4.330    g_engines[3].u_engine/eng_w_load_en[0]
+    SLICE_X157Y350       LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.052     4.382 r  g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_replica/O
+                         net (fo=3, routed)           0.597     4.978    g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_n_0_repN
+    SLICE_X173Y323       LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.036     5.014 r  g_engines[3].u_engine/g_row_bank[4].w_mem_reg_0_31_0_13_i_1/O
+                         net (fo=296, routed)         0.817     5.831    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WE
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAME/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123058, unset)       0.043     3.679    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WCLK
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAME/CLK
+                         clock pessimism              0.000     3.679    
+                         inter-SLR compensation      -0.006     3.673    
+                         clock uncertainty           -0.035     3.637    
+    SLICE_X179Y276       RAMD32 (Setup_E5LUT_SLICEM_CLK_WE)
+                                                     -0.180     3.457    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAME
+  -------------------------------------------------------------------
+                         required time                          3.457    
+                         arrival time                          -5.831    
+  -------------------------------------------------------------------
+                         slack                                 -2.374    
+
+Slack (VIOLATED) :        -2.374ns  (required time - arrival time)
+  Source:                 g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+                            (rising edge-triggered cell FDSE clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Destination:            g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAME_D1/WE
+                            (rising edge-triggered cell RAMD32 clocked by primary  {rise@0.000ns fall@1.818ns period=3.636ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.636ns  (primary rise@3.636ns - primary rise@0.000ns)
+  Data Path Delay:        5.801ns  (logic 0.355ns (6.119%)  route 5.446ns (93.881%))
+  Logic Levels:           5  (LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 3.679 - 3.636 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.006ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.043ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=123058, unset)       0.030     0.030    g_engines[2].u_engine/clk
+    SLICE_X122Y527       FDSE                                         r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X122Y527       FDSE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep/Q
+                         net (fo=122, routed)         0.053     0.159    g_engines[2].u_engine/FSM_sequential_state_reg[0]_rep_n_0
+    SLICE_X122Y527       LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     0.211 f  g_engines[2].u_engine/engine_busy[2]_INST_0/O
+                         net (fo=3, routed)           1.711     1.922    g_engines[3].u_engine/error_pulse_i_5_0[2]
+    SLR Crossing[2->1]   
+    SLICE_X110Y439       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     1.973 f  g_engines[3].u_engine/error_pulse_i_6/O
+                         net (fo=6, routed)           0.340     2.314    g_engines[3].u_engine/error_pulse_i_6_n_0
+    SLICE_X109Y411       LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     2.402 r  g_engines[3].u_engine/g_row_bank[42].w_mem_reg_0_31_0_13_i_3__2/O
+                         net (fo=9, routed)           1.928     4.330    g_engines[3].u_engine/eng_w_load_en[0]
+    SLICE_X157Y350       LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.052     4.382 r  g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_replica/O
+                         net (fo=3, routed)           0.597     4.978    g_engines[3].u_engine/g_row_bank[24].w_mem_reg_0_31_0_13_i_2_n_0_repN
+    SLICE_X173Y323       LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.036     5.014 r  g_engines[3].u_engine/g_row_bank[4].w_mem_reg_0_31_0_13_i_1/O
+                         net (fo=296, routed)         0.817     5.831    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WE
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAME_D1/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    3.636     3.636 r  
+                                                      0.000     3.636 r  clk (IN)
+                         net (fo=123058, unset)       0.043     3.679    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/WCLK
+    SLICE_X179Y276       RAMD32                                       r  g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAME_D1/CLK
+                         clock pessimism              0.000     3.679    
+                         inter-SLR compensation      -0.006     3.673    
+                         clock uncertainty           -0.035     3.637    
+    SLICE_X179Y276       RAMD32 (Setup_E6LUT_SLICEM_CLK_WE)
+                                                     -0.180     3.457    g_engines[0].u_engine/g_row_bank[4].w_mem_reg_0_31_42_55/RAME_D1
+  -------------------------------------------------------------------
+                         required time                          3.457    
+                         arrival time                          -5.831    
+  -------------------------------------------------------------------
+                         slack                                 -2.374    
+
+
+
+

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 2.5,
+    "xdc": "constraints.xdc",
+    "dataset_scope": "novel-metadata-recovery-20261210",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "ppa_requirements": {
+      "lut": {
+        "max": 200000
+      },
+      "ff": {
+        "max": 300000
+      },
+      "dsp": {
+        "max": 64
+      },
+      "bram_tiles": {
+        "max": 64
+      }
+    },
+    "optimization_request": "Collect baseline plus one justified RTL optimization at the fixed clock/constraints. Preserve public latency bounds, throughput and exact behavior. A passing baseline should still receive its one optimization opportunity. No extra repair/third implementation; preserve failures as null PPA with diagnostics.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "constraints.xdc": "e3b52ddc36e1d2c1f617aab9e7901c6658569f57285cdb66974211abd2d0d948",
+    "run.tcl": "bb30a80f37e2ab9cfa3a81a205f136c7b5a7ce7ec3bfbd547079fbe8fe822f33",
+    "rtl/compute_top.sv": "7382699414986b371099f137d332520bffb1c82af5476721ceb26a2f44cc3509",
+    "rtl/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "rtl/cp_compact_tree.sv": "e54a37db7f26be44fbf044c6cd70f8ded91f13f607d18a319b5ef580bd69e704"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_compact32.sv",
+    "testbench_sha256": "46d0245a23f1bc5397b0cca1c608822ab16d9196591e79d24ef20b57162f28b6",
+    "rtl": {
+      "compute_top.sv": "7382699414986b371099f137d332520bffb1c82af5476721ceb26a2f44cc3509",
+      "cp_compact_tree.sv": "e54a37db7f26be44fbf044c6cd70f8ded91f13f607d18a319b5ef580bd69e704",
+      "cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "case": "b0001-06-gru",
+  "arm": "local Codex eight-row weight load receivers",
+  "parent": "../fixed-source",
+  "components": ["cp_operand_broadcast"],
+  "testbench": "tb_gru_registered_load"
+}

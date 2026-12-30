@@ -1,0 +1,190 @@
+protocol: mixed_ready_valid_plus_status
+clock: clk
+reset: rst
+channels:
+- name: load_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Resident memory programming while idle
+  data_objects:
+  - load_cmd
+  metadata:
+  - load_kind
+  - load_addr
+  framing: One transfer programs exactly one element/record.
+  ordering: Accepted load transfers are applied in acceptance order.
+  backpressure: DUT drives load_ready; transfer only on load_valid&&load_ready&&!rst.
+- name: start_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Start one non-overlapping job and snapshot job tag
+  data_objects:
+  - start_cmd
+  metadata:
+  - job_tag
+  framing: Single-beat command.
+  ordering: At most one accepted start between IDLE entries; no queueing.
+  backpressure: DUT drives start_ready; transfer only on start_valid&&start_ready&&!rst.
+- name: out_ch
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Row result stream
+  data_objects:
+  - out_stream
+  metadata:
+  - out_row
+  - out_job_tag
+  framing: Exactly 32 transfers per completed job, rows 0..31.
+  ordering: Strict ascending row order within each job.
+  backpressure: Sink drives out_ready; DUT holds valid/payload stable while stalled.
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Rising-edge synchronous clock.
+  reset_value: '0'
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset; when 1, suppresses all channel transfers
+    and aborts in-flight work.
+  reset_value: '1'
+- name: load_valid
+  role: valid
+  semantic_class: null
+  channel: load_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Load command valid.
+  reset_value: '0'
+- name: load_ready
+  role: ready
+  semantic_class: null
+  channel: load_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: High only in IDLE and when current load_kind/address is legal and transferable.
+  reset_value: '0'
+- name: load_kind
+  role: metadata
+  semantic_class: command
+  channel: load_ch
+  direction: input
+  width: '2'
+  signed: false
+  semantic: 00:x write, 01:row_ptr write, 10:nz write, 11:illegal/not accepted.
+  reset_value: '0'
+- name: load_addr
+  role: metadata
+  semantic_class: address
+  channel: load_ch
+  direction: input
+  width: '9'
+  signed: false
+  semantic: Address interpreted by load_kind (x 0..255, row_ptr 0..32, nz 0..511).
+  reset_value: '0'
+- name: load_data
+  role: payload
+  semantic_class: data
+  channel: load_ch
+  direction: input
+  width: '32'
+  signed: false
+  semantic: Packed write payload; unused high bits ignored per kind definition.
+  reset_value: '0'
+- name: start_valid
+  role: valid
+  semantic_class: null
+  channel: start_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Start request valid.
+  reset_value: '0'
+- name: start_ready
+  role: ready
+  semantic_class: null
+  channel: start_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: High only in IDLE when no load transfer is accepted that cycle.
+  reset_value: '0'
+- name: job_tag
+  role: metadata
+  semantic_class: identifier
+  channel: start_ch
+  direction: input
+  width: '16'
+  signed: false
+  semantic: Tag copied to all outputs for accepted job.
+  reset_value: '0'
+- name: busy
+  role: busy
+  semantic_class: null
+  channel: null
+  direction: output
+  width: '1'
+  signed: false
+  semantic: 1 while an accepted job is active; deasserts only after row31 output transfer.
+  reset_value: '0'
+- name: out_valid
+  role: valid
+  semantic_class: null
+  channel: out_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Output transfer valid.
+  reset_value: '0'
+- name: out_ready
+  role: ready
+  semantic_class: null
+  channel: out_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Output consumer ready.
+  reset_value: '0'
+- name: out_row
+  role: metadata
+  semantic_class: address
+  channel: out_ch
+  direction: output
+  width: '5'
+  signed: false
+  semantic: Row index for out_value, 0..31 in order.
+  reset_value: '0'
+- name: out_value
+  role: payload
+  semantic_class: data
+  channel: out_ch
+  direction: output
+  width: '48'
+  signed: true
+  semantic: Signed INT48 row result.
+  reset_value: '0'
+- name: out_job_tag
+  role: metadata
+  semantic_class: identifier
+  channel: out_ch
+  direction: output
+  width: '16'
+  signed: false
+  semantic: Snapshotted job_tag for result association.
+  reset_value: '0'
+global_handshake_rules:
+  transfer_condition: 'For all ready_valid channels: transfer occurs iff valid &&
+    ready && !rst.'
+  stall_behavior: Producer holds valid and channel payload/metadata stable while valid=1
+    and transfer not accepted; reset may abort pending beat and allows valid withdrawal.

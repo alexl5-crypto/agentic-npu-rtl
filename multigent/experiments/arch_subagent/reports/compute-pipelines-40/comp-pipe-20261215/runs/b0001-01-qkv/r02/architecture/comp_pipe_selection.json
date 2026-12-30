@@ -1,0 +1,131 @@
+{
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "components": [
+    {
+      "module": "cp_indexed_readout",
+      "path": "comp_pipe/cp_indexed_readout.sv",
+      "description": "Sample one addressed word from live row-major accumulators at the issue edge. Power-of-two small tiles and registered bounded merges. II=1 with pre-reserved response space. Valid aligns with the selected word. Legal indexes only at this interface.",
+      "parameters": {
+        "ROWS": "32",
+        "COLS": "48",
+        "WORD_W": "48",
+        "TILE_ROWS": "4",
+        "TILE_COLS": "4",
+        "ROW_W": "(ROWS > 1 ? $clog2(ROWS) : 1)",
+        "COL_W": "(COLS > 1 ? $clog2(COLS) : 1)"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_row",
+          "direction": "input",
+          "width": "ROW_W",
+          "signed": false,
+          "semantics": "in row"
+        },
+        {
+          "name": "in_col",
+          "direction": "input",
+          "width": "COL_W",
+          "signed": false,
+          "semantics": "in col"
+        },
+        {
+          "name": "in_words",
+          "direction": "input",
+          "width": "ROWS*COLS*WORD_W",
+          "signed": false,
+          "semantics": "in words"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_word",
+          "direction": "output",
+          "width": "WORD_W",
+          "signed": false,
+          "semantics": "out word"
+        }
+      ],
+      "requires": [],
+      "sha256": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+      "dependency_bindings": []
+    },
+    {
+      "module": "cp_systolic_skew",
+      "path": "comp_pipe/cp_systolic_skew.sv",
+      "description": "Per-lane fixed skew for systolic array ingress, lane i delays i edges. Input bubbles shift zeros so fill and drain remain aligned.",
+      "parameters": {
+        "LANES": "32",
+        "DATA_W": "16"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": [],
+      "sha256": "d608e5529c1c675d0a8ede3fddce41f2db3020209a2b9c89c88414c88cb0dd99",
+      "dependency_bindings": []
+    }
+  ]
+}

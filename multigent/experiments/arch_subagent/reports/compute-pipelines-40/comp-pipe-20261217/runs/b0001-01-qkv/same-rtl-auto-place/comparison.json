@@ -1,0 +1,12 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0001-01-qkv.zip",
+  "control_attempt": "synthesis/av2-r1-p0-v0-attempt10",
+  "historical_wns_ns": [
+    -0.523,
+    -0.49
+  ],
+  "first_unaided_wns_ns": -0.523,
+  "treatment_manifest_sha256": "a6a76f27fee17ce26a7533ca30ce5de1fbcf1ba3e692f489ca4f5d8eb4abb0f4",
+  "same_rtl_comparison": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-01-qkv/consumer-local-codex-r01",
+  "same_rtl_pinned_status": "IMPLEMENTATION_FAILED"
+}

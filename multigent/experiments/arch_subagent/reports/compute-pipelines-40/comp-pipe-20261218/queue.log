@@ -1,0 +1,311 @@
+2026-12-18 02:17:46 CST Half-hour check
+toy1-h01-dot96 r01 Queued +0.333 — — — —
+n12-01-adaptive-fir8x32 r01 Preparing RTL +0.179 +0.236 — — —
+n12-03-stable-sort32 r01 Preparing RTL +0.149 +0.174 — — —
+n12-05-packet-crc512 r01 Preparing RTL +0.795 +1.046 — — —
+n12-08-trellis-acs64 r01 Preparing RTL +0.067 +0.234 — — —
+b0001-08-beamforming 2026-12-18 02:17:46 CSTr01 Preparing RTL Implementing  -1.425/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/toy1-h01-dot96/consumer-local-codex-r01 
+-0.814 — — —
+b0002-08-beamforming r01 Preparing RTL -11.311 -2.390 — — —
+b0001-03-gated-ffn r01 Preparing RTL -0.520∗ — — — —
+b0001-04-stereo r01 Preparing RTL -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Preparing RTL -1.813∗ -1.225 — — —
+2026-12-18 02:19:26 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-01-adaptive-fir8x32/consumer-local-codex-r01
+2026-12-18 02:20:47 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-03-stable-sort32/consumer-local-codex-r01
+2026-12-18 02:23:57 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/toy1-h01-dot96/consumer-local-codex-r01 PASS {'wns_ns': 1.771, 'whs_ns': 0.0, 'critical_path_delay_ns': 1.359, 'lut': 3263.0, 'ff': 3390.0, 'dsp': 96.0, 'bram_tiles': 0.0, 'estimated_power_w': 3.447, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 02:23:57 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-05-packet-crc512/consumer-local-codex-r01
+2026-12-18 02:28:32 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-01-adaptive-fir8x32/consumer-local-codex-r01 PASS {'wns_ns': 0.513, 'whs_ns': 0.0, 'critical_path_delay_ns': 2.14, 'lut': 9278.0, 'ff': 12902.0, 'dsp': 256.0, 'bram_tiles': 0.0, 'estimated_power_w': 4.134, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 02:28:32 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-08-beamforming/consumer-local-codex-r01
+2026-12-18 02:28:57 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-05-packet-crc512/consumer-local-codex-r01 PASS {'wns_ns': 1.646, 'whs_ns': 0.014, 'critical_path_delay_ns': 1.567, 'lut': 1731.0, 'ff': 1997.0, 'dsp': 0.0, 'bram_tiles': 0.0, 'estimated_power_w': 3.25, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 02:28:57 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0002-08-beamforming/consumer-local-codex-r01
+2026-12-18 02:30:02 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-03-stable-sort32/consumer-local-codex-r01 PASS {'wns_ns': 0.548, 'whs_ns': 0.006, 'critical_path_delay_ns': 2.008, 'lut': 13231.0, 'ff': 36196.0, 'dsp': 0.0, 'bram_tiles': 0.0, 'estimated_power_w': 5.252, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 02:30:02 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-04-stereo/consumer-local-codex-r01
+2026-12-18 02:47:48 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 Queued +0.067 +0.234 — — —
+b0001-08-beamforming r01 Placement -1.425 -0.814 — — —
+b0002-08-beamforming r01 Placement -11.311 -2.390 — — —
+b0001-03-gated-ffn r01 Queued -0.520∗ — — — —
+b0001-04-stereo r01 Optimization -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Queued -1.813∗ -1.225 — — —
+2026-12-18 03:17:50 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 Queued +0.067 +0.234 — — —
+b0001-08-beamforming r01 Placement -1.425 -0.814 — — —
+b0002-08-beamforming r01 Routing or reports -11.311 -2.390 — — —
+b0001-03-gated-ffn r01 Queued -0.520∗ — — — —
+b0001-04-stereo r01 Placement -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Queued -1.813∗ -1.225 — — —
+2026-12-18 03:37:08 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0002-08-beamforming/consumer-local-codex-r01 PASS {'wns_ns': 0.037, 'whs_ns': 0.039, 'critical_path_delay_ns': 2.928, 'lut': 180016.0, 'ff': 167769.0, 'dsp': 4096.0, 'bram_tiles': 1040.0, 'estimated_power_w': 23.545, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 03:37:08 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0002-04-stereo/consumer-local-codex-r01
+2026-12-18 03:47:53 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 Queued +0.067 +0.234 — — —
+b0001-08-beamforming r01 Routing or reports -1.425 -0.814 — — —
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 Queued -0.520∗ — — — —
+b0001-04-stereo r01 Placement -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Synthesis -1.813∗ -1.225 — — —
+2026-12-18 04:06:50 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-08-beamforming/consumer-local-codex-r01 TIMING_FAILED {'wns_ns': -0.109, 'whs_ns': 0.041, 'critical_path_delay_ns': 3.419, 'lut': 180083.0, 'ff': 168076.0, 'dsp': 4096.0, 'bram_tiles': 1040.0, 'estimated_power_w': 22.58, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 04:06:50 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-08-trellis-acs64/consumer-local-codex-r01
+2026-12-18 04:12:35 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/n12-08-trellis-acs64/consumer-local-codex-r01 PASS {'wns_ns': 0.223, 'whs_ns': 0.023, 'critical_path_delay_ns': 2.4, 'lut': 7951.0, 'ff': 4299.0, 'dsp': 0.0, 'bram_tiles': 0.0, 'estimated_power_w': 3.527, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 04:12:35 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-03-gated-ffn/consumer-local-codex-r01
+2026-12-18 04:17:56 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 Synthesis -0.520∗ — — — —
+b0001-04-stereo r01 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Placement -1.813∗ -1.225 — — —
+2026-12-18 04:32:20 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-04-stereo/consumer-local-codex-r01 IMPLEMENTATION_FAILED None
+2026-12-18 04:47:59 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 Placement -0.520∗ — — — —
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Placement -1.813∗ -1.225 — — —
+2026-12-18 04:49:59 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-04-stereo/consumer-local-codex-r02
+2026-12-18 05:18:02 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 Routing or reports -0.520∗ — — — —
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 Placement -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Routing or reports -1.813∗ -1.225 — — —
+b0002-04-stereo r02 Verified -1.813∗ -1.225 — — —
+2026-12-18 05:25:32 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-03-gated-ffn/consumer-local-codex-r01 TIMING_FAILED {'wns_ns': -0.268, 'whs_ns': 0.019, 'critical_path_delay_ns': 3.677, 'lut': 62635.0, 'ff': 86512.0, 'dsp': 4096.0, 'bram_tiles': 96.0, 'estimated_power_w': 19.39, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 05:48:05 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Routing or reports -1.813∗ -1.225 — — —
+b0002-04-stereo r02 Verified -1.813∗ -1.225 — — —
+2026-12-18 06:18:08 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs642026-12-18 06:18:08 CST  r01Implementing  PASS/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0002-04-stereo/consumer-local-codex-r02 
++0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Routing or reports -1.813∗ -1.225 — — —
+b0002-04-stereo r02 Starting -1.813∗ -1.225 — — —
+2026-12-18 06:48:12 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Routing or reports -1.813∗ -1.225 — — —
+b0002-04-stereo r02 Placement -1.813∗ -1.225 — — —
+2026-12-18 07:18:16 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Routing or reports -1.813∗ -1.225 — — —
+b0002-04-stereo r02 Routing or reports -1.813∗ -1.225 — — —
+2026-12-18 07:48:19 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Routing or reports -1.813∗ -1.225 — — —
+b0002-04-stereo r02 Routing or reports -1.813∗ -1.225 — — —
+2026-12-18 08:18:23 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Routing or reports -1.813∗ -1.225 — — —
+b0002-04-stereo r02 Routing or reports -1.813∗ -1.225 — — —
+2026-12-18 08:48:27 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 Routing or reports -1.813∗ -1.225 — — —
+b0002-04-stereo r02 Routing or reports -1.813∗ -1.225 — — —
+2026-12-18 09:10:56 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0002-04-stereo/consumer-local-codex-r01 ROUTING_FAILED None
+2026-12-18 09:18:30 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r02 Routing or reports -1.813∗ -1.225 — — —
+2026-12-18 09:48:34 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r02 Routing or reports -1.813∗ -1.225 — — —
+2026-12-18 10:06:16 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0002-04-stereo/consumer-local-codex-r02 ROUTING_FAILED None
+2026-12-18 10:15:03 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-04-stereo/consumer-local-codex-r02 ROUTING_FAILED None
+2026-12-18 10:18:37 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 ROUTING_FAILED -1.563∗ +0.022 — — —
+b0002-04-stereo r01 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r02 ROUTING_FAILED -1.813∗ -1.225 — — —
+2026-12-18 10:20:37 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-04-stereo/consumer-local-codex-r03
+2026-12-18 10:20:37 CST Implementing /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0002-04-stereo/consumer-local-codex-r03
+2026-12-18 10:48:39 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 ROUTING_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r03 Placement -1.563∗ +0.022 — — —
+b0002-04-stereo r01 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r02 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r03 Placement -1.813∗ -1.225 — — —
+2026-12-18 11:18:42 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 ROUTING_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r03 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r02 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r03 Routing or reports -1.813∗ -1.225 — — —
+2026-12-18 11:48:45 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 ROUTING_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r03 Routing or reports -1.563∗ +0.022 — — —
+b0002-04-stereo r01 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r02 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r03 Routing or reports -1.813∗ -1.225 — — —
+2026-12-18 11:59:14 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-04-stereo/consumer-local-codex-r03 TIMING_FAILED {'wns_ns': -0.253, 'whs_ns': 0.019, 'critical_path_delay_ns': 4.021, 'lut': 80617.0, 'ff': 149596.0, 'dsp': 4480.0, 'bram_tiles': 96.0, 'estimated_power_w': 18.773, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 12:12:13 CST /home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0002-04-stereo/consumer-local-codex-r03 TIMING_FAILED {'wns_ns': -0.223, 'whs_ns': 0.015, 'critical_path_delay_ns': 3.876, 'lut': 81436.0, 'ff': 153795.0, 'dsp': 4480.0, 'bram_tiles': 96.0, 'estimated_power_w': 20.65, 'power_basis': 'Vivado report_power estimate; default activity unless constrained by user XDC', 'area_basis': 'FPGA resource counts, not silicon area', 'vivado_version': '2023.2', 'clock_count': 1, 'critical_drc_count': 0, 'fmax_mhz': None, 'fmax_note': 'Not measured; no frequency sweep performed'}
+2026-12-18 12:18:48 CST Half-hour check
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 ROUTING_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r03 TIMING_FAILED -1.563∗ +0.022 -0.253 +0.019 +1.310
+b0002-04-stereo r01 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r02 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r03 TIMING_FAILED -1.813∗ -1.225 -0.223 +0.015 +1.590
+toy1-h01-dot96 r01 PASS +0.333 — +1.771 +0.000 +1.438
+n12-01-adaptive-fir8x32 r01 PASS +0.179 +0.236 +0.513 +0.000 +0.334
+n12-03-stable-sort32 r01 PASS +0.149 +0.174 +0.548 +0.006 +0.399
+n12-05-packet-crc512 r01 PASS +0.795 +1.046 +1.646 +0.014 +0.851
+n12-08-trellis-acs64 r01 PASS +0.067 +0.234 +0.223 +0.023 +0.156
+b0001-08-beamforming r01 TIMING_FAILED -1.425 -0.814 -0.109 +0.041 +1.316
+b0002-08-beamforming r01 PASS -11.311 -2.390 +0.037 +0.039 +11.348
+b0001-03-gated-ffn r01 TIMING_FAILED -0.520∗ — -0.268 +0.019 +0.252
+b0001-04-stereo r01 IMPLEMENTATION_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r02 ROUTING_FAILED -1.563∗ +0.022 — — —
+b0001-04-stereo r03 TIMING_FAILED -1.563∗ +0.022 -0.253 +0.019 +1.310
+b0002-04-stereo r01 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r02 ROUTING_FAILED -1.813∗ -1.225 — — —
+b0002-04-stereo r03 TIMING_FAILED -1.813∗ -1.225 -0.223 +0.015 +1.590

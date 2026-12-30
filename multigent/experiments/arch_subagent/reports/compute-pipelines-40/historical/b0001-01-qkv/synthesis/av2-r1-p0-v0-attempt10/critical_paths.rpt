@@ -1,0 +1,710 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec  2 08:56:43 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -max_paths 10 -path_type full_clock_expanded -file critical_paths.rpt
+| Design            : b0001_01_qkv_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.523ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/g_pe_row[1].g_pe_col[32].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/read_data_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.470ns  (logic 0.653ns (14.609%)  route 3.817ns (85.392%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.020ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.060     0.060    g_eng[0].u_engine/g_pe_row[1].g_pe_col[32].u_pe/acc_out_reg/CLK
+    DSP48E2_X29Y50       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_row[1].g_pe_col[32].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X29Y50       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[1])
+                                                      0.214     0.274 r  g_eng[0].u_engine/g_pe_row[1].g_pe_col[32].u_pe/acc_out_reg/DSP_OUTPUT_INST/P[1]
+                         net (fo=1, routed)           1.732     2.006    g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/read_data_reg[47]_i_116_0[1]
+    SLR Crossing[0->1]   
+    SLICE_X181Y242       LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.099     2.105 r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/read_data[1]_i_337/O
+                         net (fo=1, routed)           0.009     2.114    g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/read_data[1]_i_337_n_0
+    SLICE_X181Y242       MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.063     2.177 r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/read_data_reg[1]_i_114/O
+                         net (fo=1, routed)           0.501     2.678    g_eng[0].u_engine/g_pe_row[27].g_pe_col[32].u_pe/read_data[1]_i_13_1
+    SLICE_X172Y261       LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.035     2.713 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[32].u_pe/read_data[1]_i_34/O
+                         net (fo=1, routed)           0.092     2.805    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[1]_i_5_2
+    SLICE_X173Y261       LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.124     2.929 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[1]_i_13/O
+                         net (fo=1, routed)           0.010     2.939    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[1]_i_13_n_0
+    SLICE_X173Y261       MUXF7 (Prop_F7MUX_GH_SLICEL_I0_O)
+                                                      0.057     2.996 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[1]_i_5/O
+                         net (fo=1, routed)           0.000     2.996    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[1]_i_5_n_0
+    SLICE_X173Y261       MUXF8 (Prop_F8MUX_TOP_SLICEL_I0_O)
+                                                      0.026     3.022 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[1]_i_2/O
+                         net (fo=1, routed)           1.427     4.449    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[1]_i_2_n_0
+    SLR Crossing[1->0]   
+    SLICE_X168Y177       LUT5 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.035     4.484 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[1]_i_1/O
+                         net (fo=1, routed)           0.046     4.530    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe_n_64
+    SLICE_X168Y177       FDRE                                         r  g_eng[0].u_engine/read_data_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.020     4.020    g_eng[0].u_engine/clk
+    SLICE_X168Y177       FDRE                                         r  g_eng[0].u_engine/read_data_reg[1]/C
+                         clock pessimism              0.000     4.020    
+                         inter-SLR compensation      -0.003     4.017    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X168Y177       FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.025     4.007    g_eng[0].u_engine/read_data_reg[1]
+  -------------------------------------------------------------------
+                         required time                          4.007    
+                         arrival time                          -4.530    
+  -------------------------------------------------------------------
+                         slack                                 -0.523    
+
+Slack (VIOLATED) :        -0.504ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/g_pe_row[5].g_pe_col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/read_data_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.454ns  (logic 0.710ns (15.941%)  route 3.744ns (84.059%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.060     0.060    g_eng[0].u_engine/g_pe_row[5].g_pe_col[8].u_pe/acc_out_reg/CLK
+    DSP48E2_X30Y36       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_row[5].g_pe_col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X30Y36       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[13])
+                                                      0.194     0.254 r  g_eng[0].u_engine/g_pe_row[5].g_pe_col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/P[13]
+                         net (fo=1, routed)           1.039     1.293    g_eng[0].u_engine/g_pe_row[7].g_pe_col[8].u_pe/read_data_reg[47]_i_292[13]
+    SLICE_X180Y73        LUT6 (Prop_C6LUT_SLICEM_I3_O)
+                                                      0.088     1.381 r  g_eng[0].u_engine/g_pe_row[7].g_pe_col[8].u_pe/read_data[13]_i_626/O
+                         net (fo=1, routed)           0.021     1.402    g_eng[0].u_engine/g_pe_row[3].g_pe_col[8].u_pe/read_data[13]_i_94
+    SLICE_X180Y73        MUXF7 (Prop_F7MUX_CD_SLICEM_I1_O)
+                                                      0.068     1.470 r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[8].u_pe/read_data_reg[13]_i_290/O
+                         net (fo=1, routed)           0.740     2.210    g_eng[0].u_engine/g_pe_row[27].g_pe_col[8].u_pe/read_data[13]_i_29_1
+    SLICE_X206Y98        LUT6 (Prop_F6LUT_SLICEM_I5_O)
+                                                      0.148     2.358 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[8].u_pe/read_data[13]_i_94/O
+                         net (fo=1, routed)           0.837     3.195    g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data_reg[13]_i_12_2
+    SLICE_X176Y124       LUT6 (Prop_B6LUT_SLICEM_I5_O)
+                                                      0.089     3.284 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data[13]_i_29/O
+                         net (fo=1, routed)           0.017     3.301    g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data[13]_i_29_n_0
+    SLICE_X176Y124       MUXF7 (Prop_F7MUX_AB_SLICEM_I0_O)
+                                                      0.060     3.361 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data_reg[13]_i_12/O
+                         net (fo=1, routed)           0.000     3.361    g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[13]
+    SLICE_X176Y124       MUXF8 (Prop_F8MUX_BOT_SLICEM_I1_O)
+                                                      0.028     3.389 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[13]_i_4/O
+                         net (fo=1, routed)           1.042     4.431    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[13]_0
+    SLICE_X181Y212       LUT5 (Prop_A6LUT_SLICEL_I4_O)
+                                                      0.035     4.466 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[13]_i_1/O
+                         net (fo=1, routed)           0.048     4.514    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe_n_52
+    SLICE_X181Y212       FDRE                                         r  g_eng[0].u_engine/read_data_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.020     4.020    g_eng[0].u_engine/clk
+    SLICE_X181Y212       FDRE                                         r  g_eng[0].u_engine/read_data_reg[13]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X181Y212       FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     4.010    g_eng[0].u_engine/read_data_reg[13]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -4.514    
+  -------------------------------------------------------------------
+                         slack                                 -0.504    
+
+Slack (VIOLATED) :        -0.485ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/g_pe_row[8].g_pe_col[6].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/read_data_reg[20]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.436ns  (logic 0.625ns (14.089%)  route 3.811ns (85.911%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.060     0.060    g_eng[0].u_engine/g_pe_row[8].g_pe_col[6].u_pe/acc_out_reg/CLK
+    DSP48E2_X31Y43       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_row[8].g_pe_col[6].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X31Y43       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[20])
+                                                      0.220     0.280 r  g_eng[0].u_engine/g_pe_row[8].g_pe_col[6].u_pe/acc_out_reg/DSP_OUTPUT_INST/P[20]
+                         net (fo=1, routed)           1.241     1.521    g_eng[0].u_engine/g_pe_row[11].g_pe_col[6].u_pe/read_data_reg[47]_i_267_1[20]
+    SLICE_X185Y71        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.036     1.557 r  g_eng[0].u_engine/g_pe_row[11].g_pe_col[6].u_pe/read_data[20]_i_575/O
+                         net (fo=1, routed)           0.009     1.566    g_eng[0].u_engine/g_pe_row[11].g_pe_col[6].u_pe/read_data[20]_i_575_n_0
+    SLICE_X185Y71        MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.063     1.629 r  g_eng[0].u_engine/g_pe_row[11].g_pe_col[6].u_pe/read_data_reg[20]_i_265/O
+                         net (fo=1, routed)           0.521     2.150    g_eng[0].u_engine/g_pe_row[27].g_pe_col[6].u_pe/read_data[20]_i_28_0
+    SLICE_X174Y71        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.150     2.300 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[6].u_pe/read_data[20]_i_88/O
+                         net (fo=1, routed)           0.912     3.212    g_eng[0].u_engine/g_pe_row[27].g_pe_col[7].u_pe/read_data_reg[20]_i_11
+    SLICE_X168Y122       LUT6 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     3.247 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[7].u_pe/read_data[20]_i_28/O
+                         net (fo=1, routed)           0.010     3.257    g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[20]_i_4_0
+    SLICE_X168Y122       MUXF7 (Prop_F7MUX_CD_SLICEL_I1_O)
+                                                      0.057     3.314 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[20]_i_11/O
+                         net (fo=1, routed)           0.000     3.314    g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[20]_i_11_n_0
+    SLICE_X168Y122       MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     3.340 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[20]_i_4/O
+                         net (fo=1, routed)           1.065     4.405    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[20]_0
+    SLICE_X179Y210       LUT5 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.038     4.443 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[20]_i_1/O
+                         net (fo=1, routed)           0.053     4.496    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe_n_45
+    SLICE_X179Y210       FDRE                                         r  g_eng[0].u_engine/read_data_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.021     4.021    g_eng[0].u_engine/clk
+    SLICE_X179Y210       FDRE                                         r  g_eng[0].u_engine/read_data_reg[20]/C
+                         clock pessimism              0.000     4.021    
+                         clock uncertainty           -0.035     3.986    
+    SLICE_X179Y210       FDRE (Setup_AFF_SLICEM_C_D)
+                                                      0.025     4.011    g_eng[0].u_engine/read_data_reg[20]
+  -------------------------------------------------------------------
+                         required time                          4.011    
+                         arrival time                          -4.496    
+  -------------------------------------------------------------------
+                         slack                                 -0.485    
+
+Slack (VIOLATED) :        -0.479ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/g_pe_row[5].g_pe_col[10].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/read_data_reg[21]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.429ns  (logic 0.661ns (14.924%)  route 3.768ns (85.076%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.060     0.060    g_eng[0].u_engine/g_pe_row[5].g_pe_col[10].u_pe/acc_out_reg/CLK
+    DSP48E2_X30Y37       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_row[5].g_pe_col[10].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X30Y37       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[21])
+                                                      0.225     0.285 r  g_eng[0].u_engine/g_pe_row[5].g_pe_col[10].u_pe/acc_out_reg/DSP_OUTPUT_INST/P[21]
+                         net (fo=1, routed)           1.004     1.289    g_eng[0].u_engine/g_pe_row[7].g_pe_col[10].u_pe/read_data_reg[47]_i_284[21]
+    SLICE_X178Y77        LUT6 (Prop_C6LUT_SLICEL_I3_O)
+                                                      0.088     1.377 r  g_eng[0].u_engine/g_pe_row[7].g_pe_col[10].u_pe/read_data[21]_i_610/O
+                         net (fo=1, routed)           0.010     1.387    g_eng[0].u_engine/g_pe_row[3].g_pe_col[10].u_pe/read_data[21]_i_92
+    SLICE_X178Y77        MUXF7 (Prop_F7MUX_CD_SLICEL_I1_O)
+                                                      0.064     1.451 r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[10].u_pe/read_data_reg[21]_i_282/O
+                         net (fo=1, routed)           0.993     2.444    g_eng[0].u_engine/g_pe_row[27].g_pe_col[10].u_pe/read_data[21]_i_29_1
+    SLICE_X200Y120       LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.036     2.480 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[10].u_pe/read_data[21]_i_92/O
+                         net (fo=1, routed)           0.630     3.110    g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data_reg[21]_i_12_0
+    SLICE_X176Y115       LUT6 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.125     3.235 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data[21]_i_29/O
+                         net (fo=1, routed)           0.017     3.252    g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data[21]_i_29_n_0
+    SLICE_X176Y115       MUXF7 (Prop_F7MUX_AB_SLICEM_I0_O)
+                                                      0.060     3.312 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data_reg[21]_i_12/O
+                         net (fo=1, routed)           0.000     3.312    g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[21]
+    SLICE_X176Y115       MUXF8 (Prop_F8MUX_BOT_SLICEM_I1_O)
+                                                      0.028     3.340 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[21]_i_4/O
+                         net (fo=1, routed)           1.066     4.406    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[21]_0
+    SLICE_X181Y216       LUT5 (Prop_A6LUT_SLICEL_I4_O)
+                                                      0.035     4.441 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[21]_i_1/O
+                         net (fo=1, routed)           0.048     4.489    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe_n_44
+    SLICE_X181Y216       FDRE                                         r  g_eng[0].u_engine/read_data_reg[21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.020     4.020    g_eng[0].u_engine/clk
+    SLICE_X181Y216       FDRE                                         r  g_eng[0].u_engine/read_data_reg[21]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X181Y216       FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     4.010    g_eng[0].u_engine/read_data_reg[21]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -4.489    
+  -------------------------------------------------------------------
+                         slack                                 -0.479    
+
+Slack (VIOLATED) :        -0.475ns  (required time - arrival time)
+  Source:                 g_eng[2].u_engine/g_pe_row[7].g_pe_col[42].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[2].u_engine/read_data_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.426ns  (logic 0.779ns (17.601%)  route 3.647ns (82.399%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.060     0.060    g_eng[2].u_engine/g_pe_row[7].g_pe_col[42].u_pe/acc_out_reg/CLK
+    DSP48E2_X16Y4        DSP_OUTPUT                                   r  g_eng[2].u_engine/g_pe_row[7].g_pe_col[42].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X16Y4        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[7])
+                                                      0.199     0.259 r  g_eng[2].u_engine/g_pe_row[7].g_pe_col[42].u_pe/acc_out_reg/DSP_OUTPUT_INST/P[7]
+                         net (fo=1, routed)           1.283     1.542    g_eng[2].u_engine/g_pe_row[7].g_pe_col[42].u_pe/acc_out_reg_n_98
+    SLICE_X127Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     1.632 r  g_eng[2].u_engine/g_pe_row[7].g_pe_col[42].u_pe/read_data[7]_i_386__1/O
+                         net (fo=1, routed)           0.009     1.641    g_eng[2].u_engine/g_pe_row[3].g_pe_col[42].u_pe/read_data[7]_i_40__1
+    SLICE_X127Y102       MUXF7 (Prop_F7MUX_AB_SLICEL_I1_O)
+                                                      0.064     1.705 r  g_eng[2].u_engine/g_pe_row[3].g_pe_col[42].u_pe/read_data_reg[7]_i_138__1/O
+                         net (fo=1, routed)           0.572     2.277    g_eng[2].u_engine/g_pe_row[27].g_pe_col[42].u_pe/read_data[7]_i_15__1_1
+    SLICE_X123Y121       LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.124     2.401 r  g_eng[2].u_engine/g_pe_row[27].g_pe_col[42].u_pe/read_data[7]_i_40__1/O
+                         net (fo=1, routed)           1.061     3.462    g_eng[2].u_engine/g_pe_row[27].g_pe_col[43].u_pe/read_data_reg[7]_i_6__1_0
+    SLICE_X88Y128        LUT6 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.585 r  g_eng[2].u_engine/g_pe_row[27].g_pe_col[43].u_pe/read_data[7]_i_15__1/O
+                         net (fo=1, routed)           0.023     3.608    g_eng[2].u_engine/g_pe_row[27].g_pe_col[43].u_pe/read_data[7]_i_15__1_n_0
+    SLICE_X88Y128        MUXF7 (Prop_F7MUX_EF_SLICEM_I0_O)
+                                                      0.061     3.669 r  g_eng[2].u_engine/g_pe_row[27].g_pe_col[43].u_pe/read_data_reg[7]_i_6__1/O
+                         net (fo=1, routed)           0.000     3.669    g_eng[2].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[7]_1
+    SLICE_X88Y128        MUXF8 (Prop_F8MUX_TOP_SLICEM_I1_O)
+                                                      0.028     3.697 r  g_eng[2].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[7]_i_2__1/O
+                         net (fo=1, routed)           0.641     4.338    g_eng[2].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[7]_i_2__1_n_0
+    SLICE_X72Y105        LUT5 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.090     4.428 r  g_eng[2].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[7]_i_1__1/O
+                         net (fo=1, routed)           0.058     4.486    g_eng[2].u_engine/g_pe_row[27].g_pe_col[35].u_pe_n_58
+    SLICE_X72Y105        FDRE                                         r  g_eng[2].u_engine/read_data_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.021     4.021    g_eng[2].u_engine/clk
+    SLICE_X72Y105        FDRE                                         r  g_eng[2].u_engine/read_data_reg[7]/C
+                         clock pessimism              0.000     4.021    
+                         clock uncertainty           -0.035     3.986    
+    SLICE_X72Y105        FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     4.011    g_eng[2].u_engine/read_data_reg[7]
+  -------------------------------------------------------------------
+                         required time                          4.011    
+                         arrival time                          -4.486    
+  -------------------------------------------------------------------
+                         slack                                 -0.475    
+
+Slack (VIOLATED) :        -0.474ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/g_pe_row[5].g_pe_col[5].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/read_data_reg[39]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.424ns  (logic 0.686ns (15.506%)  route 3.738ns (84.494%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.060     0.060    g_eng[0].u_engine/g_pe_row[5].g_pe_col[5].u_pe/acc_out_reg/CLK
+    DSP48E2_X28Y31       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_row[5].g_pe_col[5].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X28Y31       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[39])
+                                                      0.224     0.284 r  g_eng[0].u_engine/g_pe_row[5].g_pe_col[5].u_pe/acc_out_reg/DSP_OUTPUT_INST/P[39]
+                         net (fo=1, routed)           1.108     1.392    g_eng[0].u_engine/g_pe_row[7].g_pe_col[5].u_pe/read_data_reg[47]_i_272[39]
+    SLICE_X146Y77        LUT6 (Prop_E6LUT_SLICEM_I3_O)
+                                                      0.091     1.483 r  g_eng[0].u_engine/g_pe_row[7].g_pe_col[5].u_pe/read_data[39]_i_586/O
+                         net (fo=1, routed)           0.012     1.495    g_eng[0].u_engine/g_pe_row[3].g_pe_col[5].u_pe/read_data[39]_i_89
+    SLICE_X146Y77        MUXF7 (Prop_F7MUX_EF_SLICEM_I1_O)
+                                                      0.066     1.561 r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[5].u_pe/read_data_reg[39]_i_270/O
+                         net (fo=1, routed)           0.718     2.279    g_eng[0].u_engine/g_pe_row[27].g_pe_col[5].u_pe/read_data[39]_i_28_1
+    SLICE_X155Y48        LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.036     2.315 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[5].u_pe/read_data[39]_i_89/O
+                         net (fo=1, routed)           0.781     3.096    g_eng[0].u_engine/g_pe_row[27].g_pe_col[7].u_pe/read_data_reg[39]_i_11_0
+    SLICE_X166Y107       LUT6 (Prop_C6LUT_SLICEM_I3_O)
+                                                      0.088     3.184 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[7].u_pe/read_data[39]_i_28/O
+                         net (fo=1, routed)           0.021     3.205    g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[39]_i_4_0
+    SLICE_X166Y107       MUXF7 (Prop_F7MUX_CD_SLICEM_I1_O)
+                                                      0.061     3.266 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[39]_i_11/O
+                         net (fo=1, routed)           0.000     3.266    g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[39]_i_11_n_0
+    SLICE_X166Y107       MUXF8 (Prop_F8MUX_BOT_SLICEM_I0_O)
+                                                      0.030     3.296 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[39]_i_4/O
+                         net (fo=1, routed)           1.052     4.348    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[39]_0
+    SLICE_X169Y219       LUT5 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.090     4.438 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[39]_i_1/O
+                         net (fo=1, routed)           0.046     4.484    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe_n_26
+    SLICE_X169Y219       FDRE                                         r  g_eng[0].u_engine/read_data_reg[39]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.020     4.020    g_eng[0].u_engine/clk
+    SLICE_X169Y219       FDRE                                         r  g_eng[0].u_engine/read_data_reg[39]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X169Y219       FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.025     4.010    g_eng[0].u_engine/read_data_reg[39]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -4.484    
+  -------------------------------------------------------------------
+                         slack                                 -0.474    
+
+Slack (VIOLATED) :        -0.472ns  (required time - arrival time)
+  Source:                 g_eng[2].u_engine/g_pe_row[14].g_pe_col[43].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[2].u_engine/read_data_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.423ns  (logic 0.855ns (19.331%)  route 3.568ns (80.669%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.060     0.060    g_eng[2].u_engine/g_pe_row[14].g_pe_col[43].u_pe/acc_out_reg/CLK
+    DSP48E2_X20Y79       DSP_OUTPUT                                   r  g_eng[2].u_engine/g_pe_row[14].g_pe_col[43].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X20Y79       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[4])
+                                                      0.210     0.270 r  g_eng[2].u_engine/g_pe_row[14].g_pe_col[43].u_pe/acc_out_reg/DSP_OUTPUT_INST/P[4]
+                         net (fo=1, routed)           1.125     1.395    g_eng[2].u_engine/g_pe_row[15].g_pe_col[43].u_pe/P[4]
+    SLICE_X142Y139       LUT6 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.123     1.518 r  g_eng[2].u_engine/g_pe_row[15].g_pe_col[43].u_pe/read_data[4]_i_376__1/O
+                         net (fo=1, routed)           0.021     1.539    g_eng[2].u_engine/g_pe_row[11].g_pe_col[43].u_pe/read_data[4]_i_39__1
+    SLICE_X142Y139       MUXF7 (Prop_F7MUX_CD_SLICEM_I1_O)
+                                                      0.068     1.607 r  g_eng[2].u_engine/g_pe_row[11].g_pe_col[43].u_pe/read_data_reg[4]_i_133__1/O
+                         net (fo=1, routed)           1.419     3.026    g_eng[2].u_engine/g_pe_row[27].g_pe_col[43].u_pe/read_data[4]_i_15__1_1
+    SLICE_X89Y139        LUT6 (Prop_E6LUT_SLICEL_I3_O)
+                                                      0.123     3.149 r  g_eng[2].u_engine/g_pe_row[27].g_pe_col[43].u_pe/read_data[4]_i_39__1/O
+                         net (fo=1, routed)           0.275     3.424    g_eng[2].u_engine/g_pe_row[27].g_pe_col[43].u_pe/read_data[4]_i_39__1_n_0
+    SLICE_X89Y128        LUT6 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.123     3.547 r  g_eng[2].u_engine/g_pe_row[27].g_pe_col[43].u_pe/read_data[4]_i_15__1/O
+                         net (fo=1, routed)           0.011     3.558    g_eng[2].u_engine/g_pe_row[27].g_pe_col[43].u_pe/read_data[4]_i_15__1_n_0
+    SLICE_X89Y128        MUXF7 (Prop_F7MUX_EF_SLICEL_I0_O)
+                                                      0.057     3.615 r  g_eng[2].u_engine/g_pe_row[27].g_pe_col[43].u_pe/read_data_reg[4]_i_6__1/O
+                         net (fo=1, routed)           0.000     3.615    g_eng[2].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[4]_1
+    SLICE_X89Y128        MUXF8 (Prop_F8MUX_TOP_SLICEL_I1_O)
+                                                      0.026     3.641 r  g_eng[2].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[4]_i_2__1/O
+                         net (fo=1, routed)           0.658     4.299    g_eng[2].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[4]_i_2__1_n_0
+    SLICE_X74Y105        LUT5 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.125     4.424 r  g_eng[2].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[4]_i_1__1/O
+                         net (fo=1, routed)           0.059     4.483    g_eng[2].u_engine/g_pe_row[27].g_pe_col[35].u_pe_n_61
+    SLICE_X74Y105        FDRE                                         r  g_eng[2].u_engine/read_data_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.021     4.021    g_eng[2].u_engine/clk
+    SLICE_X74Y105        FDRE                                         r  g_eng[2].u_engine/read_data_reg[4]/C
+                         clock pessimism              0.000     4.021    
+                         clock uncertainty           -0.035     3.986    
+    SLICE_X74Y105        FDRE (Setup_BFF_SLICEM_C_D)
+                                                      0.025     4.011    g_eng[2].u_engine/read_data_reg[4]
+  -------------------------------------------------------------------
+                         required time                          4.011    
+                         arrival time                          -4.483    
+  -------------------------------------------------------------------
+                         slack                                 -0.472    
+
+Slack (VIOLATED) :        -0.472ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/read_data_reg[17]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.419ns  (logic 0.844ns (19.099%)  route 3.575ns (80.901%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.003ns  (DCD * PF)
+    Destination Clock Delay (DCD):    0.020ns
+    Prorating Factor         (PF):    0.150
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.060     0.060    g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/acc_out_reg/CLK
+    DSP48E2_X29Y51       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X29Y51       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[17])
+                                                      0.218     0.278 r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/acc_out_reg/DSP_OUTPUT_INST/P[17]
+                         net (fo=1, routed)           0.625     0.903    g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/acc_out_reg_n_88
+    SLICE_X193Y161       LUT6 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.122     1.025 r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/read_data[17]_i_337/O
+                         net (fo=1, routed)           0.009     1.034    g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/read_data[17]_i_337_n_0
+    SLICE_X193Y161       MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.063     1.097 r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[32].u_pe/read_data_reg[17]_i_114/O
+                         net (fo=1, routed)           1.453     2.550    g_eng[0].u_engine/g_pe_row[27].g_pe_col[32].u_pe/read_data[17]_i_13_1
+    SLR Crossing[0->1]   
+    SLICE_X181Y242       LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.089     2.639 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[32].u_pe/read_data[17]_i_34/O
+                         net (fo=1, routed)           0.253     2.892    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[17]_i_5_2
+    SLICE_X181Y260       LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.146     3.038 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[17]_i_13/O
+                         net (fo=1, routed)           0.009     3.047    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[17]_i_13_n_0
+    SLICE_X181Y260       MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.056     3.103 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[17]_i_5/O
+                         net (fo=1, routed)           0.000     3.103    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[17]_i_5_n_0
+    SLICE_X181Y260       MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     3.129 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[17]_i_2/O
+                         net (fo=1, routed)           1.178     4.307    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[17]_i_2_n_0
+    SLR Crossing[1->0]   
+    SLICE_X178Y196       LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     4.431 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[17]_i_1/O
+                         net (fo=1, routed)           0.048     4.479    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe_n_48
+    SLICE_X178Y196       FDRE                                         r  g_eng[0].u_engine/read_data_reg[17]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.020     4.020    g_eng[0].u_engine/clk
+    SLICE_X178Y196       FDRE                                         r  g_eng[0].u_engine/read_data_reg[17]/C
+                         clock pessimism              0.000     4.020    
+                         inter-SLR compensation      -0.003     4.017    
+                         clock uncertainty           -0.035     3.982    
+    SLICE_X178Y196       FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     4.007    g_eng[0].u_engine/read_data_reg[17]
+  -------------------------------------------------------------------
+                         required time                          4.007    
+                         arrival time                          -4.479    
+  -------------------------------------------------------------------
+                         slack                                 -0.472    
+
+Slack (VIOLATED) :        -0.468ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/g_pe_row[4].g_pe_col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/read_data_reg[10]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.418ns  (logic 0.570ns (12.902%)  route 3.848ns (87.098%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 4.020 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.060     0.060    g_eng[0].u_engine/g_pe_row[4].g_pe_col[9].u_pe/acc_out_reg/CLK
+    DSP48E2_X19Y57       DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_row[4].g_pe_col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X19Y57       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[10])
+                                                      0.193     0.253 r  g_eng[0].u_engine/g_pe_row[4].g_pe_col[9].u_pe/acc_out_reg/DSP_OUTPUT_INST/P[10]
+                         net (fo=1, routed)           1.106     1.359    g_eng[0].u_engine/g_pe_row[7].g_pe_col[9].u_pe/read_data_reg[47]_i_288_0[10]
+    SLICE_X147Y81        LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.124     1.483 r  g_eng[0].u_engine/g_pe_row[7].g_pe_col[9].u_pe/read_data[10]_i_618/O
+                         net (fo=1, routed)           0.009     1.492    g_eng[0].u_engine/g_pe_row[3].g_pe_col[9].u_pe/read_data[10]_i_93
+    SLICE_X147Y81        MUXF7 (Prop_F7MUX_AB_SLICEL_I1_O)
+                                                      0.064     1.556 r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[9].u_pe/read_data_reg[10]_i_286/O
+                         net (fo=1, routed)           0.579     2.135    g_eng[0].u_engine/g_pe_row[27].g_pe_col[9].u_pe/read_data[10]_i_29_1
+    SLICE_X153Y51        LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.036     2.171 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[9].u_pe/read_data[10]_i_93/O
+                         net (fo=1, routed)           1.071     3.242    g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data_reg[10]_i_12_1
+    SLICE_X174Y117       LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.036     3.278 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data[10]_i_29/O
+                         net (fo=1, routed)           0.009     3.287    g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data[10]_i_29_n_0
+    SLICE_X174Y117       MUXF7 (Prop_F7MUX_AB_SLICEL_I0_O)
+                                                      0.056     3.343 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data_reg[10]_i_12/O
+                         net (fo=1, routed)           0.000     3.343    g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[10]
+    SLICE_X174Y117       MUXF8 (Prop_F8MUX_BOT_SLICEL_I1_O)
+                                                      0.026     3.369 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[10]_i_4/O
+                         net (fo=1, routed)           1.026     4.395    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[10]_0
+    SLICE_X183Y206       LUT5 (Prop_A6LUT_SLICEL_I4_O)
+                                                      0.035     4.430 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[10]_i_1/O
+                         net (fo=1, routed)           0.048     4.478    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe_n_55
+    SLICE_X183Y206       FDRE                                         r  g_eng[0].u_engine/read_data_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.020     4.020    g_eng[0].u_engine/clk
+    SLICE_X183Y206       FDRE                                         r  g_eng[0].u_engine/read_data_reg[10]/C
+                         clock pessimism              0.000     4.020    
+                         clock uncertainty           -0.035     3.985    
+    SLICE_X183Y206       FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     4.010    g_eng[0].u_engine/read_data_reg[10]
+  -------------------------------------------------------------------
+                         required time                          4.010    
+                         arrival time                          -4.478    
+  -------------------------------------------------------------------
+                         slack                                 -0.468    
+
+Slack (VIOLATED) :        -0.463ns  (required time - arrival time)
+  Source:                 g_eng[0].u_engine/g_pe_row[7].g_pe_col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[0].u_engine/read_data_reg[23]/D
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        4.414ns  (logic 0.713ns (16.153%)  route 3.701ns (83.847%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 4.021 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.060     0.060    g_eng[0].u_engine/g_pe_row[7].g_pe_col[8].u_pe/acc_out_reg/CLK
+    DSP48E2_X28Y1        DSP_OUTPUT                                   r  g_eng[0].u_engine/g_pe_row[7].g_pe_col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X28Y1        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[23])
+                                                      0.214     0.274 r  g_eng[0].u_engine/g_pe_row[7].g_pe_col[8].u_pe/acc_out_reg/DSP_OUTPUT_INST/P[23]
+                         net (fo=1, routed)           1.134     1.408    g_eng[0].u_engine/g_pe_row[7].g_pe_col[8].u_pe/acc_out_reg_n_82
+    SLICE_X181Y72        LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.149     1.557 r  g_eng[0].u_engine/g_pe_row[7].g_pe_col[8].u_pe/read_data[23]_i_626/O
+                         net (fo=1, routed)           0.009     1.566    g_eng[0].u_engine/g_pe_row[3].g_pe_col[8].u_pe/read_data[23]_i_94
+    SLICE_X181Y72        MUXF7 (Prop_F7MUX_AB_SLICEL_I1_O)
+                                                      0.064     1.630 r  g_eng[0].u_engine/g_pe_row[3].g_pe_col[8].u_pe/read_data_reg[23]_i_290/O
+                         net (fo=1, routed)           0.692     2.322    g_eng[0].u_engine/g_pe_row[27].g_pe_col[8].u_pe/read_data[23]_i_29_1
+    SLICE_X195Y94        LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.035     2.357 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[8].u_pe/read_data[23]_i_94/O
+                         net (fo=1, routed)           0.553     2.910    g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data_reg[23]_i_12_2
+    SLICE_X176Y88        LUT6 (Prop_B6LUT_SLICEM_I5_O)
+                                                      0.125     3.035 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data[23]_i_29/O
+                         net (fo=1, routed)           0.017     3.052    g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data[23]_i_29_n_0
+    SLICE_X176Y88        MUXF7 (Prop_F7MUX_AB_SLICEM_I0_O)
+                                                      0.060     3.112 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[11].u_pe/read_data_reg[23]_i_12/O
+                         net (fo=1, routed)           0.000     3.112    g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[23]
+    SLICE_X176Y88        MUXF8 (Prop_F8MUX_BOT_SLICEM_I1_O)
+                                                      0.028     3.140 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[3].u_pe/read_data_reg[23]_i_4/O
+                         net (fo=1, routed)           1.243     4.383    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data_reg[23]_0
+    SLICE_X180Y213       LUT5 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.038     4.421 r  g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe/read_data[23]_i_1/O
+                         net (fo=1, routed)           0.053     4.474    g_eng[0].u_engine/g_pe_row[27].g_pe_col[35].u_pe_n_42
+    SLICE_X180Y213       FDRE                                         r  g_eng[0].u_engine/read_data_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.021     4.021    g_eng[0].u_engine/clk
+    SLICE_X180Y213       FDRE                                         r  g_eng[0].u_engine/read_data_reg[23]/C
+                         clock pessimism              0.000     4.021    
+                         clock uncertainty           -0.035     3.986    
+    SLICE_X180Y213       FDRE (Setup_AFF_SLICEM_C_D)
+                                                      0.025     4.011    g_eng[0].u_engine/read_data_reg[23]
+  -------------------------------------------------------------------
+                         required time                          4.011    
+                         arrival time                          -4.474    
+  -------------------------------------------------------------------
+                         slack                                 -0.463    
+
+
+
+

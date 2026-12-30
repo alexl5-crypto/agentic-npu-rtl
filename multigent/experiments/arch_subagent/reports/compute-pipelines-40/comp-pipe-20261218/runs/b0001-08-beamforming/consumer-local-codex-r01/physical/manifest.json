@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "b0001_08_beamforming_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.3333333333333335,
+    "dataset_scope": "FRESH_PROMPT_STATIC_ONLY_ONE_OPTIMIZATION",
+    "recover_routing_timeouts": true,
+    "rtl_integrity_requirements": {
+      "minimum_dsp": 3277,
+      "modeled_dsp": 4096
+    },
+    "optimization_request": "At most ONE additional optimization proposal after the baseline; preserve all physical engines, arithmetic and outputs. Improve routed timing at the fixed clock. A timing-failing result is still a useful data point. No requirement to reach passing timing before stopping.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "run.tcl": "e4cea7eb94f813599fd477aef55e106c1a3a39ecf5bb9ba838a968c5720c52b7",
+    "rtl/cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+    "rtl/b0001_08_beamforming_top.sv": "12578fa949782c71427177f6bb0021f02d67d924988f82530b84ae590b2435c6",
+    "rtl/cp_p2_gru_dot16.sv": "a271e26e4fe3312bcbba04463edd64c9a657e8e2e242f711d3fbf7e1f1035293",
+    "rtl/cp_p3_beam_engine.sv": "945140bc46ade4eae19e023bd32ae5e3b6e258a3fab6d3e3516d48ad8944ad15",
+    "rtl/cp_p3_beam_combine.sv": "3f6adee314687ec91092bd78df94dab820ba4b75cd9e7c900500f0aeb9a73d0f"
+  },
+  "verification": {
+    "status": "PASS",
+    "scope": "Independent top-level arithmetic and transport simulation",
+    "testbench": "/home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_p3_beam512.sv",
+    "testbench_sha256": "c34cfda969d61880d56bf23f2f1504d7ed9061ffb1538ece1b56b99d7f367158",
+    "rtl": {
+      "b0001_08_beamforming_top.sv": "12578fa949782c71427177f6bb0021f02d67d924988f82530b84ae590b2435c6",
+      "cp_operand_broadcast.sv": "8946ec10ad19118f462fd739a6480e1602eb0506b0d48a6fd9bb7839f75b0591",
+      "cp_p2_gru_dot16.sv": "a271e26e4fe3312bcbba04463edd64c9a657e8e2e242f711d3fbf7e1f1035293",
+      "cp_p3_beam_combine.sv": "3f6adee314687ec91092bd78df94dab820ba4b75cd9e7c900500f0aeb9a73d0f",
+      "cp_p3_beam_engine.sv": "945140bc46ade4eae19e023bd32ae5e3b6e258a3fab6d3e3516d48ad8944ad15"
+    }
+  }
+}

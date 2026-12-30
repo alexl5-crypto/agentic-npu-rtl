@@ -1,0 +1,5 @@
+PASS attention staged readout latency, hold, old-job snapshot, serialization and reset
+- /home/alex/arch_subagent_experiments/multigent/comp_pipe/tests/tb_attention_staged_readout.sv:150: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 5ns; walltime 0.010 s; speed 569.577 ns/s
+- Verilator: cpu 0.010 s on 1 threads; allocated 8 MB

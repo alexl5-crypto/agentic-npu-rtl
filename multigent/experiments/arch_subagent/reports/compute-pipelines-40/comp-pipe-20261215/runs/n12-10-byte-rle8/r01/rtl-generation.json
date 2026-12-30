@@ -1,0 +1,44 @@
+{
+  "status": "RTL_GENERATED",
+  "task_type": "INITIAL_GENERATION",
+  "summary": "Implemented top-level compute_top wrapper in rtl/, preserving the frozen public interface and binding the selected immutable cp_byte_rle catalog module with explicit parameter/port connections.",
+  "contract_checks": [
+    {
+      "requirement": "Top module is compute_top with exact public ports/signals.",
+      "satisfied": true,
+      "evidence": "compute_top module defines clk/rst and all listed in/out ports with required widths."
+    },
+    {
+      "requirement": "Instantiate selected comp_pipe module(s) and do not emit comp_pipe/* sources.",
+      "satisfied": true,
+      "evidence": "compute_top instantiates cp_byte_rle with explicit named port connections; only rtl/compute_top.sv emitted."
+    },
+    {
+      "requirement": "Preserve declared top parameters and legality expectations.",
+      "satisfied": true,
+      "evidence": "All manifest top parameters are present; elaboration-time guards check fixed-value and range constraints."
+    },
+    {
+      "requirement": "SystemVerilog synthesizable-only RTL.",
+      "satisfied": true,
+      "evidence": "Uses synthesizable module/parameter/logic/instance constructs; no forbidden real/shortreal/delay/force/class usage."
+    },
+    {
+      "requirement": "Interface width compatibility with cp_byte_rle COUNT_W.",
+      "satisfied": true,
+      "evidence": "COUNT_W derived as $clog2(LANES+1); in_count/out_count mapped via [COUNT_W-1:0] slices (LANES fixed to 8 => 4 bits)."
+    }
+  ],
+  "changed_modules": [
+    "compute_top"
+  ],
+  "architecture_conflict": null,
+  "blocked_reason": "",
+  "architecture_changed": false,
+  "interface_changed": false,
+  "latency_changed": false,
+  "known_risks": [
+    "Selected cp_byte_rle/cp_compact_tree/cp_credit_sink internals are external immutable sources; their behavior is assumed per frozen comp_pipe_selection."
+  ],
+  "regression_required": "FULL"
+}

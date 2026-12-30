@@ -1,0 +1,5 @@
+Both 350 MHz controls put the ternary rule comparison and lowest-index action choice into one register interval. Vivado sees 19 levels from rule 5 mask bit 11 to action bit 0 in the first route, then 12 levels from rule 32 mask bit 28 to action bit 3 after ordinary optimization. WNS is −1.914 ns and −1.105 ns.
+
+Reserve a result slot before accepting a packet. Send a registered copy of key and configuration to each eight-rule group. Register preliminary byte matches and then per-rule matches. A seven-stage first-match tree propagates the lower winning index with its action, carrying the matching tag through the same cuts. Reserve 16 entries in cp_credit_sink so the tree always advances. Configuration takes priority and cannot commit until all accepted packets have retired. No placement rules. The prompt is a fixed-size design. Its legacy LOOKUP_PIPE_STAGES declaration remains for harness compatibility. Latency follows the registered tree and stays within the public 16-cycle limit.
+
+This local follow-up has separate simulation receipts. It does not revise the archived collection's original STATIC_ONLY verification status.

@@ -1,0 +1,6 @@
+{
+  "case": "b0001-02-attention",
+  "expected": [
+    "cp_load_dispatch"
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "components": [
+    {
+      "module": "cp_elastic_stage",
+      "path": "comp_pipe/cp_elastic_stage.sv",
+      "description": "Two-slot ready/valid register boundary. Ready depends only on registered occupancy. One beat per clock when continuously drained.",
+      "parameters": {
+        "DATA_W": "32"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": [],
+      "sha256": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+      "dependency_bindings": []
+    },
+    {
+      "module": "cp_load_dispatch",
+      "path": "comp_pipe/cp_load_dispatch.sv",
+      "description": "One independent registered-ready queue per destination for opaque address/data/write commands. Ordered within each destination. Outer driver must gate commands by engine legality and order compute start behind all owed writes.",
+      "parameters": {
+        "CMD_W": "544",
+        "DESTS": "4",
+        "DEST_W": "(DESTS > 1) ? $clog2(DESTS) : 1"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_dest",
+          "direction": "input",
+          "width": "DEST_W",
+          "signed": false,
+          "semantics": "in dest"
+        },
+        {
+          "name": "in_cmd",
+          "direction": "input",
+          "width": "CMD_W",
+          "signed": false,
+          "semantics": "in cmd"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "DESTS",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "DESTS",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_cmd",
+          "direction": "output",
+          "width": "DESTS*CMD_W",
+          "signed": false,
+          "semantics": "out cmd"
+        }
+      ],
+      "requires": [
+        "cp_elastic_stage"
+      ],
+      "sha256": "2204eee0a149f0c890382a0a17033150779d8cfc67376d743cbb658a27fce8a8",
+      "dependency_bindings": [
+        {
+          "child": "cp_elastic_stage",
+          "instance": "u_queue",
+          "parameter_overrides": ".DATA_W(CMD_W)"
+        }
+      ]
+    }
+  ]
+}

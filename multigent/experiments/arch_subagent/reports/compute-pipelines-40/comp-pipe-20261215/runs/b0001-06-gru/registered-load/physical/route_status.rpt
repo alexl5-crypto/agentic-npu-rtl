@@ -1,0 +1,57 @@
+Design Route Status
+                                               :      # nets :
+   ------------------------------------------- : ----------- :
+   # of logical nets.......................... :     4369352 :
+       # of nets not needing routing.......... :     3905305 :
+           # of internally routed nets........ :     3305905 :
+           # of nets with no loads............ :      599040 :
+           # of implicitly routed ports....... :         360 :
+       # of routable nets..................... :      464047 :
+           # of fully routed nets............. :      380022 :
+       # of nets with routing errors.......... :       84075 :
+           # of nets with resource conflicts.. :       84075 :
+           # of nets with antennas/islands.... :         266 :
+   ------------------------------------------- : ----------- :
+
+
+Nets with Routing Errors: (only the first 10 nets are listed)
+  GLOBAL_LOGIC0
+    Conflicting Routing Nodes -- only the first 10 are listed, use -show_all to get the full list:
+      INT_X100Y159/BOUNCE_E_2_FT1
+      INT_X100Y368/BYPASS_E6
+      INT_X103Y226/INODE_E_9_FT1
+      INT_X103Y226/INT_NODE_IMUX_0_INT_OUT0
+      INT_X104Y210/WW1_W_BEG0
+      INT_X106Y114/BYPASS_E6
+      INT_X106Y357/INT_NODE_SDQ_68_INT_OUT0
+      INT_X108Y171/WW4_W_BEG1
+      INT_X111Y171/INT_NODE_IMUX_5_INT_OUT0
+      INT_X111Y171/INT_NODE_IMUX_5_INT_OUT1
+  g_engine[0].u_engine/accum_cnt_reg_n_0_[0]
+    Conflicting Routing Nodes: INT_X78Y262/BYPASS_W8 (SLICE_X122Y262/EX)
+  g_engine[0].u_engine/accum_cnt_reg_n_0_[2]
+    Conflicting Routing Nodes: INT_X78Y262/BYPASS_W8 (SLICE_X122Y262/EX)
+  g_engine[0].u_engine/data1[23]_i_12_n_0
+    Conflicting Routing Nodes: INT_X79Y301/INT_NODE_IMUX_49_INT_OUT0
+  g_engine[0].u_engine/data1[23]_i_13_n_0
+    Conflicting Routing Nodes: INT_X79Y301/INT_NODE_IMUX_53_INT_OUT0
+  g_engine[0].u_engine/data1[24]_i_11_n_0
+    Conflicting Routing Nodes: INT_X80Y302/INT_NODE_IMUX_39_INT_OUT0
+  g_engine[0].u_engine/data1[25]_i_11_n_0
+    Conflicting Routing Nodes: INT_X79Y306/INT_NODE_IMUX_58_INT_OUT0
+  g_engine[0].u_engine/data1[31]_i_12_n_0
+    Conflicting Routing Nodes: INT_X79Y302/INT_NODE_IMUX_53_INT_OUT1
+  g_engine[0].u_engine/data1[45]_i_13_n_0
+    Conflicting Routing Nodes: INT_X80Y305/INT_INT_SDQ_6_INT_OUT0
+  g_engine[0].u_engine/eng_start_0
+    Conflicting Routing Nodes:
+      INT_X62Y307/SS2_W_BEG5
+      INT_X69Y217/BYPASS_E7 (SLICE_X110Y217/D_I)
+      INT_X73Y194/WW4_W_BEG1
+      INT_X75Y208/SS1_W_BEG7
+      INT_X79Y336/INT_INT_SDQ_74_INT_OUT0
+      INT_X80Y330/SS2_W_BEG5
+      INT_X81Y376/WW4_W_BEG5
+      INT_X85Y340/INT_NODE_SDQ_68_INT_OUT0
+      INT_X99Y323/INT_NODE_SDQ_21_INT_OUT0
+

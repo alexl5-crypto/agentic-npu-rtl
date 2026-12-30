@@ -1,0 +1,37 @@
+functional:
+- For each accepted start bit e, engine e computes exactly ROWS dot products over
+  K terms using loaded operands and exposes sums by read channel.
+- All three engines can run concurrently; unselected engines remain idle.
+- sum_clear=1 clears selected engine accumulators before first k-term update; sum_clear=0
+  preserves previous retained sums.
+- No bias/activation/quantization/saturation is applied.
+- Read response value equals selected sint48 accumulator sign-extended to 64 bits.
+- Output row ordering for software sweep is row_idx ascending by requester-issued
+  read order (core returns in accepted request order).
+verification:
+- 'STATIC_ONLY profile: functional simulation/regression status is NOT_RUN and must
+  not be reported PASS.'
+- 'Run reset tests: reset during idle and reset during stalled output; verify transfer
+  suppression and no ghost post-reset responses.'
+- Run protocol/backpressure tests on all ready_valid channels; verify payload stability
+  under stall and reset-abort rule.
+- Illegal encodings physically representable (reserved bits nonzero, row>=ROWS, unsupported
+  operand_sel, targeting busy engine) must pulse protocol_error and produce no state
+  update.
+- Randomized command sequencing minimum 100 transactions with legal/illegal mix, including
+  concurrent engine starts and read backpressure.
+- 'Completion behavior test: done[e] pulses once per legal started job and busy[e]
+  deasserts after completion.'
+rtl:
+- SystemVerilog synthesizable-only RTL; no forbidden constructs (real/shortreal/delay/force/class).
+- Operand memories implemented per-row/per-engine generate-scoped banks with synchronous
+  process; no monolithic multi-megabit array.
+- No bulk reset of operand memories; reset only control/valid flags.
+- Top ports exactly match frozen harness names, directions, and widths.
+fpga_handoff:
+- Vivado target part fixed xcu280-fsvh2892-2L-e at 4.0ns constraint.
+- PPA/timing/utilization/power claims accepted only from deterministic Vivado reports,
+  not estimates.
+- Baseline synthesis/impl plus at most one optimization iteration for PPA is allowed
+  by downstream flow policy.
+- If timing fails, report failure as measured outcome without shrinking architecture.

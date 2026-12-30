@@ -1,0 +1,27 @@
+{
+  "case": "toy1-d02-groups8x16",
+  "arm": "consumer-local-codex-r02",
+  "author": "Codex local",
+  "components": [
+    "cp_p2_dot_tree",
+    "cp_credit_sink"
+  ],
+  "testbench": "tb_p2_groups8x16",
+  "reference_paths": [
+    {
+      "attempt": "synthesis/av1-r0-p0-v0-attempt5",
+      "wns_ns": -8.877,
+      "source": "b_flat[255]",
+      "destination": "gen_groups[0].u_group_engine/u_dot16_pipe/sum_pipe_reg[0]/DSP_OUTPUT_INST/ALU_OUT[0]"
+    },
+    {
+      "attempt": "synthesis/av1-r0-p1-v0-attempt9",
+      "wns_ns": 0.627,
+      "source": "gen_groups[1].u_group_engine/inflight_reg[2]/C",
+      "destination": "gen_groups[1].u_group_engine/u_dot16_pipe/gen_balanced_tree.prod_reg_reg[14]/DSP_OUTPUT_INST/CEP"
+    }
+  ],
+  "archive_sha256": "e43ee00ee9623321ffe07c0c43ce2e0741e4082d19a35d83651b374cf430bdb6",
+  "placement": "No explicit placement constraints",
+  "verification_scope": "Independent public-port simulation after generation, separate from historical static-only runs"
+}

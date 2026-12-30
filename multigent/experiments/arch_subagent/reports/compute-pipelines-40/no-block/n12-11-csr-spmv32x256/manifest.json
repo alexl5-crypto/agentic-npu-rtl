@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "provider": "vivado",
+  "flow": "out_of_context_implementation",
+  "top_module": "compute_top",
+  "config": {
+    "part": "xcu280-fsvh2892-2L-e",
+    "clock_port": "clk",
+    "period_ns": 3.3333333333333335,
+    "xdc": "constraints.xdc",
+    "dataset_scope": "novel-discovery-20261210",
+    "collect_one_optimization": true,
+    "allow_accumulator_readout_latency_change": true,
+    "ppa_requirements": {
+      "lut": {
+        "max": 200000
+      },
+      "ff": {
+        "max": 400000
+      },
+      "dsp": {
+        "max": 256
+      },
+      "bram_tiles": {
+        "max": 512
+      }
+    },
+    "optimization_request": "Collect baseline plus one justified RTL optimization at the fixed clock/constraints. Preserve public latency bounds, throughput and exact behavior. A passing baseline should still receive its one optimization opportunity. No extra repair/third implementation; preserve failures as null PPA with diagnostics.",
+    "max_threads": 8
+  },
+  "configuration_error": null,
+  "files": {
+    "rtl/cfg_store.sv": "9160a767a369784a972c51a293e7490fcb5fce08a70b74d309eaf9cd0a9be1a2",
+    "rtl/compute_top.sv": "d640e74f4cda6bdae1efcf722d13f85859de5dca2d59b04fec35ac538e99413f",
+    "rtl/spmv_engine.sv": "4a4a379e49bca745bdf2e5b2bd601e092058052d8e32f76299c2494364aaac1b",
+    "run.tcl": "7daae054e904501d6609771ab4297a4abd8f18fe0b79f6ed73f5328aa3c63269",
+    "constraints.xdc": "028e7acfbb6b2030c02dd14b04b1978ea463923fdfb5cc313b08fb5614b381ca"
+  },
+  "verification": {
+    "status": "STATIC_CHECKS_PASS",
+    "verification_mode": "STATIC_ONLY",
+    "functional_verification": "NOT_RUN",
+    "retain_testbench": false,
+    "regression_scope": "NONE",
+    "top_module": "compute_top",
+    "architecture_version": 1,
+    "repair_iteration": 1,
+    "verilator": {
+      "stage": "verilator_lint",
+      "status": "PASS",
+      "failure_class": null,
+      "return_code": 0,
+      "command": [
+        "/home/alex/agentic-npu-rtl-team-20261120/.venv/lib/python3.12/site-packages/verilator/bin/verilator",
+        "--lint-only",
+        "--sv",
+        "-Wno-fatal",
+        "--top-module",
+        "compute_top",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/compute_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/spmv_engine.sv"
+      ],
+      "sources": [
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/compute_top.sv",
+        "/mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/spmv_engine.sv"
+      ],
+      "stdout": "- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8\n- Verilator: Built from 0.112 MB sources in 4 modules, into 0.119 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.026 s (elab=0.004, cvt=0.013, bld=0.000); cpu 0.026 s on 1 threads; allocated 21.215 MB\n",
+      "stderr": "%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/spmv_engine.sv:190:27: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'row_idx_r' generates 5 bits.\n                                                                                                                                                 : ... note: In instance 'compute_top.u_spmv_engine'\n  190 |             if (row_idx_r == P_ROW_COUNT-1) begin\n      |                           ^~\n                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000\n                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/spmv_engine.sv:205:27: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'row_idx_r' generates 5 bits.\n                                                                                                                                                 : ... note: In instance 'compute_top.u_spmv_engine'\n  205 |             if (row_idx_r == P_ROW_COUNT-1) begin\n      |                           ^~\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/spmv_engine.sv:227:32: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'emit_row_idx_r' generates 5 bits.\n                                                                                                                                                 : ... note: In instance 'compute_top.u_spmv_engine'\n  227 |             if (emit_row_idx_r == P_ROW_COUNT-1) begin\n      |                                ^~\n%Warning-WIDTHTRUNC: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv:67:19: Bit extraction of array[255:0] requires 8 bit index, not 9 bits.\n                                                                                                                                             : ... note: In instance 'compute_top.u_cfg_store'\n   67 |             x_mem0[load_addr] <= $signed(load_data[15:0]);\n      |                   ^\n                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=0.000\n                     ... Use \"/* verilator lint_off WIDTHTRUNC */\" and lint_on around source to disable this message.\n%Warning-WIDTHTRUNC: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv:68:19: Bit extraction of array[255:0] requires 8 bit index, not 9 bits.\n                                                                                                                                             : ... note: In instance 'compute_top.u_cfg_store'\n   68 |             x_mem1[load_addr] <= $signed(load_data[15:0]);\n      |                   ^\n%Warning-WIDTHTRUNC: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv:69:19: Bit extraction of array[255:0] requires 8 bit index, not 9 bits.\n                                                                                                                                             : ... note: In instance 'compute_top.u_cfg_store'\n   69 |             x_mem2[load_addr] <= $signed(load_data[15:0]);\n      |                   ^\n%Warning-WIDTHTRUNC: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv:70:19: Bit extraction of array[255:0] requires 8 bit index, not 9 bits.\n                                                                                                                                             : ... note: In instance 'compute_top.u_cfg_store'\n   70 |             x_mem3[load_addr] <= $signed(load_data[15:0]);\n      |                   ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv:66:25: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 9 bits.\n                                                                                                                                              : ... note: In instance 'compute_top.u_cfg_store'\n   66 |           if (load_addr < P_COL_COUNT) begin\n      |                         ^\n%Warning-WIDTHTRUNC: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv:75:24: Bit extraction of array[32:0] requires 6 bit index, not 9 bits.\n                                                                                                                                             : ... note: In instance 'compute_top.u_cfg_store'\n   75 |             row_ptr_mem[load_addr] <= load_data[9:0];\n      |                        ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv:74:25: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 9 bits.\n                                                                                                                                              : ... note: In instance 'compute_top.u_cfg_store'\n   74 |           if (load_addr < P_ROW_PTR_COUNT) begin\n      |                         ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv:79:25: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'load_addr' generates 9 bits.\n                                                                                                                                              : ... note: In instance 'compute_top.u_cfg_store'\n   79 |           if (load_addr < P_MAX_NNZ) begin\n      |                         ^\n%Warning-WIDTHEXPAND: /mnt/storage/alex/ppa-guidance-study-20261201/novel-discovery-20261210/runs/n12-11-csr-spmv32x256/rtl/cfg_store.sv:108:28: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'row_ptr_read_addr0' generates 6 bits.\n                                                                                                                                               : ... note: In instance 'compute_top.u_cfg_store'\n  108 |     if (row_ptr_read_addr0 < P_ROW_PTR_COUNT)\n      |                            ^\n",
+      "error_diagnostics": [],
+      "top_module": "compute_top"
+    },
+    "cocotb": null,
+    "checks": {
+      "cocotb_regression": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "protocol_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "coverage_checks": {
+        "status": "NOT_RUN",
+        "reason": "User-selected static-only run; requires cocotb simulation"
+      },
+      "verilator_lint": {
+        "status": "PASS",
+        "scope": "Verilator syntax/lint/elaboration; no simulation"
+      }
+    },
+    "timeouts": {
+      "lint_seconds": 600,
+      "regression_seconds": 600,
+      "vivado_seconds": 10800,
+      "diagnostic_seconds": 300,
+      "diagnostic_sim_time_ns": null
+    },
+    "failure_class": null
+  }
+}

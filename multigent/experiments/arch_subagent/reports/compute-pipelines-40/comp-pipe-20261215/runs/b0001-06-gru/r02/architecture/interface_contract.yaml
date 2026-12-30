@@ -1,0 +1,225 @@
+protocol: mixed ready_valid channels + standalone status
+clock: clk
+reset: rst
+channels:
+- name: load_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: operand memory loading
+  data_objects:
+  - load_command_word
+  metadata: []
+  framing: one beat = one load command
+  ordering: in transfer order per targeted engine
+  backpressure: core may deassert load_ready when targeted engine busy or internal
+    decode blocked
+- name: start_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: start selected idle engines
+  data_objects:
+  - start_command
+  metadata: []
+  framing: one beat command
+  ordering: in-order, non-queued
+  backpressure: start_ready low unless all engines selected by mask are idle
+- name: read_req_ch
+  direction: input
+  protocol_profile: ready_valid
+  purpose: request one accumulator read
+  data_objects:
+  - read_request
+  metadata: []
+  framing: one beat request
+  ordering: in-order acceptance
+  backpressure: read_req_ready low when response slot unavailable or targeted engine
+    not idle/done
+- name: read_rsp_ch
+  direction: output
+  protocol_profile: ready_valid
+  purpose: return one addressed result
+  data_objects:
+  - read_response
+  metadata: []
+  framing: one beat response per accepted legal request
+  ordering: same order as accepted read requests
+  backpressure: when read_rsp_valid=1 and read_rsp_ready=0, payload held stable
+- name: engine_status
+  direction: output
+  protocol_profile: custom
+  purpose: Per-engine status pins sampled independently of result transfers.
+  data_objects:
+  - busy_level
+  - done_pulse
+  metadata: []
+  framing: Status flags remain separate from command and result transactions.
+  ordering: Each bit always identifies the same engine.
+  backpressure: Status pins have no ready handshake.
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Primary synchronous clock.
+  reset_value: '0'
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset; while high, transfer suppression applies
+    and control/valid state cleared.
+  reset_value: '1'
+- name: load_valid
+  role: valid
+  semantic_class: null
+  channel: load_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Load command valid.
+  reset_value: '0'
+- name: load_ready
+  role: ready
+  semantic_class: null
+  channel: load_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Load command acceptance readiness.
+  reset_value: '0'
+- name: load_payload
+  role: payload
+  semantic_class: command
+  channel: load_ch
+  direction: input
+  width: '530'
+  signed: false
+  semantic: '[529:528]=engine_id; [527:526]=operand_sel(0 weight,1 vector); [525:519]=row_or_group
+    (weight row, must be 0 for vector); [518:514]=kword_addr; [513:512]=reserved zero;
+    [511:0]=data (low 256 bits carry 16xint16 word, high bits ignored).'
+  reset_value: '0'
+- name: start_valid
+  role: valid
+  semantic_class: null
+  channel: start_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Start command valid.
+  reset_value: '0'
+- name: start_ready
+  role: ready
+  semantic_class: null
+  channel: start_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Ready when all engines selected by mask are idle.
+  reset_value: '0'
+- name: start_payload
+  role: payload
+  semantic_class: command
+  channel: start_ch
+  direction: input
+  width: '7'
+  signed: false
+  semantic: '[2:0]=start_mask for engines 0..2; [3]=sum_clear for selected engines;
+    [6:4]=reserved zero.'
+  reset_value: '0'
+- name: read_req_valid
+  role: valid
+  semantic_class: null
+  channel: read_req_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Read request valid.
+  reset_value: '0'
+- name: read_req_ready
+  role: ready
+  semantic_class: null
+  channel: read_req_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Read request ready.
+  reset_value: '0'
+- name: read_req_payload
+  role: payload
+  semantic_class: address
+  channel: read_req_ch
+  direction: input
+  width: '9'
+  signed: false
+  semantic: '[8:7]=engine_id; [6:0]=row_idx.'
+  reset_value: '0'
+- name: read_rsp_valid
+  role: valid
+  semantic_class: null
+  channel: read_rsp_ch
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Read response valid.
+  reset_value: '0'
+- name: read_rsp_ready
+  role: ready
+  semantic_class: null
+  channel: read_rsp_ch
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Read response ready.
+  reset_value: '0'
+- name: read_rsp_payload
+  role: payload
+  semantic_class: data
+  channel: read_rsp_ch
+  direction: output
+  width: '76'
+  signed: false
+  semantic: '[75:74]=engine_id; [73:67]=row_idx; [66:64]=0; [63:0]=sign-extended accumulator
+    value from sint48.'
+  reset_value: '0'
+- name: busy
+  role: busy
+  semantic_class: null
+  channel: null
+  direction: output
+  width: ENGINES
+  signed: false
+  semantic: Per-engine busy level high from start acceptance until done pulse cycle
+    end.
+  reset_value: '0'
+- name: done
+  role: completion
+  semantic_class: null
+  channel: null
+  direction: output
+  width: ENGINES
+  signed: false
+  semantic: Per-engine one-cycle completion pulse at end of drain.
+  reset_value: '0'
+- name: protocol_error
+  role: error
+  semantic_class: null
+  channel: null
+  direction: output
+  width: '1'
+  signed: false
+  semantic: One-cycle pulse for accepted illegal command encoding or illegal state
+    targeting.
+  reset_value: '0'
+global_handshake_rules:
+  transfer_condition: A channel beat transfers iff ready && valid sampled on rising
+    clk and rst==0.
+  stall_behavior: If valid=1 and ready=0, payload/metadata/last/keep/transaction_id
+    (if present) must remain stable until transfer or reset. If rst asserts during
+    stall, pending beat is aborted; source may withdraw/change valid and payload after
+    reset.

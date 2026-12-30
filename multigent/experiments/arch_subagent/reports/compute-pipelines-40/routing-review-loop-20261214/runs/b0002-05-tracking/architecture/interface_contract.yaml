@@ -1,0 +1,335 @@
+protocol: ready_valid + sideband status
+clock: clk
+reset: rst
+channels:
+- name: load_ingress
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Load operand words into selected engine/bank/group/address.
+  data_objects:
+  - load_ctrl
+  - load_data_word
+  metadata:
+  - engine_id
+  - operand_sel
+  - group_idx
+  - bank_sel
+  - addr
+  framing: One transfer = one 512-bit payload plus control fields in parallel signals.
+  ordering: Program order; no reordering.
+  backpressure: Source holds fields stable while load_valid=1 and load_ready=0.
+- name: start_ingress
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Start selected idle engines concurrently.
+  data_objects:
+  - start_command
+  metadata:
+  - start_bank_a_sel
+  - start_bank_b_sel
+  - clear_accum
+  framing: One transfer launches masked engines.
+  ordering: Program order.
+  backpressure: Source holds stable while start_valid=1 and start_ready=0.
+- name: result_request
+  direction: input
+  protocol_profile: ready_valid
+  purpose: Indexed scalar result request.
+  data_objects:
+  - result_read_command
+  metadata: []
+  framing: One transfer requests one [engine,row,col] result.
+  ordering: Program order; in-order responses.
+  backpressure: Source holds stable while result_req_valid=1 and result_req_ready=0.
+- name: result_response
+  direction: output
+  protocol_profile: ready_valid
+  purpose: Scalar result response.
+  data_objects:
+  - result_read_data
+  metadata:
+  - rsp_error
+  framing: One transfer returns one 64-bit word with sign-extended accumulator.
+  ordering: Matches accepted request order.
+  backpressure: Sink may stall with result_rsp_ready=0; payload stable while stalled.
+- name: status_sideband
+  direction: output
+  protocol_profile: sideband_level
+  purpose: Live engine state and sticky error.
+  data_objects: []
+  metadata:
+  - busy_mask
+  - done_mask
+  - error_sticky
+  framing: Level signals sampled any cycle.
+  ordering: N/A
+  backpressure: None
+signals:
+- name: clk
+  role: clock
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Primary clock, target 225 MHz constraint.
+  reset_value: '0'
+  address_domain: null
+- name: rst
+  role: reset
+  semantic_class: null
+  channel: null
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Synchronous active-high reset.
+  reset_value: '0'
+  address_domain: null
+- name: load_valid
+  role: valid
+  semantic_class: transfer_qualifier
+  channel: load_ingress
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Load transfer valid.
+  reset_value: '0'
+  address_domain: null
+- name: load_ready
+  role: ready
+  semantic_class: transfer_qualifier
+  channel: load_ingress
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Load transfer ready; deasserted when targeted engine busy.
+  reset_value: '0'
+  address_domain: null
+- name: load_data
+  role: payload
+  semantic_class: operand_data
+  channel: load_ingress
+  direction: input
+  width: LOAD_DATA_W
+  signed: false
+  semantic: 512-bit payload, lane i at bits [16*i +:16].
+  reset_value: '0'
+  address_domain: null
+- name: load_engine_id
+  role: metadata
+  semantic_class: engine_selector
+  channel: load_ingress
+  direction: input
+  width: $clog2(NUM_ENGINES)
+  signed: false
+  semantic: Target engine index.
+  reset_value: '0'
+  address_domain: null
+- name: load_operand_sel
+  role: metadata
+  semantic_class: operand_selector
+  channel: load_ingress
+  direction: input
+  width: '2'
+  signed: false
+  semantic: legal only 2'b00 (A) or 2'b01 (B).
+  reset_value: '0'
+  address_domain: null
+- name: load_group_idx
+  role: metadata
+  semantic_class: lane_group_selector
+  channel: load_ingress
+  direction: input
+  width: '1'
+  signed: false
+  semantic: 0->lanes 0..31, 1->lanes 32..47 (upper extra lanes ignored).
+  reset_value: '0'
+  address_domain: null
+- name: load_bank_sel
+  role: metadata
+  semantic_class: bank_selector
+  channel: load_ingress
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Operand bank select; legal only 0 when OPERAND_BUFFERS=1.
+  reset_value: '0'
+  address_domain: null
+- name: load_addr
+  role: metadata
+  semantic_class: memory_address
+  channel: load_ingress
+  direction: input
+  width: $clog2(MAX_K_SUPPORTED)
+  signed: false
+  semantic: k address into per-row/per-column bank.
+  reset_value: '0'
+  address_domain:
+    minimum: 0
+    maximum: 95
+    alignment_bytes: 1
+- name: start_valid
+  role: valid
+  semantic_class: transfer_qualifier
+  channel: start_ingress
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Start command valid.
+  reset_value: '0'
+  address_domain: null
+- name: start_ready
+  role: ready
+  semantic_class: transfer_qualifier
+  channel: start_ingress
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Ready when all selected engines are idle.
+  reset_value: '0'
+  address_domain: null
+- name: start_mask
+  role: payload
+  semantic_class: engine_mask
+  channel: start_ingress
+  direction: input
+  width: NUM_ENGINES
+  signed: false
+  semantic: Bit i=1 requests engine i start.
+  reset_value: '0'
+  address_domain: null
+- name: start_bank_a_sel
+  role: metadata
+  semantic_class: bank_selector
+  channel: start_ingress
+  direction: input
+  width: NUM_ENGINES
+  signed: false
+  semantic: Per-engine A bank select.
+  reset_value: '0'
+  address_domain: null
+- name: start_bank_b_sel
+  role: metadata
+  semantic_class: bank_selector
+  channel: start_ingress
+  direction: input
+  width: NUM_ENGINES
+  signed: false
+  semantic: Per-engine B bank select.
+  reset_value: '0'
+  address_domain: null
+- name: start_clear_accum
+  role: metadata
+  semantic_class: control_flag
+  channel: start_ingress
+  direction: input
+  width: '1'
+  signed: false
+  semantic: 1 clears accumulators for selected engines before run.
+  reset_value: '0'
+  address_domain: null
+- name: result_req_valid
+  role: valid
+  semantic_class: transfer_qualifier
+  channel: result_request
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Result request valid.
+  reset_value: '0'
+  address_domain: null
+- name: result_req_ready
+  role: ready
+  semantic_class: transfer_qualifier
+  channel: result_request
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Ready when request queue slot free.
+  reset_value: '0'
+  address_domain: null
+- name: result_req_index
+  role: payload
+  semantic_class: result_index
+  channel: result_request
+  direction: input
+  width: '16'
+  signed: false
+  semantic: Packed [15]=engine_id, [14:9]=row, [8:3]=col, [2:0]=0.
+  reset_value: '0'
+  address_domain: null
+- name: result_rsp_valid
+  role: valid
+  semantic_class: transfer_qualifier
+  channel: result_response
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Result response valid.
+  reset_value: '0'
+  address_domain: null
+- name: result_rsp_ready
+  role: ready
+  semantic_class: transfer_qualifier
+  channel: result_response
+  direction: input
+  width: '1'
+  signed: false
+  semantic: Consumer ready for response.
+  reset_value: '0'
+  address_domain: null
+- name: result_rsp_data
+  role: payload
+  semantic_class: result_data
+  channel: result_response
+  direction: output
+  width: RESULT_DATA_W
+  signed: false
+  semantic: '[47:0]=signed accumulator, [63:48]=sign extension.'
+  reset_value: '0'
+  address_domain: null
+- name: result_rsp_error
+  role: metadata
+  semantic_class: error_flag
+  channel: result_response
+  direction: output
+  width: '1'
+  signed: false
+  semantic: 1 indicates illegal index or engine not done.
+  reset_value: '0'
+  address_domain: null
+- name: busy_mask
+  role: busy
+  semantic_class: engine_mask
+  channel: status_sideband
+  direction: output
+  width: NUM_ENGINES
+  signed: false
+  semantic: Live busy bits per engine.
+  reset_value: '0'
+  address_domain: null
+- name: done_mask
+  role: completion
+  semantic_class: engine_mask
+  channel: status_sideband
+  direction: output
+  width: NUM_ENGINES
+  signed: false
+  semantic: Sticky done bits per engine until next selected start/reset.
+  reset_value: '0'
+  address_domain: null
+- name: error_sticky
+  role: error
+  semantic_class: error_flag
+  channel: status_sideband
+  direction: output
+  width: '1'
+  signed: false
+  semantic: Sticky protocol/command error indicator.
+  reset_value: '0'
+  address_domain: null
+global_handshake_rules:
+  transfer_condition: For each ready_valid channel, transfer occurs iff ready && valid
+    on rising clk.
+  stall_behavior: While valid=1 and ready=0, source must hold payload and metadata
+    stable; sink must not consume/advance state for that channel.

@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0001-09-two-tower.zip",
+  "control_attempt": "synthesis/av2-r0-p0-v0-attempt9",
+  "historical_wns_ns": [
+    -0.553,
+    -0.188
+  ],
+  "first_unaided_wns_ns": -0.553,
+  "treatment_manifest_sha256": "0319062c75df6f60895c547d9ba10e681fa59fafc55a2a97429c7f0881160835"
+}

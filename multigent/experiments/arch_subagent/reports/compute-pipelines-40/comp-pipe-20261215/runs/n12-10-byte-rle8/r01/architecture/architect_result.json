@@ -1,0 +1,1069 @@
+{
+  "status": "READY",
+  "conflicts": [],
+  "architecture_contract": {
+    "design": {
+      "name": "n12_10_byte_rle8",
+      "version": "1.0",
+      "description": "Packet byte run-length encoder, up to 8 input bytes per beat, canonical (length,value) output pairs."
+    },
+    "operations": [
+      {
+        "name": "packet_byte_rle8_encode",
+        "kind": "compression",
+        "coverage_family": "compression",
+        "coverage_family_source": "catalog",
+        "features": [
+          "block_size",
+          "direction",
+          "compressibility",
+          "boundaries",
+          "malformed_input"
+        ],
+        "feature_extensions": [
+          "canonical_rle_split_255",
+          "cross_beat_run_matching",
+          "packet_tag_passthrough",
+          "fixed_8byte_in_8pair_out_beats"
+        ],
+        "semantics": "For each accepted packet, consume bytes in source order (byte0 at in_data[8*i +: 8], i<in_count). Form maximal runs of equal byte values across beat boundaries but never across packets. Emit each run as one or more pairs (length,value) with length in 1..255 using canonical split: repeated 255-length pairs then one nonzero remainder. Pack 1..8 pairs per output beat in order; pair i uses out_pairs[16*i +:8]=length and out_pairs[16*i+8 +:8]=value; unused pairs are zero. Emit exactly one out_last=1 beat per packet with constant packet tag.",
+        "inputs": [
+          "in_data_bytes",
+          "in_byte_count",
+          "in_last_flag",
+          "in_packet_tag"
+        ],
+        "outputs": [
+          "out_pair_words",
+          "out_pair_count",
+          "out_last_flag",
+          "out_packet_tag"
+        ]
+      }
+    ],
+    "data_types": [
+      {
+        "name": "u1_flag",
+        "role": "handshake/frame flags",
+        "width_bits": 1,
+        "signed": false,
+        "representation": "unsigned",
+        "conversion_semantics": "No conversion",
+        "overflow_semantics": "not_applicable",
+        "rounding_semantics": "not_applicable"
+      },
+      {
+        "name": "u4_count",
+        "role": "per-beat element count",
+        "width_bits": 4,
+        "signed": false,
+        "representation": "unsigned",
+        "conversion_semantics": "No conversion",
+        "overflow_semantics": "not_applicable",
+        "rounding_semantics": "not_applicable"
+      },
+      {
+        "name": "u8_byte",
+        "role": "byte value and run length element",
+        "width_bits": 8,
+        "signed": false,
+        "representation": "unsigned",
+        "conversion_semantics": "No conversion",
+        "overflow_semantics": "wrap (internal arithmetic width prevents observable wrap)",
+        "rounding_semantics": "not_applicable"
+      },
+      {
+        "name": "u16_tag",
+        "role": "packet tag",
+        "width_bits": 16,
+        "signed": false,
+        "representation": "unsigned",
+        "conversion_semantics": "No conversion",
+        "overflow_semantics": "not_applicable",
+        "rounding_semantics": "not_applicable"
+      },
+      {
+        "name": "u64_in_data",
+        "role": "8-byte packed input beat",
+        "width_bits": 64,
+        "signed": false,
+        "representation": "packed unsigned lanes",
+        "conversion_semantics": "Only lanes 0..in_count-1 are consumed",
+        "overflow_semantics": "not_applicable",
+        "rounding_semantics": "not_applicable"
+      },
+      {
+        "name": "u16_pair",
+        "role": "packed (length,value) pair",
+        "width_bits": 16,
+        "signed": false,
+        "representation": "packed unsigned {value[15:8],length[7:0]}",
+        "conversion_semantics": "No conversion",
+        "overflow_semantics": "not_applicable",
+        "rounding_semantics": "not_applicable"
+      },
+      {
+        "name": "u128_out_pairs",
+        "role": "8 packed output pairs",
+        "width_bits": 128,
+        "signed": false,
+        "representation": "packed unsigned lanes",
+        "conversion_semantics": "Only lanes 0..out_count-1 are valid",
+        "overflow_semantics": "not_applicable",
+        "rounding_semantics": "not_applicable"
+      }
+    ],
+    "data_objects": [
+      {
+        "name": "in_data_bytes",
+        "role": "input packed bytes",
+        "data_type": "u64_in_data",
+        "dimensions": [
+          "input_lane_idx"
+        ],
+        "producer": "external",
+        "consumers": [
+          "packet_byte_rle8_encode"
+        ],
+        "external": true
+      },
+      {
+        "name": "in_byte_count",
+        "role": "input valid byte count per beat",
+        "data_type": "u4_count",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "packet_byte_rle8_encode"
+        ],
+        "external": true
+      },
+      {
+        "name": "in_last_flag",
+        "role": "input end-of-packet marker",
+        "data_type": "u1_flag",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "packet_byte_rle8_encode"
+        ],
+        "external": true
+      },
+      {
+        "name": "in_packet_tag",
+        "role": "input packet identifier",
+        "data_type": "u16_tag",
+        "dimensions": [],
+        "producer": "external",
+        "consumers": [
+          "packet_byte_rle8_encode"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_pair_words",
+        "role": "output packed pair beat",
+        "data_type": "u128_out_pairs",
+        "dimensions": [
+          "output_pair_lane_idx"
+        ],
+        "producer": "packet_byte_rle8_encode",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_pair_count",
+        "role": "output valid pair count per beat",
+        "data_type": "u4_count",
+        "dimensions": [],
+        "producer": "packet_byte_rle8_encode",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_last_flag",
+        "role": "output end-of-packet marker",
+        "data_type": "u1_flag",
+        "dimensions": [],
+        "producer": "packet_byte_rle8_encode",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      },
+      {
+        "name": "out_packet_tag",
+        "role": "output packet identifier",
+        "data_type": "u16_tag",
+        "dimensions": [],
+        "producer": "packet_byte_rle8_encode",
+        "consumers": [
+          "external"
+        ],
+        "external": true
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "input_lane_idx",
+        "semantic": "Input byte lane index within one beat; legal index 0<=i<LANES (exclusive).",
+        "minimum": 0,
+        "maximum": 8,
+        "runtime_configurable": false,
+        "bound_parameter": "LANES",
+        "range_kind": "index"
+      },
+      {
+        "name": "output_pair_lane_idx",
+        "semantic": "Output pair lane index within one beat; legal index 0<=i<LANES (exclusive).",
+        "minimum": 0,
+        "maximum": 8,
+        "runtime_configurable": false,
+        "bound_parameter": "LANES",
+        "range_kind": "index"
+      },
+      {
+        "name": "packet_byte_idx",
+        "semantic": "Packet byte position index; for packet length L, legal index 0<=i<L with 1<=L<=MAX_PACKET_BYTES.",
+        "minimum": 0,
+        "maximum": 1024,
+        "runtime_configurable": true,
+        "bound_parameter": "MAX_PACKET_BYTES",
+        "range_kind": "index"
+      },
+      {
+        "name": "input_beat_idx",
+        "semantic": "Input beat index in a packet; legal count is 1..MAX_INPUT_BEATS with index 0<=i<beat_count.",
+        "minimum": 0,
+        "maximum": 128,
+        "runtime_configurable": true,
+        "bound_parameter": "MAX_INPUT_BEATS",
+        "range_kind": "index"
+      },
+      {
+        "name": "output_pair_idx",
+        "semantic": "Logical output pair index in packet stream; legal index 0<=i<pair_count and pair_count<=MAX_PACKET_BYTES.",
+        "minimum": 0,
+        "maximum": 1024,
+        "runtime_configurable": true,
+        "bound_parameter": "MAX_PACKET_BYTES",
+        "range_kind": "index"
+      },
+      {
+        "name": "output_beat_idx",
+        "semantic": "Output beat index in packet stream; legal count is 1..MAX_OUTPUT_BEATS with index 0<=i<beat_count.",
+        "minimum": 0,
+        "maximum": 128,
+        "runtime_configurable": true,
+        "bound_parameter": "MAX_OUTPUT_BEATS",
+        "range_kind": "index"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "LANES",
+        "default_value": "8",
+        "legality_constraint": "LANES == 8",
+        "description": "Fixed bytes per input beat and pairs per output beat."
+      },
+      {
+        "name": "TAG_W",
+        "default_value": "16",
+        "legality_constraint": "TAG_W == 16",
+        "description": "Packet tag width."
+      },
+      {
+        "name": "MAX_RUN_LENGTH",
+        "default_value": "255",
+        "legality_constraint": "MAX_RUN_LENGTH == 255",
+        "description": "Maximum emitted run length per pair."
+      },
+      {
+        "name": "MAX_PACKET_BYTES",
+        "default_value": "1024",
+        "legality_constraint": "1 <= MAX_PACKET_BYTES <= 1024 and MAX_PACKET_BYTES % 1 == 0",
+        "description": "Maximum legal packet payload length in bytes."
+      },
+      {
+        "name": "MAX_INPUT_BEATS",
+        "default_value": "128",
+        "legality_constraint": "MAX_INPUT_BEATS == (MAX_PACKET_BYTES + LANES - 1)/LANES",
+        "description": "Maximum accepted input beats per packet."
+      },
+      {
+        "name": "MAX_OUTPUT_BEATS",
+        "default_value": "128",
+        "legality_constraint": "MAX_OUTPUT_BEATS == (MAX_PACKET_BYTES + LANES - 1)/LANES",
+        "description": "Maximum output beats per packet worst case (alternating bytes)."
+      },
+      {
+        "name": "FIFO_DEPTH",
+        "default_value": "32",
+        "legality_constraint": "FIFO_DEPTH >= 4",
+        "description": "Internal bounded elastic/output queue depth for stall absorption and timing."
+      }
+    ],
+    "compute": {
+      "organization": "Single streaming byte-RLE pipeline using catalog cp_byte_rle.",
+      "dataflow": "Ingress beat decode -> run-state update and canonical split -> pair compaction/packing -> egress ready/valid.",
+      "parallelism": "Up to 8 byte comparisons/updates per accepted input beat; up to 8 emitted pairs per output beat.",
+      "scheduling": "One input beat/cycle sustainable when out_ready=1 within packet. Backpressure propagates via in_ready when bounded buffers fill."
+    },
+    "storage": [
+      {
+        "name": "run_state_regs",
+        "stored_objects": [
+          "in_packet_tag"
+        ],
+        "capacity_expression": "1 active run context (run_valid, run_value, run_len, packet_tag, packet_byte_count)",
+        "capacity_at_default_parameters": 1,
+        "access_pattern": "Read/modify/write every accepted byte; flushed on packet end or reset.",
+        "port_requirements": "Register read+write each cycle.",
+        "implementation_hint": "FF registers",
+        "reuse_semantics": "State reused across consecutive beats of same packet only.",
+        "lifetime": "From first accepted beat of packet until packet finalization or reset."
+      },
+      {
+        "name": "out_pair_fifo",
+        "stored_objects": [
+          "out_pair_words",
+          "out_pair_count",
+          "out_last_flag",
+          "out_packet_tag"
+        ],
+        "capacity_expression": "FIFO_DEPTH beats",
+        "capacity_at_default_parameters": 32,
+        "access_pattern": "Sequential enqueue by encoder, dequeue by output handshake.",
+        "port_requirements": "1 write + 1 read per cycle support for II=1 paths.",
+        "implementation_hint": "SRL/LUTRAM or small BRAM FIFO",
+        "reuse_semantics": "No data reuse; each beat consumed once.",
+        "lifetime": "From pair generation until accepted on output channel."
+      },
+      {
+        "name": "ingress_skid",
+        "stored_objects": [
+          "in_data_bytes",
+          "in_byte_count",
+          "in_last_flag",
+          "in_packet_tag"
+        ],
+        "capacity_expression": "1 beat",
+        "capacity_at_default_parameters": 1,
+        "access_pattern": "Capture when downstream stage temporarily not ready.",
+        "port_requirements": "Single write/read per cycle.",
+        "implementation_hint": "Elastic skid registers",
+        "reuse_semantics": "Temporary hold only.",
+        "lifetime": "Until consumed by encode stage or reset."
+      }
+    ],
+    "pipeline": [
+      {
+        "stage": "s0_ingress_handshake",
+        "responsibility": "Accept legal input beat, lane-qualify by in_count, enforce packet continuity rules.",
+        "registered": true,
+        "valid_behavior": "Transfer only when in_valid && in_ready && !rst.",
+        "stall_behavior": "If not accepted, upstream must hold valid/payload stable; internal state unchanged."
+      },
+      {
+        "stage": "s1_run_update_split",
+        "responsibility": "Compare bytes with current run, update run length, emit canonical split tokens on transitions or 255 overflow.",
+        "registered": true,
+        "valid_behavior": "Processes accepted bytes in-order; run matching crosses beat boundaries within packet.",
+        "stall_behavior": "No byte/state advancement without admitted beat/token capacity."
+      },
+      {
+        "stage": "s2_pair_pack_queue",
+        "responsibility": "Pack 1..8 ordered pairs into out_pairs, zero unused lanes, assign out_count/out_last/out_tag, queue for egress.",
+        "registered": true,
+        "valid_behavior": "Exactly one final out_last beat per packet.",
+        "stall_behavior": "While out_valid && !out_ready, out_valid and all out_* payload fields remain stable."
+      }
+    ],
+    "control": {
+      "strategy": "Single in-order packet FSM with beat and byte counters plus malformed-packet drop substate.",
+      "state_progression": "IDLE -> IN_PACKET -> (optional DROP_PACKET on protocol violation) -> IDLE after accepted terminal condition. Next packet can start only in IDLE.",
+      "counters": [
+        "pkt_byte_count (0..MAX_PACKET_BYTES)",
+        "pkt_in_beats (0..MAX_INPUT_BEATS)",
+        "pkt_out_pairs (0..MAX_PACKET_BYTES)",
+        "pkt_out_beats (0..MAX_OUTPUT_BEATS)"
+      ],
+      "error_behavior": "Protocol violations (accepted in_count outside 1..8, tag change before last, byte total > MAX_PACKET_BYTES, missing last before bound exhaustion) mark current packet illegal; module suppresses outputs for that packet and drains input until accepted in_last.",
+      "error_recovery": "After accepting terminating in_last of illegal packet, FSM returns to IDLE and next legal packet is accepted normally. Reset also returns to IDLE and clears all pending work."
+    },
+    "reset": {
+      "style": "synchronous",
+      "polarity": "active_high",
+      "required_state": "rst=1 clears FSM to IDLE, clears run state, invalidates queued outputs, drives out_valid=0, and permits fresh packet acceptance after rst deassertion."
+    },
+    "latency_model": "Bounded liveness (not fixed exact cycle): Let Tref be cycle of accepted final input beat (in_valid&&in_ready&&in_last&&!rst). With out_ready held high from Tref+1 onward, final output beat transfer (out_valid&&out_ready&&out_last) occurs within <=64 cycles. If downstream stalls while a beat is pending, completion bound extends by exactly the number of stall cycles where out_valid&& !out_ready.",
+    "architectural_invariants": [
+      "No run spans across packet boundaries.",
+      "Each emitted pair has 1<=length<=255; no zero-length pair is emitted.",
+      "Concatenated output pairs equal unique canonical split of maximal input runs.",
+      "Output pair order matches source byte order.",
+      "Exactly one out_last=1 transfer per legal packet; out_tag equals packet input tag.",
+      "Reset discards partial runs and pending encoded pairs; no stale output after reset."
+    ],
+    "open_assumptions": [
+      "Selected catalog module cp_byte_rle satisfies required full-input-beat II=1 behavior for ready sink and continuous full beats.",
+      "No packet interleaving is attempted by source; source follows ready/valid stability contract.",
+      "Since no public error signal is requested, malformed-packet handling is sink-and-recover behavior internal to the contract."
+    ]
+  },
+  "interface_contract": {
+    "protocol": "ready_valid",
+    "clock": "clk",
+    "reset": "rst",
+    "channels": [
+      {
+        "name": "in_bytes",
+        "direction": "input",
+        "protocol_profile": "ready_valid",
+        "purpose": "Packet byte ingress.",
+        "data_objects": [
+          "in_data_bytes",
+          "in_byte_count",
+          "in_last_flag",
+          "in_packet_tag"
+        ],
+        "metadata": [
+          "in_byte_count",
+          "in_last_flag",
+          "in_packet_tag"
+        ],
+        "framing": "Each transfer carries one beat with 1..8 valid bytes (low lanes). in_last=1 marks final beat of packet.",
+        "ordering": "Packets are non-interleaved; bytes are consumed in ascending lane order then beat order.",
+        "backpressure": "Consumer deasserts in_ready to stall; source must hold valid/payload stable while stalled."
+      },
+      {
+        "name": "out_pairs_ch",
+        "direction": "output",
+        "protocol_profile": "ready_valid",
+        "purpose": "Encoded pair egress.",
+        "data_objects": [
+          "out_pair_words",
+          "out_pair_count",
+          "out_last_flag",
+          "out_packet_tag"
+        ],
+        "metadata": [
+          "out_pair_count",
+          "out_last_flag",
+          "out_packet_tag"
+        ],
+        "framing": "Each transfer carries 1..8 valid pairs; out_last=1 only on final beat of packet.",
+        "ordering": "Pairs emitted strictly in canonical source order.",
+        "backpressure": "Sink may stall with out_ready=0 arbitrarily (finite); DUT holds out_valid and payload stable until accepted."
+      }
+    ],
+    "signals": [
+      {
+        "name": "clk",
+        "role": "clock",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Primary synchronous clock.",
+        "reset_value": "0"
+      },
+      {
+        "name": "rst",
+        "role": "reset",
+        "semantic_class": null,
+        "channel": null,
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Synchronous active-high reset; suppresses transfers and aborts in-flight/pending packet work.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "in_bytes",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Ingress beat valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "in_bytes",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Ingress acceptance readiness.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_data",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "in_bytes",
+        "direction": "input",
+        "width": "64",
+        "signed": false,
+        "semantic": "Input bytes, byte i at bits [8*i +:8], lane0 first.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_count",
+        "role": "metadata",
+        "semantic_class": "length",
+        "channel": "in_bytes",
+        "direction": "input",
+        "width": "4",
+        "signed": false,
+        "semantic": "Number of valid input bytes in this beat; legal 1..8.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_last",
+        "role": "last",
+        "semantic_class": "framing",
+        "channel": "in_bytes",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Final beat of current packet.",
+        "reset_value": "0"
+      },
+      {
+        "name": "in_tag",
+        "role": "metadata",
+        "semantic_class": "identifier",
+        "channel": "in_bytes",
+        "direction": "input",
+        "width": "16",
+        "signed": false,
+        "semantic": "Packet tag; constant within packet.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_valid",
+        "role": "valid",
+        "semantic_class": null,
+        "channel": "out_pairs_ch",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Encoded output beat valid.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_ready",
+        "role": "ready",
+        "semantic_class": null,
+        "channel": "out_pairs_ch",
+        "direction": "input",
+        "width": "1",
+        "signed": false,
+        "semantic": "Encoded output beat accept.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_pairs",
+        "role": "payload",
+        "semantic_class": "data",
+        "channel": "out_pairs_ch",
+        "direction": "output",
+        "width": "128",
+        "signed": false,
+        "semantic": "Packed pairs; pair i length at [16*i +:8], value at [16*i+8 +:8].",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_count",
+        "role": "metadata",
+        "semantic_class": "length",
+        "channel": "out_pairs_ch",
+        "direction": "output",
+        "width": "4",
+        "signed": false,
+        "semantic": "Number of valid output pairs in this beat; legal 1..8 when out_valid=1.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_last",
+        "role": "last",
+        "semantic_class": "framing",
+        "channel": "out_pairs_ch",
+        "direction": "output",
+        "width": "1",
+        "signed": false,
+        "semantic": "Final output beat of packet.",
+        "reset_value": "0"
+      },
+      {
+        "name": "out_tag",
+        "role": "metadata",
+        "semantic_class": "identifier",
+        "channel": "out_pairs_ch",
+        "direction": "output",
+        "width": "16",
+        "signed": false,
+        "semantic": "Tag copied from corresponding input packet.",
+        "reset_value": "0"
+      }
+    ],
+    "global_handshake_rules": {
+      "transfer_condition": "A channel transfer occurs iff valid && ready && !rst.",
+      "stall_behavior": "While valid=1 and ready=0, producer keeps payload/metadata/last stable. rst=1 aborts any unaccepted beat and allows valid withdrawal; DUT outputs are invalid during reset and resume from cleared state after reset."
+    }
+  },
+  "module_manifest": {
+    "top": "compute_top",
+    "modules": [
+      {
+        "name": "compute_top",
+        "responsibility": "Public top wrapper exposing only requested ports and binding parameters to cp_byte_rle instance.",
+        "dependencies": [
+          "cp_byte_rle"
+        ],
+        "parameters": [
+          "LANES",
+          "TAG_W",
+          "MAX_RUN_LENGTH",
+          "FIFO_DEPTH",
+          "MAX_PACKET_BYTES",
+          "MAX_INPUT_BEATS",
+          "MAX_OUTPUT_BEATS"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clock"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "synchronous active-high reset"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "input valid"
+          },
+          {
+            "name": "in_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "input ready"
+          },
+          {
+            "name": "in_data",
+            "direction": "input",
+            "width": "64",
+            "signed": false,
+            "semantics": "packed input bytes"
+          },
+          {
+            "name": "in_count",
+            "direction": "input",
+            "width": "4",
+            "signed": false,
+            "semantics": "valid input byte count 1..8"
+          },
+          {
+            "name": "in_last",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "input packet last beat"
+          },
+          {
+            "name": "in_tag",
+            "direction": "input",
+            "width": "16",
+            "signed": false,
+            "semantics": "input packet tag"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "output valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "output ready"
+          },
+          {
+            "name": "out_pairs",
+            "direction": "output",
+            "width": "128",
+            "signed": false,
+            "semantics": "packed output pairs"
+          },
+          {
+            "name": "out_count",
+            "direction": "output",
+            "width": "4",
+            "signed": false,
+            "semantics": "valid output pair count 1..8"
+          },
+          {
+            "name": "out_last",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "output packet last beat"
+          },
+          {
+            "name": "out_tag",
+            "direction": "output",
+            "width": "16",
+            "signed": false,
+            "semantics": "output packet tag"
+          }
+        ]
+      },
+      {
+        "name": "cp_byte_rle",
+        "responsibility": "Core byte-RLE computation and pair packing; preserves in-order packet semantics with bounded buffering.",
+        "dependencies": [
+          "cp_compact_tree",
+          "cp_credit_sink"
+        ],
+        "parameters": [
+          "LANES",
+          "TAG_W",
+          "MAX_RUN_LENGTH",
+          "FIFO_DEPTH"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "in valid"
+          },
+          {
+            "name": "in_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "in ready"
+          },
+          {
+            "name": "in_data",
+            "direction": "input",
+            "width": "LANES*8",
+            "signed": false,
+            "semantics": "in data"
+          },
+          {
+            "name": "in_count",
+            "direction": "input",
+            "width": "COUNT_W",
+            "signed": false,
+            "semantics": "in count"
+          },
+          {
+            "name": "in_last",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "in last"
+          },
+          {
+            "name": "in_tag",
+            "direction": "input",
+            "width": "TAG_W",
+            "signed": false,
+            "semantics": "in tag"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "out ready"
+          },
+          {
+            "name": "out_pairs",
+            "direction": "output",
+            "width": "LANES*16",
+            "signed": false,
+            "semantics": "out pairs"
+          },
+          {
+            "name": "out_count",
+            "direction": "output",
+            "width": "COUNT_W",
+            "signed": false,
+            "semantics": "out count"
+          },
+          {
+            "name": "out_last",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out last"
+          },
+          {
+            "name": "out_tag",
+            "direction": "output",
+            "width": "TAG_W",
+            "signed": false,
+            "semantics": "out tag"
+          }
+        ]
+      },
+      {
+        "name": "cp_compact_tree",
+        "responsibility": "Stable compaction utility used by cp_byte_rle to pack variable-number pair tokens into fixed-width beat payloads.",
+        "dependencies": [
+          "cp_credit_sink"
+        ],
+        "parameters": [
+          "LANES",
+          "LANE_W",
+          "TAG_W",
+          "COUNT_W",
+          "FIFO_DEPTH"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "in_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "in valid"
+          },
+          {
+            "name": "in_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "in ready"
+          },
+          {
+            "name": "in_data",
+            "direction": "input",
+            "width": "LANES*LANE_W",
+            "signed": false,
+            "semantics": "in data"
+          },
+          {
+            "name": "in_keep",
+            "direction": "input",
+            "width": "LANES",
+            "signed": false,
+            "semantics": "in keep"
+          },
+          {
+            "name": "in_tag",
+            "direction": "input",
+            "width": "TAG_W",
+            "signed": false,
+            "semantics": "in tag"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "out ready"
+          },
+          {
+            "name": "out_data",
+            "direction": "output",
+            "width": "LANES*LANE_W",
+            "signed": false,
+            "semantics": "out data"
+          },
+          {
+            "name": "out_count",
+            "direction": "output",
+            "width": "COUNT_W",
+            "signed": false,
+            "semantics": "out count"
+          },
+          {
+            "name": "out_tag",
+            "direction": "output",
+            "width": "TAG_W",
+            "signed": false,
+            "semantics": "out tag"
+          }
+        ]
+      },
+      {
+        "name": "cp_credit_sink",
+        "responsibility": "Credit-reserved ordered output queue utility used by catalog internals.",
+        "dependencies": [],
+        "parameters": [
+          "DATA_W",
+          "DEPTH"
+        ],
+        "stateful": true,
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "clk"
+          },
+          {
+            "name": "rst",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "rst"
+          },
+          {
+            "name": "reserve_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "reserve valid"
+          },
+          {
+            "name": "reserve_ready",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "reserve ready"
+          },
+          {
+            "name": "result_valid",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "result valid"
+          },
+          {
+            "name": "result_data",
+            "direction": "input",
+            "width": "DATA_W",
+            "signed": false,
+            "semantics": "result data"
+          },
+          {
+            "name": "out_valid",
+            "direction": "output",
+            "width": "1",
+            "signed": false,
+            "semantics": "out valid"
+          },
+          {
+            "name": "out_ready",
+            "direction": "input",
+            "width": "1",
+            "signed": false,
+            "semantics": "out ready"
+          },
+          {
+            "name": "out_data",
+            "direction": "output",
+            "width": "DATA_W",
+            "signed": false,
+            "semantics": "out data"
+          }
+        ]
+      }
+    ]
+  },
+  "acceptance_criteria": {
+    "functional": [
+      "Functional simulation status is recorded as NOT_RUN for this STATIC_ONLY collection profile; no PASS claim is permitted without deterministic evidence.",
+      "For every legal packet (1..1024 bytes), concatenated emitted (length,value) pairs decode exactly to original packet bytes.",
+      "Runs are maximal within a packet; adjacent equal-byte runs cannot remain unsplit.",
+      "Any run length >255 is split into consecutive 255-length pairs plus one remainder in 1..254; zero-length pairs never appear.",
+      "Input beat boundary crossing does not break run matching; packet boundary always breaks runs even if byte value repeats.",
+      "Output beat packing: lanes 0..out_count-1 contain ordered pairs; lanes out_count..7 are zero.",
+      "Exactly one out_last transfer per legal packet; out_tag equals packet input tag."
+    ],
+    "verification": [
+      "Protocol checks: transfers occur only on valid&&ready&&!rst; source stall stability and output stall stability are enforced.",
+      "Boundary tests: in_count=1 and 8, packet length=1 and 1024, alternating-byte worst-case (1024 pairs, 128 output beats), all-equal-byte case (5 pairs for 1024 bytes).",
+      "Illegal representable encodings: accepted in_count=0 or >8, mid-packet tag change, and byte total overflow >1024 trigger malformed-packet drop/recovery behavior.",
+      "Reset tests: reset during active packet and during output stall aborts pending work; no stale out_valid/output payload after reset.",
+      "Backpressure tests with arbitrary finite out_ready stalls and input bubbles show no loss/duplication and stable stalled output fields.",
+      "Randomized regression: at least 100 randomized legal packets with randomized stalls/bubbles; compare against independent canonical byte-RLE oracle.",
+      "Latency bound check: with out_ready continuously high after final input beat acceptance, final out_last transfer occurs within 64 cycles; with stalls, additional delay equals counted out_valid&&!out_ready stall cycles."
+    ],
+    "rtl": [
+      "SystemVerilog synthesizable-only RTL; no forbidden constructs (real/shortreal/delay/force-release/classes).",
+      "Top module name is compute_top; public ports exactly clk,rst and listed in/out signals only.",
+      "Single-clock synchronous active-high reset behavior matches contract; no output valid while rst=1.",
+      "No dropped bytes, no duplicate bytes, no serialized substitute that violates required per-beat lane capability or sustained full-input-beat rate with ready sink."
+    ],
+    "fpga_handoff": [
+      "Vivado deterministic reports only (no estimated/fabricated metrics) for xcu280-fsvh2892-2L-e OOC at 350 MHz target, 0.10 ns uncertainty, 0.25 ns I/O delays.",
+      "Resource ceilings must be checked against reported utilization limits: LUT<=200000, FF<=350000, DSP<=32, BRAM36<=128.",
+      "Collection flow permits baseline plus at most one evidence-backed optimization iteration at unchanged constraints; retain artifact provenance for both runs."
+    ]
+  }
+}

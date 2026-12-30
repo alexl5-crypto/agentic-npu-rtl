@@ -1,0 +1,247 @@
+{
+  "rule": "tile-address",
+  "previous": "cp_p3_stereo_spatial_readout",
+  "adapter": "cp_wave_stereo_engine.sv",
+  "component": "cp_p4_tiled_readout",
+  "components": [
+    {
+      "module": "cp_indexed_readout",
+      "path": "comp_pipe/cp_indexed_readout.sv",
+      "description": "Sample one addressed word from live row-major accumulators at the issue edge. Power-of-two small tiles and registered bounded merges. II=1 with pre-reserved response space. Valid aligns with the selected word. Legal indexes only at this interface.",
+      "parameters": {
+        "ROWS": "32",
+        "COLS": "48",
+        "WORD_W": "48",
+        "TILE_ROWS": "4",
+        "TILE_COLS": "4",
+        "ROW_W": "(ROWS > 1 ? $clog2(ROWS) : 1)",
+        "COL_W": "(COLS > 1 ? $clog2(COLS) : 1)"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_row",
+          "direction": "input",
+          "width": "ROW_W",
+          "signed": false,
+          "semantics": "in row"
+        },
+        {
+          "name": "in_col",
+          "direction": "input",
+          "width": "COL_W",
+          "signed": false,
+          "semantics": "in col"
+        },
+        {
+          "name": "in_words",
+          "direction": "input",
+          "width": "ROWS*COLS*WORD_W",
+          "signed": false,
+          "semantics": "in words"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_word",
+          "direction": "output",
+          "width": "WORD_W",
+          "signed": false,
+          "semantics": "out word"
+        }
+      ],
+      "requires": [],
+      "sha256": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+      "dependency_bindings": []
+    },
+    {
+      "module": "cp_p4_tiled_readout",
+      "path": "comp_pipe/cp_p4_tiled_readout.sv",
+      "description": "Two six-bit coordinates for 36..64 rows and columns in whole 4x4 tiles. One reserved response, 7 clocks to held reply. Local address capture at acceptance keeps the old sum on simultaneous start. Use for high-fanout spatial read commands.",
+      "parameters": {
+        "ROWS": "48",
+        "COLS": "48",
+        "SEPARATE_COORDS": "1"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "read_fire",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read fire"
+        },
+        {
+          "name": "read_index",
+          "direction": "input",
+          "width": "12",
+          "signed": false,
+          "semantics": "read index"
+        },
+        {
+          "name": "words",
+          "direction": "input",
+          "width": "ROWS*COLS*48",
+          "signed": false,
+          "semantics": "words"
+        },
+        {
+          "name": "response_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "response valid"
+        },
+        {
+          "name": "response_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "response ready"
+        },
+        {
+          "name": "response",
+          "direction": "output",
+          "width": "64",
+          "signed": false,
+          "semantics": "response"
+        }
+      ],
+      "requires": [
+        "cp_indexed_readout"
+      ],
+      "sha256": "6b67a4acf82471f867b2c64159f416215dac5b51a1353cedcb92aa2a1b23ac4f",
+      "dependency_bindings": [
+        {
+          "child": "cp_indexed_readout",
+          "instance": "leaf",
+          "parameter_overrides": ".ROWS(4),.COLS(4),.WORD_W(48), .TILE_ROWS(2),.TILE_COLS(2)"
+        },
+        {
+          "child": "cp_indexed_readout",
+          "instance": "groups",
+          "parameter_overrides": ".ROWS(NR),.COLS(NC),.WORD_W(48), .TILE_ROWS(2),.TILE_COLS(2)"
+        }
+      ]
+    }
+  ],
+  "catalog_sha256": "c12d3be778a3500097c4d103d988f40c506702bf17155ecb5a14152b6ee6c9dc",
+  "paths": [
+    {
+      "source": "pair/grid[0].engine/lookup/direct.row_q_reg[0]/C",
+      "destination": "pair/grid[0].engine/lookup/spatial/g_level[0].g_row[16].g_col[14].g_leaf.g_pick.words_reg[16][14][46]/D",
+      "fanout": 27648,
+      "total_ns": 5.74,
+      "route_ns": 5.51
+    },
+    {
+      "source": "pair/grid[0].engine/lookup/direct.row_q_reg[0]/C",
+      "destination": "pair/grid[0].engine/lookup/spatial/g_level[0].g_row[16].g_col[14].g_leaf.g_pick.words_reg[16][14][9]/D",
+      "fanout": 27648,
+      "total_ns": 5.734,
+      "route_ns": 5.503
+    },
+    {
+      "source": "pair/grid[0].engine/lookup/direct.col_q_reg[0]/C",
+      "destination": "pair/grid[0].engine/lookup/spatial/g_level[0].g_row[9].g_col[23].g_leaf.g_pick.words_reg[9][23][12]/D",
+      "fanout": 27648,
+      "total_ns": 5.73,
+      "route_ns": 5.614
+    },
+    {
+      "source": "pair/grid[0].engine/lookup/direct.row_q_reg[0]/C",
+      "destination": "pair/grid[0].engine/lookup/spatial/g_level[0].g_row[19].g_col[7].g_leaf.g_pick.words_reg[19][7][37]/D",
+      "fanout": 27648,
+      "total_ns": 5.728,
+      "route_ns": 5.611
+    },
+    {
+      "source": "pair/grid[0].engine/lookup/direct.col_q_reg[0]/C",
+      "destination": "pair/grid[0].engine/lookup/spatial/g_level[0].g_row[6].g_col[22].g_leaf.g_pick.words_reg[6][22][32]/D",
+      "fanout": 27648,
+      "total_ns": 5.723,
+      "route_ns": 5.593
+    },
+    {
+      "source": "pair/grid[0].engine/lookup/direct.row_q_reg[0]/C",
+      "destination": "pair/grid[0].engine/lookup/spatial/g_level[0].g_row[9].g_col[23].g_leaf.g_pick.words_reg[9][23][2]/D",
+      "fanout": 27648,
+      "total_ns": 5.714,
+      "route_ns": 5.534
+    },
+    {
+      "source": "pair/grid[0].engine/lookup/direct.row_q_reg[0]/C",
+      "destination": "pair/grid[0].engine/lookup/spatial/g_level[0].g_row[1].g_col[12].g_leaf.g_pick.words_reg[1][12][20]/D",
+      "fanout": 27648,
+      "total_ns": 5.715,
+      "route_ns": 5.545
+    },
+    {
+      "source": "pair/grid[0].engine/lookup/direct.row_q_reg[0]/C",
+      "destination": "pair/grid[0].engine/lookup/spatial/g_level[0].g_row[1].g_col[12].g_leaf.g_pick.words_reg[1][12][22]/D",
+      "fanout": 27648,
+      "total_ns": 5.715,
+      "route_ns": 5.546
+    },
+    {
+      "source": "pair/grid[0].engine/lookup/direct.row_q_reg[0]/C",
+      "destination": "pair/grid[0].engine/lookup/spatial/g_level[0].g_row[9].g_col[23].g_leaf.g_pick.words_reg[9][23][3]/D",
+      "fanout": 27648,
+      "total_ns": 5.709,
+      "route_ns": 5.532
+    },
+    {
+      "source": "pair/grid[0].engine/lookup/direct.row_q_reg[0]/C",
+      "destination": "pair/grid[0].engine/lookup/spatial/g_level[0].g_row[9].g_col[23].g_leaf.g_pick.words_reg[9][23][27]/D",
+      "fanout": 27648,
+      "total_ns": 5.709,
+      "route_ns": 5.503
+    }
+  ],
+  "parent": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261220/runs/b0002-05-tracking/lego-r01",
+  "parent_manifest": "68721cb61ca4694f3adb183bf2ce27edab2bfe11375832efcb47bb8bcd77fae1",
+  "parent_wns_ns": -1.316,
+  "target_to_beat_ns": -0.195,
+  "rule_sha256": "8b9293f386ddd3d15f2fd6b11acad1ffbc33474efea190e0c3c42f95c0bd4141"
+}

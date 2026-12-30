@@ -1,0 +1,6 @@
+{
+  "case": "b0001-05-tracking",
+  "arm": "archived-no-block-diagnostic",
+  "testbench": "tb_p4_tracking1",
+  "scope": "Independent full-size Verilator check on an unmodified copy of the earlier no-block tracking RTL. No new Vivado run."
+}

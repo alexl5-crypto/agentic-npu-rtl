@@ -1,0 +1,19 @@
+{
+  "case": "b0002-05-tracking",
+  "arm": "lego-r01",
+  "components": [
+    "cp_p4_tracking_pair",
+    "cp_wave_stereo_engine",
+    "cp_wave_mac",
+    "cp_systolic_skew",
+    "cp_p3_stereo_spatial_readout",
+    "cp_indexed_readout"
+  ],
+  "testbench": "tb_p4_tracking2",
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "Full-size dual 48x48 grids, independent arithmetic and interface simulation, archived U280 clock",
+  "expected_dsp": 4608,
+  "read_latency_cycles": 12,
+  "compute_cycles": 196
+}

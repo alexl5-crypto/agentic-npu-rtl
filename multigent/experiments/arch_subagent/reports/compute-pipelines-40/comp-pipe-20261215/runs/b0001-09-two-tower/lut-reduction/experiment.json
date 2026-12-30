@@ -1,0 +1,12 @@
+{
+  "case": "b0001-09-two-tower",
+  "arm": "fixed-source LUT/carry reduction compliance probe",
+  "parent": "../fixed-source",
+  "components": [
+    "cp_operand_broadcast"
+  ],
+  "intended_mapping": {
+    "product_dsps": 4096,
+    "standalone_add_dsps": 0
+  }
+}

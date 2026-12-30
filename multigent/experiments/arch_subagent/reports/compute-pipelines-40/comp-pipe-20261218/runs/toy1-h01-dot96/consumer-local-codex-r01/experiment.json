@@ -1,0 +1,12 @@
+{
+  "case": "toy1-h01-dot96",
+  "arm": "consumer-local-codex-r01",
+  "testbench": "tb_p3_dot96",
+  "components": [
+    "cp_p2_dot_tree",
+    "cp_credit_sink"
+  ],
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "Independent full-size top-level simulation, archived physical target and constraints"
+}

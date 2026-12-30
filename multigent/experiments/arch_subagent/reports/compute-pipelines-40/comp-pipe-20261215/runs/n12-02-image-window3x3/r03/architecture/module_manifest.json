@@ -1,0 +1,326 @@
+{
+  "top": "compute_top",
+  "modules": [
+    {
+      "name": "compute_top",
+      "responsibility": "Top-level public-port adapter and parameter binding to cp_window_sum3x3.",
+      "dependencies": [
+        "cp_window_sum3x3"
+      ],
+      "parameters": [
+        "WIDTH",
+        "HEIGHT",
+        "PIXEL_W",
+        "TAG_W",
+        "FIFO_DEPTH",
+        "PIXELS_PER_FRAME",
+        "OUTPUTS_PER_FRAME"
+      ],
+      "stateful": false,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clock"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "synchronous active-high reset"
+        },
+        {
+          "name": "start_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start command valid"
+        },
+        {
+          "name": "start_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "start command ready"
+        },
+        {
+          "name": "frame_tag",
+          "direction": "input",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "frame tag payload"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "frame in progress"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "input pixel valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "input pixel ready"
+        },
+        {
+          "name": "in_pixel",
+          "direction": "input",
+          "width": "PIXEL_W",
+          "signed": false,
+          "semantics": "input pixel payload"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "output valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "output ready"
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "12",
+          "signed": false,
+          "semantics": "3x3 sum payload"
+        },
+        {
+          "name": "out_row",
+          "direction": "output",
+          "width": "5",
+          "signed": false,
+          "semantics": "center row payload"
+        },
+        {
+          "name": "out_col",
+          "direction": "output",
+          "width": "5",
+          "signed": false,
+          "semantics": "center col payload"
+        },
+        {
+          "name": "out_frame_tag",
+          "direction": "output",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "output frame tag payload"
+        }
+      ]
+    },
+    {
+      "name": "cp_window_sum3x3",
+      "responsibility": "Implements streaming 3x3 window sum engine, line buffering, coordinate/tag generation, busy/start/in/out handshakes, and ordered output production.",
+      "dependencies": [
+        "cp_credit_sink"
+      ],
+      "parameters": [
+        "WIDTH",
+        "HEIGHT",
+        "PIXEL_W",
+        "TAG_W",
+        "FIFO_DEPTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "start_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "start valid"
+        },
+        {
+          "name": "start_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "start ready"
+        },
+        {
+          "name": "frame_tag",
+          "direction": "input",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "frame tag"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "busy"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "in ready"
+        },
+        {
+          "name": "in_pixel",
+          "direction": "input",
+          "width": "PIXEL_W",
+          "signed": false,
+          "semantics": "in pixel"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_sum",
+          "direction": "output",
+          "width": "SUM_W",
+          "signed": false,
+          "semantics": "out sum"
+        },
+        {
+          "name": "out_row",
+          "direction": "output",
+          "width": "ROW_W",
+          "signed": false,
+          "semantics": "out row"
+        },
+        {
+          "name": "out_col",
+          "direction": "output",
+          "width": "COL_W",
+          "signed": false,
+          "semantics": "out col"
+        },
+        {
+          "name": "out_frame_tag",
+          "direction": "output",
+          "width": "TAG_W",
+          "signed": false,
+          "semantics": "out frame tag"
+        }
+      ]
+    },
+    {
+      "name": "cp_credit_sink",
+      "responsibility": "Ordered result queue with reservation/commit and ready-valid output under backpressure.",
+      "dependencies": [],
+      "parameters": [
+        "DATA_W",
+        "DEPTH"
+      ],
+      "stateful": true,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "reserve_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve valid"
+        },
+        {
+          "name": "reserve_ready",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "reserve ready"
+        },
+        {
+          "name": "result_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "result valid"
+        },
+        {
+          "name": "result_data",
+          "direction": "input",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "result data"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "out ready"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "components": [
+    {
+      "module": "cp_load_dispatch",
+      "boundary": "Top-level loader command ingress to per-engine operand-write command streams (engine-select, operand-select, bank/group, address, 512-bit data).",
+      "admission": "Use one registered-ready queue per engine destination; accept only when target engine is idle. Preserve in-destination order; start issuance must wait until all owed writes are drained.",
+      "parameter_bindings": "CMD_W=544 (32-bit control/address + 512-bit data), DESTS=4, DEST_W=2."
+    },
+    {
+      "module": "cp_operand_broadcast",
+      "boundary": "Shared GEMV vector-word staging output to concurrent recurrent-projection engine operand inputs.",
+      "admission": "Insert 1-cycle registered broadcast boundary to break the measured critical fanout path; distribute one 256-bit vector word per cycle to all enabled engine groups.",
+      "parameter_bindings": "WORD_W=256 (16 lanes \u00d7 INT16), GROUPS=4 (one physical group per engine)."
+    },
+    {
+      "module": "cp_indexed_readout",
+      "boundary": "Per-engine live recurrent-sum accumulator bank to scalar result read-response channel.",
+      "admission": "Issue-edge sample of legal row index; one response per issued read, no accumulator bulk copy RAM. Keep read requests ordered per engine.",
+      "parameter_bindings": "ROWS=64, COLS=1, WORD_W=48, TILE_ROWS=4, TILE_COLS=1, ROW_W=6, COL_W=1."
+    }
+  ],
+  "handoff": "Measured critical boundary is the shared vector BRAM -> first-product fanout network. Registering that boundary with cp_operand_broadcast adds +1 cycle from vector-word availability to multiplier input, but preserves 1 vector-word/cycle steady-state feed for all 4 engines. Loader ingress remains 544-bit command beats via cp_load_dispatch (no control packing into payload). Result readout remains scalar/bring-up bandwidth: cp_indexed_readout returns one sign-extended INT48 sum per addressed read (64-bit external response formatting handled at top).",
+  "selected": [
+    "cp_indexed_readout",
+    "cp_load_dispatch",
+    "cp_operand_broadcast"
+  ],
+  "catalog_sha256": "dcbf88bb8c985c6dc207e4e54a9acac3524f428b4e4d6f2043fed3bbd1b3c695",
+  "status": "MATCH"
+}

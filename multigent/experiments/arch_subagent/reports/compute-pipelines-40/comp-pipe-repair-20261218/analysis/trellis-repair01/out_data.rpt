@@ -1,0 +1,165 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Fri Dec 18 17:06:25 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -quiet -delay_type max -max_paths 3 -path_type full_clock_expanded -file out_data.rpt -to [get_ports -filter {DIRECTION == OUT}]
+| Design            : compute_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.689ns  (required time - arrival time)
+  Source:                 core/replies/shard[0].fifo/outstanding_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            in_ready
+                            (output port clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Max at Slow Process Corner
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        0.753ns  (logic 0.240ns (31.869%)  route 0.513ns (68.131%))
+  Logic Levels:           2  (LUT2=1 LUT3=1)
+  Output Delay:           0.250ns
+  Clock Path Skew:        -0.030ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 2.857 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6306, unset)         0.030     0.030    core/replies/shard[0].fifo/clk
+    SLICE_X63Y71         FDRE                                         r  core/replies/shard[0].fifo/outstanding_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y71         FDRE (Prop_CFF2_SLICEM_C_Q)
+                                                      0.077     0.107 f  core/replies/shard[0].fifo/outstanding_reg[3]/Q
+                         net (fo=5, routed)           0.340     0.447    core/replies/shard[0].fifo/outstanding_reg[3]
+    SLICE_X63Y71         LUT2 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     0.559 r  core/replies/shard[0].fifo/reserve_ready_INST_0/O
+                         net (fo=3, routed)           0.173     0.732    core/replies/space
+    SLICE_X63Y72         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.051     0.783 r  core/replies/in_ready_INST_0/O
+                         net (fo=0)                   0.000     0.783    in_ready
+                                                                      r  in_ready (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                         clock pessimism              0.000     2.857    
+                         clock uncertainty           -0.135     2.722    
+                         output delay                -0.250     2.472    
+  -------------------------------------------------------------------
+                         required time                          2.472    
+                         arrival time                          -0.783    
+  -------------------------------------------------------------------
+                         slack                                  1.689    
+
+Slack (MET) :             1.802ns  (required time - arrival time)
+  Source:                 core/replies/shard[0].fifo/head_valid_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            out_valid
+                            (output port clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Max at Slow Process Corner
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        0.641ns  (logic 0.229ns (35.703%)  route 0.412ns (64.297%))
+  Logic Levels:           1  (LUT2=1)
+  Output Delay:           0.250ns
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 2.857 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6306, unset)         0.028     0.028    core/replies/shard[0].fifo/clk
+    SLICE_X62Y66         FDRE                                         r  core/replies/shard[0].fifo/head_valid_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y66         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  core/replies/shard[0].fifo/head_valid_reg/Q
+                         net (fo=5, routed)           0.412     0.519    core/replies/shard[0].fifo/head_valid
+    SLICE_X63Y71         LUT2 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.150     0.669 r  core/replies/shard[0].fifo/out_valid_INST_0/O
+                         net (fo=1, unset)            0.000     0.669    out_valid
+                                                                      r  out_valid (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                         clock pessimism              0.000     2.857    
+                         clock uncertainty           -0.135     2.722    
+                         output delay                -0.250     2.472    
+  -------------------------------------------------------------------
+                         required time                          2.472    
+                         arrival time                          -0.669    
+  -------------------------------------------------------------------
+                         slack                                  1.802    
+
+Slack (MET) :             2.015ns  (required time - arrival time)
+  Source:                 core/active_reg/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Destination:            busy
+                            (output port clocked by primary  {rise@0.000ns fall@1.429ns period=2.857ns})
+  Path Group:             primary
+  Path Type:              Max at Slow Process Corner
+  Requirement:            2.857ns  (primary rise@2.857ns - primary rise@0.000ns)
+  Data Path Delay:        0.427ns  (logic 0.194ns (45.474%)  route 0.233ns (54.526%))
+  Logic Levels:           1  (LUT2=1)
+  Output Delay:           0.250ns
+  Clock Path Skew:        -0.030ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 2.857 - 2.857 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.135ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6306, unset)         0.030     0.030    core/clk
+    SLICE_X63Y71         FDRE                                         r  core/active_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y71         FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  core/active_reg/Q
+                         net (fo=8, routed)           0.202     0.310    core/active
+    SLICE_X63Y71         LUT2 (Prop_B5LUT_SLICEM_I0_O)
+                                                      0.116     0.426 r  core/busy_INST_0/O
+                         net (fo=0)                   0.031     0.457    busy
+                                                                      r  busy (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    2.857     2.857 r  
+                         clock pessimism              0.000     2.857    
+                         clock uncertainty           -0.135     2.722    
+                         output delay                -0.250     2.472    
+  -------------------------------------------------------------------
+                         required time                          2.472    
+                         arrival time                          -0.457    
+  -------------------------------------------------------------------
+                         slack                                  2.015    
+
+
+
+

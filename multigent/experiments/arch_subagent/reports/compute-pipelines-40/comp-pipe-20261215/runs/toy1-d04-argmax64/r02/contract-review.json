@@ -1,0 +1,22 @@
+{
+  "status": "REVISION_REQUIRED",
+  "summary": "Contract is close, but one interface-freeze ambiguity must be fixed before approval.",
+  "findings": [
+    {
+      "contract_path": "architecture/architecture_contract/parameters/INDEX_BITS + architecture/module_manifest/modules[name=compute_top]/ports[name=out_index]/width + architecture/acceptance_criteria/rtl",
+      "issue": "`INDEX_BITS` is legal as `>= $clog2(LANES)` and `out_index` width is parameterized by `INDEX_BITS`, which allows compliant builds with non-8-bit top interfaces. This conflicts with the user-required exact top port `out_index[7:0]` and the stated exact-port acceptance rule.",
+      "requested_change": "Freeze the top-level interface width by constraining `INDEX_BITS == 8` (not >=), and keep `compute_top.out_index` fixed to 8 bits for all legal builds. If parameterization is retained internally, explicitly state it cannot change top-port widths."
+    }
+  ],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "3dde4c117986a040642c8639286a1e7f884cb13d1e51ff7a77a41081c39cedb9",
+    "architect_result.json": "725789c15e3c8f5b4492884b53f76a0586b1101c585ec5cd3e3e828a1b6c396a",
+    "architecture_contract.yaml": "46961c5b4ae926258de5f8d3ae81451a0446740c5fce07a59b17cb226a1be616",
+    "comp_pipe/cp_argmax_tree.sv": "24193cbcf852230e32aea2989c33adb8e93f9d332601ddeda678cf091be823f5",
+    "comp_pipe/cp_credit_sink.sv": "41d3a4b8b600e28029f41288f3861e915512ad66e510f58f555e3b137959987d",
+    "comp_pipe/cp_elastic_stage.sv": "9f5b00f85e34ebeab1720f04bceb798863b40e1cc3779a4f209356bd0bf263ba",
+    "comp_pipe_selection.json": "a6f19b5bbf09193a36aa574af280794e98356cd5839a7da251e5e3c18be3865f",
+    "interface_contract.yaml": "0a8e377dfc800ca0bbd95b19f0f432009cbc982e7c45d8c92816e5bcda876ae9",
+    "module_manifest.json": "2559c984ef9043faefa5389edfd9bf43bec7ae87811f5415a4c9816050b9fbf9"
+  }
+}

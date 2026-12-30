@@ -1,0 +1,18 @@
+{
+  "case": "b0001-02-attention",
+  "arm": "consumer-local-codex-r02",
+  "author": "Codex local",
+  "components": [
+    "cp_elastic_stage",
+    "cp_load_dispatch",
+    "cp_indexed_readout"
+  ],
+  "comparison_arm": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-02-attention/consumer-local-codex-r01",
+  "parent_wns_ns": -1.754,
+  "parent_manifest_sha256": "6c15f80b7fd3945cd7460f7ba17f14688c92a3aeb734478e932de744f3dbecc8",
+  "staged_parent": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261215/runs/b0001-02-attention/staged-readout",
+  "staged_wns_ns": -1.269,
+  "guide_sha256": "833ef834b3eee048e46c0704e28263b7dc2402dfa5d9b477b71f969dd1d1e312",
+  "placement": "Use the archived recipe without physical placement rules. No DONT_TOUCH or manual replicas.",
+  "testbench": "tb_attention_score"
+}

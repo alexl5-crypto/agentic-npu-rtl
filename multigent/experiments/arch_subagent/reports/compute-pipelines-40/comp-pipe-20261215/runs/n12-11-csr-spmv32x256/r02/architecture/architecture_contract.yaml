@@ -1,0 +1,429 @@
+design:
+  name: n12_11_csr_spmv32x256
+  version: '1.0'
+  description: Resident CSR SpMV accelerator for fixed 32x256 matrix/vector shape
+    with runtime CSR contents and non-overlapping jobs.
+operations:
+- name: load_resident_state
+  kind: state_update
+  coverage_family: csr_resident_load
+  coverage_family_source: novel
+  features:
+  - vector_element_write
+  - row_pointer_write
+  - nonzero_record_write
+  - idle_only_acceptance
+  - load_priority_over_start
+  feature_extensions:
+  - kind0_signed16_x_write
+  - kind1_u10_row_ptr_write
+  - kind2_packed_nz_write
+  - kind3_not_accepted
+  - address_legality_gating
+  semantics: 'On load channel transfer while idle, decode load_kind and write exactly
+    one addressed resident entry: kind0 writes x[addr] from load_data[15:0]; kind1
+    writes row_ptr[addr] from load_data[9:0]; kind2 writes nz[addr]={col=load_data[23:16],value=load_data[15:0]}.
+    kind3 and illegal address combinations are not accepted (load_ready=0), no state
+    update.'
+  inputs:
+  - load_cmd
+  outputs:
+  - resident_x
+  - resident_row_ptr
+  - resident_nz
+- name: accept_start
+  kind: lifecycle_control
+  coverage_family: job_control_single_issue
+  coverage_family_source: novel
+  features:
+  - single_outstanding_job
+  - tag_snapshot
+  - idle_only_start
+  - start_blocked_by_simultaneous_load
+  feature_extensions: []
+  semantics: A start transfer is accepted only when idle and no load transfer is accepted
+    that cycle. job_tag is snapshotted for all 32 outputs of the job. No overlap/queueing.
+  inputs:
+  - start_cmd
+  - load_cmd
+  outputs:
+  - active_job_tag
+  - job_active
+- name: csr_spmv_compute
+  kind: compute
+  coverage_family: csr_spmv
+  coverage_family_source: novel
+  features:
+  - fixed_rows_32
+  - fixed_cols_256
+  - runtime_nnz_via_row_ptr32
+  - four_lane_signed16x16_products
+  - rowwise_accumulate_int48
+  - runtime_sparse_index_observable
+  feature_extensions:
+  - empty_rows_supported
+  - repeated_columns_supported
+  - no_dense_substitution
+  semantics: For each row r in ascending order, compute y[r]=sum_{k=row_ptr[r]}^{row_ptr[r+1]-1}(nz[k].value*x[nz[k].column])
+    with signed 16x16 multiply and signed 48-bit accumulation. Processing uses 4 physical
+    lanes per issued group; masked lanes for row tails. All nonzero indices used are
+    strictly < 512; row_ptr[32]=NNZ where NNZ may equal 512.
+  inputs:
+  - resident_x
+  - resident_row_ptr
+  - resident_nz
+  - job_active
+  - active_job_tag
+  outputs:
+  - row_results_buffer
+- name: emit_row_results
+  kind: stream_emit
+  coverage_family: ordered_result_stream
+  coverage_family_source: novel
+  features:
+  - fixed_32_outputs_per_job
+  - ascending_row_order
+  - backpressure_holding
+  - busy_clears_after_last_transfer
+  feature_extensions: []
+  semantics: Emit exactly 32 transfers per accepted start in row order 0..31. Each
+    transfer carries out_row, out_value=y[row], and out_job_tag snapshotted at start.
+    While stalled, out_valid and payload hold stable. busy deasserts only after row31
+    transfer is accepted.
+  inputs:
+  - row_results_buffer
+  - active_job_tag
+  - job_active
+  outputs:
+  - out_stream
+data_types:
+- name: s16
+  role: signed operand value
+  width_bits: 16
+  signed: true
+  representation: two_complement
+  conversion_semantics: load_data low 16 bits cast to signed16
+  overflow_semantics: wrap on truncation into 16-bit storage only
+  rounding_semantics: exact integer
+- name: u8
+  role: column index
+  width_bits: 8
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: load_data[23:16] stored directly
+  overflow_semantics: n/a
+  rounding_semantics: n/a
+- name: u10
+  role: row pointer / NNZ count field
+  width_bits: 10
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: load_data[9:0] stored directly
+  overflow_semantics: n/a
+  rounding_semantics: n/a
+- name: s32
+  role: load payload container
+  width_bits: 32
+  signed: false
+  representation: bit_vector
+  conversion_semantics: subfields extracted by kind
+  overflow_semantics: n/a
+  rounding_semantics: n/a
+- name: s48
+  role: row accumulation/result
+  width_bits: 48
+  signed: true
+  representation: two_complement
+  conversion_semantics: each lane product sign-extends to 48 before summation
+  overflow_semantics: two_complement wrap modulo 2^48
+  rounding_semantics: exact integer
+- name: u16
+  role: job tag
+  width_bits: 16
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: snapshotted at accepted start
+  overflow_semantics: n/a
+  rounding_semantics: n/a
+- name: nz_record24
+  role: stored nonzero record
+  width_bits: 24
+  signed: false
+  representation: packed_bits[col8|value16]
+  conversion_semantics: value field interpreted as signed16; col as unsigned8
+  overflow_semantics: n/a
+  rounding_semantics: n/a
+data_objects:
+- name: load_cmd
+  role: external load transfer fields
+  data_type: s32
+  dimensions: []
+  producer: external
+  consumers:
+  - load_resident_state
+  - accept_start
+  external: true
+- name: start_cmd
+  role: external start request with tag
+  data_type: u16
+  dimensions: []
+  producer: external
+  consumers:
+  - accept_start
+  external: true
+- name: resident_x
+  role: resident x vector storage
+  data_type: s16
+  dimensions:
+  - x_index
+  producer: load_resident_state
+  consumers:
+  - csr_spmv_compute
+  external: false
+- name: resident_row_ptr
+  role: resident CSR row pointers
+  data_type: u10
+  dimensions:
+  - row_ptr_index
+  producer: load_resident_state
+  consumers:
+  - csr_spmv_compute
+  external: false
+- name: resident_nz
+  role: resident CSR nonzero records
+  data_type: nz_record24
+  dimensions:
+  - nz_index
+  producer: load_resident_state
+  consumers:
+  - csr_spmv_compute
+  external: false
+- name: active_job_tag
+  role: snapshotted tag for active job
+  data_type: u16
+  dimensions: []
+  producer: accept_start
+  consumers:
+  - csr_spmv_compute
+  - emit_row_results
+  external: false
+- name: job_active
+  role: busy-state job token
+  data_type: u8
+  dimensions: []
+  producer: accept_start
+  consumers:
+  - csr_spmv_compute
+  - emit_row_results
+  external: false
+- name: row_results_buffer
+  role: per-row accumulated results
+  data_type: s48
+  dimensions:
+  - row_index
+  producer: csr_spmv_compute
+  consumers:
+  - emit_row_results
+  external: false
+- name: out_stream
+  role: external output row/result/tag
+  data_type: s48
+  dimensions: []
+  producer: emit_row_results
+  consumers:
+  - external
+  external: true
+dimensions:
+- name: row_index
+  semantic: row index domain, legal 0 <= row < ROWS (default ROWS=32 gives exclusive
+    max 32)
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: ROWS
+  range_kind: index
+- name: x_index
+  semantic: x vector element index domain, legal 0 <= col < COLS (default COLS=256
+    gives exclusive max 256)
+  minimum: 0
+  maximum: 256
+  runtime_configurable: false
+  bound_parameter: COLS
+  range_kind: index
+- name: nz_index
+  semantic: nonzero storage index domain, legal 0 <= k < NZ_CAPACITY (default NZ_CAPACITY=512
+    gives exclusive max 512)
+  minimum: 0
+  maximum: 512
+  runtime_configurable: false
+  bound_parameter: NZ_CAPACITY
+  range_kind: index
+- name: row_ptr_index
+  semantic: row_ptr entry index domain, legal 0 <= i < ROW_PTR_COUNT where ROW_PTR_COUNT=ROWS+1
+    (default exclusive max 33)
+  minimum: 0
+  maximum: 33
+  runtime_configurable: false
+  bound_parameter: ROW_PTR_COUNT
+  range_kind: index
+- name: nnz_count
+  semantic: runtime NNZ count value encoded by row_ptr[ROWS], legal 0..NZ_CAPACITY
+    inclusive
+  minimum: 0
+  maximum: 512
+  runtime_configurable: true
+  bound_parameter: NZ_CAPACITY
+parameters:
+- name: ROWS
+  default_value: '32'
+  legality_constraint: integer, ROWS==32 for this fixed build
+  description: Number of emitted output rows and matrix rows.
+- name: COLS
+  default_value: '256'
+  legality_constraint: integer, COLS==256 for this fixed build
+  description: Vector length and matrix columns.
+- name: NZ_CAPACITY
+  default_value: '512'
+  legality_constraint: integer, NZ_CAPACITY==512 for this fixed build
+  description: Resident nonzero record capacity.
+- name: ROW_PTR_COUNT
+  default_value: '33'
+  legality_constraint: ROW_PTR_COUNT == ROWS + 1
+  description: Number of row_ptr entries.
+- name: LANES
+  default_value: '4'
+  legality_constraint: integer, LANES>=4
+  description: Physical signed16 product lanes per issue group.
+- name: ACC_W
+  default_value: '48'
+  legality_constraint: integer, ACC_W==48
+  description: Accumulator/output width.
+compute:
+  organization: Single-FSM scheduler with one 4-lane gather-multiply-reduce pipeline
+    feeding per-row accumulators and an output serializer.
+  dataflow: Phase A compute all rows into row_results_buffer, then Phase B stream
+    32 results.
+  parallelism: 4 parallel signed16 multipliers per cycle with lane mask for row-tail
+    groups.
+  scheduling: Row-major traversal; for each row issue ceil((row_ptr[r+1]-row_ptr[r])/LANES)
+    groups. Compute admission II=1 when active.
+storage:
+- name: x_rf_repl4
+  stored_objects:
+  - resident_x
+  capacity_expression: 4 * COLS * 16 bits
+  capacity_at_default_parameters: 16384
+  access_pattern: single write port during load; 4 independent read ports during compute
+    via 4 replicas
+  port_requirements: 1W + 4R effective
+  implementation_hint: distributed RAM or replicated small BRAM
+  reuse_semantics: persists across jobs until overwritten by load
+  lifetime: global resident
+- name: row_ptr_rf
+  stored_objects:
+  - resident_row_ptr
+  capacity_expression: ROW_PTR_COUNT * 10 bits
+  capacity_at_default_parameters: 330
+  access_pattern: writes in load phase, reads row_ptr[r] and row_ptr[r+1] during scheduling
+  port_requirements: 1W, at least 2R or read caching
+  implementation_hint: register array
+  reuse_semantics: persists across jobs until overwritten
+  lifetime: global resident
+- name: nz_bank0_3
+  stored_objects:
+  - resident_nz
+  capacity_expression: NZ_CAPACITY * 24 bits across 4 interleaved banks
+  capacity_at_default_parameters: 12288
+  access_pattern: load writes one record; compute reads 4 consecutive nz addresses/cycle
+    (one per bank)
+  port_requirements: per bank 1W (load) and 1R (compute), no concurrent load/compute
+    by contract
+  implementation_hint: 4 simple dual-port RAM banks
+  reuse_semantics: persists across jobs until overwritten
+  lifetime: global resident
+- name: row_accum_buffer
+  stored_objects:
+  - row_results_buffer
+  capacity_expression: ROWS * ACC_W bits
+  capacity_at_default_parameters: 1536
+  access_pattern: compute updates one row accumulator per issued group result; emit
+    reads sequential rows
+  port_requirements: 1R/1W sufficient due phase separation
+  implementation_hint: register file
+  reuse_semantics: cleared/reinitialized at each accepted start
+  lifetime: per job
+pipeline:
+- stage: S0_issue
+  responsibility: Row scheduler issues up to 4 nz indices in current row, lane-valid
+    mask, and row metadata.
+  registered: true
+  valid_behavior: Advances each cycle while compute phase active and group remains
+    to issue.
+  stall_behavior: No external stall path in compute phase; internal issue halts only
+    when all groups complete or reset.
+- stage: S1_gather_mul_reduce
+  responsibility: cp_csr_gather_sum performs registered nz read, x read, 4 lane multiplies,
+    lane reduction to group sum.
+  registered: true
+  valid_behavior: Produces out_valid for each issued group after fixed internal latency.
+  stall_behavior: Not backpressured; caller guarantees sink space (row accumulator
+    path always available).
+- stage: S2_row_accumulate
+  responsibility: Add group sum to selected row accumulator; detect last group of
+    row.
+  registered: true
+  valid_behavior: On valid group, accumulator update occurs exactly once.
+  stall_behavior: No drop/duplication; halted by reset only.
+- stage: S3_output_stream
+  responsibility: After compute complete, serialize rows 0..31 to out_* ready/valid.
+  registered: true
+  valid_behavior: out_valid asserted when pending row exists.
+  stall_behavior: If out_ready=0, hold out_valid/out_row/out_value/out_job_tag stable
+    until transfer.
+control:
+  strategy: Single central FSM (IDLE, COMPUTE, EMIT) with deterministic counters.
+  state_progression: IDLE accepts loads and optionally one start (load has priority
+    when both possible); accepted start clears accumulators and enters COMPUTE; after
+    last group reduced enters EMIT; after row31 output transfer accepted returns IDLE.
+  counters:
+  - row_ctr[0..ROWS-1]
+  - row_start_ptr
+  - row_end_ptr
+  - nz_issue_ptr
+  - emit_row_ctr[0..ROWS-1]
+  error_behavior: No public error port. Illegal load_kind/address combinations are
+    not accepted (load_ready=0). start while busy is not accepted (start_ready=0).
+    No internal state mutation on non-accepted transfers.
+  error_recovery: Source must present a legal transfer for acceptance; DUT remains
+    operable without reset. Reset always aborts and returns IDLE with protocol state
+    reinitialized.
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: 'On rst=1: FSM->IDLE, busy=0, out_valid=0, start_ready/load_ready
+    recomputed by IDLE rules, counters/pointers/valid flags cleared. Pending compute/output
+    aborted. Resident memories unspecified until reloaded.'
+latency_model: 'Bounded liveness (not fixed exact): with out_ready continuously 1
+  and no rst during job, cycles from accepted start to acceptance of row31 output
+  <= 512 for any legal CSR with NNZ<=512. Additional delay equals count of cycles
+  where out_valid&& !out_ready during EMIT plus any reset abort/restart interval.'
+architectural_invariants:
+- Exactly one active job at a time; no overlap or queueing.
+- Loads accepted only in IDLE.
+- If load and start are both transferable in same IDLE cycle, load is accepted and
+  start is deferred.
+- For each accepted legal start, exactly 32 outputs are eventually produced in row
+  order unless reset aborts.
+- busy is 1 from cycle after accepted start until row31 transfer acceptance, then
+  deasserts.
+- No output transfer occurs while rst=1.
+- CSR schedule is runtime-observable via row_ptr and nz contents; no dense substitution.
+open_assumptions:
+- Host provides legal CSR structural constraints (row_ptr monotonic, row_ptr[0]=0,
+  row_ptr[32]=NNZ<=512, nz column indexes <256).
+- No explicit completion/error port is added because public interface is fixed by
+  request.
+- cp_csr_gather_sum is used as internal fixed-rate gather/multiply/reduce block per
+  provided feedback.
+- Overflow behavior is two's-complement wrap at 48 bits because saturation was not
+  requested.

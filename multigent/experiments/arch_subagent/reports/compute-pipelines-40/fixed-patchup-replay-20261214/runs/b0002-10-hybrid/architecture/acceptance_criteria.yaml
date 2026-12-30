@@ -1,0 +1,40 @@
+functional:
+- Operation set is exactly load/start/compute/read as specified; no extra runtime
+  shape negotiation, DMA descriptors, AXI, quantization, bias, activation, or tail
+  modes.
+- Exactly 2 GEMM(32x48x96) engines and 1 GEMV(128 rows, 8 lanes, K=1024) engine are
+  instantiated and can run concurrently from one start mask.
+- 'Arithmetic widths are fixed: INT16 operands, INT32 products, INT48 accumulators,
+  optional INT49 complex add/sub output; no saturation.'
+- GEMM and GEMV operand memories accept writes only while target engine idle; memory
+  organization matches per-row/per-column/per-bank generate-scope requirement.
+- Result readout returns one 64-bit word per accepted read request with defined 2-cycle
+  internal response latency and stable backpressure behavior.
+- 'Output ordering is request-driven: responses are in-order to read_req acceptance;
+  each response contains addressed scalar only.'
+verification:
+- 'STATIC_ONLY policy honored: functional verification status is NOT_RUN and no functional
+  PASS claim is emitted.'
+- Schema and cross-reference consistency checks pass for operations, objects, dimensions,
+  parameters, channels, and module port compatibility.
+- Verilator lint/elaboration must pass on generated synthesizable SystemVerilog without
+  forbidden constructs.
+- One real Vivado flow for part xcu280-fsvh2892-2L-e (synth/place/route/reports) is
+  executed; recorded metrics come only from deterministic tool reports, timing closure
+  not required.
+rtl:
+- Top module ports exactly match interface signals listed in contract.
+- All module manifests include complete concrete port lists with width/sign/timing
+  semantics; no aggregate/wildcard placeholder ports.
+- No monolithic multi-megabit aggregate operand variable replaces required per-bank
+  generated memories.
+- No KEEP/DONT_TOUCH occupancy fakery, no hidden constant operands, and no reduction
+  of requested lane/engine counts.
+fpga_handoff:
+- Target part is fixed to xcu280-fsvh2892-2L-e with single clock constraint 4.0 ns.
+- Analytical sizing numbers are treated as estimates only and never reported as achieved
+  PPA.
+- Baseline plus at most one additional PPA optimization iteration is allowed; repair
+  retries for build/lint are tracked separately.
+- Timing failure, if present, is reported as measured outcome without shrinking requested
+  hardware.

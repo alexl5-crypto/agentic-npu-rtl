@@ -1,0 +1,95 @@
+{
+  "improved": true,
+  "target_ns": 0.022,
+  "resource_checks": true,
+  "metrics": {
+    "wns_ns": 0.046,
+    "whs_ns": 0.011,
+    "critical_path_delay_ns": 3.932,
+    "lut": 78682.0,
+    "ff": 147990.0,
+    "dsp": 4480.0,
+    "bram_tiles": 96.0,
+    "estimated_power_w": 19.547,
+    "power_basis": "Vivado report_power estimate; default activity unless constrained by user XDC",
+    "area_basis": "FPGA resource counts, not silicon area",
+    "vivado_version": "2023.2",
+    "clock_count": 1,
+    "critical_drc_count": 0,
+    "fmax_mhz": null,
+    "fmax_note": "Not measured; no frequency sweep performed"
+  },
+  "delta_ns": 0.024,
+  "sample": [
+    {
+      "source": "GEN_ENGINE[1].u_engine/lookup/linear.col_q_reg[1]/C",
+      "destination": "GEN_ENGINE[1].u_engine/lookup/spatial/g_level[0].g_col_index.g_first.bits_left_reg[0]_replica_3/D",
+      "fanout": 39,
+      "total_ns": 3.932,
+      "route_ns": 3.853
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/lookup/linear.col_q_reg[0]_replica_1/C",
+      "destination": "GEN_ENGINE[1].u_engine/lookup/spatial/g_level[0].g_row[19].g_col[8].g_leaf.g_pick.words_reg[19][8][19]/D",
+      "fanout": 412,
+      "total_ns": 3.897,
+      "route_ns": 3.766
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/lookup/linear.row_q_reg[0]_replica_64/C",
+      "destination": "GEN_ENGINE[1].u_engine/lookup/spatial/g_level[0].g_row[0].g_col[24].g_leaf.g_pick.words_reg[0][24][29]/D",
+      "fanout": 439,
+      "total_ns": 3.894,
+      "route_ns": 3.669
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/lookup/spatial/g_level[0].g_col_index.g_first.bits_left_reg[0]_replica_38/C",
+      "destination": "GEN_ENGINE[0].u_engine/lookup/spatial/g_level[1].g_row[7].g_col[11].g_merge.words_reg[7][11][22]/D",
+      "fanout": 234,
+      "total_ns": 3.894,
+      "route_ns": 3.718
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/lookup/linear.col_q_reg[0]_replica_1/C",
+      "destination": "GEN_ENGINE[1].u_engine/lookup/spatial/g_level[0].g_row[18].g_col[8].g_leaf.g_pick.words_reg[18][8][16]/D",
+      "fanout": 412,
+      "total_ns": 3.894,
+      "route_ns": 3.713
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/lookup/linear.col_q_reg[0]_replica_1/C",
+      "destination": "GEN_ENGINE[1].u_engine/lookup/spatial/g_level[0].g_row[19].g_col[8].g_leaf.g_pick.words_reg[19][8][24]/D",
+      "fanout": 412,
+      "total_ns": 3.892,
+      "route_ns": 3.761
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/lookup/spatial/g_level[0].g_col_index.g_first.bits_left_reg[0]_replica_38/C",
+      "destination": "GEN_ENGINE[0].u_engine/lookup/spatial/g_level[1].g_row[7].g_col[11].g_merge.words_reg[7][11][13]/D",
+      "fanout": 234,
+      "total_ns": 3.891,
+      "route_ns": 3.778
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/lookup/linear.col_q_reg[0]_replica_1/C",
+      "destination": "GEN_ENGINE[1].u_engine/lookup/spatial/g_level[0].g_row[19].g_col[8].g_leaf.g_pick.words_reg[19][8][42]/D",
+      "fanout": 412,
+      "total_ns": 3.891,
+      "route_ns": 3.76
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/lookup/linear.col_q_reg[0]_replica_1/C",
+      "destination": "GEN_ENGINE[1].u_engine/lookup/spatial/g_level[0].g_row[18].g_col[8].g_leaf.g_pick.words_reg[18][8][36]/D",
+      "fanout": 412,
+      "total_ns": 3.89,
+      "route_ns": 3.759
+    },
+    {
+      "source": "GEN_ENGINE[1].u_engine/lookup/linear.col_q_reg[0]_replica_1/C",
+      "destination": "GEN_ENGINE[1].u_engine/lookup/spatial/g_level[0].g_row[19].g_col[8].g_leaf.g_pick.words_reg[19][8][13]/D",
+      "fanout": 412,
+      "total_ns": 3.89,
+      "route_ns": 3.709
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "checked_at": "2026-12-14T10:51:04.204045+00:00",
+  "ffn_first_failed_source": {
+    "rule": "BOUNDED_ACCUMULATOR_READOUT_CAPTURE",
+    "status": "TRIGGERED",
+    "model_calls": 0,
+    "minimum_words": 33,
+    "issues": [
+      {
+        "module": "result_selector",
+        "file": "result_selector.sv",
+        "line": 91,
+        "destination": "group_data_s1[gi]",
+        "assignment": "group_data_s1[gi] <= group_data_comb[gi];",
+        "accumulator_sources": [
+          {
+            "module": "gemm_engine",
+            "signal": "acc_flat",
+            "words": 2048
+          },
+          {
+            "module": "gemm_engine",
+            "signal": "pe_sum",
+            "words": 2048
+          },
+          {
+            "module": "result_selector",
+            "signal": "acc_matrix_flat",
+            "words": 2048
+          }
+        ],
+        "max_raw_words_per_sink": 512,
+        "registered_sinks": 4,
+        "reason": "Raw words per registered capture exceed configured bound"
+      }
+    ],
+    "registered_partition_candidates": [
+      {
+        "module": "result_selector",
+        "file": "result_selector.sv",
+        "line": 91,
+        "destination": "group_data_s1[gi]",
+        "assignment": "group_data_s1[gi] <= group_data_comb[gi];",
+        "accumulator_sources": [
+          {
+            "module": "gemm_engine",
+            "signal": "acc_flat",
+            "words": 2048
+          },
+          {
+            "module": "gemm_engine",
+            "signal": "pe_sum",
+            "words": 2048
+          },
+          {
+            "module": "result_selector",
+            "signal": "acc_matrix_flat",
+            "words": 2048
+          }
+        ],
+        "max_raw_words_per_sink": 512,
+        "registered_sinks": 4
+      }
+    ],
+    "affected_modules": [
+      "gemm_engine",
+      "result_selector"
+    ],
+    "protected_modules": [
+      "b0001_03_gated_ffn_top",
+      "gemm_pe"
+    ],
+    "hint": "Bound each first readout register to at most 32 raw accumulator words. Keep selection local across both data and control, and stage later merges. Verify sharded select fanout and RAM mapping after synthesis. A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+    "accumulator_roots_examined": [
+      {
+        "module": "gemm_engine",
+        "signal": "acc_flat",
+        "words": 2048
+      },
+      {
+        "module": "gemm_engine",
+        "signal": "pe_sum",
+        "words": 2048
+      },
+      {
+        "module": "gemm_pe",
+        "signal": "acc_q",
+        "words": 1
+      },
+      {
+        "module": "result_selector",
+        "signal": "acc_matrix_flat",
+        "words": 2048
+      }
+    ],
+    "rtl_sha256": {
+      "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+      "gemm_engine.sv": "8c41c1e70b38069dd145c3211fce5d5d03298c476fc4bb804cbfc036a0e256c5",
+      "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+      "result_selector.sv": "fa120a217cad1a397d8487f7c5890ead3f42bdd92c7ecce9707820c91dd9b208"
+    },
+    "limitations": "Source heuristic for default parameters and braced constant loops. Unknown generated mux shapes require independent review. No result proves physical locality, timing, routability, or functional correctness.",
+    "max_words_per_capture": 32,
+    "review_required": []
+  },
+  "hybrid_first_halted_source": {
+    "rule": "BOUNDED_ACCUMULATOR_READOUT_CAPTURE",
+    "status": "TRIGGERED",
+    "model_calls": 0,
+    "minimum_words": 33,
+    "issues": [
+      {
+        "module": "b0002_10_hybrid_top",
+        "file": "b0002_10_hybrid_top.sv",
+        "line": 230,
+        "destination": "read_first_val",
+        "assignment": "read_first_val <= gemv_read_data;",
+        "accumulator_sources": [
+          {
+            "module": "gemv_engine",
+            "signal": "accum",
+            "words": 128
+          }
+        ],
+        "reason": "Direct capture of a large raw accumulator bank"
+      },
+      {
+        "module": "b0002_10_hybrid_top",
+        "file": "b0002_10_hybrid_top.sv",
+        "line": 269,
+        "destination": "read_rsp_payload_r",
+        "assignment": "read_rsp_payload_r <= {err, {14{d49[48]}}, d49};",
+        "accumulator_sources": [
+          {
+            "module": "gemv_engine",
+            "signal": "accum",
+            "words": 128
+          }
+        ],
+        "reason": "Direct capture of a large raw accumulator bank"
+      }
+    ],
+    "registered_partition_candidates": [],
+    "affected_modules": [
+      "b0002_10_hybrid_top",
+      "gemm_engine",
+      "gemv_engine"
+    ],
+    "protected_modules": [
+      "gemm_pe",
+      "gemv_reduce8"
+    ],
+    "hint": "Bound each first readout register to at most 32 raw accumulator words. Keep selection local across both data and control, and stage later merges. Verify sharded select fanout and RAM mapping after synthesis. A large PE accumulator collection reaches a response/data register through an unregistered selector. Pipeline the accumulator readout: select locally within rows/groups/tiles, register those local results, then select among the registered groups in a later existing response stage. A register only after the entire global mux, or purely combinational hierarchical groups, does not fix this. Keep indexes/valid/payload aligned and preserve the frozen response latency, ordering and backpressure. Reuse existing payload-delay stages; do not add an extra request-capture cycle in front. Preserve PE arithmetic, engine/lane count, operand storage, compute schedule, ports and clock. If the contract cannot accommodate staging, report ARCHITECTURE_CONFLICT rather than claiming a latency-preserving patch. Change only the listed readout cones.",
+    "accumulator_roots_examined": [
+      {
+        "module": "gemm_engine",
+        "signal": "pe_accum",
+        "words": 1536
+      },
+      {
+        "module": "gemm_pe",
+        "signal": "accum_out",
+        "words": 1
+      },
+      {
+        "module": "gemv_engine",
+        "signal": "accum",
+        "words": 128
+      }
+    ],
+    "rtl_sha256": {
+      "b0002_10_hybrid_top.sv": "e9a3818282e86adc8f42047ab8a0f2ad25d208b567a1e4fbf600337b00ba6de0",
+      "gemm_engine.sv": "c1233ffba9f5028917bffbfd0d0de1e4057e58b996162de3720b5aa2bea0d79c",
+      "gemm_pe.sv": "39efa82e23cf179dc9bbc958f45083e55a42fbe152136d384522f2c528117c3d",
+      "gemv_engine.sv": "1c8c8de21ad59d45cddc7f8bf6d62d5f3a24b3bfd8ad93b79bd8ff1f5d2c91d7",
+      "gemv_reduce8.sv": "78422001161aa448b39096d246f5ba1e36544b33e6d226e67d534ae8bda32405"
+    },
+    "limitations": "Source heuristic for default parameters and braced constant loops. Unknown generated mux shapes require independent review. No result proves physical locality, timing, routability, or functional correctness.",
+    "max_words_per_capture": 32,
+    "review_required": [
+      {
+        "module": "gemm_engine",
+        "file": "gemm_engine.sv",
+        "line": 227,
+        "destination": "read_group_sel_reg[rg]",
+        "assignment": "read_group_sel_reg[rg] <= read_group_sel_comb[rg];",
+        "accumulator_sources": [
+          {
+            "module": "gemm_engine",
+            "signal": "pe_accum",
+            "words": 1536
+          }
+        ],
+        "reason": "Driver is not a direct raw accumulator word"
+      }
+    ]
+  },
+  "physical_checks": [
+    {
+      "case": "b0001-03-gated-ffn",
+      "status": "PASS",
+      "observed": {
+        "dsp_count": 4096.0,
+        "command_fanout": {
+          "nets_reported": 50,
+          "largest_observed_sinks": 1270,
+          "omitted_net_upper_bound": 430,
+          "highest_matching_nets": [
+            {
+              "net": "GEN_ENG[1].u_engine/read_row_q0[0]",
+              "sink_pins": 1270,
+              "driver": "FDRE"
+            },
+            {
+              "net": "GEN_ENG[0].u_engine/read_row_q0_reg[3]_rep__15_n_0",
+              "sink_pins": 624,
+              "driver": "FDRE"
+            },
+            {
+              "net": "GEN_ENG[0].u_engine/read_row_q0[0]_repN_1",
+              "sink_pins": 486,
+              "driver": "FDRE"
+            },
+            {
+              "net": "GEN_ENG[0].u_engine/read_row_q0[0]_repN_60",
+              "sink_pins": 486,
+              "driver": "FDRE"
+            },
+            {
+              "net": "GEN_ENG[0].u_engine/read_row_q0[1]_repN_1",
+              "sink_pins": 486,
+              "driver": "FDRE"
+            },
+            {
+              "net": "GEN_ENG[0].u_engine/read_row_q0[1]_repN_60",
+              "sink_pins": 486,
+              "driver": "FDRE"
+            },
+            {
+              "net": "GEN_ENG[1].u_engine/read_row_q0[0]_repN_61",
+              "sink_pins": 486,
+              "driver": "FDRE"
+            },
+            {
+              "net": "GEN_ENG[1].u_engine/read_row_q0[1]_repN_55",
+              "sink_pins": 486,
+              "driver": "FDRE"
+            }
+          ],
+          "name_pattern": "cmd_(?:row|col)|read_(?:row|col)_q[01]"
+        },
+        "muxf8": 384.0
+      },
+      "limits": {
+        "dsp_count": 4096,
+        "command_sink_pins_max": 10000,
+        "muxf8_max": 4096
+      },
+      "failed_checks": [],
+      "missing_evidence": [],
+      "evidence": {
+        "utilization": {
+          "path": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/physical/pre_route_utilization.rpt",
+          "sha256": "adabd50b28cebfd7227a2234e2fc4858e754577e779fd96bfca66e7f4da70850"
+        },
+        "fanout": {
+          "path": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/physical/pre_route_high_fanout.rpt",
+          "sha256": "738df1d2bfc5d778704863ef852ca81d4a4c95b2d69b73dad2ab3c2fa5c63ab1"
+        },
+        "hierarchy": {
+          "path": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/physical/pre_route_hierarchy.rpt",
+          "sha256": "b7b653bcad7e7e3c60479f43fa2ed5f9cd281c3d1e2f0202e2543332911788ed"
+        },
+        "log": {
+          "path": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0001-03-gated-ffn/r01/physical/vivado.log",
+          "sha256": "9200c7165994d56ff25181b2654833ea466c130d4ecaf7f0413eb9bcc49ee8a7"
+        }
+      },
+      "scope": "Mapped pre-route checks for this pinned U280 experiment. A pass does not establish legal routing."
+    },
+    {
+      "case": "b0002-10-hybrid",
+      "status": "PASS",
+      "observed": {
+        "dsp_count": 4096.0,
+        "command_fanout": {
+          "nets_reported": 50,
+          "largest_observed_sinks": 3543,
+          "omitted_net_upper_bound": 354,
+          "highest_matching_nets": [
+            {
+              "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[8][0]",
+              "sink_pins": 3543,
+              "driver": "BUFGCE"
+            },
+            {
+              "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[7]_0[0]",
+              "sink_pins": 3472,
+              "driver": "BUFGCE"
+            },
+            {
+              "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[9][0]",
+              "sink_pins": 3411,
+              "driver": "BUFGCE"
+            },
+            {
+              "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[9]_0[0]",
+              "sink_pins": 3411,
+              "driver": "BUFGCE"
+            },
+            {
+              "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[7]_1[0]",
+              "sink_pins": 2857,
+              "driver": "BUFGCE"
+            },
+            {
+              "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[7][0]_bufg_place",
+              "sink_pins": 2447,
+              "driver": "LUT3"
+            },
+            {
+              "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[9]_1[0]",
+              "sink_pins": 2378,
+              "driver": "BUFGCE"
+            },
+            {
+              "net": "G_GEMM[1].u_gemm_engine/read_req_reg_reg[9]_1[0]_bufg_place",
+              "sink_pins": 2231,
+              "driver": "LUT3"
+            }
+          ],
+          "name_pattern": "load_cmd_payload|read_req_reg"
+        },
+        "gemv_memory": {
+          "lutram_luts": 0,
+          "ramb36": 258,
+          "ramb18": 0,
+          "bram_tiles": 258.0
+        },
+        "block_ram_tiles": 338.0,
+        "block_to_lutram_warning_count": 0,
+        "example_block_to_lutram_warnings": []
+      },
+      "limits": {
+        "dsp_count": 4096,
+        "command_sink_pins_max": 10000,
+        "gemv_lutram_luts_max": 0,
+        "gemv_bram_tiles_min": 258
+      },
+      "failed_checks": [],
+      "missing_evidence": [],
+      "evidence": {
+        "utilization": {
+          "path": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0002-10-hybrid/r01/physical/pre_route_utilization.rpt",
+          "sha256": "89a138ada8893872ddfad4a4d533d957f8f623e369ab5cbc8522108ba877a9b4"
+        },
+        "fanout": {
+          "path": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0002-10-hybrid/r01/physical/pre_route_high_fanout.rpt",
+          "sha256": "6a02635cbca1f478c24753c5d504e518b3425a4183026918f2b2c40779a8f5fc"
+        },
+        "hierarchy": {
+          "path": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0002-10-hybrid/r01/physical/pre_route_hierarchy.rpt",
+          "sha256": "d8f58d7c16fcd46696e6dd95283fa03f8d9cdbfe93d23da1da99b21c0ab5143c"
+        },
+        "log": {
+          "path": "/home/alex/Documents/ppa-guidance-study-20261201/routing-review-loop-20261214/runs/b0002-10-hybrid/r01/physical/vivado.log",
+          "sha256": "8d1f5eebfc1686906db46b78cbf7556970658ad617cdd9e4ab77077e3b1e44fd"
+        }
+      },
+      "scope": "Mapped pre-route checks for this pinned U280 experiment. A pass does not establish legal routing."
+    },
+    {
+      "case": "b0002-10-hybrid",
+      "status": "REJECT",
+      "observed": {
+        "dsp_count": 4096.0,
+        "command_fanout": {
+          "nets_reported": 50,
+          "largest_observed_sinks": 43254,
+          "omitted_net_upper_bound": 660,
+          "highest_matching_nets": [
+            {
+              "net": "load_cmd_payload[17]",
+              "sink_pins": 43254,
+              "driver": "PORT"
+            },
+            {
+              "net": "load_cmd_payload[12]",
+              "sink_pins": 43246,
+              "driver": "PORT"
+            },
+            {
+              "net": "load_cmd_payload[13]",
+              "sink_pins": 43246,
+              "driver": "PORT"
+            },
+            {
+              "net": "load_cmd_payload[14]",
+              "sink_pins": 43246,
+              "driver": "PORT"
+            },
+            {
+              "net": "load_cmd_payload[15]",
+              "sink_pins": 43246,
+              "driver": "PORT"
+            },
+            {
+              "net": "load_cmd_payload[16]",
+              "sink_pins": 43246,
+              "driver": "PORT"
+            }
+          ],
+          "name_pattern": "load_cmd_payload|read_req_reg"
+        },
+        "gemv_memory": {
+          "lutram_luts": 38184,
+          "ramb36": 0,
+          "ramb18": 0,
+          "bram_tiles": 0.0
+        },
+        "block_ram_tiles": 80.0,
+        "block_to_lutram_warning_count": 100,
+        "example_block_to_lutram_warnings": [
+          "WARNING: [Synth 8-6849] Infeasible attribute ram_style = \"block\" set for RAM \"b0002_10_hybrid_top/G_W_ROW[82].w_mem_reg\",trying to implement using LUTRAM",
+          "WARNING: [Synth 8-6849] Infeasible attribute ram_style = \"block\" set for RAM \"b0002_10_hybrid_top/G_W_ROW[82].w_mem_reg\",trying to implement using LUTRAM"
+        ]
+      },
+      "limits": {
+        "dsp_count": 4096,
+        "command_sink_pins_max": 10000,
+        "gemv_lutram_luts_max": 0,
+        "gemv_bram_tiles_min": 258
+      },
+      "failed_checks": [
+        "load_cmd_payload[17] drives 43,254 sinks, limit 10,000",
+        "GEMV mapped 38,184 LUTRAM LUTs, expected zero",
+        "GEMV mapped 0 BRAM tiles, expected at least 258"
+      ],
+      "missing_evidence": [],
+      "evidence": {
+        "utilization": {
+          "path": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0002-10-hybrid/r4/physical/pre_route_utilization.rpt",
+          "sha256": "b4b2e0c2a9150ff9ab777b3e446a0de4272a5aef6c6ed98cca9d075e2f326d39"
+        },
+        "fanout": {
+          "path": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0002-10-hybrid/r4/physical/pre_route_high_fanout.rpt",
+          "sha256": "dc247755e52c7e60fcf2a6f00bf90ddb381ac08c3e29ba6f8e934a666dda05d0"
+        },
+        "hierarchy": {
+          "path": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0002-10-hybrid/r4/physical/pre_route_hierarchy.rpt",
+          "sha256": "a389da51cec6b6deb4f1816fed75166866cbcdbcb8a2e45be68beb3aaf2f9090"
+        },
+        "log": {
+          "path": "/mnt/storage/alex/ppa-guidance-study-20261201/accum-readout-refinement-20261208/runs/b0002-10-hybrid/r4/physical/vivado.log",
+          "sha256": "9a6237cce02ecaa68fa079b4d976bfbaf69e2cdcfb9c6ce7c5a28a06449c5a01"
+        }
+      },
+      "scope": "Mapped pre-route checks for this pinned U280 experiment. A pass does not establish legal routing."
+    },
+    {
+      "case": "b0001-03-gated-ffn",
+      "status": "REJECT",
+      "observed": {
+        "dsp_count": 4096.0,
+        "command_fanout": {
+          "nets_reported": 50,
+          "largest_observed_sinks": 49152,
+          "omitted_net_upper_bound": 98,
+          "highest_matching_nets": [
+            {
+              "net": "cmd_col[0]",
+              "sink_pins": 49152,
+              "driver": "PORT"
+            },
+            {
+              "net": "cmd_col[1]",
+              "sink_pins": 49152,
+              "driver": "PORT"
+            },
+            {
+              "net": "cmd_row[0]",
+              "sink_pins": 24576,
+              "driver": "PORT"
+            },
+            {
+              "net": "cmd_row[1]",
+              "sink_pins": 12288,
+              "driver": "PORT"
+            },
+            {
+              "net": "cmd_row[2]",
+              "sink_pins": 388,
+              "driver": "PORT"
+            },
+            {
+              "net": "cmd_row[3]",
+              "sink_pins": 388,
+              "driver": "PORT"
+            },
+            {
+              "net": "cmd_row[4]",
+              "sink_pins": 388,
+              "driver": "PORT"
+            },
+            {
+              "net": "cmd_col[2]",
+              "sink_pins": 112,
+              "driver": "PORT"
+            }
+          ],
+          "name_pattern": "cmd_(?:row|col)|read_(?:row|col)_q[01]"
+        },
+        "muxf8": 12288.0
+      },
+      "limits": {
+        "dsp_count": 4096,
+        "command_sink_pins_max": 10000,
+        "muxf8_max": 4096
+      },
+      "failed_checks": [
+        "cmd_col[0] drives 49,152 sinks, limit 10,000",
+        "Mapped 12,288 MUXF8s, limit 4,096"
+      ],
+      "missing_evidence": [],
+      "evidence": {
+        "utilization": {
+          "path": "/mnt/storage/alex/ppa-guidance-study-20261201/ffn-hybrid-analysis-20261209/ffn-synth/synthesis_utilization.rpt",
+          "sha256": "8945f92b723b5b333114342a1326579ff8a1627eb11e08abd155c8c48b7ce4fe"
+        },
+        "fanout": {
+          "path": "/mnt/storage/alex/ppa-guidance-study-20261201/ffn-hybrid-analysis-20261209/ffn-synth/fanout.rpt",
+          "sha256": "17e398bd82805ec1ebb9ee1cbdac2096d4a22f2c67a8b4228e04b1059e100275"
+        },
+        "hierarchy": {
+          "path": "/mnt/storage/alex/ppa-guidance-study-20261201/ffn-hybrid-analysis-20261209/ffn-synth/hierarchy.rpt",
+          "sha256": "f96c1cef0f9007f98967317c86fd79816f0a0f7eed0dd7e9cef4bab71479edce"
+        },
+        "log": {
+          "path": "/mnt/storage/alex/ppa-guidance-study-20261201/ffn-hybrid-analysis-20261209/ffn-synth/vivado.log",
+          "sha256": "30f0d02276c61abd134b478a409441e6e5113f648b231d87ce7481dbf01d662e"
+        }
+      },
+      "scope": "Mapped pre-route checks for this pinned U280 experiment. A pass does not establish legal routing."
+    }
+  ]
+}

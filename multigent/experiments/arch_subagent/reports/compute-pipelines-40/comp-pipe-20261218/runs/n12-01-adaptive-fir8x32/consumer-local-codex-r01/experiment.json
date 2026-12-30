@@ -1,0 +1,13 @@
+{
+  "case": "n12-01-adaptive-fir8x32",
+  "arm": "consumer-local-codex-r01",
+  "testbench": "tb_p3_fir",
+  "components": [
+    "cp_p3_fir_bank",
+    "cp_p2_dot_tree",
+    "cp_credit_sink"
+  ],
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "Independent full-size top-level simulation, archived physical target and constraints"
+}

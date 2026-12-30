@@ -1,0 +1,389 @@
+{
+  "b0001-05-tracking": {
+    "role": "later inspector replay",
+    "reference_ns": -0.572,
+    "selected": {
+      "omitted_reports": [],
+      "archive": "reports/accum-readout-refinement-20261208/b0001-05-tracking.zip",
+      "archive_sha256": "dca56d466e13b80edcada0c749c7e0a75566ed0732e04d9205a797205777e279",
+      "prefix": "r2/physical/",
+      "status": "TIMING_FAILED",
+      "wns": -0.572,
+      "whs": 0.019,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 4.444444444444445
+    },
+    "history": [
+      {
+        "omitted_reports": [],
+        "archive": "reports/accum-readout-refinement-20261208/b0001-05-tracking.zip",
+        "archive_sha256": "dca56d466e13b80edcada0c749c7e0a75566ed0732e04d9205a797205777e279",
+        "prefix": "r2/physical/",
+        "status": "TIMING_FAILED",
+        "wns": -0.572,
+        "whs": 0.019,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 4.444444444444445
+      }
+    ],
+    "top": "b0001_05_tracking_top",
+    "request_sha256": "78998d882fe935adc5954f8ba9c3b083e5b18673dd462736a4c2187f6b18ba13"
+  },
+  "b0002-05-tracking": {
+    "role": "later inspector replay",
+    "reference_ns": -0.195,
+    "selected": {
+      "omitted_reports": [],
+      "archive": "reports/accum-readout-refinement-20261208/b0002-05-tracking.zip",
+      "archive_sha256": "b720d74aaff8d4152bce57240ad5d4702f81757094cbd8033d17477eb805f876",
+      "prefix": "r1/physical/",
+      "status": "TIMING_FAILED",
+      "wns": -0.195,
+      "whs": 0.027,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 4.444444444444445
+    },
+    "history": [
+      {
+        "omitted_reports": [],
+        "archive": "reports/accum-readout-refinement-20261208/b0002-05-tracking.zip",
+        "archive_sha256": "b720d74aaff8d4152bce57240ad5d4702f81757094cbd8033d17477eb805f876",
+        "prefix": "r1/physical/",
+        "status": "TIMING_FAILED",
+        "wns": -0.195,
+        "whs": 0.027,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 4.444444444444445
+      }
+    ],
+    "top": "tracking_covariance_top",
+    "request_sha256": "7b601ad0d42862381aec1d18616cadfc24f152c8d1b08db19d7f5f363d0cc773"
+  },
+  "b0002-10-hybrid": {
+    "role": "later inspector replay",
+    "reference_ns": -2.044,
+    "selected": {
+      "omitted_reports": [
+        "timing.tsv"
+      ],
+      "archive": "reports/hybrid-physical-followup-20261209/evidence.zip",
+      "archive_sha256": "c62cb6127e85cfd46ed3015d6dadcb0afc71e5d40c2993fc2337ba99cfb9a3e7",
+      "prefix": "lab/runs/b0002-10-hybrid/r1/physical/",
+      "status": "TIMING_FAILED",
+      "wns": -2.044,
+      "whs": 0.019,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 4.0
+    },
+    "history": [
+      {
+        "omitted_reports": [
+          "timing.tsv"
+        ],
+        "archive": "reports/hybrid-physical-followup-20261209/evidence.zip",
+        "archive_sha256": "c62cb6127e85cfd46ed3015d6dadcb0afc71e5d40c2993fc2337ba99cfb9a3e7",
+        "prefix": "lab/runs/b0002-10-hybrid/r1/physical/",
+        "status": "TIMING_FAILED",
+        "wns": -2.044,
+        "whs": 0.019,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 4.0
+      }
+    ],
+    "top": "b0002_10_hybrid_top",
+    "request_sha256": "301bb867d81481062d12a4bdeb6694f3e80c776755030413d662634bd8dce459"
+  },
+  "n12-07-histogram16x512": {
+    "role": "invalid arithmetic, correct before ranking",
+    "reference_ns": 1.612,
+    "selected": {
+      "omitted_reports": [
+        "timing.tsv"
+      ],
+      "archive": "reports/novel-metadata-recovery-20261210/meta-r1-n12-07-histogram16x512.zip",
+      "archive_sha256": "8a597f18b2dd4e5e0e607fa81d1452973e92fc8710372f3557461691883ce52a",
+      "prefix": "synthesis/av1-r0-p1-v0-attempt10/",
+      "status": "PASS",
+      "wns": 1.612,
+      "whs": 0.01,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 3.3333333333333335
+    },
+    "history": [
+      {
+        "omitted_reports": [
+          "timing.tsv"
+        ],
+        "archive": "reports/novel-metadata-recovery-20261210/meta-r1-n12-07-histogram16x512.zip",
+        "archive_sha256": "8a597f18b2dd4e5e0e607fa81d1452973e92fc8710372f3557461691883ce52a",
+        "prefix": "synthesis/av1-r0-p0-v0-attempt5/",
+        "status": "PASS",
+        "wns": 1.32,
+        "whs": 0.026,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 3.3333333333333335
+      },
+      {
+        "omitted_reports": [
+          "timing.tsv"
+        ],
+        "archive": "reports/novel-metadata-recovery-20261210/meta-r1-n12-07-histogram16x512.zip",
+        "archive_sha256": "8a597f18b2dd4e5e0e607fa81d1452973e92fc8710372f3557461691883ce52a",
+        "prefix": "synthesis/av1-r0-p1-v0-attempt10/",
+        "status": "PASS",
+        "wns": 1.612,
+        "whs": 0.01,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 3.3333333333333335
+      }
+    ],
+    "top": "compute_top",
+    "request_sha256": "9bf686ebb835bc5f2cf075cf4ff1874ea57129ebbfc89cceb4f3e6277b00e0aa"
+  },
+  "toy1-d01-dot64": {
+    "role": "best archived no-block",
+    "reference_ns": 0.467,
+    "selected": {
+      "omitted_reports": [],
+      "archive": "data/evidence/toy1-d01-dot64.zip",
+      "archive_sha256": "cf9b725a3ab664db646437043e3f305e6b0afc0be8208606338fc8fb6f8aae2d",
+      "prefix": "synthesis/av1-r0-p1-v0-attempt8/",
+      "status": "PASS",
+      "wns": 0.467,
+      "whs": 0.0,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 3.3333333333333335
+    },
+    "history": [
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/toy1-d01-dot64.zip",
+        "archive_sha256": "cf9b725a3ab664db646437043e3f305e6b0afc0be8208606338fc8fb6f8aae2d",
+        "prefix": "synthesis/av1-r0-p0-v0-attempt4/",
+        "status": "PASS",
+        "wns": 0.362,
+        "whs": 0.0,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 3.3333333333333335
+      },
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/toy1-d01-dot64.zip",
+        "archive_sha256": "cf9b725a3ab664db646437043e3f305e6b0afc0be8208606338fc8fb6f8aae2d",
+        "prefix": "synthesis/av1-r0-p1-v0-attempt8/",
+        "status": "PASS",
+        "wns": 0.467,
+        "whs": 0.0,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 3.3333333333333335
+      }
+    ],
+    "top": "compute_top",
+    "request_sha256": "dba086e3d689eb777d91d6a2298d3014ffb8f6c7d9388f4cf9709c774cb824b4"
+  },
+  "c02-upfront-bundle": {
+    "role": "best archived no-block",
+    "reference_ns": 0.033,
+    "selected": {
+      "omitted_reports": [],
+      "archive": "data/evidence/c02-guided.zip",
+      "archive_sha256": "edbab441cda602ccec8c9927419176a73b8dde1976de7f81e93c62af927c2077",
+      "prefix": "synthesis/",
+      "status": "PASS",
+      "wns": 0.033,
+      "whs": 0.0,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 2.0
+    },
+    "history": [
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/c02-control.zip",
+        "archive_sha256": "9fb92a277816fa6fa281e0248100973801fc50f9dce6d8a984c0c8905430debf",
+        "prefix": "synthesis/",
+        "status": "TIMING_FAILED",
+        "wns": -66.312,
+        "whs": 0.037,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      },
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/c02-guided.zip",
+        "archive_sha256": "edbab441cda602ccec8c9927419176a73b8dde1976de7f81e93c62af927c2077",
+        "prefix": "synthesis/",
+        "status": "PASS",
+        "wns": 0.033,
+        "whs": 0.0,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      }
+    ],
+    "top": "compute_top",
+    "request_sha256": "343e175b2d85353dd47fde925e3a75ced90333bbb3de7db85acdd6e225da9b6b"
+  },
+  "c04-upfront-pipeline": {
+    "role": "best archived no-block",
+    "reference_ns": 0.035,
+    "selected": {
+      "omitted_reports": [],
+      "archive": "data/evidence/c04-guided.zip",
+      "archive_sha256": "c78df730df76f7c1110aada2130154fa0e755f0c6c78991fe02e04713e93fa8e",
+      "prefix": "synthesis/",
+      "status": "PASS",
+      "wns": 0.035,
+      "whs": 0.029,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 2.0
+    },
+    "history": [
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/c04-control.zip",
+        "archive_sha256": "19c13c071e34c046565e0eade964ad86710672949995ba6af3bcb1b422d9b600",
+        "prefix": "synthesis/",
+        "status": "TIMING_FAILED",
+        "wns": -54.615,
+        "whs": 0.024,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      },
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/c04-guided.zip",
+        "archive_sha256": "c78df730df76f7c1110aada2130154fa0e755f0c6c78991fe02e04713e93fa8e",
+        "prefix": "synthesis/",
+        "status": "PASS",
+        "wns": 0.035,
+        "whs": 0.029,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      }
+    ],
+    "top": "compute_top",
+    "request_sha256": "573a3a5a10deee86117252e704f0f924870fd1c9e207fe862af924e5c9e692dc"
+  },
+  "c05-upfront-conv": {
+    "role": "best archived no-block",
+    "reference_ns": 0.352,
+    "selected": {
+      "omitted_reports": [],
+      "archive": "data/evidence/c05-guided.zip",
+      "archive_sha256": "04f0470b3defdb80ad540f1fd94a95f0ab611a35c5ee5ef3b612655bba55ba41",
+      "prefix": "synthesis/",
+      "status": "PASS",
+      "wns": 0.352,
+      "whs": 0.013,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 2.0
+    },
+    "history": [
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/c05-control.zip",
+        "archive_sha256": "98d5c4a23d09612997f5b5722a2bf7ee2786ee1bb417bf490467f053b5347fa3",
+        "prefix": "synthesis/",
+        "status": "TIMING_FAILED",
+        "wns": -4.872,
+        "whs": 0.036,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      },
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/c05-guided.zip",
+        "archive_sha256": "04f0470b3defdb80ad540f1fd94a95f0ab611a35c5ee5ef3b612655bba55ba41",
+        "prefix": "synthesis/",
+        "status": "PASS",
+        "wns": 0.352,
+        "whs": 0.013,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      }
+    ],
+    "top": "compute_top",
+    "request_sha256": "1ff97f774cf73edb94f88c88cb3c248effb1d5a6408d76bdedec90ac28049708"
+  },
+  "h06-dot128-500mhz": {
+    "role": "best archived no-block",
+    "reference_ns": 0.223,
+    "selected": {
+      "omitted_reports": [],
+      "archive": "data/evidence/h06-control.zip",
+      "archive_sha256": "18607b64454cf79b5ad2bf1f3c40c996f103307c8a9d4b2da78207042689ec6d",
+      "prefix": "synthesis/",
+      "status": "PASS",
+      "wns": 0.223,
+      "whs": 0.018,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 2.0
+    },
+    "history": [
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/h06-control.zip",
+        "archive_sha256": "18607b64454cf79b5ad2bf1f3c40c996f103307c8a9d4b2da78207042689ec6d",
+        "prefix": "synthesis/",
+        "status": "PASS",
+        "wns": 0.223,
+        "whs": 0.018,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      },
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/h06-guided.zip",
+        "archive_sha256": "751203761c1e547490766ba14e4fc643cd32293bc28b72624b7d0a742c618d97",
+        "prefix": "synthesis/",
+        "status": "PASS",
+        "wns": 0.076,
+        "whs": 0.016,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      }
+    ],
+    "top": "compute_top",
+    "request_sha256": "8bf5c5dba1430664b3b215dca693b236a6ba290a1c560047038fdc2d32c75b5d"
+  },
+  "c03-upfront-lookup": {
+    "role": "synthesis failure, recovery only",
+    "reference_ns": null,
+    "selected": {
+      "omitted_reports": [],
+      "archive": "data/evidence/c03-control.zip",
+      "archive_sha256": "b1e2510c945e081612695ce4c6e0b915f6e630894c920ad4a518e62bc089ba32",
+      "prefix": "synthesis/",
+      "status": "IMPLEMENTATION_FAILED",
+      "wns": null,
+      "whs": null,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 2.0
+    },
+    "history": [
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/c03-control.zip",
+        "archive_sha256": "b1e2510c945e081612695ce4c6e0b915f6e630894c920ad4a518e62bc089ba32",
+        "prefix": "synthesis/",
+        "status": "IMPLEMENTATION_FAILED",
+        "wns": null,
+        "whs": null,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      },
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/c03-guided.zip",
+        "archive_sha256": "0c1ade96568b94aae4cdb74b5c8704412470be94259e7248772d23d4974ef05f",
+        "prefix": "synthesis/",
+        "status": "IMPLEMENTATION_FAILED",
+        "wns": null,
+        "whs": null,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      }
+    ],
+    "top": "compute_top",
+    "request_sha256": "57d6c46726b6c9283ac50d96e5f29d1951284ad4bb5ba4e4f4d0c32d68da0adf"
+  }
+}

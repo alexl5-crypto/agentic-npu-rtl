@@ -1,0 +1,6 @@
+{
+  "case": "b0001-09-two-tower",
+  "expected": [
+    "cp_operand_broadcast"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/inspector-b0002-04-stereo.zip",
+  "control_attempt": "synthesis/av2-r1-p0-v0-attempt5",
+  "historical_wns_ns": [
+    -1.813,
+    -1.225
+  ],
+  "first_unaided_wns_ns": null,
+  "treatment_manifest_sha256": "f04a66a7e963aabde796034421ccc1cc837147025e8335f7548b3dafc3f2279b",
+  "post_synth_check": "One DSP per each of 2 x 40 x 56 concurrent stereo MACs"
+}

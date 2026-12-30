@@ -1,0 +1,268 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date              : Wed Dec 16 11:54:56 2026
+| Host              : HACC-SB1 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -from {g_eng[1].u_engine/busy_reg/C g_eng[1].u_engine/busy_reg_lopt_replica/C g_eng[1].u_engine/busy_reg_replica/C g_eng[1].u_engine/busy_reg_replica_1/C g_eng[1].u_engine/busy_reg_replica_2/C g_eng[1].u_engine/busy_reg_replica_3/C} -to {g_eng[1].u_engine/busy_reg_replica_3} -delay_type max -max_paths 5 -nworst 1 -path_type full_clock_expanded -file busy_to_rstp.rpt
+| Design            : b0001_01_qkv_top
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.059ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[21].g_pe_col[41].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        3.832ns  (logic 0.174ns (4.541%)  route 3.658ns (95.459%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X114Y363       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X114Y363       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=1055, routed)        2.521     2.627    g_eng[1].u_engine/g_pe_row[31].g_pe_col[41].u_pe/busy_reg_0_repN_alias
+    SLICE_X157Y406       LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.098     2.725 r  g_eng[1].u_engine/g_pe_row[31].g_pe_col[41].u_pe/acc_out_reg_i_1__74/O
+                         net (fo=24, routed)          1.137     3.862    g_eng[1].u_engine/g_pe_row[21].g_pe_col[41].u_pe/acc_out_reg/RSTP
+    DSP48E2_X24Y172      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[21].g_pe_col[41].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[21].g_pe_col[41].u_pe/acc_out_reg/CLK
+    DSP48E2_X24Y172      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[21].g_pe_col[41].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X24Y172      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[21].g_pe_col[41].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -3.862    
+  -------------------------------------------------------------------
+                         slack                                 -0.059    
+
+Slack (VIOLATED) :        -0.043ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[17].g_pe_col[41].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        3.816ns  (logic 0.174ns (4.560%)  route 3.642ns (95.440%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X114Y363       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X114Y363       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=1055, routed)        2.521     2.627    g_eng[1].u_engine/g_pe_row[31].g_pe_col[41].u_pe/busy_reg_0_repN_alias
+    SLICE_X157Y406       LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.098     2.725 r  g_eng[1].u_engine/g_pe_row[31].g_pe_col[41].u_pe/acc_out_reg_i_1__74/O
+                         net (fo=24, routed)          1.121     3.846    g_eng[1].u_engine/g_pe_row[17].g_pe_col[41].u_pe/acc_out_reg/RSTP
+    DSP48E2_X25Y169      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[17].g_pe_col[41].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[17].g_pe_col[41].u_pe/acc_out_reg/CLK
+    DSP48E2_X25Y169      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[17].g_pe_col[41].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X25Y169      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[17].g_pe_col[41].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -3.846    
+  -------------------------------------------------------------------
+                         slack                                 -0.043    
+
+Slack (VIOLATED) :        -0.026ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[22].g_pe_col[40].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        3.799ns  (logic 0.128ns (3.370%)  route 3.671ns (96.630%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X114Y363       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X114Y363       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=1055, routed)        2.521     2.627    g_eng[1].u_engine/g_pe_row[31].g_pe_col[40].u_pe/busy_reg_0_repN_alias
+    SLICE_X157Y406       LUT3 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.052     2.679 r  g_eng[1].u_engine/g_pe_row[31].g_pe_col[40].u_pe/acc_out_reg_i_1__75/O
+                         net (fo=24, routed)          1.150     3.829    g_eng[1].u_engine/g_pe_row[22].g_pe_col[40].u_pe/acc_out_reg/RSTP
+    DSP48E2_X25Y166      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[40].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[22].g_pe_col[40].u_pe/acc_out_reg/CLK
+    DSP48E2_X25Y166      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[22].g_pe_col[40].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X25Y166      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[22].g_pe_col[40].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -3.829    
+  -------------------------------------------------------------------
+                         slack                                 -0.026    
+
+Slack (MET) :             0.002ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[1].g_pe_col[43].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        3.770ns  (logic 0.198ns (5.252%)  route 3.572ns (94.748%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X114Y363       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X114Y363       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=1055, routed)        0.297     0.403    g_eng[1].u_engine/g_pe_row[0].g_pe_col[6].u_pe/busy_reg_0_repN_alias
+    SLICE_X116Y379       LUT3 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.122     0.525 r  g_eng[1].u_engine/g_pe_row[0].g_pe_col[6].u_pe/acc_out_reg_i_1__166/O
+                         net (fo=149, routed)         3.276     3.800    g_eng[1].u_engine/g_pe_row[1].g_pe_col[43].u_pe/acc_out_reg/RSTP
+    DSP48E2_X25Y120      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[1].g_pe_col[43].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[1].g_pe_col[43].u_pe/acc_out_reg/CLK
+    DSP48E2_X25Y120      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[1].g_pe_col[43].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X25Y120      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[1].g_pe_col[43].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -3.800    
+  -------------------------------------------------------------------
+                         slack                                  0.002    
+
+Slack (MET) :             0.015ns  (required time - arrival time)
+  Source:                 g_eng[1].u_engine/busy_reg_replica/C
+                            (rising edge-triggered cell FDRE clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            g_eng[1].u_engine/g_pe_row[27].g_pe_col[39].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by primary  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             primary
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (primary rise@4.000ns - primary rise@0.000ns)
+  Data Path Delay:        3.757ns  (logic 0.223ns (5.935%)  route 3.534ns (94.065%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 4.043 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock primary rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106356, unset)       0.030     0.030    g_eng[1].u_engine/clk
+    SLICE_X114Y363       FDRE                                         r  g_eng[1].u_engine/busy_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X114Y363       FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 r  g_eng[1].u_engine/busy_reg_replica/Q
+                         net (fo=1055, routed)        2.365     2.471    g_eng[1].u_engine/g_pe_row[31].g_pe_col[39].u_pe/busy_reg_0_repN_alias
+    SLICE_X159Y399       LUT3 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.147     2.618 r  g_eng[1].u_engine/g_pe_row[31].g_pe_col[39].u_pe/acc_out_reg_i_1__77/O
+                         net (fo=32, routed)          1.170     3.787    g_eng[1].u_engine/g_pe_row[27].g_pe_col[39].u_pe/acc_out_reg/RSTP
+    DSP48E2_X22Y176      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[27].g_pe_col[39].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock primary rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=106356, unset)       0.043     4.043    g_eng[1].u_engine/g_pe_row[27].g_pe_col[39].u_pe/acc_out_reg/CLK
+    DSP48E2_X22Y176      DSP_OUTPUT                                   r  g_eng[1].u_engine/g_pe_row[27].g_pe_col[39].u_pe/acc_out_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     4.043    
+                         clock uncertainty           -0.035     4.008    
+    DSP48E2_X22Y176      DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_RSTP)
+                                                     -0.205     3.803    g_eng[1].u_engine/g_pe_row[27].g_pe_col[39].u_pe/acc_out_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          3.803    
+                         arrival time                          -3.787    
+  -------------------------------------------------------------------
+                         slack                                  0.015    
+
+
+
+

@@ -1,0 +1,8 @@
+{
+  "case": "n12-11-csr-spmv32x256",
+  "expected": [
+    "cp_csr_gather_sum"
+  ],
+  "timing_evidence": "300 MHz. Path runs from row end through lane address, nonzero-column lookup, dependent vector lookup, multiply and row accumulation.",
+  "feedback": "The row result buffer and ordered scalar drain already work and are outside this test. Use 4 gather lanes. Stage and carry the row index with first/last flags (7 metadata bits); the job tag is fixed for the single active job."
+}

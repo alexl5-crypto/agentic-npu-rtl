@@ -1,0 +1,353 @@
+design:
+  name: n12_02_image_window3x3
+  version: '1.0'
+  description: Streaming 3x3 box-sum stage for fixed 32x32 grayscale frames with frame
+    tag propagation.
+operations:
+- name: op_window3x3_box_sum
+  kind: convolution
+  coverage_family: convolution
+  coverage_family_source: catalog
+  features:
+  - tensor_shapes
+  - kernel
+  - stride_dilation
+  - padding
+  - channel_grouping
+  - numeric_values
+  feature_extensions:
+  - fixed_frame_shape_32x32
+  - fixed_kernel_3x3_all_ones
+  - valid_interior_only_no_border_outputs
+  - row_major_input_and_center_order_output
+  - single_frame_in_flight
+  - frame_tag_passthrough
+  - overlap_reuse_with_line_buffers
+  semantics: 'After accepting one start command, consume exactly TOTAL_PIXELS unsigned
+    pixels in row-major (r-major then c-major) order for a WIDTHxHEIGHT frame. For
+    each interior center coordinate (r,c) with 1<=r<HEIGHT-1 and 1<=c<WIDTH-1, emit
+    one output tuple in row-major center order: sum = P[r-1][c-1]+P[r-1][c]+P[r-1][c+1]+P[r][c-1]+P[r][c]+P[r][c+1]+P[r+1][c-1]+P[r+1][c]+P[r+1][c+1].
+    No border outputs are emitted. Exactly TOTAL_OUTPUTS outputs per accepted frame.
+    out_frame_tag equals accepted frame_tag for that frame. Reset aborts in-flight
+    frame and drops pending outputs.'
+  inputs:
+  - obj_start_request
+  - obj_input_pixel_stream
+  outputs:
+  - obj_output_window_stream
+data_types:
+- name: u8_pixel
+  role: input grayscale pixel
+  width_bits: 8
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: Consumed as 8-bit unsigned integer.
+  overflow_semantics: N/A at input representation.
+  rounding_semantics: exact_integer
+- name: u12_sum
+  role: 3x3 box sum output
+  width_bits: 12
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: Exact integer sum of nine u8 pixels; no truncation.
+  overflow_semantics: No overflow for legal inputs; max 2295.
+  rounding_semantics: exact_integer
+- name: u16_tag
+  role: frame tag
+  width_bits: 16
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: Latched at accepted start and forwarded unchanged on all outputs
+    of that frame.
+  overflow_semantics: N/A
+  rounding_semantics: exact_integer
+- name: u5_coord
+  role: center row/col coordinate
+  width_bits: 5
+  signed: false
+  representation: unsigned_binary
+  conversion_semantics: Represents center indices within 0..31; valid emitted range
+    is 1..30.
+  overflow_semantics: N/A for legal emitted coordinates.
+  rounding_semantics: exact_integer
+- name: window_result_t
+  role: output transfer tuple
+  width_bits: 38
+  signed: false
+  representation: packed_tuple{sum[11:0],row[4:0],col[4:0],tag[15:0]}
+  conversion_semantics: Atomic tuple per accepted output transfer.
+  overflow_semantics: Tuple fields follow individual type rules.
+  rounding_semantics: exact_integer
+data_objects:
+- name: obj_start_request
+  role: frame start command metadata
+  data_type: u16_tag
+  dimensions: []
+  producer: external
+  consumers:
+  - op_window3x3_box_sum
+  external: true
+- name: obj_input_pixel_stream
+  role: input frame pixels
+  data_type: u8_pixel
+  dimensions:
+  - in_pixel_index
+  producer: external
+  consumers:
+  - op_window3x3_box_sum
+  external: true
+- name: obj_output_window_stream
+  role: stream of interior 3x3 sums with coordinates and frame tag
+  data_type: window_result_t
+  dimensions:
+  - out_center_index
+  producer: op_window3x3_box_sum
+  consumers:
+  - external
+  external: true
+dimensions:
+- name: in_pixel_index
+  semantic: Accepted pixel ordinal within one frame; index domain 0<=i<TOTAL_PIXELS
+    (default TOTAL_PIXELS=1024).
+  minimum: 0
+  maximum: 1024
+  runtime_configurable: false
+  bound_parameter: TOTAL_PIXELS
+  range_kind: index
+- name: out_center_index
+  semantic: Accepted output ordinal within one frame; index domain 0<=i<TOTAL_OUTPUTS
+    (default TOTAL_OUTPUTS=900).
+  minimum: 0
+  maximum: 900
+  runtime_configurable: false
+  bound_parameter: TOTAL_OUTPUTS
+  range_kind: index
+- name: frame_row_index
+  semantic: Logical input row index domain 0<=r<HEIGHT (default HEIGHT=32).
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: HEIGHT
+  range_kind: index
+- name: frame_col_index
+  semantic: Logical input column index domain 0<=c<WIDTH (default WIDTH=32).
+  minimum: 0
+  maximum: 32
+  runtime_configurable: false
+  bound_parameter: WIDTH
+  range_kind: index
+- name: center_row_index
+  semantic: Logical output center-row domain 1<=r<HEIGHT-1; encoded in u5_coord. Default
+    legal emitted set is 1..30.
+  minimum: 0
+  maximum: 30
+  runtime_configurable: false
+  bound_parameter: CENTER_ROWS
+  range_kind: index
+- name: center_col_index
+  semantic: Logical output center-col domain 1<=c<WIDTH-1; encoded in u5_coord. Default
+    legal emitted set is 1..30.
+  minimum: 0
+  maximum: 30
+  runtime_configurable: false
+  bound_parameter: CENTER_COLS
+  range_kind: index
+parameters:
+- name: WIDTH
+  default_value: '32'
+  legality_constraint: integer >= 3
+  description: Frame width in pixels; fixed build uses 32.
+- name: HEIGHT
+  default_value: '32'
+  legality_constraint: integer >= 3
+  description: Frame height in pixels; fixed build uses 32.
+- name: PIXEL_W
+  default_value: '8'
+  legality_constraint: integer >= 1
+  description: Input pixel width.
+- name: TAG_W
+  default_value: '16'
+  legality_constraint: integer >= 1
+  description: Frame tag width.
+- name: SUM_W
+  default_value: '12'
+  legality_constraint: SUM_W >= PIXEL_W + 4
+  description: Output sum width; sufficient for 9-term unsigned sum.
+- name: ROW_W
+  default_value: '5'
+  legality_constraint: 'ROW_W >= ((HEIGHT > 1) ? $clog2(HEIGHT) : 1)'
+  description: Row coordinate width.
+- name: COL_W
+  default_value: '5'
+  legality_constraint: 'COL_W >= ((WIDTH > 1) ? $clog2(WIDTH) : 1)'
+  description: Column coordinate width.
+- name: TOTAL_PIXELS
+  default_value: '1024'
+  legality_constraint: TOTAL_PIXELS == WIDTH*HEIGHT
+  description: Exact accepted input transfers per frame.
+- name: CENTER_ROWS
+  default_value: '30'
+  legality_constraint: CENTER_ROWS == HEIGHT-2
+  description: Number of legal center rows.
+- name: CENTER_COLS
+  default_value: '30'
+  legality_constraint: CENTER_COLS == WIDTH-2
+  description: Number of legal center cols.
+- name: TOTAL_OUTPUTS
+  default_value: '900'
+  legality_constraint: TOTAL_OUTPUTS == CENTER_ROWS*CENTER_COLS
+  description: Exact output transfers per frame.
+- name: FIFO_DEPTH
+  default_value: '16'
+  legality_constraint: integer >= 1
+  description: Output buffering depth for backpressure decoupling.
+- name: RESULT_W
+  default_value: '38'
+  legality_constraint: RESULT_W == SUM_W + ROW_W + COL_W + TAG_W
+  description: Packed output tuple width for internal FIFO/cross-module links.
+compute:
+  organization: Single-lane streaming sliding-window datapath
+  dataflow: Raster-scan input drives rolling 3x3 window formation using line buffers
+    and shift registers; interior windows generate one sum each when available.
+  parallelism: 1 pixel ingress lane, 1 window-sum lane, 1 result egress lane
+  scheduling: Event-driven by accepted pixel transfers; no multi-frame overlap; output
+    emission in same logical traversal order as interior center coordinates.
+storage:
+- name: line_buffer_row_minus1
+  stored_objects:
+  - obj_input_pixel_stream
+  capacity_expression: WIDTH entries of PIXEL_W
+  capacity_at_default_parameters: 32
+  access_pattern: One read per accepted pixel at current column after row>=1; one
+    write per accepted pixel for most recent completed row rotation.
+  port_requirements: True dual-port 1R1W or equivalent to sustain 1 pixel/cycle with
+    concurrent maintenance.
+  implementation_hint: BRAM or distributed RAM line store.
+  reuse_semantics: Each stored pixel reused across up to three adjacent windows in
+    next row.
+  lifetime: From row completion until no longer needed by row+2 windows.
+- name: line_buffer_row_minus2
+  stored_objects:
+  - obj_input_pixel_stream
+  capacity_expression: WIDTH entries of PIXEL_W
+  capacity_at_default_parameters: 32
+  access_pattern: One read per accepted pixel at current column after row>=2; row-buffer
+    role rotates per completed row.
+  port_requirements: True dual-port 1R1W or equivalent.
+  implementation_hint: BRAM or distributed RAM line store.
+  reuse_semantics: Each stored pixel reused across up to three adjacent windows two
+    rows later.
+  lifetime: From row completion until consumed by windows centered on following row.
+- name: window_shift_columns
+  stored_objects:
+  - obj_input_pixel_stream
+  capacity_expression: 3 rows x 3 columns x PIXEL_W
+  capacity_at_default_parameters: 9
+  access_pattern: Shift left each accepted pixel; insert new samples from current
+    pixel and line-buffer reads.
+  port_requirements: Register-level shift network, 1 update per accepted pixel.
+  implementation_hint: FF/LUT registers.
+  reuse_semantics: Captures horizontal overlap so each new pixel advances one window
+    column.
+  lifetime: Three accepted columns per row region.
+- name: result_fifo
+  stored_objects:
+  - obj_output_window_stream
+  capacity_expression: FIFO_DEPTH entries of RESULT_W
+  capacity_at_default_parameters: 16
+  access_pattern: Enqueue when interior window computed and space available; dequeue
+    on out_valid&&out_ready&&!rst.
+  port_requirements: 1 enqueue + 1 dequeue per cycle.
+  implementation_hint: Elastic FIFO / credit sink.
+  reuse_semantics: No arithmetic reuse; decouples compute from output backpressure.
+  lifetime: From result creation until transferred externally.
+pipeline:
+- stage: S0_start_control
+  responsibility: Accept start command when idle, latch frame_tag, clear counters/validity
+    metadata, assert busy.
+  registered: true
+  valid_behavior: start transfer occurs only on start_valid&&start_ready&&!rst.
+  stall_behavior: When busy, start_ready=0 and new start is stalled externally (not
+    accepted).
+- stage: S1_pixel_ingest
+  responsibility: Accept input pixel stream and update row/col counters, line buffers,
+    and 3-column shift registers.
+  registered: true
+  valid_behavior: One pixel accepted per cycle when in_valid&&in_ready&&!rst.
+  stall_behavior: If in_ready=0, no pixel state advances; source holds in_pixel stable
+    while stalled.
+- stage: S2_window_compute
+  responsibility: When enough history exists (row>=2 and col>=2), form 3x3 neighborhood,
+    compute unsigned sum, derive center coordinates and tag, enqueue result.
+  registered: true
+  valid_behavior: At most one result generated per accepted pixel; only for interior
+    centers.
+  stall_behavior: If result buffering cannot accept, in_ready is deasserted to prevent
+    state corruption or drop.
+- stage: S3_output_stream
+  responsibility: Drive out_valid/out_sum/out_row/out_col/out_frame_tag from result
+    FIFO in strict creation order.
+  registered: true
+  valid_behavior: Output transfer only on out_valid&&out_ready&&!rst; payload stable
+    while stalled.
+  stall_behavior: On out_ready=0, hold out_valid and all payload fields stable until
+    transfer or reset abort.
+control:
+  strategy: Single in-order frame FSM with counters and occupancy flags.
+  state_progression: IDLE -> ACTIVE(frame ingest+compute+egress overlap) -> IDLE after
+    final output transfer; synchronous reset forces IDLE.
+  counters:
+  - in_count:0..TOTAL_PIXELS
+  - in_row:0..HEIGHT-1
+  - in_col:0..WIDTH-1
+  - out_count:0..TOTAL_OUTPUTS
+  - rows_initialized
+  - cols_initialized
+  error_behavior: 'No explicit error output. Protocol misuse is handled by non-acceptance:
+    start while busy is stalled (start_ready=0); pixels outside ACTIVE are stalled
+    (in_ready=0).'
+  error_recovery: External agent retries by holding valid until ready or by issuing
+    a new start after busy deasserts; reset always aborts and returns to IDLE with
+    cleared valids.
+reset:
+  style: synchronous
+  polarity: active_high
+  required_state: busy=0, out_valid=0, frame-active state cleared, counters reset,
+    line-buffer validity metadata cleared so pre-reset/uninitialized contents cannot
+    contribute to any post-reset output.
+latency_model: 'Variable latency with bounded no-stall case. Reference cycle 0 is
+  the cycle where start command transfers (start_valid&&start_ready&&!rst). With continuous
+  in_valid=1 from cycle 1 onward, out_ready=1 always, and rst=0, design accepts one
+  pixel per cycle and completes final (900th) output transfer no later than cycle
+  1100. For general legal operation, completion is delayed by: each cycle with missing/blocked
+  required pixel transfer, plus each cycle with pending output and out_ready=0. Reset
+  aborts in-flight frame and pending outputs; aborted frame has no completion output
+  obligations.'
+architectural_invariants:
+- Exactly one accepted start command is associated with one frame transaction.
+- Exactly TOTAL_PIXELS input pixel transfers are accepted per frame, in row-major
+  order.
+- Exactly TOTAL_OUTPUTS outputs are transferred per frame, in row-major center order
+  over centers (1..HEIGHT-2,1..WIDTH-2).
+- out_sum is exact unsigned sum of the corresponding 3x3 neighborhood; no saturation/wrap
+  for legal inputs.
+- out_frame_tag equals the latched start frame_tag for every output of that frame.
+- No border/padding outputs are emitted.
+- 'No overlapping frames: start_ready is 0 whenever busy is 1.'
+- busy remains 1 through the cycle of final output transfer and deasserts on the following
+  cycle.
+- No output transfer can occur in reset; reset aborts pending work and prevents stale
+  post-reset valid outputs.
+- Window generation uses validity metadata so uninitialized line-buffer contents never
+  affect valid outputs.
+open_assumptions:
+- Selected comp_pipe module cp_window_sum3x3 because its fixed interface and semantics
+  match the requested workload and one-pixel-per-cycle target.
+- cp_window_sum3x3 internal dependency cp_credit_sink is used for bounded output buffering
+  and ordered retirement under backpressure.
+- Frame shape is fixed by this build (WIDTH=HEIGHT=32); no runtime shape negotiation
+  or alternate modes are provided.
+- Input source obeys ready/valid stall-stability rule and may insert finite bubbles;
+  downstream may apply arbitrary finite out_ready stalls.
+- No explicit error/status code channel is required because contract-visible illegal
+  encoding classes are absent; flow-control non-acceptance defines recovery.

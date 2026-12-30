@@ -1,0 +1,1 @@
+{"case": "b0002-07-lstm", "expected": ["cp_operand_broadcast"], "timing_evidence": "275 MHz. The new worst path is shared vector BRAM feeding the first product with a 960-sink wire. Four independent projection engines."}

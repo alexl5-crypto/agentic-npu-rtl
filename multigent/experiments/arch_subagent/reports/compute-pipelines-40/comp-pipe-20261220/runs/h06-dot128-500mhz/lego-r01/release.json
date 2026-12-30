@@ -1,0 +1,48 @@
+{
+  "time": "2026-12-20T20:46:28-06:00",
+  "placement": "automatic",
+  "manifest": "667e990a459d6b85bf079e9f8691853f35a34821d8d973029c7cac4f190c451f",
+  "source": {
+    "role": "best archived no-block",
+    "reference_ns": 0.223,
+    "selected": {
+      "omitted_reports": [],
+      "archive": "data/evidence/h06-control.zip",
+      "archive_sha256": "18607b64454cf79b5ad2bf1f3c40c996f103307c8a9d4b2da78207042689ec6d",
+      "prefix": "synthesis/",
+      "status": "PASS",
+      "wns": 0.223,
+      "whs": 0.018,
+      "part": "xcu280-fsvh2892-2L-e",
+      "period": 2.0
+    },
+    "history": [
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/h06-control.zip",
+        "archive_sha256": "18607b64454cf79b5ad2bf1f3c40c996f103307c8a9d4b2da78207042689ec6d",
+        "prefix": "synthesis/",
+        "status": "PASS",
+        "wns": 0.223,
+        "whs": 0.018,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      },
+      {
+        "omitted_reports": [],
+        "archive": "data/evidence/h06-guided.zip",
+        "archive_sha256": "751203761c1e547490766ba14e4fc643cd32293bc28b72624b7d0a742c618d97",
+        "prefix": "synthesis/",
+        "status": "PASS",
+        "wns": 0.076,
+        "whs": 0.016,
+        "part": "xcu280-fsvh2892-2L-e",
+        "period": 2.0
+      }
+    ],
+    "top": "compute_top",
+    "request_sha256": "8bf5c5dba1430664b3b215dca693b236a6ba290a1c560047038fdc2d32c75b5d"
+  },
+  "guide": "ffd9d12b645cd4268ed79afc4656878f602060955e62f4fc5b733c3eb4871640",
+  "experiment": "499a3d8b203470160833683572276a2198dfbcc93af3a99a6e95c5221a67770e"
+}

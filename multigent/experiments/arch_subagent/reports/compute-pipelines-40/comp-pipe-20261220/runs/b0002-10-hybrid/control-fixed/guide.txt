@@ -1,0 +1,5 @@
+No-block reference with two correctness repairs, using the archived inspector replay and unchanged 4 ns target.
+
+The synchronous read sequencer now advances its registered address together with the group counter. Each GEMV run reads groups 0 through 127 exactly once. The original sequencer doubled group 0 and dropped the final group. A one-cycle synchronous reset now clears the three valid stages of gemv_reduce8 so an aborted job cannot commit stale partial sums. The datapath, operand banks, unregistered products feeding the first pair addition, top-level interface, both 32×48 GEMMs and the 128×8 GEMV are unchanged. All 4,096 product lanes remain concurrent. The same public-interface testbench as lego-r01 checks both candidates with a 184/136 cycle schedule.
+
+The archived implementation reached −2.044 ns, but it failed arithmetic simulation. Use this separately implemented corrected control for functional parity. See ../../../diagnostics/b0002-10-hybrid/ for the original failure, intermediate run, matching hashes and two-fix diff.

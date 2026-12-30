@@ -1,0 +1,10 @@
+{
+  "control_archive": "/home/alex/arch_subagent_experiments/multigent/experiments/arch_subagent/data/evidence/b0001-02-attention.zip",
+  "control_attempt": "synthesis/av4-r0-p0-v0-attempt10",
+  "historical_wns_ns": [
+    -0.986,
+    -0.505
+  ],
+  "first_unaided_wns_ns": -0.986,
+  "treatment_manifest_sha256": "3bd748d854b9b85df26faef2e43b5e7b7ffc558bd06082cb6fe906ddc7543319"
+}

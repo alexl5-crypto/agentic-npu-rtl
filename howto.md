@@ -1,17 +1,27 @@
 # Start a collaborator experiment
 
-Use this checkout to write new hardware prompts, collect a baseline and at most one PPA optimization, and investigate repeated failures. The shared branch is [`arch_subagent_experiments`](https://github.com/alexl5-crypto/agentic-npu-rtl/tree/arch_subagent_experiments). All model calls in this study use **`gpt-5.3-codex`**.
+Use this checkout to write new hardware prompts, collect a baseline and at most one PPA optimization, and investigate repeated failures. The shared branch is [`arch_subagent_comp_pipe_40`](https://github.com/alexl5-crypto/agentic-npu-rtl/tree/arch_subagent_comp_pipe_40). The original prompt collection uses **`gpt-5.3-codex`**.
 
 A trajectory aims to collect **(RTL0, PPA0, RTL1, PPA1)**. A legally routed timing miss supplies a PPA point. Keep failed routes, stopped generations and passing baselines in the results too.
 
-Read the [December 13 project-state snapshot](PROJECT_STATE_20261213.md) for current counts, implemented rules, integration gaps, parked workers and known correctness failures. It separates the original archive from newer prompts and replay candidates.
+Read the [December 13 project-state snapshot](PROJECT_STATE_20261213.md) for the original counts, implemented rules, integration gaps, parked workers and known correctness failures. It separates the original archive from newer prompts and replay candidates.
+
+## Inspect the 40-design study offline
+
+The [result index](multigent/experiments/arch_subagent/reports/compute-pipelines-40/README.md) links each measured block and control, its RTL, and the timing report. Run the checker from the root of this checkout with Python 3.11 or later. It needs no API calls, vendor tools or external storage.
+
+```bash
+python3 multigent/experiments/arch_subagent/reports/compute-pipelines-40/verify_results.py
+```
+
+For a new experiment, the [component library](multigent/comp_pipe/README.md) describes the opt-in catalog and the [repair guide](multigent/comp_pipe/REPAIR.md) explains the path-based rules. Historical trial directories contain the exact measured inputs. Use a fresh workspace for new jobs.
 
 ## 1. Set up the checkout
 
 Use Python 3.11 or 3.12. Run the commands below in Bash.
 
 ```bash
-git clone --branch arch_subagent_experiments https://github.com/alexl5-crypto/agentic-npu-rtl.git
+git clone --branch arch_subagent_comp_pipe_40 https://github.com/alexl5-crypto/agentic-npu-rtl.git
 cd agentic-npu-rtl
 python3 -m venv .venv
 source .venv/bin/activate
@@ -184,7 +194,7 @@ Count a PPA point from accepted native results and legally routed reports. Keep 
 
 ## 6. Share and investigate
 
-Push the prompt/spec, ownership/cohort entry, compact results and evidence references on your collaborator branch, then open a PR to `arch_subagent_experiments`. If your account has read access, use your own fork for the PR. Review `git diff --cached` before committing. Keep credentials, raw API transport payloads, checkpoints and simulator build trees in their intended local/artifact storage.
+Push the prompt/spec, ownership/cohort entry, compact results and evidence references on your collaborator branch, then open a PR to `arch_subagent_comp_pipe_40`. If your account has read access, use your own fork for the PR. Review `git diff --cached` before committing. Keep credentials, raw API transport payloads, checkpoints and simulator build trees in their intended local/artifact storage.
 
 For a repeated failure, claim its family in Git and announce the claim in Teams. Trace report endpoints or routing conflicts to RTL, write a deterministic trigger, and give the existing generator a targeted hint. Test a known match and a similar nonmatch. Preserve the same source, target, constraints and budgets when comparing guided and control arms. Numeric gains can be better routing/slack, fewer implementation attempts, less elapsed time or fewer model tokens at equivalent quality. [Detailed workflow and comparison tiers](multigent/experiments/arch_subagent/STUDY_WORKFLOW.md)
 

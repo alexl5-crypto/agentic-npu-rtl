@@ -1,0 +1,12 @@
+{
+  "case": "n12-05-packet-crc512",
+  "arm": "consumer-local-codex-r01",
+  "testbench": "tb_p3_crc",
+  "components": [
+    "cp_p3_crc512",
+    "cp_credit_sink"
+  ],
+  "author": "Local Codex",
+  "placement": "automatic",
+  "scope": "Independent full-size top-level simulation, archived physical target and constraints"
+}

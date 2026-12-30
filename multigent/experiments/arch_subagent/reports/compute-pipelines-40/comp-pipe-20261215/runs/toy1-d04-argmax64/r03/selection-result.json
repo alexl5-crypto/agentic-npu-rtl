@@ -1,0 +1,9 @@
+{
+  "status": "READY",
+  "selected": [
+    "cp_argmax_tree",
+    "cp_credit_sink",
+    "cp_elastic_stage"
+  ],
+  "repair": "Saved model response; metadata only, independently re-reviewed"
+}

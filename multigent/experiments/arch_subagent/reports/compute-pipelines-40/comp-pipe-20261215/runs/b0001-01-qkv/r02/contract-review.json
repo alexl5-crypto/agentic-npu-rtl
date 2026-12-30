@@ -1,0 +1,36 @@
+{
+  "status": "REVISION_REQUIRED",
+  "summary": "Contract is close, but several normative contradictions/ambiguities remain that can lead compliant implementers to different behaviors (notably shared-activation loading semantics and illegal-command/response handling).",
+  "findings": [
+    {
+      "contract_path": "architecture/architecture_contract.yaml::storage.gemm_a_banks + compute.organization + interface_contract.channels.load_cmd.metadata",
+      "issue": "User request requires shared activation loading/broadcast across Q/K/V paths, but contract defines per-engine A banks (capacity scales with P_ENGINES) and requires load_engine_sel on all loads without defining whether A writes are broadcast, replicated, or engine-local.",
+      "requested_change": "Make activation storage/loading semantics explicit and consistent: either (a) one shared A store used by all engines, or (b) defined replication rule from one accepted A load to multiple engines. If A is special-cased, specify how load_engine_sel is interpreted/ignored for load_operand_sel=00."
+    },
+    {
+      "contract_path": "architecture/architecture_contract.yaml::control.error_behavior + acceptance_criteria.functional + interface_contract.channels.{load_cmd,start_cmd,read_req,read_rsp}",
+      "issue": "Illegal-command behavior is internally inconsistent. One section says illegal accepted commands are not executed; another says loads to busy engine are rejected and set error_sticky; another guarantees one response for each accepted read and uses read_rsp_error for illegal reads. These rules conflict on whether illegal requests are accepted, rejected, or accepted-with-error-response.",
+      "requested_change": "Define one consistent per-channel legality policy: for each illegal class, state whether handshake is blocked (ready=0), accepted-and-error-reported, or accepted-and-ignored; and explicitly preserve/adjust the one-response-per-accepted-read invariant accordingly."
+    },
+    {
+      "contract_path": "architecture/architecture_contract.yaml::data_objects.eng_busy_vec + data_objects.eng_done_vec",
+      "issue": "eng_busy_vec and eng_done_vec are typed as start_cmd_t (8-bit command payload type) with engine_idx dimension, conflicting with interface signals eng_busy/eng_done width P_ENGINES and their status semantics.",
+      "requested_change": "Retype eng_busy_vec/eng_done_vec to an appropriate 1-bit status element type (or explicit packed vector type) consistent with top-level signal widths and per-engine status meaning."
+    },
+    {
+      "contract_path": "architecture/architecture_contract.yaml::data_types.start_cmd_t + parameters.P_OPERAND_BANKS + open_assumptions",
+      "issue": "Contract claims support for parameterized P_OPERAND_BANKS>1, but start_cmd_t encodes bank select as one bit per engine (bits[5:3]), which only supports 2 banks. This is ambiguous for legal compile-time counts >2.",
+      "requested_change": "Either constrain legality to P_OPERAND_BANKS<=2, or redefine start command encoding/porting so bank selection scales with P_OPERAND_BANKS unambiguously."
+    }
+  ],
+  "architecture_hashes": {
+    "acceptance_criteria.yaml": "bdbc96ad050465f3f86350fccf10aba1fca8570e9495867cd7c7343e93c60447",
+    "architect_result.json": "bea647c48fb9b8df51c695fd73759fc3b90a834ab70704678881fc4d4f226fd2",
+    "architecture_contract.yaml": "458287fff6dd5dabf7e0cf0202bc1c98128656eec61cdaf155dda911921745aa",
+    "comp_pipe/cp_indexed_readout.sv": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+    "comp_pipe/cp_systolic_skew.sv": "d608e5529c1c675d0a8ede3fddce41f2db3020209a2b9c89c88414c88cb0dd99",
+    "comp_pipe_selection.json": "3c13e743dc01a01a0a0936c9a24e94ce211d473f7c501c284c7ef5f318d1d4fa",
+    "interface_contract.yaml": "9dfa5a4ffa708ddf58c963bc5667ced299af0146bc8b7f71efc6fa80db4019e9",
+    "module_manifest.json": "3f0eee5e7dcf9441fe7b941c77f388864367e3afd6272d34ced8dcb87a859d93"
+  }
+}

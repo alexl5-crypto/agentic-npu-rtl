@@ -1,0 +1,28 @@
+{
+  "case": "toy1-h05-argmax96",
+  "arm": "consumer-local-codex-r02",
+  "author": "Codex local",
+  "components": [
+    "cp_argmax_tree",
+    "cp_credit_sink",
+    "cp_elastic_stage"
+  ],
+  "testbench": "tb_p2_argmax96",
+  "reference_paths": [
+    {
+      "attempt": "synthesis/av1-r0-p0-v0-attempt4",
+      "wns_ns": 1.086,
+      "source": "u_argmax96_pipeline/v5_reg/C",
+      "destination": "u_argmax96_pipeline/s1_reg_reg[0][idx][1]/CE"
+    },
+    {
+      "attempt": "synthesis/av1-r0-p1-v0-attempt8",
+      "wns_ns": 1.395,
+      "source": "u_argmax96_pipeline/v3_reg/C",
+      "destination": "u_argmax96_pipeline/s0_reg_reg[14][val][15]/CE"
+    }
+  ],
+  "archive_sha256": "2622a65b5fb16ef70d1ef3c48a36759117d8627cdd77517c2804728e14c8b035",
+  "placement": "No explicit placement constraints",
+  "verification_scope": "Independent public-port simulation after generation, separate from historical static-only runs"
+}

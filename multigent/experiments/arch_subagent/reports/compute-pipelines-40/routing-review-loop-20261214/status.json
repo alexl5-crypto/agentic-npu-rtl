@@ -1,0 +1,58 @@
+{
+  "updated_at": "2026-12-14T13:27:17.885120+00:00",
+  "poll_seconds": 3600,
+  "cases": {
+    "b0001-03-gated-ffn": [
+      {
+        "attempt": "r01",
+        "generation": "RTL_GENERATED",
+        "review": "APPROVE",
+        "lint": "PASS",
+        "queue": "FINISHED",
+        "physical": "TIMING_FAILED",
+        "wns_ns": -0.446,
+        "whs_ns": 0.028,
+        "legal_route": true
+      }
+    ],
+    "b0001-05-tracking": [
+      {
+        "attempt": "r01",
+        "generation": "RTL_GENERATED",
+        "review": "APPROVE",
+        "lint": "PASS",
+        "queue": "FINISHED",
+        "physical": "TIMING_FAILED",
+        "wns_ns": -0.572,
+        "whs_ns": 0.019,
+        "legal_route": true
+      }
+    ],
+    "b0002-05-tracking": [
+      {
+        "attempt": "r01",
+        "generation": "RTL_GENERATED",
+        "review": "APPROVE",
+        "lint": "PASS",
+        "queue": "FINISHED",
+        "physical": "TIMING_FAILED",
+        "wns_ns": -0.195,
+        "whs_ns": 0.027,
+        "legal_route": true
+      }
+    ],
+    "b0002-10-hybrid": [
+      {
+        "attempt": "r01",
+        "generation": "RTL_GENERATED",
+        "review": "APPROVE",
+        "lint": "PASS",
+        "queue": "FINISHED",
+        "physical": "TIMING_FAILED",
+        "wns_ns": -2.044,
+        "whs_ns": 0.019,
+        "legal_route": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "b0001_03_gated_ffn_top.sv": "da7e5d9eed025b5f5da75b63f81313e58b1a979c4ae1efea2fe7cd3f3d3eedeb",
+  "gemm_engine.sv": "8c41c1e70b38069dd145c3211fce5d5d03298c476fc4bb804cbfc036a0e256c5",
+  "gemm_pe.sv": "cbe2d87b9580b0d7961a1f1fe1529479a08fe7d00a8f3b50b34b7e4215f81823",
+  "result_selector.sv": "fa120a217cad1a397d8487f7c5890ead3f42bdd92c7ecce9707820c91dd9b208"
+}

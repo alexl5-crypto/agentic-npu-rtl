@@ -1,0 +1,8 @@
+{
+  "case": "b0001-04-stereo",
+  "arm": "delayed",
+  "testbench": "tb_stereo2cycle_control",
+  "components": [],
+  "author": "No-block control, only BRAM read-valid corrected",
+  "target_to_beat_ns": 0.022
+}

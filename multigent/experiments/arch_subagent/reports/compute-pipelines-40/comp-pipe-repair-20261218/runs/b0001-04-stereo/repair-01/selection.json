@@ -1,0 +1,508 @@
+{
+  "rule": "wave-clear",
+  "previous": "cp_p3_stereo_engine",
+  "adapter": "b0001_04_stereo_top.sv",
+  "component": "cp_wave_stereo_engine",
+  "components": [
+    {
+      "module": "cp_indexed_readout",
+      "path": "comp_pipe/cp_indexed_readout.sv",
+      "description": "Sample one addressed word from live row-major accumulators at the issue edge. Power-of-two small tiles and registered bounded merges. II=1 with pre-reserved response space. Valid aligns with the selected word. Legal indexes only at this interface.",
+      "parameters": {
+        "ROWS": "32",
+        "COLS": "48",
+        "WORD_W": "48",
+        "TILE_ROWS": "4",
+        "TILE_COLS": "4",
+        "ROW_W": "(ROWS > 1 ? $clog2(ROWS) : 1)",
+        "COL_W": "(COLS > 1 ? $clog2(COLS) : 1)"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_row",
+          "direction": "input",
+          "width": "ROW_W",
+          "signed": false,
+          "semantics": "in row"
+        },
+        {
+          "name": "in_col",
+          "direction": "input",
+          "width": "COL_W",
+          "signed": false,
+          "semantics": "in col"
+        },
+        {
+          "name": "in_words",
+          "direction": "input",
+          "width": "ROWS*COLS*WORD_W",
+          "signed": false,
+          "semantics": "in words"
+        },
+        {
+          "name": "out_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "out valid"
+        },
+        {
+          "name": "out_word",
+          "direction": "output",
+          "width": "WORD_W",
+          "signed": false,
+          "semantics": "out word"
+        }
+      ],
+      "requires": [],
+      "sha256": "1dd2b1e4e15514b833b3b790ecf625034def7a39b02279fd4b22c74e2dbaac01",
+      "dependency_bindings": []
+    },
+    {
+      "module": "cp_p3_stereo_spatial_readout",
+      "path": "comp_pipe/cp_p3_stereo_spatial_readout.sv",
+      "description": "40x56 scalar response using registered 2x2 spatial selection. One outstanding request. 7 clocks to held reply. Use row-major index or two six-bit coordinates.",
+      "parameters": {
+        "ROWS": "40",
+        "COLS": "56",
+        "SEPARATE_COORDS": "0"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "read_fire",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read fire"
+        },
+        {
+          "name": "read_index",
+          "direction": "input",
+          "width": "12",
+          "signed": false,
+          "semantics": "read index"
+        },
+        {
+          "name": "words",
+          "direction": "input",
+          "width": "ROWS*COLS*48",
+          "signed": false,
+          "semantics": "words"
+        },
+        {
+          "name": "response_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "response valid"
+        },
+        {
+          "name": "response_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "response ready"
+        },
+        {
+          "name": "response",
+          "direction": "output",
+          "width": "64",
+          "signed": false,
+          "semantics": "response"
+        }
+      ],
+      "requires": [
+        "cp_indexed_readout"
+      ],
+      "sha256": "143b24f7f7b75866d7d5636fc873eeda060887e5e70f108d4876d640c070147f",
+      "dependency_bindings": [
+        {
+          "child": "cp_indexed_readout",
+          "instance": "spatial",
+          "parameter_overrides": ".ROWS(ROWS),.COLS(COLS),.WORD_W(48),.TILE_ROWS(2),.TILE_COLS(2)"
+        }
+      ]
+    },
+    {
+      "module": "cp_systolic_skew",
+      "path": "comp_pipe/cp_systolic_skew.sv",
+      "description": "Per-lane fixed skew for systolic array ingress, lane i delays i edges. Input bubbles shift zeros so fill and drain remain aligned.",
+      "parameters": {
+        "LANES": "32",
+        "DATA_W": "16"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "in_valid",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "in valid"
+        },
+        {
+          "name": "in_data",
+          "direction": "input",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "in data"
+        },
+        {
+          "name": "out_data",
+          "direction": "output",
+          "width": "LANES*DATA_W",
+          "signed": false,
+          "semantics": "out data"
+        }
+      ],
+      "requires": [],
+      "sha256": "d608e5529c1c675d0a8ede3fddce41f2db3020209a2b9c89c88414c88cb0dd99",
+      "dependency_bindings": []
+    },
+    {
+      "module": "cp_wave_mac",
+      "path": "comp_pipe/cp_wave_mac.sv",
+      "description": "Unstalled systolic signed 16x16 MAC with 48-bit feedback. Requires zero padded idle operands and a clear one edge before first data on fresh jobs and after reset. Use with cp_wave_stereo_engine.",
+      "parameters": {},
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "clear_acc",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clear acc"
+        },
+        {
+          "name": "a_in",
+          "direction": "input",
+          "width": "16",
+          "signed": true,
+          "semantics": "a in"
+        },
+        {
+          "name": "b_in",
+          "direction": "input",
+          "width": "16",
+          "signed": true,
+          "semantics": "b in"
+        },
+        {
+          "name": "a_out",
+          "direction": "output",
+          "width": "16",
+          "signed": true,
+          "semantics": "a out"
+        },
+        {
+          "name": "b_out",
+          "direction": "output",
+          "width": "16",
+          "signed": true,
+          "semantics": "b out"
+        },
+        {
+          "name": "acc_out",
+          "direction": "output",
+          "width": "48",
+          "signed": true,
+          "semantics": "acc out"
+        }
+      ],
+      "requires": [],
+      "sha256": "7652e5de18280e012feee85651a20375465164b1ac9cfda4a3da1015bd74a816",
+      "dependency_bindings": []
+    },
+    {
+      "module": "cp_wave_stereo_engine",
+      "path": "comp_pipe/cp_wave_stereo_engine.sv",
+      "description": "40x56 signed 16-bit GEMM, standalone full-rate K-step, one bank per row/column and a zero-padded, nonstalling grid. The first launch after reset forces clear. Only read completed sums, allow one outstanding request. RUN_EDGES must cover complete drain.",
+      "parameters": {
+        "ROWS": "40",
+        "COLS": "56",
+        "K": "64",
+        "RUN_EDGES": "K+ROWS+COLS",
+        "PAD_COLUMNS": "0"
+      },
+      "local_width_symbols": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "clk"
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "rst"
+        },
+        {
+          "name": "wr",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "wr"
+        },
+        {
+          "name": "operand_b",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "operand b"
+        },
+        {
+          "name": "group_hi",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "group hi"
+        },
+        {
+          "name": "addr",
+          "direction": "input",
+          "width": "$clog2(K)",
+          "signed": false,
+          "semantics": "addr"
+        },
+        {
+          "name": "load_data",
+          "direction": "input",
+          "width": "512",
+          "signed": false,
+          "semantics": "load data"
+        },
+        {
+          "name": "launch",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "launch"
+        },
+        {
+          "name": "fresh",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "fresh"
+        },
+        {
+          "name": "busy",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "busy"
+        },
+        {
+          "name": "done",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "done"
+        },
+        {
+          "name": "read_fire",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "read fire"
+        },
+        {
+          "name": "read_index",
+          "direction": "input",
+          "width": "12",
+          "signed": false,
+          "semantics": "read index"
+        },
+        {
+          "name": "response_valid",
+          "direction": "output",
+          "width": "1",
+          "signed": false,
+          "semantics": "response valid"
+        },
+        {
+          "name": "response_ready",
+          "direction": "input",
+          "width": "1",
+          "signed": false,
+          "semantics": "response ready"
+        },
+        {
+          "name": "response",
+          "direction": "output",
+          "width": "64",
+          "signed": false,
+          "semantics": "response"
+        }
+      ],
+      "requires": [
+        "cp_p3_stereo_spatial_readout",
+        "cp_systolic_skew",
+        "cp_wave_mac"
+      ],
+      "sha256": "0e472972c9f101ce4c5ff043cd76e190d02f2ae4ed8a605e818703104b912bfc",
+      "dependency_bindings": [
+        {
+          "child": "cp_p3_stereo_spatial_readout",
+          "instance": "lookup",
+          "parameter_overrides": ".ROWS(ROWS),.COLS(COLS),.SEPARATE_COORDS(PAD_COLUMNS)"
+        },
+        {
+          "child": "cp_systolic_skew",
+          "instance": "skew_a",
+          "parameter_overrides": ".LANES(ROWS),.DATA_W(16)"
+        },
+        {
+          "child": "cp_systolic_skew",
+          "instance": "skew_b",
+          "parameter_overrides": ".LANES(COLS),.DATA_W(16)"
+        },
+        {
+          "child": "cp_wave_mac",
+          "instance": "u_pe",
+          "parameter_overrides": ""
+        }
+      ]
+    }
+  ],
+  "catalog_sha256": "7ea719761be6a65b97c898355d2c095f50827aa0db78b7c661550d2ed9ca5106",
+  "paths": [
+    {
+      "source": "GEN_ENGINE[0].u_engine/busy_reg_replica/C",
+      "destination": "GEN_ENGINE[0].u_engine/row[37].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP",
+      "fanout": 39,
+      "total_ns": 4.021,
+      "route_ns": 3.841
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/clear_wave_reg[53]/C",
+      "destination": "GEN_ENGINE[0].u_engine/row[34].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP",
+      "fanout": 40,
+      "total_ns": 3.972,
+      "route_ns": 3.746
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/busy_reg_replica_12/C",
+      "destination": "GEN_ENGINE[0].u_engine/row[37].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP",
+      "fanout": 39,
+      "total_ns": 3.957,
+      "route_ns": 3.778
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/busy_reg_replica_13/C",
+      "destination": "GEN_ENGINE[0].u_engine/row[27].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP",
+      "fanout": 29,
+      "total_ns": 3.951,
+      "route_ns": 3.747
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/clear_wave_reg[52]/C",
+      "destination": "GEN_ENGINE[0].u_engine/row[33].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP",
+      "fanout": 40,
+      "total_ns": 3.917,
+      "route_ns": 3.714
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/busy_reg_replica_13/C",
+      "destination": "GEN_ENGINE[0].u_engine/row[17].col[11].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP",
+      "fanout": 29,
+      "total_ns": 3.915,
+      "route_ns": 3.711
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/clear_wave_reg[58]/C",
+      "destination": "GEN_ENGINE[0].u_engine/row[39].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP",
+      "fanout": 3,
+      "total_ns": 3.909,
+      "route_ns": 3.707
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/busy_reg_replica_12/C",
+      "destination": "GEN_ENGINE[0].u_engine/row[39].col[1].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP",
+      "fanout": 40,
+      "total_ns": 3.91,
+      "route_ns": 3.778
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/busy_reg_replica/C",
+      "destination": "GEN_ENGINE[0].u_engine/row[39].col[17].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP",
+      "fanout": 39,
+      "total_ns": 3.899,
+      "route_ns": 3.719
+    },
+    {
+      "source": "GEN_ENGINE[0].u_engine/clear_wave_reg[57]/C",
+      "destination": "GEN_ENGINE[0].u_engine/row[38].col[19].u_pe/acc_out_reg/DSP_OUTPUT_INST/RSTP",
+      "fanout": 38,
+      "total_ns": 3.898,
+      "route_ns": 3.696
+    }
+  ],
+  "parent": "/home/alex/Documents/ppa-guidance-study-20261201/comp-pipe-20261218/runs/b0001-04-stereo/consumer-local-codex-r03",
+  "parent_manifest": "f54dd9e500f5e104fe870ee4d7c54d601166d3089aeb2073af5fbf54d850b2d0",
+  "parent_wns_ns": -0.253,
+  "target_to_beat_ns": 0.022,
+  "rule_sha256": "c8f222aadb21115e5b54238696f85327a2b77f60d030921aa6d8da6d87b48c8c"
+}

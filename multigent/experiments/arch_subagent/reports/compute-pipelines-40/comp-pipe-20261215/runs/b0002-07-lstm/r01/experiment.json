@@ -1,0 +1,6 @@
+{
+  "case": "b0002-07-lstm",
+  "expected": [
+    "cp_operand_broadcast"
+  ]
+}

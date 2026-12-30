@@ -1,0 +1,16 @@
+{
+  "source": "independent_source_and_physical_review",
+  "frozen_verifier": true,
+  "repair_plan": {
+    "affected_modules": [
+      "gemm_engine"
+    ],
+    "protected_modules": [
+      "b0001_03_gated_ffn_top",
+      "gemm_pe",
+      "result_selector"
+    ],
+    "recommended_change": "Begin with the exact legally routed 275 MHz reference RTL supplied as current source.\nThe 4x4 tree with 16-input leaves failed at congestion level 7, including 12,288 MUXF8s\nand 49,152 sinks on each of two column bits. Keep the legal column-oriented topology.\nChange only gemm_engine.sv. In always_ff, remove only the reset and read_stage0_v gated\nwrites to temporary read_row_reg. Capture read_row_comb for every column unconditionally\nin its own posedge block with a local iteration variable. Keep the staged read metadata,\nread_stage0_v, read_stage1_v, request snapshot cadence and all other statements unchanged.\nThe captured row is consumed only with read_stage1_v, so bubbled/reset payload is unobserved.\nKeep result_selector, top, PE, operand loading, compute startup and arithmetic unchanged.\nThis case is a specific control-distribution variant of the prior legal routing repair.\n",
+    "regression_required": "FULL"
+  }
+}
